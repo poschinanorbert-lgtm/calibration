@@ -1,0 +1,252 @@
+{
+ "0000049826-24-000008": {
+  "cik": 49826,
+  "name": "ILLINOIS TOOL WORKS INC",
+  "sic": 3560,
+  "industry": "manufacturer",
+  "filing_date": "2024-02-09",
+  "report_date": "2023-12-31",
+  "instance": "itw-20231231_htm.xml",
+  "instance_sha256": "c8c4c13a65aff12effa0afddeca51047baec3278943d554a34c7e86c27bfa0c7",
+  "primary_doc": "itw-20231231.htm",
+  "primary_sha256": "20eef57893cc677e3fbd6e0ccf239bd3db8a1c9f0630002ab875b91ba751d895",
+  "values": {
+   "RevenueFromContractWithCustomerExcludingAssessedTax": {
+    "values": [
+     16107000000.0
+    ],
+    "html": [
+     "millions:16,107"
+    ]
+   },
+   "CostOfGoodsAndServicesSold": {
+    "values": [
+     9316000000.0
+    ],
+    "html": [
+     "millions:9,316"
+    ]
+   },
+   "Assets": {
+    "values": [
+     15518000000.0
+    ],
+    "html": [
+     "millions:15,518"
+    ]
+   },
+   "LiabilitiesCurrent": {
+    "values": [
+     4675000000.0
+    ],
+    "html": [
+     "millions:4,675"
+    ]
+   },
+   "LongTermDebtNoncurrent": {
+    "values": [
+     6339000000.0
+    ],
+    "html": [
+     "millions:6,339"
+    ]
+   },
+   "LiabilitiesAndStockholdersEquity": {
+    "values": [
+     15518000000.0
+    ],
+    "html": [
+     "millions:15,518"
+    ]
+   },
+   "ShortTermBorrowings": {
+    "values": [
+     1825000000.0
+    ],
+    "html": [
+     "millions:1,825"
+    ]
+   },
+   "LongTermDebtCurrent": {
+    "values": [
+     1361000000.0
+    ],
+    "html": [
+     "millions:1,361"
+    ]
+   },
+   "LongTermDebt": {
+    "values": [
+     7700000000.0
+    ],
+    "html": [
+     "millions:7,700"
+    ]
+   }
+  }
+ },
+ "0000027419-24-000032": {
+  "cik": 27419,
+  "name": "TARGET CORP",
+  "sic": 5331,
+  "industry": "retailer",
+  "filing_date": "2024-03-13",
+  "report_date": "2024-02-03",
+  "instance": "tgt-20240203_htm.xml",
+  "instance_sha256": "0dd83275bbe10e53e073d9653aa48d989d759ef49cba6b4c3fca0f67902646b0",
+  "primary_doc": "tgt-20240203.htm",
+  "primary_sha256": "bafab5ae2cac1ee51f50930c2edbbcd876b9ca248fc53f273f69e45937630cd6",
+  "values": {
+   "RevenueFromContractWithCustomerExcludingAssessedTax": {
+    "values": [
+     107412000000.0
+    ],
+    "html": [
+     "millions:107,412"
+    ]
+   },
+   "CostOfGoodsAndServicesSold": {
+    "values": [
+     77736000000.0
+    ],
+    "html": [
+     "millions:77,736"
+    ]
+   },
+   "Assets": {
+    "values": [
+     55356000000.0
+    ],
+    "html": [
+     "millions:55,356"
+    ]
+   },
+   "LiabilitiesCurrent": {
+    "values": [
+     19304000000.0
+    ],
+    "html": [
+     "millions:19,304"
+    ]
+   },
+   "LongTermDebtAndCapitalLeaseObligations": {
+    "values": [
+     14922000000.0
+    ],
+    "html": [
+     "millions:14,922"
+    ]
+   },
+   "StockholdersEquity": {
+    "values": [
+     13432000000.0
+    ],
+    "html": [
+     "millions:13,432"
+    ]
+   },
+   "LiabilitiesAndStockholdersEquity": {
+    "values": [
+     55356000000.0
+    ],
+    "html": [
+     "millions:55,356"
+    ]
+   },
+   "LongTermDebt": {
+    "values": [
+     14151000000.0
+    ],
+    "html": [
+     "millions:14,151"
+    ]
+   }
+  }
+ },
+ "0000796343-24-000006": {
+  "cik": 796343,
+  "name": "ADOBE INC.",
+  "sic": 7372,
+  "industry": "software",
+  "filing_date": "2024-01-17",
+  "report_date": "2023-12-01",
+  "instance": "adbe-20231201_htm.xml",
+  "instance_sha256": "f409e7b81cbd8afe874ab4116efd911b99fc61cdcbed685f5de39a5024ed5617",
+  "primary_doc": "adbe-20231201.htm",
+  "primary_sha256": "c4bacd275772a2ef500f048498d7e8f999b28ad53bd5c30ff879525fbbb2b439",
+  "values": {
+   "Assets": {
+    "values": [
+     29779000000.0
+    ],
+    "html": [
+     "millions:29,779"
+    ]
+   },
+   "LiabilitiesCurrent": {
+    "values": [
+     8251000000.0
+    ],
+    "html": [
+     "millions:8,251"
+    ]
+   },
+   "LongTermDebt": {
+    "values": [
+     3634000000.0
+    ],
+    "html": [
+     "millions:3,634"
+    ]
+   },
+   "Liabilities": {
+    "values": [
+     13261000000.0
+    ],
+    "html": [
+     "millions:13,261"
+    ]
+   },
+   "StockholdersEquity": {
+    "values": [
+     16518000000.0
+    ],
+    "html": [
+     "millions:16,518"
+    ]
+   },
+   "LiabilitiesAndStockholdersEquity": {
+    "values": [
+     29779000000.0
+    ],
+    "html": [
+     "millions:29,779"
+    ]
+   },
+   "Revenues": {
+    "values": [
+     19409000000.0
+    ],
+    "html": [
+     "millions:19,409"
+    ]
+   },
+   "CostOfRevenue": {
+    "values": [
+     2354000000.0
+    ],
+    "html": [
+     "millions:2,354"
+    ]
+   },
+   "GrossProfit": {
+    "values": [
+     17055000000.0
+    ],
+    "html": [
+     "millions:17,055"
+    ]
+   }
+  }
+ }
+}

@@ -100,7 +100,9 @@ def refetch_check_v15(con, ticker, fetch_date):
     fz = con.execute("SELECT MAX(date) FROM price_daily WHERE ticker=?", (ticker,)).fetchone()[0]
     res = revision_compare(rd(base, "prices"), rd(new, "prices"), pairs(rd(base, "splits")), pairs(rd(new, "splits")),
                            pairs(rd(base, "dividends")), pairs(rd(new, "dividends")), fz)
-    con.execute("INSERT INTO revision_log(ticker,file,checked_utc,status,rows_changed,max_abs_diff,changed_dates,new_path) "
+    # draft results go to their own table so the frozen v1.4 revision_log (and its tests) never see draft rows
+    con.execute("CREATE TABLE IF NOT EXISTS revision_log_draft15 AS SELECT * FROM revision_log WHERE 0")
+    con.execute("INSERT INTO revision_log_draft15(ticker,file,checked_utc,status,rows_changed,max_abs_diff,changed_dates,new_path) "
                 "VALUES(?,?,?,?,?,?,?,?)", (ticker, "draft15:all", S.now_utc(), "draft15_" + res["status"],
                                              len([e for e in res["events"] if e["kind"] != "new_split_expected"]),
                                              res["max_close_rel"], json.dumps(res["events"])[:2000], os.path.relpath(new, S.BASE)))

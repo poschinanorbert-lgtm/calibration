@@ -43,3 +43,35 @@ draft_changes:
     active_in_code: true
     rule:
       - "Table exclusion_applied(run_utc, ticker, raw_date, amount, spec_hash): one row per known_feed_exclusion applied per run; spec_hash = sha256 of the frozen spec that defined the exclusion."
+
+slice1a_additions:   # DRAFT (added 2026-11-30, user GO t95u). Code: xbrl_items.py, ticker_recovery.py. No returns, no F-scores.
+  7_gross_profit:
+    active_in_code: true
+    rule:
+      - "Direct us-gaap:GrossProfit first (same 10-K accession, period end = reportDate, 350-380 day duration, USD)."
+      - "Else GP = Revenue - COGS only when both come from the same 10-K accession with identical start/end dates and the same unit (USD)."
+      - "Revenue tags in order: Revenues > RevenueFromContractWithCustomerExcludingAssessedTax > SalesRevenueNet > RevenueFromContractWithCustomerIncludingAssessedTax."
+      - "COGS tags in order: CostOfGoodsAndServicesSold > CostOfRevenue > CostOfGoodsSold. Never CostsAndExpenses."
+      - "Negative Revenue or COGS: flag + GP NULL (no sign flip). Applied to the direct path too when Revenue is negative."
+      - "GP > Revenue or GP < -Revenue: GP NULL (checked for direct GP whenever Revenue is available)."
+      - "An ambiguous tag (two different values for the same period in one accession) yields NULL; it does not fall through to the next tag."
+      - "Store gp_source in {direct, computed, null} plus gp_reason."
+  8_long_term_debt:
+    active_in_code: true
+    rule:
+      - "LongTermDebtNoncurrent > LongTermDebt > LongTermDebtAndCapitalLeaseObligations; first hit, no summing; store the tag used. Negative value: flag + NULL."
+      - "Total_Liabilities = COALESCE(Liabilities, LiabilitiesAndStockholdersEquity - StockholdersEquity), same accession and date."
+      - "imputed_zero only if (Total_Liabilities - LiabilitiesCurrent)/Assets < 0.05 AND ShortTermBorrowings and LongTermDebtCurrent are each absent or < 1% of Assets. Else NULL."
+      - "debt_source in {real, imputed_zero, null}."
+      - "Transition label per consecutive fiscal-year pair (report dates 300-430 days apart): real_to_real, real_to_zero, zero_to_zero, zero_to_real, any_null. Stored for later sensitivity analysis; real_to_zero is allowed."
+  9_ticker_recovery:
+    active_in_code: true
+    rule:
+      - "Source 1: dei:TradingSymbol per 10-K (point-in-time by filed date) from companyfacts. FINDING 2026-11-30: companyfacts dei contains only numeric facts (EntityCommonStockSharesOutstanding, EntityPublicFloat); TradingSymbol count is measured and reported by ticker_recovery.py."
+      - "Source 2: submissions tickers + company_tickers.json (current only; valid_from/valid_to unknown -> stored as NULL = open range)."
+      - "Same ticker on different CIKs is kept only if date ranges do not overlap, else every row is ticker_unverified. CIKs with more than one ticker stay excluded (multi-class)."
+      - "Yahoo identity (sample <= 300 tickers, cached, hashed): first Yahoo bar <= first 10-K filed date + 30 days, else drop as recycled. Without point-in-time tickers, 'first 10-K under that ticker' is approximated by the first 10-K filed on/after 2012-03-31 (the earliest that can enter the 2013 formation)."
+      - "Public-float check (flag only, never drop): ratio = Yahoo Close (split-adjustment undone) on the last bar <= dei:EntityPublicFloat date x dei:EntityCommonStockSharesOutstanding (same 10-K); flag if outside 0.25x-4x."
+  10_known_answer_tests:
+    rule:
+      - "3 non-financial 10-Ks from different industries, values extracted from the filing's own XBRL instance + primary HTML (not companyfacts); accession numbers cited in test_slice1a.py. Any value not verifiable from the document stays TODO."

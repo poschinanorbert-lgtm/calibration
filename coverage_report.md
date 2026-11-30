@@ -1,6 +1,6 @@
 # Slice 1 step 0: universe + XBRL coverage report
 
-Generated 2026-11-30T18:44:53Z UTC by sec_coverage.py. Draft rules from FROZEN_SPEC_DRAFT_v1.5.yaml (NOT frozen). No returns, no F-scores, no market-cap gate.
+Generated 2026-11-30T19:20:58Z UTC by sec_coverage.py. Draft rules from FROZEN_SPEC_DRAFT_v1.5.yaml (NOT frozen). No returns, no F-scores, no market-cap gate.
 
 ## Inputs (SEC bulk, User-Agent 'Norbert Stahl norbert@loop.local', fetched 2026-11-30)
 - submissions.zip sha256 3a7a9116cfe0aa3141989f7bc849f2bdabb24c06255c80e44a9e92a34ff0c300
@@ -99,3 +99,64 @@ GrossProfit/COGS: the table shows each separately; a filer can be covered by eit
 - XBRL: a missing tag is reported as a miss; e.g. a company with zero long-term debt may simply not report a LongTermDebt tag. Not yet distinguished.
 - Fallback lists are a draft; the known-answer test vs 3 hand-read 10-Ks is TODO.
 - Only form '10-K' counted (10-K/A, 10-KT excluded).
+
+## Slice 1A coverage patch (DRAFT v1.5 slice1a_additions; generated 2026-11-30T19:20:59Z UTC)
+
+Same universe definition as above (eligible filers at June 30). 'before' = step-0 numbers; 'after' = Slice 1A rules.
+
+### Ticker mapping and Yahoo identity
+
+dei:TradingSymbol in companyfacts: 0 of 20629 files contain it, so no point-in-time ticker source was available; 'after' uses submissions + company_tickers.json (current only) with the cross-CIK overlap rule.
+ticker_history_rec rows by status: ok 10493
+
+| year | eligible | one ticker before % | one verified ticker after | % | CIKs with unverified ticker | Yahoo sampled | Yahoo data at formation (before) % | identity tested | identity pass | % |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 2013 | 5691 | 29.12 | 1674 | 29.4 | 0 | 160 | 94.4 | 160 | 150 | 93.8 |
+| 2014 | 5590 | 30.89 | 1743 | 31.2 | 0 | 171 | 94.2 | 171 | 159 | 93.0 |
+| 2015 | 5535 | 33.04 | 1845 | 33.3 | 0 | 178 | 96.1 | 178 | 165 | 92.7 |
+| 2016 | 5227 | 36.56 | 1931 | 36.9 | 0 | 184 | 96.2 | 184 | 171 | 92.9 |
+| 2017 | 4853 | 41.15 | 2017 | 41.6 | 0 | 192 | 97.4 | 192 | 178 | 92.7 |
+| 2018 | 4684 | 44.81 | 2123 | 45.3 | 0 | 202 | 97.5 | 202 | 188 | 93.1 |
+| 2019 | 4555 | 48.58 | 2240 | 49.2 | 0 | 209 | 96.2 | 209 | 191 | 91.4 |
+| 2020 | 4417 | 52.84 | 2357 | 53.4 | 0 | 222 | 97.7 | 222 | 203 | 91.4 |
+| 2021 | 4478 | 56.86 | 2568 | 57.3 | 0 | 237 | 98.3 | 237 | 217 | 91.6 |
+| 2022 | 4848 | 58.13 | 2849 | 58.8 | 0 | 272 | 98.2 | 272 | 249 | 91.5 |
+| 2023 | 4764 | 61.02 | 2941 | 61.7 | 0 | 277 | 98.6 | 277 | 254 | 91.7 |
+| 2024 | 4508 | 66.46 | 3033 | 67.3 | 0 | 283 | 98.9 | 283 | 259 | 91.5 |
+| 2025 | 4248 | 73.07 | 3139 | 73.9 | 0 | 294 | 99.3 | 293 | 269 | 91.8 |
+
+Identity sample overall: 300 tickers, 299 tested, 275 pass, 24 fail (dropped as recycled under the rule), 1 errors/empty.
+Public-float flag (flag only): 2492 10-K checks with a ratio, 229 flagged outside 0.25x-4x (9.2%); 338 checks without a ratio (no_dei_shares 158, public_float_nonpositive 113, no_yahoo_bar_before_float_date 65, multiple_share_values(2) 2).
+
+### Gross profit and long-term debt (% of eligible filers)
+
+| year | GP before % (GrossProfit tag) | GP direct % | GP computed % | GP null % | LTD before % (old 4-tag list) | LTD real % | LTD imputed_zero % | LTD null % | no xbrl_items row |
+|---|---|---|---|---|---|---|---|---|---|
+| 2013 | 43.6 | 42.8 | 9.3 | 47.9 | 42.29 | 38.5 | 23.3 | 38.3 | 102 |
+| 2014 | 44.24 | 42.9 | 9.7 | 47.4 | 45.03 | 41.3 | 23.4 | 35.4 | 88 |
+| 2015 | 45.56 | 44.3 | 10.1 | 45.6 | 46.27 | 42.7 | 23.6 | 33.7 | 80 |
+| 2016 | 45.28 | 44.0 | 10.8 | 45.3 | 47.96 | 44.5 | 22.1 | 33.4 | 78 |
+| 2017 | 46.4 | 45.5 | 10.7 | 43.8 | 48.49 | 45.4 | 22.3 | 32.2 | 66 |
+| 2018 | 46.31 | 45.7 | 11.1 | 43.2 | 50.09 | 47.4 | 22.0 | 30.6 | 54 |
+| 2019 | 46.52 | 45.6 | 13.2 | 41.2 | 51.11 | 48.5 | 22.5 | 29.0 | 53 |
+| 2020 | 46.48 | 45.7 | 13.2 | 41.1 | 50.37 | 48.0 | 19.0 | 33.0 | 41 |
+| 2021 | 45.33 | 44.4 | 12.0 | 43.6 | 52.61 | 48.7 | 18.3 | 33.0 | 33 |
+| 2022 | 45.44 | 44.6 | 11.6 | 43.8 | 50.95 | 47.4 | 20.3 | 32.3 | 24 |
+| 2023 | 46.22 | 45.1 | 11.7 | 43.2 | 50.86 | 47.7 | 20.8 | 31.5 | 17 |
+| 2024 | 47.69 | 46.1 | 12.0 | 41.9 | 52.42 | 49.3 | 18.7 | 32.0 | 15 |
+| 2025 | 47.88 | 46.7 | 12.6 | 40.8 | 52.26 | 49.5 | 19.5 | 31.0 | 15 |
+
+Debt transitions (consecutive fiscal years, all non-financial 10-Ks filed 2012-01-01..2025-06-30): real_to_real 24055, any_null 21585, zero_to_zero 8266, zero_to_real 872, real_to_zero 494
+
+Top GP null reasons (all xbrl_items rows): no_direct; revenue:missing cogs:missing 14189; no_direct; revenue:ok cogs:missing 13313; gp_outside_plus_minus_revenue 771; no_direct; revenue:missing cogs:ok 449; negative_cogs 20; negative_revenue 11; no_direct; revenue:ambiguous:Revenues cogs:missing 3; ambiguous:GrossProfit 3
+
+Top LTD null reasons (all xbrl_items rows): no LTD tag; imputation test failed 13688; no LTD tag; imputation inputs missing 7828; negative_ltd:LongTermDebt 10; negative_ltd:LongTermDebtNoncurrent 7
+
+### Slice 1A limitations
+
+- No point-in-time ticker source: companyfacts has no dei:TradingSymbol. Ticker ranges are unknown (open), so the overlap rule marks every ticker shared by two CIKs today as unverified, and historical tickers of delisted/renamed companies are still missing.
+- Identity check uses the first 10-K filed on/after 2012-03-31 as a proxy for 'first 10-K under that ticker'. Companies that filed 10-Ks before listing fail it (dropped by the rule even if not recycled).
+- Public-float ratio mixes the float date (Q2 end) with the cover-page share count date; public float excludes affiliates, so ratios > 1 are normal.
+- LTD 'before' used a 4-tag list incl. LongTermNotesPayable; the Slice 1A list has 3 tags (rule), so 'real' can be below 'before'.
+- FINDING (KAT, verified in ITW 10-K acc 0000049826-24-000008): us-gaap:LongTermDebt includes current maturities (7,700 = 6,339 LongTermDebtNoncurrent + 1,361 LongTermDebtCurrent, $M). The rule order takes Noncurrent when present but falls back to LongTermDebt (total incl. current) otherwise (e.g. Target, Adobe KATs), so 'real' LTD mixes noncurrent and total definitions across companies. Not changed (rule frozen as written); needs a decision before F-scores.
+- Total_Liabilities via LiabilitiesAndStockholdersEquity - StockholdersEquity counts noncontrolling interest as a liability (conservative: makes imputed_zero less likely).

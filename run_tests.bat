@@ -1,0 +1,17 @@
+@echo off
+rem Runs every test suite; exit code nonzero if any suite fails. Log: run_tests_log.txt
+setlocal
+cd /d "%~dp0"
+set PYTHONUTF8=1
+set FAIL=0
+echo ==== test_spine.py (frozen v1.4) ==== > run_tests_log.txt
+python test_spine.py >> run_tests_log.txt 2>&1 || set FAIL=1
+echo ==== test_draft_v15.py (draft active) ==== >> run_tests_log.txt
+set CALIB_DRAFT_SPEC=%~dp0FROZEN_SPEC_DRAFT_v1.5.yaml
+python test_draft_v15.py >> run_tests_log.txt 2>&1 || set FAIL=1
+set CALIB_DRAFT_SPEC=
+echo ==== test_slice1a.py ==== >> run_tests_log.txt
+python test_slice1a.py >> run_tests_log.txt 2>&1 || set FAIL=1
+findstr /b /c:"Ran " /c:"OK" /c:"FAILED" /c:"====" run_tests_log.txt
+if "%FAIL%"=="1" (echo SOME SUITE FAILED) else (echo ALL SUITES PASSED)
+exit /b %FAIL%
