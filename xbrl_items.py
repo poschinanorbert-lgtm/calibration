@@ -135,11 +135,21 @@ def debt(facts, accn, end):
     return r
 
 
-def delta_lev_allowed(prev_basis, cur_basis):
-    """Delta-leverage needs the same debt_basis in t-1 and t; exception: any real basis -> imputed_zero."""
+ARMS = ("with_imputed_zero", "without_imputed_zero")
+
+
+def delta_lev_allowed(prev_basis, cur_basis, arm="with_imputed_zero"):
+    """Delta-leverage needs the same debt_basis in t-1 and t.
+    with_imputed_zero arm: also real -> imputed_zero and imputed_zero -> real (Slice 1B patch 1c).
+    without_imputed_zero arm: imputed_zero is treated as missing, so any pair touching imputed_zero is excluded."""
+    if arm not in ARMS:
+        raise ValueError(arm)
     if prev_basis is None or cur_basis is None:
         return False
-    return prev_basis == cur_basis or (prev_basis in REAL_BASES and cur_basis == "imputed_zero")
+    if arm == "without_imputed_zero":
+        return prev_basis == cur_basis and prev_basis in REAL_BASES
+    return prev_basis == cur_basis or (prev_basis in REAL_BASES and cur_basis == "imputed_zero") or \
+        (prev_basis == "imputed_zero" and cur_basis in REAL_BASES)
 
 
 def lease_items(facts, accn, end):
@@ -167,7 +177,7 @@ CREATE TABLE IF NOT EXISTS xbrl_items(cik INTEGER, accn TEXT, filing_date TEXT, 
   assets REAL, stb REAL, ltdc REAL, rou REAL, ollc REAL, equity REAL, flags TEXT, PRIMARY KEY(cik, accn));
 CREATE TABLE IF NOT EXISTS debt_transition(cik INTEGER, accn_prev TEXT, accn TEXT, report_date_prev TEXT, report_date TEXT,
   label TEXT, basis_prev TEXT, basis TEXT, delta_lev_allowed INTEGER, asc842_transition INTEGER, rou_prev REAL, rou REAL,
-  ollc_prev REAL, ollc REAL, PRIMARY KEY(cik, accn));
+  ollc_prev REAL, ollc REAL, delta_lev_allowed_without INTEGER, PRIMARY KEY(cik, accn));
 """
 
 
@@ -203,12 +213,13 @@ def build(day):
             if prev and 300 <= (dt.date.fromisoformat(rd) - dt.date.fromisoformat(prev[1])).days <= 430:
                 trans.append((cik, prev[0], accn, prev[1], rd, transition(prev[2], d["debt_source"]), prev[3], d["debt_basis"],
                               int(delta_lev_allowed(prev[3], d["debt_basis"])), asc842_transition(prev[4], l),
-                              prev[4]["rou"], l["rou"], prev[4]["ollc"], l["ollc"]))
+                              prev[4]["rou"], l["rou"], prev[4]["ollc"], l["ollc"],
+                              int(delta_lev_allowed(prev[3], d["debt_basis"], "without_imputed_zero"))))
             prev = (accn, rd, d["debt_source"], d["debt_basis"], l)
         if n % 2000 == 0:
             print(S.now_utc(), "xbrl_items", n, len(by), flush=True)
     con.executemany("INSERT OR REPLACE INTO xbrl_items VALUES(%s)" % ",".join("?" * 26), out)
-    con.executemany("INSERT OR REPLACE INTO debt_transition VALUES(%s)" % ",".join("?" * 14), trans)
+    con.executemany("INSERT OR REPLACE INTO debt_transition VALUES(%s)" % ",".join("?" * 15), trans)
     con.commit()
     print(S.now_utc(), "xbrl_items rows", len(out), "transitions", len(trans), flush=True)
 

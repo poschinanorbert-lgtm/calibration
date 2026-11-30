@@ -235,3 +235,213 @@ Delta-leverage eligibility (consecutive fiscal-year pairs, all non-financial 10-
 
 FSN covers filings 2012q1-2019q4 only, so 'added by FSN' for 2021+ comes only from filings up to 2019; 2020+ quarters not downloaded (out of scope).
 Added tickers are NOT yet identity-verified one by one (sample only); treat 'after %' as an upper bound.
+
+## Slice 1B (2026-11-30, user GO t101u) - steps 1-5; no Piotroski / legend returns computed
+
+### 1b Symbol rule (all FSN (CIK, ticker) ranges with status ok)
+
+| status | n |
+|---|---|
+| accepted_company_tickers | 2571 |
+| accepted_identity | 184 |
+| accepted_identity_firstbar_only | 143 |
+| no_price_delisted | 4978 |
+| rejected_identity | 538 |
+
+Originally-lowercase TradingSymbol values (upper-cased before matching):
+
+| status | n_originally_lowercase |
+|---|---|
+| accepted_company_tickers | 607 |
+| accepted_identity | 99 |
+| accepted_identity_firstbar_only | 60 |
+| no_price_delisted | 2028 |
+| rejected_identity | 231 |
+
+### 1a + 3 Gates at the July formation of each year (first NYSE session of July)
+Status = first gate failed, in this order: mapping -> price at t -> dei shares -> market cap >= $300M -> median 21d dollar volume >= $1M. Every eligible CIK is counted in exactly one column; nothing is dropped silently. no_price_delisted = 1a attrition tag.
+
+| form_date | eligible_universe | unmapped | rejected_identity_only | no_price_delisted | no_price_at_t | no_shares | multi_class | no_mcap | below_mcap | insufficient_bars | below_liq | pass |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 2013-07-01 | 5691 | 2836 | 146 | 940 | 112 | 95 | 0 | 3 | 709 | 0 | 36 | 814 |
+| 2014-07-01 | 5553 | 2605 | 147 | 965 | 106 | 97 | 0 | 6 | 683 | 0 | 47 | 897 |
+| 2015-07-01 | 5471 | 2308 | 164 | 1041 | 101 | 102 | 1 | 11 | 752 | 1 | 41 | 949 |
+| 2016-07-01 | 5142 | 1645 | 195 | 1252 | 79 | 118 | 1 | 4 | 869 | 1 | 33 | 945 |
+| 2017-07-03 | 4843 | 1329 | 195 | 1165 | 87 | 125 | 0 | 6 | 866 | 0 | 47 | 1023 |
+| 2018-07-02 | 4649 | 1155 | 178 | 1065 | 79 | 152 | 0 | 5 | 863 | 1 | 45 | 1106 |
+| 2019-07-01 | 4555 | 1025 | 162 | 997 | 100 | 157 | 0 | 3 | 922 | 0 | 57 | 1132 |
+| 2020-07-01 | 4382 | 829 | 143 | 923 | 104 | 178 | 0 | 2 | 972 | 1 | 37 | 1193 |
+| 2021-07-01 | 4474 | 1906 | 0 | 0 | 96 | 214 | 0 | 1 | 804 | 1 | 49 | 1403 |
+| 2022-07-01 | 4833 | 1986 | 0 | 0 | 95 | 245 | 2 | 1 | 1103 | 0 | 47 | 1354 |
+| 2023-07-03 | 4725 | 1789 | 0 | 0 | 85 | 216 | 1 | 1 | 1191 | 0 | 47 | 1395 |
+| 2024-07-01 | 4434 | 1413 | 0 | 0 | 69 | 210 | 2 | 1 | 1263 | 0 | 44 | 1432 |
+| 2025-07-01 | 4218 | 1084 | 0 | 0 | 66 | 222 | 1 | 1 | 1313 | 2 | 39 | 1490 |
+
+Monthly formations, per-year summary:
+
+| year | months | mean_eligible | mean_pass | min_pass | max_pass | mean_no_price_delisted |
+|---|---|---|---|---|---|---|
+| 2013 | 12 | 5712 | 802.8 | 759 | 847 | 930.2 |
+| 2014 | 12 | 5548 | 882.4 | 860 | 901 | 957.8 |
+| 2015 | 12 | 5451 | 922.8 | 889 | 949 | 1082 |
+| 2016 | 12 | 5180 | 940.2 | 903 | 977 | 1258 |
+| 2017 | 12 | 4863 | 1010 | 970 | 1042 | 1167 |
+| 2018 | 12 | 4654 | 1078 | 1052 | 1106 | 1070 |
+| 2019 | 12 | 4528 | 1114 | 1071 | 1137 | 1023 |
+| 2020 | 12 | 4395 | 1180 | 1110 | 1256 | 869.3 |
+| 2021 | 12 | 4448 | 1364 | 1290 | 1403 | 106.6 |
+| 2022 | 12 | 4757 | 1362 | 1333 | 1418 | 0 |
+| 2023 | 12 | 4761 | 1366 | 1328 | 1395 | 0 |
+| 2024 | 12 | 4516 | 1430 | 1380 | 1468 | 0 |
+| 2025 | 11 | 4270 | 1480 | 1431 | 1545 | 0 |
+
+### 1c Delta-leverage arms (debt_transition pairs)
+
+pairs 55272; allowed with_imputed_zero 29750; allowed without_imputed_zero 20122; imputed_zero->real pairs 858 (allowed only in the with arm).
+
+### 5 Placebo harness (train partition) - summary JSON
+
+```
+{
+ "spec_sha256": "0ebc0b42dee48e785bee082dfb73369832a8ab01b1ff57454f7ca472f5636a52",
+ "formations": 84,
+ "first": "2013-01-02",
+ "last": "2019-12-02",
+ "last_cohort_end": "2020-11-30",
+ "panel_rows": 80996,
+ "no_entry_bar": 0,
+ "mid_hold_exits": 0,
+ "tr_crosschecks": 155,
+ "missing_rf_sessions": 0,
+ "date_leak_checks": {
+  "filing_after_t": 0,
+  "entry_ne_t": 0,
+  "end_after_outcome": 0,
+  "exit_after_end": 0,
+  "shares_after_t": 0
+ },
+ "universe_long_only": {
+  "mean_excess": -0.001586136841501276,
+  "median_excess": -0.0020775245406682366,
+  "sd_excess": 0.009024286275298325,
+  "t_mean": -0.28077086569105036,
+  "t_sd": 1.4718622997477737,
+  "t_pct": [
+   -3.6832104933276733,
+   -2.8736287628808914,
+   -1.0853780865175593,
+   -0.31865708903837986,
+   0.5272389488474545,
+   2.475874283574331,
+   3.7778364042528025
+  ],
+  "share_abs_t_gt_1_96": 0.17,
+  "n_abs_t_gt_1_96": 34,
+  "max_abs_t": 4.291301116390222,
+  "by_fdr_rejections": 6,
+  "min_p": 1.7762925155712957e-05
+ },
+ "universe_long_short": {
+  "mean_excess": -0.008606151432928654,
+  "median_excess": -0.008285705497254535,
+  "sd_excess": 0.014567048210281049,
+  "t_mean": -1.057745139318469,
+  "t_sd": 1.639387542732145,
+  "t_pct": [
+   -6.658350178697779,
+   -3.5174717211377233,
+   -1.9580137233452573,
+   -0.9583227880892841,
+   0.0072585024776312766,
+   1.1054267708550913,
+   1.6120204913627083
+  ],
+  "share_abs_t_gt_1_96": 0.26,
+  "n_abs_t_gt_1_96": 52,
+  "max_abs_t": 7.314065551476647,
+  "by_fdr_rejections": 17,
+  "min_p": 2.591786063902555e-13
+ },
+ "inA_legs": {
+  "median_n_long": 167.0,
+  "thin_cohort_formations_total": 0,
+  "median_leg_mcap": 3035987878.178664,
+  "median_leg_dollar_vol": 23648611.97090149,
+  "base_set_median_size": 944.5
+ },
+ "inA_halt": {
+  "observed_max_abs_t": 4.291301116390222,
+  "shuffled_max_abs_t_p50": 4.704576868923394,
+  "shuffled_max_abs_t_p99": 7.354417003349965,
+  "halt": false
+ },
+ "topBMq_long_only": {
+  "mean_excess": -0.0038361565283700173,
+  "median_excess": -0.003995202720954387,
+  "sd_excess": 0.019382994589463288,
+  "t_mean": -0.2974406621271761,
+  "t_sd": 1.4514094218406042,
+  "t_pct": [
+   -3.8431650305915555,
+   -2.5106826498896915,
+   -1.186944509185031,
+   -0.3349156730873146,
+   0.5623148413507866,
+   2.062149031544003,
+   3.3518150941389013
+  ],
+  "share_abs_t_gt_1_96": 0.165,
+  "n_abs_t_gt_1_96": 33,
+  "max_abs_t": 4.7388175098994685,
+  "by_fdr_rejections": 4,
+  "min_p": 2.149689899067177e-06
+ },
+ "topBMq_long_short": {
+  "mean_excess": -0.009829305413690205,
+  "median_excess": -0.009151150004832291,
+  "sd_excess": 0.03203960330295167,
+  "t_mean": -0.585377489442438,
+  "t_sd": 1.701329612926364,
+  "t_pct": [
+   -5.863431230440051,
+   -3.7466121873803933,
+   -1.4768928154018421,
+   -0.43577751151833855,
+   0.5466604633666925,
+   2.063446208830479,
+   2.9025360129369724
+  ],
+  "share_abs_t_gt_1_96": 0.26,
+  "n_abs_t_gt_1_96": 52,
+  "max_abs_t": 5.900927795237065,
+  "by_fdr_rejections": 14,
+  "min_p": 3.6146308273677977e-09
+ },
+ "inB_legs": {
+  "median_n_long": 29.5,
+  "thin_cohort_formations_total": 401,
+  "median_leg_mcap": 1407299061.1330962,
+  "median_leg_dollar_vol": 12146952.248935223,
+  "base_set_median_size": 168.0
+ },
+ "inB_halt": {
+  "observed_max_abs_t": 4.7388175098994685,
+  "shuffled_max_abs_t_p50": 4.129214685329602,
+  "shuffled_max_abs_t_p99": 5.290841945276791,
+  "halt": false
+ },
+ "HALT": false
+}
+```
+
+
+### 2 Stooq check (2026-11-30)
+BLOCKED: https://stooq.com/q/d/l/?s=aapl.us&i=d and ?s=ko.us returned HTTP 200 with a 796-byte JavaScript bot-verification page ('This site requires JavaScript to verify your browser'), not CSV. Per brief: stopped, no workaround. AAPL/KO convention comparison and the 20 delisted tickers: NOT DONE.
+
+### Slice 1B findings (measured)
+- Yahoo universe download: 7454 candidate tickers, 4237 files with rows, 4007 with non-null Close (px_univ, 18,502,230 rows); 3217 empty (Yahoo 'possibly delisted; no timezone found'). 9 curl timeouts in pass 1 were retried (pass 2: 0 timeouts).
+- Gate spot checks (July formations, as-of mcap): AAPL 2014-07-01 560.34B, 2020-07-01 1581.17B; KO 186.18B / 191.90B; NVDA 10.34B / 233.64B; TSLA 29.79B / 200.17B.
+- FSN tickers exist only for 2012q1-2019q4, so no_price_delisted is 0 from 2022 and unmapped jumps in 2021.
+- mid_hold_exits = 0 in the train placebo: Yahoo has no history for delisted symbols, so every held stock is a survivor; the delisting stress scenarios had nothing to apply to. The gated universe is survivor-biased (no_price_delisted names are tagged but cannot be priced).
+- PLACEBO CALIBRATION FAILURE (not a leak): random rules give |NW t| > 1.96 in 17% (long_only) / 26% (long_short) of 200 rules vs 5% expected, and BY-FDR rejects 4-17 random rules. Label-shuffled replicates show the same inflation (median of max|t| 4.70 universe, 4.13 topBMq), so the halt rule (as operationalised) did not fire: HALT=false. Newey-West lag 12 on 84 overlapping 12m cohorts is oversized; a t-stat from this estimator cannot be read against 1.96 for step 6.
+- Long_short mean excess about -0.86% to -0.98% matches the fixed costs (2 x 20 bps + 50 bps borrow = 0.90%); long_only about -0.16% / -0.38% vs 20 bps cost.

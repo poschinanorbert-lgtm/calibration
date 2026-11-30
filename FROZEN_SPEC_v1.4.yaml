@@ -1,0 +1,114 @@
+spec_meta:
+  version: "1.4-frozen-verified"
+  frozen_date_utc: "2026-11-30"
+  scope: "Non-commercial personal research & retrospective audit engine. Not investment advice."
+  governance_lock:
+    git_timestamp_policy: "Mandatory push of commit SHA-1 + file SHA-256 to remote timestamped repo before final_confirm or live_forward."
+    live_forward_capacity: 5
+    sqlite_concurrency: "PRAGMA journal_mode=WAL; single-writer queue."
+  changes_from_1_1:
+    - "(a) Multi-class issuers (e.g. GOOG/GOOGL, BRK) are strictly EXCLUDED from Slice 1 B/M ranking; no summing across share classes."
+    - "(b) kat_dividend_plus_split must verify |(Close_t + Div_t)/Close_{t-1} - AdjClose_t/AdjClose_{t-1}| < 1e-5 on every ex-dividend date."
+    - "(c) Ken French source = F-F_Research_Data_5_Factors_2x3 CSV (monthly section), including RF."
+  changes_from_1_2:
+    - "(d) Total-return convention documented (2_price_and_known_answer_tests.total_return_convention). The 1.2 check 'CRSP ratio == AdjClose ratio within 1e-5' was a category error and is replaced by the feed-integrity check in (f)."
+    - "(e) kat_dividend_plus_split guards: non-trading dividend dates are mapped to the next NYSE trading day and logged in dividend_date_shift (expected count exactly 1, the known KO case; any other shift fails loudly); hard-fail if Close_{t-1} <= Div_t; Div_t > 0.25*Close_{t-1} is logged in special_dividend_review; multiple dividends on one trading day are summed; split adjustment (Yahoo split-adjusted Close and Div) is verified before the return formula; zero missing NYSE trading days in the price data at t-1 and t of every ex-date (t-1 = prior NYSE trading day)."
+    - "(f) Feed integrity: Close_t/(Close_{t-1}-Div_t) must equal AdjClose_t/AdjClose_{t-1} within 1e-5 on every KO and MSFT ex-date."
+    - "(g) CRSP constants: helper TR ratios must match hard-coded literals typed from the raw CSV (MSFT 2004-11-15 special dividend; KO 2012-08-13 split crossing; KO 2019-03-14 ordinary dividend) within 1e-9."
+    - "(h) Drift check: KO 2013-01-01..2025-12-31 cumulative CRSP TR vs Yahoo AdjClose return, annualized difference < 1.0%/yr (catches silently dropped dividends)."
+    - "(i) Hygiene: startup tamper guard (fetch, tests and every engine entry point refuse to run if sha256(FROZEN_SPEC.yaml) != FROZEN_SPEC.sha256; changes need an explicit re-freeze); KO re-fetch check (raw hashes match, or differences are logged in revision_log)."
+  changes_from_1_3:
+    - "(j) known_feed_exclusions (2_price_and_known_answer_tests) holds exactly one record: the KO 2001-09-12 $0.18 Yahoo phantom duplicate. Exclusions are applied BEFORE date shifting, by exact match (ticker + raw ex-date + amount within 1e-9); anything else is not excluded. An exclusion that matches no raw record hard-fails ('stale exclusion, remove it')."
+    - "(k) Supersedes (e) 'sum multiple dividends on the same trading day' and the expected single shift: after exclusions, any non-trading-day dividend (shift) or two dividends on one trading day (collision) HARD-FAILS (never silent dedup); len(dividend_date_shift) must be 0."
+    - "(l) Feed integrity must hold on every KO and MSFT ex-date after exclusions (KO 258/258, MSFT 92/92 at freeze time)."
+
+1_identity_and_universe:
+  schema:
+    security: "sec_id TEXT PRIMARY KEY (9-char CUSIP or FIGI), cik TEXT NOT NULL"
+    ticker_history: "sec_id TEXT, ticker TEXT, valid_from TEXT, valid_to TEXT, PRIMARY KEY (sec_id, ticker, valid_from)"
+  mapping_rule: "Map only single-CIK tickers across the sample; strictly exclude multi-class issuers (e.g. GOOG/GOOGL, BRK) from B/M ranking (no summing across classes); drop recycled tickers as ticker_unverified."
+  berkshire_13f_map: "Committed CSV (berkshire_cusip_map.csv) [cusip, cik, ticker, valid_from, valid_to, notes] for 2013+ 13F CUSIPs."
+  asof_eligibility_gate:
+    market_cap_formula: "asof_mkt_cap = yahoo_split_adj_close(t) * (dei_cover_shares(first_filed <= t) * cum_split_factor_after_filing)"
+    liquidity_formula: "trailing_21d_median_dollar_vol = median(yahoo_split_adj_close * yahoo_volume) over [t-21, t-1]"
+    rule: "Include iff asof_mkt_cap >= $300,000,000 AND trailing_21d_median_dollar_vol >= $1,000,000."
+
+2_price_and_known_answer_tests:
+  yfinance_policy: "Fetch auto_adjust=False + Ticker.splits + Ticker.dividends; store immutable snapshot with fetch_date_utc and SHA-256."
+  total_return_formula: "TR_t = TR_{t-1} * (Close_t + Div_t) / Close_{t-1}  # Close_t and Div_t are split-adjusted by Yahoo."
+  known_feed_exclusions:
+    - {ticker: "KO", raw_ex_date: "2001-09-12", raw_amount: 0.18, reason: "Yahoo post-9/11 market-closure phantom duplicate of 2001-09-17 $0.09 split-adjusted dividend"}
+  total_return_convention: "Yahoo AdjClose implies AdjClose_t/AdjClose_{t-1} = Close_t/(Close_{t-1} - Div_t): it scales the historical price series backwards by (1 - Div_t/Close_{t-1}). Our CRSP-style TR_t = TR_{t-1}*(Close_t + Div_t)/Close_{t-1} models reinvesting the cash dividend at the close of ex-date t. The two differ by about (Div_t/Close_{t-1})*(daily return); the MSFT 2004-11-15 $3.08 special dividend is the textbook divergence (CRSP 1.016683 vs Yahoo 1.018594). TR returns use the CRSP formula; the Yahoo identity is used only as a feed-integrity check."
+  mandatory_known_answer_tests:
+    - id: "kat_aapl_2020_split"
+      check: "Verify AAPL pre-2020-08-31 Close is ~1/4 of unadjusted price (~$125) and TR_t has zero jump across 2020-08-31."
+    - id: "kat_dividend_plus_split"
+      check: "KO/MSFT: CRSP TR ratios match hard-coded literals from the raw CSV within 1e-9 (MSFT 2004-11-15, KO 2012-08-13 split, KO 2019-03-14); feed integrity Close_t/(Close_{t-1}-Div_t) == AdjClose_t/AdjClose_{t-1} within 1e-5 on every ex-date; date-shift, special-dividend, same-day-sum, split-order and NYSE-continuity guards; KO 2013-2025 annualized CRSP-vs-Yahoo drift < 1.0%/yr."
+    - id: "kat_piotroski_components"
+      check: "Hand-verify all 9 F-Score signals against 2 raw 10-K XBRL filings."
+    - id: "kat_berkshire_13f"
+      check: "Hand-verify 1 full quarter of parsed 13F-HR new positions against SEC EDGAR XML."
+
+3_partitions_and_embargo:
+  enforced_by: "Committed partitions.csv verified by automated unit test (entire 12m outcome window must sit inside partition)."
+  fundamentals_track:
+    train_exploratory: "decisions 2013-01-01..2019-12-31 | outcomes <= 2020-12-31"
+    validation_selection: "decisions 2021-01-01..2022-12-31 | outcomes <= 2023-12-31"
+    final_confirm_once_12m: "decisions 2024-01-01..2024-11-30 | outcomes <= 2025-11-30 (tagged 'semi-clean'; single spend)"
+    live_forward: "decisions strictly after remote git commit push (tagged 'clean')"
+  ledger_13f_track:
+    era: "2013-05-15 to present (descriptive ledger; 'not_replicable' at quarter-end vs 'copyable' at acceptance_ts + 1d open)"
+
+4_piotroski_as_published_spec:
+  provenance: "academic_factor (Piotroski 2000)"
+  sec_ingestion: "SEC EDGAR companyfacts (User-Agent with email, <=10 req/sec, cached once). Filter 10-K only (skip 10-K/A), match fact start/end dates, dedupe by earliest accession number (accn)."
+  formation_timing: "First trading day open >= (10-K acceptance_ts + 1 trading day), monthly staggered 12m overlapping portfolios."
+  universe_filter: "Top quintile (top 20%) of Book-to-Market = (Book Equity / asof_mkt_cap_at_formation_date) within eligible universe (multi-class issuers excluded)."
+  signals_9_binary:
+    profitability: ["ROA > 0", "CFO > 0", "Delta_ROA > 0", "CFO > Net_Income"]
+    leverage_liquidity: ["Delta_LongTermDebt_Ratio < 0", "Delta_Current_Ratio > 0", "No_New_Equity_Issued (dei_shares_t <= dei_shares_{t-1})"]
+    efficiency: ["Delta_Gross_Margin > 0", "Delta_Asset_Turnover > 0"]
+  portfolio_variants:
+    - id: "piotroski_long_short_bm_q5"
+      rule: "Long F-Score in {8,9} vs Short F-Score in {0,1} within top B/M quintile."
+    - id: "piotroski_long_only_bm_q5"
+      rule: "Long F-Score in {8,9} vs equal-weight top B/M quintile benchmark."
+
+5_benchmark_cost_and_survivorship:
+  benchmark: "Equal-weight eligible universe (and equal-weight top B/M quintile for Piotroski)."
+  ken_french_source: "F-F_Research_Data_5_Factors_2x3 CSV (monthly section; Mkt-RF, SMB, HML, RMW, CMA, RF) from mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/F-F_Research_Data_5_Factors_2x3_CSV.zip"
+  ken_french_parser: "Dynamic section header parser; map -99.99 -> NaN; divide percent values by 100."
+  costs: "10 bps one-way slippage + commission per trade (20 bps round-trip); 50 bps/yr short borrow fee."
+  survivorship_and_veto_policy:
+    coverage_tag: "Mandatory label: 'survivor-biased universe (X% CIKs mapped; Ken French factor alpha upward-biased vs survivor universe)'."
+    veto_status: "Prolog deferred to v2; veto_flags schema created now; veto tests labeled 'inconclusive_survivor_bias' unless improving returns even on survivors."
+
+6_statistics_power_and_verdicts:
+  estimator: "Monthly return series of staggered 12m overlapping portfolios; Newey-West HAC (lag=12) + date-clustered moving-block bootstrap (block=12m, 2,000 draws)."
+  factor_regression: "Regress monthly excess return on Ken French Mkt-RF, SMB, HML, RMW."
+  multiple_testing: "Benjamini-Yekutieli FDR q-values across entire trial_log + Deflated Sharpe Ratio."
+  power_and_mde:
+    formula: "registered_MDE = 2.8 * sigma_annual(rule_minus_benchmark) / sqrt(T_years_partition)"
+    economic_floor: "0.025 (2.5% annualized net excess return)"
+  four_way_verdict:
+    pass: "excess_ci_low > 0 AND fdr_q < 0.10 AND factor_alpha_p < 0.05"
+    factor_explained: "excess_ci_low > 0 AND fdr_q < 0.10 AND factor_alpha_p >= 0.05"
+    fail: "excess_ci_high < max(registered_MDE, 0.025)"
+    underpowered: "All remaining cases"
+
+7_placebo_harness_and_trial_log_seed:
+  placebo_spec:
+    n_placebos: 200
+    method: "200 random rules + label-shuffled permutations evaluated on train/validation to build empirical correlated null distribution."
+    halt_threshold: "HALT pipeline if shuffled-label placebo max-t exceeds 99th percentile of its own empirical null distribution (proving pipeline leakage)."
+  trial_log_seed_list:
+    - {id: "rule_01", name: "Buy_and_Hold_Benchmark", source: "baseline"}
+    - {id: "rule_02", name: "SMA_200_Trend_Filter", source: "chat_round_1"}
+    - {id: "rule_03", name: "Dual_Momentum_12m", source: "chat_round_1"}
+    - {id: "rule_04", name: "Random_Coin_Flip_Control", source: "baseline"}
+    - {id: "rule_05", name: "Buffett_Quality_ROIC15_LowDebt", source: "chat_round_6"}
+    - {id: "rule_06", name: "Greenblatt_Magic_Formula_EBIT_ROIC", source: "chat_round_6"}
+    - {id: "rule_07", name: "Druckenmiller_WALCL_BAA10Y_Regime", source: "chat_round_6"}
+    - {id: "rule_08", name: "Turtle_Donchian_20_55_Breakout", source: "chat_round_7"}
+    - {id: "rule_09", name: "Piotroski_LongShort_BM_Q5_Published", source: "academic_factor"}
+    - {id: "rule_10", name: "Piotroski_LongOnly_BM_Q5", source: "academic_factor"}

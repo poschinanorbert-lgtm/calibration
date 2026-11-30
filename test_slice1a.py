@@ -96,12 +96,18 @@ class TestDebt(unittest.TestCase):
         self.assertEqual(old["debt_basis"], "noncurrent_incl_capital_lease")                     # before cutoff
 
     def test_delta_lev_allowed(self):
-        self.assertTrue(X.delta_lev_allowed("total", "total"))
-        self.assertTrue(X.delta_lev_allowed("noncurrent_only", "imputed_zero"))
-        self.assertTrue(X.delta_lev_allowed("imputed_zero", "imputed_zero"))
-        self.assertFalse(X.delta_lev_allowed("total", "noncurrent_only"))
-        self.assertFalse(X.delta_lev_allowed("imputed_zero", "total"))
-        self.assertFalse(X.delta_lev_allowed(None, "total"))
+        for arm in X.ARMS:
+            self.assertTrue(X.delta_lev_allowed("total", "total", arm))
+            self.assertFalse(X.delta_lev_allowed("total", "noncurrent_only", arm))
+            self.assertFalse(X.delta_lev_allowed(None, "total", arm))
+        w, wo = "with_imputed_zero", "without_imputed_zero"
+        self.assertTrue(X.delta_lev_allowed("noncurrent_only", "imputed_zero", w))
+        self.assertTrue(X.delta_lev_allowed("imputed_zero", "imputed_zero", w))
+        self.assertTrue(X.delta_lev_allowed("imputed_zero", "total", w))       # patch 1c: zero->real only in the with arm
+        self.assertFalse(X.delta_lev_allowed("imputed_zero", "total", wo))
+        self.assertFalse(X.delta_lev_allowed("noncurrent_only", "imputed_zero", wo))
+        self.assertFalse(X.delta_lev_allowed("imputed_zero", "imputed_zero", wo))
+        self.assertRaises(ValueError, X.delta_lev_allowed, "total", "total", "bogus")
 
     def test_asc842_transition(self):
         self.assertEqual(X.asc842_transition(dict(rou=None, ollc=None), dict(rou=100, ollc=None)), 1)
