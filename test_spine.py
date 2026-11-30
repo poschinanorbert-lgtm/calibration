@@ -79,6 +79,38 @@ class TestPartitions(unittest.TestCase):
 
 
 # ---------------- infrastructure ----------------
+class TestHygiene(unittest.TestCase):
+    def test_tamper_guard_on_temp_copy(self):
+        """The real FROZEN_SPEC.yaml is never modified: a temp copy is altered and must be refused."""
+        self.assertEqual(S.require_frozen_spec(), S.sha256_file(S.SPEC))
+        with tempfile.TemporaryDirectory() as d:
+            y, h = os.path.join(d, "FROZEN_SPEC.yaml"), os.path.join(d, "FROZEN_SPEC.sha256")
+            with open(S.SPEC, "rb") as f:
+                data = f.read()
+            with open(y, "wb") as f:
+                f.write(data)
+            with open(S.SPEC_SHA) as f, open(h, "w") as g:
+                g.write(f.read())
+            S.require_frozen_spec(y, h)                                  # untouched copy passes
+            with open(y, "ab") as f:
+                f.write(b"\n# sneaky edit\n")
+            with self.assertRaises(S.SpecTampered):
+                S.require_frozen_spec(y, h)
+            with open(h, "w") as g:
+                g.write(S.sha256_file(y) + "  FROZEN_SPEC.yaml\n")      # explicit re-freeze
+            S.require_frozen_spec(y, h)
+
+    def test_ko_refetch_logged(self):
+        rows = con().execute("SELECT file, status, rows_changed, max_abs_diff, changed_dates FROM revision_log WHERE ticker='KO' "
+                             "ORDER BY id DESC LIMIT 3").fetchall()
+        print("\n  KO re-fetch: %s" % rows)
+        self.assertEqual(len(rows), 3, "KO re-fetch check did not run")
+        for f, st, n, mx, dates in rows:
+            self.assertIn(st, ("match", "revised"))
+            if st == "revised":
+                self.assertTrue(dates)
+
+
 class TestInfra(unittest.TestCase):
     def test_wal(self):
         con()
@@ -153,31 +185,78 @@ class TestKAT(unittest.TestCase):
         self.assertTrue(((win > 0.8) & (win < 1.25)).all())
         self.assertTrue(((px.tr_ratio.dropna() > 0.4) & (px.tr_ratio.dropna() < 2.0)).all(), "4x/2x-like jump somewhere in AAPL TR")
 
-    def _div_gaps(self, t):
-        px, dv, sp = prices(t)
-        ex = px[px["div"] > 0].dropna(subset=["prev_close"])
-        missing = sorted(set(dv.date) - set(px.index))
-        spec_gap = (ex["tr_ratio"] - ex["adj_ratio"]).abs()
-        yahoo_gap = (ex["yahoo_ratio"] - ex["adj_ratio"]).abs()
-        return px, ex, spec_gap, yahoo_gap, missing, sp, dv
+    # ---- kat_dividend_plus_split (spec 1.3 e-h) ----
+    EXPECTED_SHIFTS = 1          # the one known KO dividend dated on a non-trading day
 
     def test_kat_dividend_plus_split(self):
-        """Frozen check (spec 1.2 fix b): |(C_t+D_t)/C_{t-1} - AdjC_t/AdjC_{t-1}| < 1e-5 on every ex-dividend date."""
-        findings = []
+        """Guards + feed integrity: date shifts (exactly 1), Close_{t-1} > Div_t (hard-fail inside helper), specials logged,
+        NYSE continuity, Close_t/(Close_{t-1}-Div_t) == AdjClose ratio within 1e-5 on every ex-date."""
+        all_shifts = []
         for t in ("KO", "MSFT"):
-            px, ex, sg, yg, missing, sp, dv = self._div_gaps(t)
-            print("\n  %s: %d ex-dividend dates (%d dividend dates not trading days)" % (t, len(ex), len(missing)))
-            print("    spec formula (C_t+D_t)/C_{t-1}  vs AdjClose ratio: max gap %.3e, median %.3e, %d/%d dates within 1e-5"
-                  % (sg.max(), sg.median(), int((sg < TOL).sum()), len(sg)))
-            print("    Yahoo formula C_t/(C_{t-1}-D_t) vs AdjClose ratio: max gap %.3e, median %.3e, %d/%d dates within 1e-5"
-                  % (yg.max(), yg.median(), int((yg < TOL).sum()), len(yg)))
-            worst = sg.idxmax()
-            print("    worst spec-formula date %s: C_{t-1}=%.4f C_t=%.4f D=%.4f spec %.6f adj %.6f yahoo %.6f"
-                  % (worst, ex.loc[worst, "prev_close"], ex.loc[worst, "close"], ex.loc[worst, "div"],
-                     ex.loc[worst, "tr_ratio"], ex.loc[worst, "adj_ratio"], ex.loc[worst, "yahoo_ratio"]))
-            if sg.max() >= TOL:
-                findings.append("%s max gap %.3e" % (t, sg.max()))
-        self.assertEqual(findings, [], "SPEC FINDING (tolerance not loosened): " + "; ".join(findings))
+            ev, shifts, specials = S.log_dividend_checks(con(), t)    # raises on missing sessions / C_{t-1} <= D_t
+            all_shifts += shifts
+            gaps = [abs(e["yahoo"] - e["adj_ratio"]) for e in ev]
+            crsp_gaps = [abs(e["crsp"] - e["adj_ratio"]) for e in ev]
+            n_ok = sum(g < TOL for g in gaps)
+            print("\n  %s: %d ex-dates; feed integrity %d/%d within 1e-5 (max %.3e, median %.3e); "
+                  "CRSP-vs-AdjClose (expected to differ) max %.3e; shifts %s; specials %s"
+                  % (t, len(ev), n_ok, len(ev), max(gaps), statistics.median(gaps), max(crsp_gaps), shifts, specials))
+            bad = [(e["date"], g) for e, g in zip(ev, gaps) if g >= TOL]
+            self.assertEqual(bad, [], "%s feed-integrity failures" % t)
+            self.assertTrue(all(e["prev_close"] > e["div"] for e in ev))
+        print("  dividend_date_shift: %s" % all_shifts)
+        self.assertEqual(len(all_shifts), self.EXPECTED_SHIFTS, "unexpected dividend date shifts: %s" % all_shifts)
+        self.assertEqual(all_shifts[0][0], "KO")
+        logged = con().execute("SELECT COUNT(*) FROM dividend_date_shift").fetchone()[0]
+        self.assertEqual(logged, self.EXPECTED_SHIFTS)
+        print("  special_dividend_review rows: %d" % con().execute("SELECT COUNT(*) FROM special_dividend_review").fetchone()[0])
+
+    def test_guard_hard_fails_when_dividend_exceeds_prev_close(self):
+        c = sqlite3.connect(":memory:"); c.executescript(S.SCHEMA); self.addCleanup(c.close)
+        c.executemany("INSERT INTO price_daily(ticker,date,close,adj_close) VALUES('ZZ',?,?,?)",
+                      [("2024-01-02", 10.0, 10.0), ("2024-01-03", 1.0, 1.0)])
+        c.execute("INSERT INTO corp_action VALUES('ZZ','2024-01-03','dividend',12.0,NULL)")
+        with self.assertRaises(S.DividendDataError):
+            S.dividend_inputs(c, "ZZ")
+
+    def test_guard_sums_same_day_and_shifts_weekend(self):
+        c = sqlite3.connect(":memory:"); c.executescript(S.SCHEMA); self.addCleanup(c.close)
+        c.executemany("INSERT INTO price_daily(ticker,date,close,adj_close) VALUES('ZZ',?,?,?)",
+                      [("2024-01-04", 100.0, 1.0), ("2024-01-05", 100.0, 1.0), ("2024-01-08", 99.0, 1.0)])
+        c.executemany("INSERT INTO corp_action VALUES('ZZ',?,'dividend',?,NULL)", [("2024-01-06", 0.5), ("2024-01-08", 0.25)])
+        ev, shifts, specials = S.dividend_inputs(c, "ZZ")
+        self.assertEqual(shifts, [("ZZ", "2024-01-06", "2024-01-08", 0.5)])
+        self.assertEqual(len(ev), 1)
+        self.assertAlmostEqual(ev[0]["div"], 0.75)
+        self.assertEqual(ev[0]["prev_date"], "2024-01-05")
+        c.execute("DELETE FROM price_daily WHERE date='2024-01-05'")          # gap at t-1 must fail
+        with self.assertRaises(S.DividendDataError):
+            S.dividend_inputs(c, "ZZ")
+
+    def test_crsp_constants_from_raw_csv(self):
+        """Literals typed from the raw\\spine\\2026-11-30 CSVs (Close_{t-1}, Close_t, Div_t); expected ratios computed by hand."""
+        cases = {  # (ticker, date): expected CRSP ratio
+            ("MSFT", "2004-11-15"): 1.01668335307,   # (27.38999939 + 3.08) / 29.96999931   special dividend
+            ("KO", "2012-08-13"): 0.997588495523,    # 39.29999924 / 39.39500046            2:1 split crossing, no div
+            ("KO", "2019-03-14"): 0.997403711449,    # (45.70000076 + 0.40) / 46.22000122   ordinary dividend
+        }
+        self.assertAlmostEqual(S.crsp_ratio(29.96999931, 27.38999939, 3.08), 1.01668335307, delta=1e-9)
+        for (t, d), exp in cases.items():
+            ratio, px = S.crsp_tr_series(con(), t, "2000-01-01", "2025-12-31")
+            ri = px.index.get_loc(d)
+            got = float(ratio.iloc[ri] / ratio.iloc[ri - 1])
+            print("\n  %s %s CRSP ratio %.12f expected %.12f diff %.2e" % (t, d, got, exp, abs(got - exp)))
+            self.assertAlmostEqual(got, exp, delta=1e-9)
+
+    def test_ko_2013_2025_drift(self):
+        tr, px = S.crsp_tr_series(con(), "KO", "2013-01-01", "2025-12-31")
+        years = (pd.Timestamp(px.index[-1]) - pd.Timestamp(px.index[0])).days / 365.25
+        crsp = tr.iloc[-1] / tr.iloc[0]
+        yahoo = px["adj_close"].iloc[-1] / px["adj_close"].iloc[0]
+        drift = crsp ** (1 / years) - yahoo ** (1 / years)
+        print("\n  KO %s..%s (%.2f y): CRSP TR x%.4f (%.3f%%/yr), Yahoo AdjClose x%.4f (%.3f%%/yr), drift %+.4f%%/yr"
+              % (px.index[0], px.index[-1], years, crsp, (crsp ** (1 / years) - 1) * 100, yahoo, (yahoo ** (1 / years) - 1) * 100, drift * 100))
+        self.assertLess(abs(drift), 0.01)
 
     def test_dividends_are_split_adjusted(self):
         """KO 2012-08-13 2:1 split: the last pre-split dividend (ex 2012-06-13, $0.51 paid per old share) must appear
@@ -206,5 +285,10 @@ class TestKAT(unittest.TestCase):
         self.assertLess(y.max(), 0.05)
 
 
+def setUpModule():
+    S.require_frozen_spec()          # startup tamper guard
+
+
 if __name__ == "__main__":
+    S.require_frozen_spec()
     unittest.main(verbosity=2)

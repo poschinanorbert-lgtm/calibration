@@ -1,5 +1,5 @@
 spec_meta:
-  version: "1.2-frozen-verified"
+  version: "1.3-frozen-verified"
   frozen_date_utc: "2026-11-30"
   scope: "Non-commercial personal research & retrospective audit engine. Not investment advice."
   governance_lock:
@@ -10,6 +10,13 @@ spec_meta:
     - "(a) Multi-class issuers (e.g. GOOG/GOOGL, BRK) are strictly EXCLUDED from Slice 1 B/M ranking; no summing across share classes."
     - "(b) kat_dividend_plus_split must verify |(Close_t + Div_t)/Close_{t-1} - AdjClose_t/AdjClose_{t-1}| < 1e-5 on every ex-dividend date."
     - "(c) Ken French source = F-F_Research_Data_5_Factors_2x3 CSV (monthly section), including RF."
+  changes_from_1_2:
+    - "(d) Total-return convention documented (2_price_and_known_answer_tests.total_return_convention). The 1.2 check 'CRSP ratio == AdjClose ratio within 1e-5' was a category error and is replaced by the feed-integrity check in (f)."
+    - "(e) kat_dividend_plus_split guards: non-trading dividend dates are mapped to the next NYSE trading day and logged in dividend_date_shift (expected count exactly 1, the known KO case; any other shift fails loudly); hard-fail if Close_{t-1} <= Div_t; Div_t > 0.25*Close_{t-1} is logged in special_dividend_review; multiple dividends on one trading day are summed; split adjustment (Yahoo split-adjusted Close and Div) is verified before the return formula; zero missing NYSE trading days in the price data at t-1 and t of every ex-date (t-1 = prior NYSE trading day)."
+    - "(f) Feed integrity: Close_t/(Close_{t-1}-Div_t) must equal AdjClose_t/AdjClose_{t-1} within 1e-5 on every KO and MSFT ex-date."
+    - "(g) CRSP constants: helper TR ratios must match hard-coded literals typed from the raw CSV (MSFT 2004-11-15 special dividend; KO 2012-08-13 split crossing; KO 2019-03-14 ordinary dividend) within 1e-9."
+    - "(h) Drift check: KO 2013-01-01..2025-12-31 cumulative CRSP TR vs Yahoo AdjClose return, annualized difference < 1.0%/yr (catches silently dropped dividends)."
+    - "(i) Hygiene: startup tamper guard (fetch, tests and every engine entry point refuse to run if sha256(FROZEN_SPEC.yaml) != FROZEN_SPEC.sha256; changes need an explicit re-freeze); KO re-fetch check (raw hashes match, or differences are logged in revision_log)."
 
 1_identity_and_universe:
   schema:
@@ -25,11 +32,12 @@ spec_meta:
 2_price_and_known_answer_tests:
   yfinance_policy: "Fetch auto_adjust=False + Ticker.splits + Ticker.dividends; store immutable snapshot with fetch_date_utc and SHA-256."
   total_return_formula: "TR_t = TR_{t-1} * (Close_t + Div_t) / Close_{t-1}  # Close_t and Div_t are split-adjusted by Yahoo."
+  total_return_convention: "Yahoo AdjClose implies AdjClose_t/AdjClose_{t-1} = Close_t/(Close_{t-1} - Div_t): it scales the historical price series backwards by (1 - Div_t/Close_{t-1}). Our CRSP-style TR_t = TR_{t-1}*(Close_t + Div_t)/Close_{t-1} models reinvesting the cash dividend at the close of ex-date t. The two differ by about (Div_t/Close_{t-1})*(daily return); the MSFT 2004-11-15 $3.08 special dividend is the textbook divergence (CRSP 1.016683 vs Yahoo 1.018594). TR returns use the CRSP formula; the Yahoo identity is used only as a feed-integrity check."
   mandatory_known_answer_tests:
     - id: "kat_aapl_2020_split"
       check: "Verify AAPL pre-2020-08-31 Close is ~1/4 of unadjusted price (~$125) and TR_t has zero jump across 2020-08-31."
     - id: "kat_dividend_plus_split"
-      check: "Verify dividend-paying stock (e.g. KO/MSFT) across ex-dividend date + historical split matches manual total-return math: on every ex-dividend date |(Close_t + Div_t)/Close_{t-1} - AdjClose_t/AdjClose_{t-1}| < 1e-5."
+      check: "KO/MSFT: CRSP TR ratios match hard-coded literals from the raw CSV within 1e-9 (MSFT 2004-11-15, KO 2012-08-13 split, KO 2019-03-14); feed integrity Close_t/(Close_{t-1}-Div_t) == AdjClose_t/AdjClose_{t-1} within 1e-5 on every ex-date; date-shift, special-dividend, same-day-sum, split-order and NYSE-continuity guards; KO 2013-2025 annualized CRSP-vs-Yahoo drift < 1.0%/yr."
     - id: "kat_piotroski_components"
       check: "Hand-verify all 9 F-Score signals against 2 raw 10-K XBRL filings."
     - id: "kat_berkshire_13f"

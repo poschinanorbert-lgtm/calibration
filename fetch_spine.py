@@ -75,11 +75,11 @@ def yf_call(fn, what):
     raise RuntimeError("yfinance failed for %s: %s" % (what, last))
 
 
-def fetch_ticker(con, t):
+def download_blobs(t):
+    """Fresh Yahoo download serialized exactly as stored in raw\\spine (prices, splits, dividends CSV bytes)."""
     import yfinance as yf
-    names = {"prices": "%s_prices.csv" % t, "splits": "%s_splits.csv" % t, "dividends": "%s_dividends.csv" % t}
-    if not all(S.cached_raw(FETCH_DATE, n) for n in names.values()):
-        tk = yf.Ticker(t)
+    tk = yf.Ticker(t)
+    if True:
         h = yf_call(lambda: tk.history(period="max", auto_adjust=False, actions=False), t + " history")
         if h is None or h.empty:
             raise RuntimeError("no Yahoo history for %s" % t)
@@ -93,6 +93,13 @@ def fetch_ticker(con, t):
             "splits": pd.DataFrame({"date": [d.strftime("%Y-%m-%d") for d in sp.index], "ratio": sp.values}).to_csv(index=False, float_format="%.10g").encode(),
             "dividends": pd.DataFrame({"date": [d.strftime("%Y-%m-%d") for d in dv.index], "dividend": dv.values}).to_csv(index=False, float_format="%.10g").encode(),
         }
+    return blobs
+
+
+def fetch_ticker(con, t):
+    names = {"prices": "%s_prices.csv" % t, "splits": "%s_splits.csv" % t, "dividends": "%s_dividends.csv" % t}
+    if not all(S.cached_raw(FETCH_DATE, n) for n in names.values()):
+        blobs = download_blobs(t)
     else:
         blobs = {k: open(S.cached_raw(FETCH_DATE, n), "rb").read() for k, n in names.items()}
     url = "yfinance:%s (auto_adjust=False; Ticker.splits; Ticker.dividends)" % t
@@ -119,13 +126,65 @@ def fetch_ticker(con, t):
         % (t, len(px), px.Date.iloc[0], px.Date.iloc[-1], len(sp), len(dv), con.total_changes - before, drift))
 
 
+def refetch_check(con, t):
+    """Download the ticker again and compare with today's frozen raw files. Identical -> status 'match'.
+    Different -> the new bytes go to raw\\spine\\<date>\\refetch_<HHMMSS>\\ (new files, nothing overwritten) and a
+    row-level diff is written to revision_log (status 'revised'). The frozen DB rows are never changed."""
+    import io as _io
+    names = {"prices": "%s_prices.csv" % t, "splits": "%s_splits.csv" % t, "dividends": "%s_dividends.csv" % t}
+    fresh = download_blobs(t)
+    stamp = pd.Timestamp.now(tz="UTC").strftime("%H%M%S")
+    for k, n in names.items():
+        old_p = S.cached_raw(FETCH_DATE, n)
+        old_b = open(old_p, "rb").read()
+        oh, nh = S.sha256_bytes(old_b), S.sha256_bytes(fresh[k])
+        status, new_path, ro, rn, changed, maxdiff, dates = "match", None, None, None, 0, 0.0, ""
+        o = pd.read_csv(_io.BytesIO(old_b)); nw = pd.read_csv(_io.BytesIO(fresh[k]))
+        ro, rn = len(o), len(nw)
+        if oh != nh:
+            status = "revised"
+            key = o.columns[0]
+            m = o.set_index(key).join(nw.set_index(key), how="outer", lsuffix="_old", rsuffix="_new")
+            diffs = []
+            for c in o.columns[1:]:
+                a, b = m[c + "_old"], m[c + "_new"]
+                d = (a - b).abs()
+                both_nan = a.isna() & b.isna()
+                bad = ((d > 1e-9) | (a.isna() != b.isna())) & ~both_nan
+                diffs.append(bad)
+                if d.notna().any():
+                    maxdiff = max(maxdiff, float(d.max()))
+            any_bad = pd.concat(diffs, axis=1).any(axis=1)
+            changed = int(any_bad.sum())
+            dates = ",".join(list(map(str, m.index[any_bad]))[:50])
+            d = os.path.join(S.snapshot_dir(FETCH_DATE), "refetch_" + stamp)
+            os.makedirs(d, exist_ok=True)
+            p = os.path.join(d, n)
+            with open(p, "xb") as fh:
+                fh.write(fresh[k])
+            new_path = os.path.relpath(p, S.BASE)
+        con.execute("INSERT INTO revision_log(ticker,file,checked_utc,status,old_sha256,new_sha256,rows_old,rows_new,rows_changed,"
+                    "max_abs_diff,changed_dates,new_path) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)",
+                    (t, n, S.now_utc(), status, oh, nh, ro, rn, changed, maxdiff, dates, new_path))
+        log("  re-fetch %s %s: %s (rows %d -> %d, %d changed, max |diff| %.3g%s)"
+            % (t, n, status, ro, rn, changed, maxdiff, (", dates " + dates[:120]) if dates else ""))
+    con.commit()
+
+
 def main():
+    if "--refetch-check" in sys.argv:
+        con = S.connect()
+        refetch_check(con, sys.argv[sys.argv.index("--refetch-check") + 1])
+        return
     con = S.connect()
     log("fetch_spine %s (fetch date %s)" % (S.now_utc(), FETCH_DATE))
     log("  journal_mode:", con.execute("PRAGMA journal_mode").fetchone()[0])
     fetch_ff(con)
     for t in TICKERS:
         fetch_ticker(con, t)
+    for t in ("KO", "MSFT"):
+        ev, sh, sp = S.log_dividend_checks(con, t)
+        log("  %s dividend checks: %d ex-dates, %d date shifts %s, %d special (>25%% of prior close)" % (t, len(ev), len(sh), sh, len(sp)))
     log("fetch_spine done")
 
 

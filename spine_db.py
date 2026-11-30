@@ -31,16 +31,46 @@ CREATE TABLE IF NOT EXISTS price_daily(ticker TEXT, date TEXT, open REAL, high R
   volume INTEGER, source_doc_id INTEGER REFERENCES source_doc(id), PRIMARY KEY(ticker, date));
 CREATE TABLE IF NOT EXISTS corp_action(ticker TEXT, date TEXT, kind TEXT CHECK(kind IN('split','dividend')), value REAL,
   source_doc_id INTEGER REFERENCES source_doc(id), PRIMARY KEY(ticker, date, kind));
+CREATE TABLE IF NOT EXISTS dividend_date_shift(ticker TEXT, orig_date TEXT, shifted_to TEXT, value REAL, logged_utc TEXT,
+  PRIMARY KEY(ticker, orig_date));
+CREATE TABLE IF NOT EXISTS special_dividend_review(ticker TEXT, date TEXT, div REAL, prev_close REAL, ratio REAL, logged_utc TEXT,
+  PRIMARY KEY(ticker, date));
+CREATE TABLE IF NOT EXISTS revision_log(id INTEGER PRIMARY KEY, ticker TEXT, file TEXT, checked_utc TEXT, status TEXT,
+  old_sha256 TEXT, new_sha256 TEXT, rows_old INTEGER, rows_new INTEGER, rows_changed INTEGER, max_abs_diff REAL,
+  changed_dates TEXT, new_path TEXT);
 CREATE TABLE IF NOT EXISTS ff_factors_monthly(month TEXT PRIMARY KEY, mkt_rf REAL, smb REAL, hml REAL, rmw REAL, cma REAL,
   rf REAL, source_doc_id INTEGER REFERENCES source_doc(id));
 """
+
+
+SPEC = os.path.join(BASE, "FROZEN_SPEC.yaml")
+SPEC_SHA = os.path.join(BASE, "FROZEN_SPEC.sha256")
+
+
+class SpecTampered(RuntimeError):
+    pass
+
+
+def require_frozen_spec(spec=SPEC, sha_file=SPEC_SHA):
+    """Startup tamper guard: refuse to run unless sha256(FROZEN_SPEC.yaml) equals the value in FROZEN_SPEC.sha256.
+    Changing the spec requires an explicit re-freeze (regenerating the .sha256 file)."""
+    if not os.path.exists(spec) or not os.path.exists(sha_file):
+        raise SpecTampered("frozen spec or its .sha256 sidecar is missing")
+    expected = open(sha_file, encoding="ascii").read().split()[0].strip().lower()
+    actual = sha256_file(spec)
+    if actual != expected:
+        raise SpecTampered("FROZEN_SPEC.yaml was modified without re-freeze (sha256 %s, frozen %s). Refusing to run."
+                           % (actual, expected))
+    return actual
 
 
 def now_utc():
     return dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
-def connect(path=DB):
+def connect(path=DB, check_spec=True):
+    if check_spec:
+        require_frozen_spec()                 # every engine entry point goes through connect()
     con = sqlite3.connect(path)
     mode = con.execute("PRAGMA journal_mode=WAL").fetchone()[0]
     if mode.lower() != "wal":
@@ -93,3 +123,91 @@ def store_raw(con, fetch_date, name, data, url, kind):
 def cached_raw(fetch_date, name):
     p = os.path.join(RAW_SPINE, fetch_date, name)
     return p if os.path.exists(p) else None
+
+
+# ---------------- dividend / total-return inputs (CRSP convention) ----------------
+def nyse_sessions(start, end):
+    import pandas_market_calendars as mcal
+    import pandas as pd
+    return mcal.get_calendar("NYSE").schedule(start, end).index.strftime("%Y-%m-%d").tolist()
+
+
+class DividendDataError(RuntimeError):
+    pass
+
+
+def crsp_ratio(close_prev, close_t, div_t):
+    """CRSP total-return ratio TR_t/TR_{t-1} = (Close_t + Div_t) / Close_{t-1} (dividend reinvested at ex-date close)."""
+    return (close_t + div_t) / close_prev
+
+
+def yahoo_ratio(close_prev, close_t, div_t):
+    """Ratio implied by Yahoo AdjClose: Close_t / (Close_{t-1} - Div_t)."""
+    return close_t / (close_prev - div_t)
+
+
+def dividend_inputs(con, ticker, special_threshold=0.25):
+    """Returns (events, shifts, specials). events: one row per ex-date trading day with prev_close, close, div (summed),
+    adj ratio, crsp and yahoo ratios. Guards: non-trading dividend dates -> next NYSE session (logged as shift);
+    same-day dividends summed; t-1 must be the prior NYSE session and both t-1 and t present in the price data;
+    Close_{t-1} <= Div_t hard-fails; Div_t > threshold*Close_{t-1} is flagged as special.
+    Split order: Yahoo Close and dividends are already split-adjusted (verified by the caller's split tests);
+    the ratio is computed only after that adjustment, never on raw per-share amounts."""
+    import pandas as pd
+    px = pd.read_sql_query("SELECT date, close, adj_close FROM price_daily WHERE ticker=? ORDER BY date", con, params=(ticker,))
+    dv = pd.read_sql_query("SELECT date, value FROM corp_action WHERE ticker=? AND kind='dividend' ORDER BY date", con, params=(ticker,))
+    if px.empty:
+        raise DividendDataError("no prices for %s" % ticker)
+    sessions = nyse_sessions(px.date.iloc[0], (pd.Timestamp(px.date.iloc[-1]) + pd.Timedelta(days=10)).strftime("%Y-%m-%d"))
+    sess_set = set(sessions)
+    pos = {d: i for i, d in enumerate(sessions)}
+    pxi = px.set_index("date")
+    shifts, rows = [], {}
+    import bisect
+    for d, v in zip(dv.date, dv.value):
+        t = d
+        if d not in sess_set:
+            t = sessions[bisect.bisect_right(sessions, d)]
+            shifts.append((ticker, d, t, float(v)))
+        rows[t] = rows.get(t, 0.0) + float(v)          # sum multiple dividends on the same trading day
+    events, specials = [], []
+    for t, div in sorted(rows.items()):
+        if t > px.date.iloc[-1]:
+            continue                                     # announced, not yet traded
+        prev = sessions[pos[t] - 1]
+        missing = [x for x in (prev, t) if x not in pxi.index]
+        if missing:
+            raise DividendDataError("%s ex-date %s: NYSE session(s) %s missing from price data" % (ticker, t, missing))
+        i_t = pxi.index.get_loc(t)
+        if pxi.index[i_t - 1] != prev:
+            raise DividendDataError("%s ex-date %s: price row before t is %s, prior NYSE session is %s"
+                                    % (ticker, t, pxi.index[i_t - 1], prev))
+        c0, c1 = float(pxi.at[prev, "close"]), float(pxi.at[t, "close"])
+        a0, a1 = float(pxi.at[prev, "adj_close"]), float(pxi.at[t, "adj_close"])
+        if c0 <= div:
+            raise DividendDataError("%s ex-date %s: Close_{t-1}=%.6f <= Div_t=%.6f" % (ticker, t, c0, div))
+        if div > special_threshold * c0:
+            specials.append((ticker, t, div, c0, div / c0))
+        events.append(dict(date=t, prev_date=prev, prev_close=c0, close=c1, div=div, adj_ratio=a1 / a0,
+                           crsp=crsp_ratio(c0, c1, div), yahoo=yahoo_ratio(c0, c1, div)))
+    return events, shifts, specials
+
+
+def log_dividend_checks(con, ticker):
+    events, shifts, specials = dividend_inputs(con, ticker)
+    now = now_utc()
+    con.executemany("INSERT OR IGNORE INTO dividend_date_shift VALUES(?,?,?,?,?)", [s + (now,) for s in shifts])
+    con.executemany("INSERT OR IGNORE INTO special_dividend_review VALUES(?,?,?,?,?,?)", [s + (now,) for s in specials])
+    con.commit()
+    return events, shifts, specials
+
+
+def crsp_tr_series(con, ticker, start, end):
+    """Daily CRSP TR index over [start, end] using split-adjusted Close and (shift-mapped, summed) dividends."""
+    import pandas as pd
+    px = pd.read_sql_query("SELECT date, close, adj_close FROM price_daily WHERE ticker=? AND date BETWEEN ? AND ? ORDER BY date",
+                           con, params=(ticker, start, end)).set_index("date")
+    events, _, _ = dividend_inputs(con, ticker)
+    div = pd.Series({e["date"]: e["div"] for e in events}).reindex(px.index).fillna(0.0)
+    ratio = (px["close"] + div) / px["close"].shift(1)
+    return ratio.fillna(1.0).cumprod(), px

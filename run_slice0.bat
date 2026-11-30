@@ -1,5 +1,5 @@
 @echo off
-rem Slice 0 data spine: fetch (cached, immutable raw snapshots) then tests. "run_slice0.bat nopause" for unattended runs.
+rem Slice 0 data spine: fetch (cached, immutable raw snapshots), KO re-fetch hash check, then tests. "run_slice0.bat nopause" for unattended runs.
 setlocal
 cd /d "%~dp0"
 set PYTHONUTF8=1
@@ -7,6 +7,9 @@ set LOG=slice0_log.txt
 echo ==== slice0 run %DATE% %TIME% ==== > %LOG%
 echo [fetch_spine]
 python fetch_spine.py >> %LOG% 2>&1
+if errorlevel 1 goto fail_fetch
+echo [refetch KO]
+python fetch_spine.py --refetch-check KO >> %LOG% 2>&1
 if errorlevel 1 goto fail_fetch
 echo [test_spine]
 python test_spine.py >> %LOG% 2>&1
