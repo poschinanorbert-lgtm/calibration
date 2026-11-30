@@ -71,9 +71,43 @@ def inst(val, accn=A):
 
 
 class TestDebt(unittest.TestCase):
-    def test_first_hit_no_sum(self):
-        r = X.debt(facts(LongTermDebt=[inst(50)], LongTermDebtNoncurrent=[inst(40)], LongTermDebtAndCapitalLeaseObligations=[inst(5)]), A, END)
-        self.assertEqual((r["ltd"], r["ltd_tag"], r["debt_source"]), (40, "LongTermDebtNoncurrent", "real"))
+    def test_total_first_no_sum(self):
+        r = X.debt(facts(LongTermDebt=[inst(50)], LongTermDebtNoncurrent=[inst(40)], LongTermDebtCurrent=[inst(10)],
+                         LongTermDebtAndCapitalLeaseObligations=[inst(5)]), A, END)
+        self.assertEqual((r["ltd"], r["ltd_tag"], r["debt_basis"]), (50, "LongTermDebt", "total"))
+
+    def test_parts_when_current_reported(self):
+        r = X.debt(facts(LongTermDebtNoncurrent=[inst(40)], LongTermDebtCurrent=[inst(10)]), A, END)
+        self.assertEqual((r["ltd"], r["debt_basis"]), (50, "total_from_parts"))
+
+    def test_noncurrent_only(self):
+        r = X.debt(facts(LongTermDebtNoncurrent=[inst(40)]), A, END)
+        self.assertEqual((r["ltd"], r["debt_basis"]), (40, "noncurrent_only"))
+
+    def test_capital_lease_tag_cutoff(self):
+        pre = X.debt(facts(LongTermDebtAndCapitalLeaseObligations=[inst(30, )], OperatingLeaseLiability=[inst(5)]), A, END)
+        self.assertEqual((pre["ltd"], pre["debt_basis"]), (None, None))          # 2023-12-31 > cutoff and operating lease present -> skipped
+        self.assertTrue(pre["debt_reason"].startswith("dcl_skipped_operating_lease_present"))
+        ok = X.debt(facts(LongTermDebtAndCapitalLeaseObligations=[inst(30)]), A, END)
+        self.assertEqual((ok["ltd"], ok["debt_basis"]), (30, "noncurrent_incl_capital_lease"))   # no operating-lease tag
+        e = "2017-12-31"
+        old = X.debt(facts(LongTermDebtAndCapitalLeaseObligations=[dict(val=30, accn=A, end=e, form="10-K")],
+                           OperatingLeaseLiability=[dict(val=5, accn=A, end=e, form="10-K")]), A, e)
+        self.assertEqual(old["debt_basis"], "noncurrent_incl_capital_lease")                     # before cutoff
+
+    def test_delta_lev_allowed(self):
+        self.assertTrue(X.delta_lev_allowed("total", "total"))
+        self.assertTrue(X.delta_lev_allowed("noncurrent_only", "imputed_zero"))
+        self.assertTrue(X.delta_lev_allowed("imputed_zero", "imputed_zero"))
+        self.assertFalse(X.delta_lev_allowed("total", "noncurrent_only"))
+        self.assertFalse(X.delta_lev_allowed("imputed_zero", "total"))
+        self.assertFalse(X.delta_lev_allowed(None, "total"))
+
+    def test_asc842_transition(self):
+        self.assertEqual(X.asc842_transition(dict(rou=None, ollc=None), dict(rou=100, ollc=None)), 1)
+        self.assertEqual(X.asc842_transition(dict(rou=0, ollc=0), dict(rou=0, ollc=7)), 1)
+        self.assertEqual(X.asc842_transition(dict(rou=90, ollc=None), dict(rou=100, ollc=None)), 0)
+        self.assertEqual(X.asc842_transition(dict(rou=None, ollc=None), dict(rou=None, ollc=None)), 0)
 
     def base(self, **extra):
         d = dict(Assets=[inst(1000)], LiabilitiesCurrent=[inst(200)], Liabilities=[inst(240)])
@@ -82,7 +116,7 @@ class TestDebt(unittest.TestCase):
 
     def test_imputed_zero(self):
         r = X.debt(self.base(), A, END)                      # (240-200)/1000 = 0.04 < 0.05
-        self.assertEqual((r["ltd"], r["debt_source"]), (0.0, "imputed_zero"))
+        self.assertEqual((r["ltd"], r["debt_source"], r["debt_basis"]), (0.0, "imputed_zero", "imputed_zero"))
 
     def test_noncurrent_too_big(self):
         r = X.debt(self.base(Liabilities=[inst(250)]), A, END)   # 0.05 not < 0.05
@@ -127,6 +161,27 @@ class TestTickers(unittest.TestCase):
         self.assertTrue(T.float_ratio(10, 100, 4001)[1])
 
 
+class TestCoverParser(unittest.TestCase):
+    def test_patterns_and_stoplist(self):
+        import cover_fetch as CF
+        self.assertEqual(CF.parse("traded on the NASDAQ Global Select Market (NASDAQ: ABCD) since")[:2], ("ABCD", "paren_exchange"))
+        self.assertEqual(CF.parse('listed under the symbol "XYZ" on the')[:2], ("XYZ", "under_the_symbol"))
+        self.assertEqual(CF.parse("(NYSE: THE) Trading Symbol(s) QRS")[:2], ("QRS", "trading_symbol_label"))
+        self.assertEqual(CF.parse("no ticker on this page")[0], None)
+
+    def test_cover_parser_known_answer_full_documents(self):
+        """Real 10-Ks (cached full primary documents in raw\\cover_full_kat, fetched from EDGAR by kat_cover_probe.py):
+        RadioShack 0000096289-14-000005 'trades under the symbol "RSH."'; LinkedIn 0001271024-16-000035 'under the symbol “LNKD”';
+        Whole Foods 0000865436-16-000366 'under the symbol “WFM.”'."""
+        import glob, cover_fetch as CF
+        for accn, tk in (("0000096289-14-000005", "RSH"), ("0001271024-16-000035", "LNKD"), ("0000865436-16-000366", "WFM")):
+            p = glob.glob(os.path.join(S.BASE, "raw", "cover_full_kat", accn + "_*"))
+            if not p:
+                self.skipTest("cached KAT document missing: %s" % accn)
+            with open(p[0], "rb") as f:
+                self.assertEqual(CF.parse(CF.to_text(f.read()))[0], tk, accn)
+
+
 KAT_FILE = os.path.join(S.BASE, "kat_10k_values.json")
 # Expected values typed from each filing's own XBRL instance, cross-checked as text in the primary HTML (see kat_10k_values.json).
 # Source documents (raw files + SHA-256 in raw\\sec_kat\\<accession>\\ and source_doc):
@@ -138,14 +193,14 @@ KAT_EXPECTED = {
     "0000049826-24-000008": dict(cik=49826, name="ITW", report_date="2023-12-31",
         revenue=16107000000.0, revenue_tag="RevenueFromContractWithCustomerExcludingAssessedTax",
         cogs=9316000000.0, cogs_tag="CostOfGoodsAndServicesSold", gp=16107000000.0 - 9316000000.0, gp_source="computed",
-        ltd=6339000000.0, ltd_tag="LongTermDebtNoncurrent", debt_source="real"),
+        ltd=7700000000.0, ltd_tag="LongTermDebt", debt_basis="total", debt_source="real"),   # 7,700 = 6,339 noncurrent + 1,361 current
     "0000027419-24-000032": dict(cik=27419, name="Target", report_date="2024-02-03",
         revenue=107412000000.0, revenue_tag="RevenueFromContractWithCustomerExcludingAssessedTax",
         cogs=77736000000.0, cogs_tag="CostOfGoodsAndServicesSold", gp=107412000000.0 - 77736000000.0, gp_source="computed",
-        ltd=14151000000.0, ltd_tag="LongTermDebt", debt_source="real"),
+        ltd=14151000000.0, ltd_tag="LongTermDebt", debt_basis="total", debt_source="real"),
     "0000796343-24-000006": dict(cik=796343, name="Adobe", report_date="2023-12-01",
         revenue=19409000000.0, revenue_tag="Revenues", gp=17055000000.0, gp_source="direct",
-        ltd=3634000000.0, ltd_tag="LongTermDebt", debt_source="real"),
+        ltd=3634000000.0, ltd_tag="LongTermDebt", debt_basis="total", debt_source="real"),
 }
 # Not covered (TODO): the imputed_zero path has no hand-read known-answer filing yet.
 
@@ -162,7 +217,7 @@ class TestKnownAnswer10K(unittest.TestCase):
                 for k in ("revenue", "revenue_tag", "cogs", "cogs_tag", "gp", "gp_source"):
                     if k in e:
                         self.assertEqual(g[k], e[k], k)
-                for k in ("ltd", "ltd_tag", "debt_source", "total_liab"):
+                for k in ("ltd", "ltd_tag", "debt_source", "debt_basis", "total_liab"):
                     if k in e:
                         self.assertEqual(d[k], e[k], k)
 

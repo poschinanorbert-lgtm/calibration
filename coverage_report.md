@@ -1,6 +1,6 @@
 # Slice 1 step 0: universe + XBRL coverage report
 
-Generated 2026-11-30T19:20:58Z UTC by sec_coverage.py. Draft rules from FROZEN_SPEC_DRAFT_v1.5.yaml (NOT frozen). No returns, no F-scores, no market-cap gate.
+Generated 2026-11-30T19:59:37Z UTC by sec_coverage.py. Draft rules from FROZEN_SPEC_DRAFT_v1.5.yaml (NOT frozen). No returns, no F-scores, no market-cap gate.
 
 ## Inputs (SEC bulk, User-Agent 'Norbert Stahl norbert@loop.local', fetched 2026-11-30)
 - submissions.zip sha256 3a7a9116cfe0aa3141989f7bc849f2bdabb24c06255c80e44a9e92a34ff0c300
@@ -100,7 +100,7 @@ GrossProfit/COGS: the table shows each separately; a filer can be covered by eit
 - Fallback lists are a draft; the known-answer test vs 3 hand-read 10-Ks is TODO.
 - Only form '10-K' counted (10-K/A, 10-KT excluded).
 
-## Slice 1A coverage patch (DRAFT v1.5 slice1a_additions; generated 2026-11-30T19:20:59Z UTC)
+## Slice 1A coverage patch (DRAFT v1.5 slice1a_additions; generated 2026-11-30T19:59:37Z UTC)
 
 Same universe definition as above (eligible filers at June 30). 'before' = step-0 numbers; 'after' = Slice 1A rules.
 
@@ -132,25 +132,25 @@ Public-float flag (flag only): 2492 10-K checks with a ratio, 229 flagged outsid
 
 | year | GP before % (GrossProfit tag) | GP direct % | GP computed % | GP null % | LTD before % (old 4-tag list) | LTD real % | LTD imputed_zero % | LTD null % | no xbrl_items row |
 |---|---|---|---|---|---|---|---|---|---|
-| 2013 | 43.6 | 42.8 | 9.3 | 47.9 | 42.29 | 38.5 | 23.3 | 38.3 | 102 |
-| 2014 | 44.24 | 42.9 | 9.7 | 47.4 | 45.03 | 41.3 | 23.4 | 35.4 | 88 |
-| 2015 | 45.56 | 44.3 | 10.1 | 45.6 | 46.27 | 42.7 | 23.6 | 33.7 | 80 |
-| 2016 | 45.28 | 44.0 | 10.8 | 45.3 | 47.96 | 44.5 | 22.1 | 33.4 | 78 |
-| 2017 | 46.4 | 45.5 | 10.7 | 43.8 | 48.49 | 45.4 | 22.3 | 32.2 | 66 |
+| 2013 | 43.6 | 42.8 | 9.3 | 47.9 | 42.29 | 38.3 | 23.3 | 38.4 | 102 |
+| 2014 | 44.24 | 42.9 | 9.7 | 47.4 | 45.03 | 41.2 | 23.4 | 35.5 | 88 |
+| 2015 | 45.56 | 44.3 | 10.1 | 45.6 | 46.27 | 42.6 | 23.6 | 33.8 | 80 |
+| 2016 | 45.28 | 44.0 | 10.8 | 45.3 | 47.96 | 44.4 | 22.1 | 33.5 | 78 |
+| 2017 | 46.4 | 45.5 | 10.7 | 43.8 | 48.49 | 45.5 | 22.3 | 32.2 | 66 |
 | 2018 | 46.31 | 45.7 | 11.1 | 43.2 | 50.09 | 47.4 | 22.0 | 30.6 | 54 |
-| 2019 | 46.52 | 45.6 | 13.2 | 41.2 | 51.11 | 48.5 | 22.5 | 29.0 | 53 |
-| 2020 | 46.48 | 45.7 | 13.2 | 41.1 | 50.37 | 48.0 | 19.0 | 33.0 | 41 |
-| 2021 | 45.33 | 44.4 | 12.0 | 43.6 | 52.61 | 48.7 | 18.3 | 33.0 | 33 |
-| 2022 | 45.44 | 44.6 | 11.6 | 43.8 | 50.95 | 47.4 | 20.3 | 32.3 | 24 |
-| 2023 | 46.22 | 45.1 | 11.7 | 43.2 | 50.86 | 47.7 | 20.8 | 31.5 | 17 |
-| 2024 | 47.69 | 46.1 | 12.0 | 41.9 | 52.42 | 49.3 | 18.7 | 32.0 | 15 |
-| 2025 | 47.88 | 46.7 | 12.6 | 40.8 | 52.26 | 49.5 | 19.5 | 31.0 | 15 |
+| 2019 | 46.52 | 45.6 | 13.2 | 41.2 | 51.11 | 48.4 | 22.5 | 29.0 | 53 |
+| 2020 | 46.48 | 45.7 | 13.2 | 41.1 | 50.37 | 43.8 | 19.1 | 37.1 | 41 |
+| 2021 | 45.33 | 44.4 | 12.0 | 43.6 | 52.61 | 44.2 | 18.4 | 37.4 | 33 |
+| 2022 | 45.44 | 44.6 | 11.6 | 43.8 | 50.95 | 43.4 | 20.4 | 36.3 | 24 |
+| 2023 | 46.22 | 45.1 | 11.7 | 43.2 | 50.86 | 43.4 | 21.0 | 35.6 | 17 |
+| 2024 | 47.69 | 46.1 | 12.0 | 41.9 | 52.42 | 45.1 | 18.8 | 36.0 | 15 |
+| 2025 | 47.88 | 46.7 | 12.6 | 40.8 | 52.26 | 45.2 | 19.7 | 35.2 | 15 |
 
-Debt transitions (consecutive fiscal years, all non-financial 10-Ks filed 2012-01-01..2025-06-30): real_to_real 24055, any_null 21585, zero_to_zero 8266, zero_to_real 872, real_to_zero 494
+Debt transitions (consecutive fiscal years, all non-financial 10-Ks filed 2012-01-01..2025-06-30): real_to_real 22855, any_null 22789, zero_to_zero 8284, zero_to_real 858, real_to_zero 486
 
 Top GP null reasons (all xbrl_items rows): no_direct; revenue:missing cogs:missing 14189; no_direct; revenue:ok cogs:missing 13313; gp_outside_plus_minus_revenue 771; no_direct; revenue:missing cogs:ok 449; negative_cogs 20; negative_revenue 11; no_direct; revenue:ambiguous:Revenues cogs:missing 3; ambiguous:GrossProfit 3
 
-Top LTD null reasons (all xbrl_items rows): no LTD tag; imputation test failed 13688; no LTD tag; imputation inputs missing 7828; negative_ltd:LongTermDebt 10; negative_ltd:LongTermDebtNoncurrent 7
+Top LTD null reasons (all xbrl_items rows): no LTD tag; imputation test failed 13688; no LTD tag; imputation inputs missing 7828; dcl_skipped_operating_lease_present; no_ltd_tag; impute inputs missing (total_liab/liab_current/assets) 48; negative_ltd:parts 22; negative_ltd:LongTermDebt 12; negative_ltd:LongTermDebtNoncurrent 3
 
 ### Slice 1A limitations
 
@@ -160,3 +160,78 @@ Top LTD null reasons (all xbrl_items rows): no LTD tag; imputation test failed 1
 - LTD 'before' used a 4-tag list incl. LongTermNotesPayable; the Slice 1A list has 3 tags (rule), so 'real' can be below 'before'.
 - FINDING (KAT, verified in ITW 10-K acc 0000049826-24-000008): us-gaap:LongTermDebt includes current maturities (7,700 = 6,339 LongTermDebtNoncurrent + 1,361 LongTermDebtCurrent, $M). The rule order takes Noncurrent when present but falls back to LongTermDebt (total incl. current) otherwise (e.g. Target, Adobe KATs), so 'real' LTD mixes noncurrent and total definitions across companies. Not changed (rule frozen as written); needs a decision before F-scores.
 - Total_Liabilities via LiabilitiesAndStockholdersEquity - StockholdersEquity counts noncontrolling interest as a liability (conservative: makes imputed_zero less likely).
+
+## Slice 1A-2 (DRAFT v1.5 slice1a2_additions; generated 2026-11-30T19:59:52Z UTC)
+
+### Long-term debt basis (% of eligible filers; new rule order LongTermDebt > Noncurrent+Current > Noncurrent only > capital-lease tag (cutoff) > imputed_zero > NULL)
+
+| year | eligible | total | total_from_parts | noncurrent_only | noncurrent_incl_capital_lease | imputed_zero | null | Slice 1A real / imputed / null |
+|---|---|---|---|---|---|---|---|---|
+| 2013 | 5691 | 25.4 | 4.3 | 4.3 | 4.2 | 23.3 | 38.4 | 38.5 / 23.3 / 38.3 |
+| 2014 | 5590 | 27.8 | 4.0 | 4.5 | 4.9 | 23.4 | 35.5 | 41.3 / 23.4 / 35.4 |
+| 2015 | 5535 | 28.5 | 4.2 | 4.8 | 5.1 | 23.6 | 33.8 | 42.7 / 23.6 / 33.7 |
+| 2016 | 5227 | 29.4 | 4.9 | 4.7 | 5.5 | 22.1 | 33.5 | 44.5 / 22.1 / 33.4 |
+| 2017 | 4853 | 29.9 | 5.2 | 4.6 | 5.8 | 22.3 | 32.2 | 45.4 / 22.3 / 32.2 |
+| 2018 | 4684 | 30.4 | 6.0 | 5.1 | 5.8 | 22.0 | 30.6 | 47.4 / 22.0 / 30.6 |
+| 2019 | 4555 | 31.3 | 6.2 | 5.4 | 5.6 | 22.5 | 29.0 | 48.5 / 22.5 / 29.0 |
+| 2020 | 4417 | 31.5 | 5.7 | 5.4 | 1.2 | 19.1 | 37.1 | 48.0 / 19.0 / 33.0 |
+| 2021 | 4478 | 32.4 | 6.0 | 5.4 | 0.4 | 18.4 | 37.4 | 48.7 / 18.3 / 33.0 |
+| 2022 | 4848 | 32.1 | 5.8 | 5.3 | 0.2 | 20.4 | 36.3 | 47.4 / 20.3 / 32.3 |
+| 2023 | 4764 | 32.8 | 5.2 | 5.2 | 0.1 | 21.0 | 35.6 | 47.7 / 20.8 / 31.5 |
+| 2024 | 4508 | 35.0 | 4.8 | 5.3 | 0.1 | 18.8 | 36.0 | 49.3 / 18.7 / 32.0 |
+| 2025 | 4248 | 35.0 | 4.8 | 5.3 | 0.1 | 19.7 | 35.2 | 49.5 / 19.5 / 31.0 |
+
+Delta-leverage eligibility (consecutive fiscal-year pairs, all non-financial 10-Ks 2012-2025): any_null allowed=0: 22789, real_to_real allowed=0: 2733, real_to_real allowed=1: 20122, real_to_zero allowed=1: 486, zero_to_real allowed=0: 858, zero_to_zero allowed=1: 8284
+
+### ASC 842 transitions (ROU asset or current operating-lease liability absent/0 in t-1, > 0 in t), by fiscal year of t
+
+2017: 4, 2018: 69, 2019: 2176, 2020: 950, 2021: 395, 2022: 515, 2023: 208, 2024: 150, 2025: 3
+
+### Book equity <= 0 (StockholdersEquity of the 10-K used at formation)
+
+| year | eligible | equity <= 0 | equity missing |
+|---|---|---|---|
+| 2013 | 5691 | 1249 | 1018 |
+| 2014 | 5590 | 1287 | 929 |
+| 2015 | 5535 | 1270 | 841 |
+| 2016 | 5227 | 1260 | 720 |
+| 2017 | 4853 | 1138 | 661 |
+| 2018 | 4684 | 1020 | 624 |
+| 2019 | 4555 | 953 | 550 |
+| 2020 | 4417 | 902 | 490 |
+| 2021 | 4478 | 838 | 513 |
+| 2022 | 4848 | 951 | 499 |
+| 2023 | 4764 | 998 | 436 |
+| 2024 | 4508 | 967 | 330 |
+| 2025 | 4248 | 864 | 329 |
+
+### Historical tickers
+
+- FSN probe 2016q2: Financial Statement and NOTES data set txt.tsv has dei:TradingSymbol (3,553 of 7,523 submissions; 10-K 402/858, 10-Q 2,844/5,980); plain Financial Statement data set: 0 rows. Of 5,462 unmapped eligible CIKs, 2,673 filed in 2016q2 and 1,317 carried a TradingSymbol.
+- Downloaded 32 quarterly notes zips (2012q1..2019q4), total 12.9 GB.
+- fsn_trading_symbol: 108719 rows, 7625 CIKs; 7755 values not ticker-shaped (dropped); 24305 all-lowercase values (upper-cased; some may be XBRL prefixes, not tickers).
+- fsn_ticker_range: 8578 (CIK, ticker) ranges; 164 ticker_unverified (same ticker on two CIKs with overlapping filed-date ranges).
+- Cover-page 32 KB pilot: 200 filings, 6 tickers found (3.0%), Range honored on 21 -> below the 10% gate, rest NOT run.
+- Cover parser known-answer (full documents, not 32 KB): RadioShack 0000096289-14-000005 'trades under the symbol "RSH."' (byte offset 369,099), LinkedIn 0001271024-16-000035 'under the symbol “LNKD”' (76,256), Whole Foods 0000865436-16-000366 'under the symbol “WFM.”' (55,996): parser returns RSH, LNKD, WFM on the full text; 0/3 inside the first 32 KB (only ~4k text chars there).
+- Yahoo identity on recovered FSN tickers (sample 300): 51 pass, 20 fail, 229 no data/error. Public-float flag: 90 checks with a ratio, 24 flagged (26.7%); 79 without a ratio.
+
+### Ticker mapping before/after (eligible filers at June 30; after = current verified single ticker OR FSN point-in-time ticker filed in the prior 15 months)
+
+| year | eligible | before % (Slice 1A) | current | added by FSN | after % |
+|---|---|---|---|---|---|
+| 2013 | 5691 | 29.4 | 1674 | 1177 | 50.1 |
+| 2014 | 5590 | 31.2 | 1743 | 1161 | 51.9 |
+| 2015 | 5535 | 33.3 | 1845 | 1263 | 56.2 |
+| 2016 | 5227 | 36.9 | 1931 | 1564 | 66.9 |
+| 2017 | 4853 | 41.6 | 2017 | 1464 | 71.7 |
+| 2018 | 4684 | 45.3 | 2123 | 1358 | 74.3 |
+| 2019 | 4555 | 49.2 | 2240 | 1271 | 77.1 |
+| 2020 | 4417 | 53.4 | 2357 | 1226 | 81.1 |
+| 2021 | 4478 | 57.3 | 2568 | 0 | 57.3 |
+| 2022 | 4848 | 58.8 | 2849 | 0 | 58.8 |
+| 2023 | 4764 | 61.7 | 2941 | 0 | 61.7 |
+| 2024 | 4508 | 67.3 | 3033 | 0 | 67.3 |
+| 2025 | 4248 | 73.9 | 3139 | 0 | 73.9 |
+
+FSN covers filings 2012q1-2019q4 only, so 'added by FSN' for 2021+ comes only from filings up to 2019; 2020+ quarters not downloaded (out of scope).
+Added tickers are NOT yet identity-verified one by one (sample only); treat 'after %' as an upper bound.

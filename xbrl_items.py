@@ -6,7 +6,10 @@ import os, sys, json, zipfile, datetime as dt
 REVENUE_TAGS = ["Revenues", "RevenueFromContractWithCustomerExcludingAssessedTax", "SalesRevenueNet",
                 "RevenueFromContractWithCustomerIncludingAssessedTax"]
 COGS_TAGS = ["CostOfGoodsAndServicesSold", "CostOfRevenue", "CostOfGoodsSold"]     # never CostsAndExpenses
-LTD_TAGS = ["LongTermDebtNoncurrent", "LongTermDebt", "LongTermDebtAndCapitalLeaseObligations"]
+LTD_TAGS = ["LongTermDebtNoncurrent", "LongTermDebt", "LongTermDebtAndCapitalLeaseObligations"]   # Slice 1A order (superseded by debt() below)
+REAL_BASES = ("total", "total_from_parts", "noncurrent_only", "noncurrent_incl_capital_lease")
+ASC842_CUTOFF = "2018-12-15"
+OL_LIAB_TAGS = ["OperatingLeaseLiability", "OperatingLeaseLiabilityNoncurrent", "OperatingLeaseLiabilityCurrent"]
 IMPUTE_NONCURRENT_MAX = 0.05
 IMPUTE_SHORT_DEBT_MAX = 0.01
 UNIT = "USD"
@@ -77,16 +80,43 @@ def gross_profit(facts, accn, end):
 
 
 def debt(facts, accn, end):
-    r = dict(ltd=None, ltd_tag=None, debt_source="null", debt_reason=None, total_liab=None, tl_source=None,
+    """Slice 1A-2 (DRAFT 11): same accession + period end.
+    LongTermDebt (total incl. current) > LongTermDebtNoncurrent + LongTermDebtCurrent (current explicitly reported)
+    > LongTermDebtNoncurrent alone (basis noncurrent_only) > LongTermDebtAndCapitalLeaseObligations (only if period end
+    <= 2018-12-15 or no OperatingLeaseLiability* fact) > imputed_zero (liabilities test) > NULL. Ambiguous tag -> NULL."""
+    r = dict(ltd=None, ltd_tag=None, debt_source="null", debt_basis=None, debt_reason=None, total_liab=None, tl_source=None,
              liab_current=None, assets=None, stb=None, ltdc=None, flags=[])
-    tag, f, reason = first_hit(facts, LTD_TAGS, accn, end, False)
-    if f:
-        if f["val"] < 0:
+    P = lambda t: pick(facts, t, accn, end, False)
+
+    def real(val, tag, basis):
+        if val < 0:
             r["flags"].append("negative_ltd"); r["debt_reason"] = "negative_ltd:%s" % tag; return r
-        r.update(ltd=f["val"], ltd_tag=tag, debt_source="real", debt_reason=tag); return r
-    if reason.startswith("ambiguous"):
-        r["debt_reason"] = reason; return r
-    g = lambda t: (lambda s_f: s_f[1]["val"] if s_f[0] == "ok" else None)(pick(facts, t, accn, end, False))
+        r.update(ltd=val, ltd_tag=tag, debt_source="real", debt_basis=basis, debt_reason=tag); return r
+    st, f = P("LongTermDebt")
+    if st == "ambiguous":
+        r["debt_reason"] = "ambiguous:LongTermDebt"; return r
+    if st == "ok":
+        return real(f["val"], "LongTermDebt", "total")
+    sn, fn = P("LongTermDebtNoncurrent")
+    sc, fc = P("LongTermDebtCurrent")
+    if "ambiguous" in (sn, sc):
+        r["debt_reason"] = "ambiguous:LongTermDebtNoncurrent/Current"; return r
+    if sn == "ok" and sc == "ok":
+        if fn["val"] < 0 or fc["val"] < 0:
+            r["flags"].append("negative_ltd"); r["debt_reason"] = "negative_ltd:parts"; return r
+        return real(fn["val"] + fc["val"], "LongTermDebtNoncurrent+LongTermDebtCurrent", "total_from_parts")
+    if sn == "ok":
+        return real(fn["val"], "LongTermDebtNoncurrent", "noncurrent_only")
+    sd, fd = P("LongTermDebtAndCapitalLeaseObligations")
+    if sd == "ambiguous":
+        r["debt_reason"] = "ambiguous:LongTermDebtAndCapitalLeaseObligations"; return r
+    dcl_note = None
+    if sd == "ok":
+        ol = [t for t in OL_LIAB_TAGS if P(t)[0] != "missing"]
+        if end <= ASC842_CUTOFF or not ol:
+            return real(fd["val"], "LongTermDebtAndCapitalLeaseObligations", "noncurrent_incl_capital_lease")
+        dcl_note = "dcl_skipped_operating_lease_present"
+    g = lambda t: (lambda s_f: s_f[1]["val"] if s_f[0] == "ok" else None)(P(t))
     liab, lse, se = g("Liabilities"), g("LiabilitiesAndStockholdersEquity"), g("StockholdersEquity")
     if liab is not None:
         r["total_liab"], r["tl_source"] = liab, "Liabilities"
@@ -94,14 +124,33 @@ def debt(facts, accn, end):
         r["total_liab"], r["tl_source"] = lse - se, "LiabilitiesAndStockholdersEquity-StockholdersEquity"
     r["liab_current"], r["assets"] = g("LiabilitiesCurrent"), g("Assets")
     r["stb"], r["ltdc"] = g("ShortTermBorrowings"), g("LongTermDebtCurrent")
+    pre = (dcl_note + "; ") if dcl_note else ""
     if r["total_liab"] is None or r["liab_current"] is None or not r["assets"] or r["assets"] <= 0:
-        r["debt_reason"] = "no_ltd_tag; impute inputs missing (total_liab/liab_current/assets)"; return r
+        r["debt_reason"] = pre + "no_ltd_tag; impute inputs missing (total_liab/liab_current/assets)"; return r
     nc = (r["total_liab"] - r["liab_current"]) / r["assets"]
     short_ok = all(x is None or x < IMPUTE_SHORT_DEBT_MAX * r["assets"] for x in (r["stb"], r["ltdc"]))
     if nc < IMPUTE_NONCURRENT_MAX and short_ok:
-        r.update(ltd=0.0, debt_source="imputed_zero", debt_reason="noncurrent_liab/assets=%.4f" % nc); return r
-    r["debt_reason"] = "no_ltd_tag; noncurrent_liab/assets=%.4f short_debt_ok=%s" % (nc, short_ok)
+        r.update(ltd=0.0, debt_source="imputed_zero", debt_basis="imputed_zero", debt_reason=pre + "noncurrent_liab/assets=%.4f" % nc); return r
+    r["debt_reason"] = pre + "no_ltd_tag; noncurrent_liab/assets=%.4f short_debt_ok=%s" % (nc, short_ok)
     return r
+
+
+def delta_lev_allowed(prev_basis, cur_basis):
+    """Delta-leverage needs the same debt_basis in t-1 and t; exception: any real basis -> imputed_zero."""
+    if prev_basis is None or cur_basis is None:
+        return False
+    return prev_basis == cur_basis or (prev_basis in REAL_BASES and cur_basis == "imputed_zero")
+
+
+def lease_items(facts, accn, end):
+    g = lambda t: (lambda s_f: s_f[1]["val"] if s_f[0] == "ok" else None)(pick(facts, t, accn, end, False))
+    return dict(rou=g("OperatingLeaseRightOfUseAsset"), ollc=g("OperatingLeaseLiabilityCurrent"), equity=g("StockholdersEquity"))
+
+
+def asc842_transition(prev, cur):
+    """1 if ROU asset or current operating-lease liability is absent/0 in t-1 and > 0 in t."""
+    first = lambda a, b: (a is None or a == 0) and (b is not None and b > 0)
+    return int(first(prev["rou"], cur["rou"]) or first(prev["ollc"], cur["ollc"]))
 
 
 def transition(prev_source, cur_source):
@@ -114,18 +163,20 @@ def transition(prev_source, cur_source):
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS xbrl_items(cik INTEGER, accn TEXT, filing_date TEXT, report_date TEXT,
   revenue REAL, revenue_tag TEXT, cogs REAL, cogs_tag TEXT, gp REAL, gp_source TEXT, gp_reason TEXT,
-  ltd REAL, ltd_tag TEXT, debt_source TEXT, debt_reason TEXT, total_liab REAL, tl_source TEXT, liab_current REAL,
-  assets REAL, stb REAL, ltdc REAL, flags TEXT, PRIMARY KEY(cik, accn));
+  ltd REAL, ltd_tag TEXT, debt_source TEXT, debt_basis TEXT, debt_reason TEXT, total_liab REAL, tl_source TEXT, liab_current REAL,
+  assets REAL, stb REAL, ltdc REAL, rou REAL, ollc REAL, equity REAL, flags TEXT, PRIMARY KEY(cik, accn));
 CREATE TABLE IF NOT EXISTS debt_transition(cik INTEGER, accn_prev TEXT, accn TEXT, report_date_prev TEXT, report_date TEXT,
-  label TEXT, PRIMARY KEY(cik, accn));
+  label TEXT, basis_prev TEXT, basis TEXT, delta_lev_allowed INTEGER, asc842_transition INTEGER, rou_prev REAL, rou REAL,
+  ollc_prev REAL, ollc REAL, PRIMARY KEY(cik, accn));
 """
 
 
 def build(day):
     import spine_db as S
     con = S.connect()
+    con.execute("PRAGMA busy_timeout=60000")
+    con.executescript("DROP TABLE IF EXISTS xbrl_items; DROP TABLE IF EXISTS debt_transition;")
     con.executescript(SCHEMA)
-    con.execute("DELETE FROM xbrl_items"); con.execute("DELETE FROM debt_transition")
     z = zipfile.ZipFile(os.path.join(S.BASE, "raw", "sec", day, "companyfacts.zip"))
     have = set(z.namelist())
     rows = con.execute("SELECT cik, accn, filing_date, report_date FROM sec_10k WHERE filing_date >= '2012-01-01' AND filing_date <= '2025-06-30' "
@@ -145,17 +196,19 @@ def build(day):
         for _, accn, fd, rd in lst:
             if not rd:
                 continue
-            g, d = gross_profit(facts, accn, rd), debt(facts, accn, rd)
+            g, d, l = gross_profit(facts, accn, rd), debt(facts, accn, rd), lease_items(facts, accn, rd)
             out.append((cik, accn, fd, rd, g["revenue"], g["revenue_tag"], g["cogs"], g["cogs_tag"], g["gp"], g["gp_source"], g["gp_reason"],
-                        d["ltd"], d["ltd_tag"], d["debt_source"], d["debt_reason"], d["total_liab"], d["tl_source"], d["liab_current"],
-                        d["assets"], d["stb"], d["ltdc"], ",".join(g["flags"] + d["flags"]) or None))
+                        d["ltd"], d["ltd_tag"], d["debt_source"], d["debt_basis"], d["debt_reason"], d["total_liab"], d["tl_source"], d["liab_current"],
+                        d["assets"], d["stb"], d["ltdc"], l["rou"], l["ollc"], l["equity"], ",".join(g["flags"] + d["flags"]) or None))
             if prev and 300 <= (dt.date.fromisoformat(rd) - dt.date.fromisoformat(prev[1])).days <= 430:
-                trans.append((cik, prev[0], accn, prev[1], rd, transition(prev[2], d["debt_source"])))
-            prev = (accn, rd, d["debt_source"])
+                trans.append((cik, prev[0], accn, prev[1], rd, transition(prev[2], d["debt_source"]), prev[3], d["debt_basis"],
+                              int(delta_lev_allowed(prev[3], d["debt_basis"])), asc842_transition(prev[4], l),
+                              prev[4]["rou"], l["rou"], prev[4]["ollc"], l["ollc"]))
+            prev = (accn, rd, d["debt_source"], d["debt_basis"], l)
         if n % 2000 == 0:
             print(S.now_utc(), "xbrl_items", n, len(by), flush=True)
-    con.executemany("INSERT OR REPLACE INTO xbrl_items VALUES(%s)" % ",".join("?" * 22), out)
-    con.executemany("INSERT OR REPLACE INTO debt_transition VALUES(?,?,?,?,?,?)", trans)
+    con.executemany("INSERT OR REPLACE INTO xbrl_items VALUES(%s)" % ",".join("?" * 26), out)
+    con.executemany("INSERT OR REPLACE INTO debt_transition VALUES(%s)" % ",".join("?" * 14), trans)
     con.commit()
     print(S.now_utc(), "xbrl_items rows", len(out), "transitions", len(trans), flush=True)
 

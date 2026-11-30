@@ -12,6 +12,8 @@ python test_draft_v15.py >> run_tests_log.txt 2>&1 || set FAIL=1
 set CALIB_DRAFT_SPEC=
 echo ==== test_slice1a.py ==== >> run_tests_log.txt
 python test_slice1a.py >> run_tests_log.txt 2>&1 || set FAIL=1
+echo ==== test_governance.py ==== >> run_tests_log.txt
+python test_governance.py >> run_tests_log.txt 2>&1 || set FAIL=1
 findstr /b /c:"Ran " /c:"OK" /c:"FAILED" /c:"====" run_tests_log.txt
 if "%FAIL%"=="1" (echo SOME SUITE FAILED) else (echo ALL SUITES PASSED)
 exit /b %FAIL%

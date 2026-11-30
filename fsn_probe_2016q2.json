@@ -1,0 +1,148 @@
+[
+ {
+  "file": "2016q2_notes.zip",
+  "size": 334576433,
+  "members": [
+   {
+    "name": "sub.tsv",
+    "size": 2281307,
+    "lines": 7524,
+    "trading_symbol_lines": 0,
+    "samples": [],
+    "header": "adsh\tcik\tname\tsic\tcountryba\tstprba\tcityba\tzipba\tbas1\tbas2\tbaph\tcountryma\tstprma\tcityma\tzipma\tmas1\tmas2\tcountryinc\tstprinc\tein\tformer\tchanged\tafs\twksi\tfye\tform\tperiod\tfy\tfp\tfiled\taccepted\tprevrpt\tdetail\tinstance\tnciks\taciks\tpubfloatusd\tfloatdate\tfloataxis\tfloatmems"
+   },
+   {
+    "name": "tag.tsv",
+    "size": 126205497,
+    "lines": 610811,
+    "trading_symbol_lines": 1,
+    "samples": [
+     "TradingSymbol\tdei/2014\t0\t0\tnormalizedString\tD\t\tTrading Symbol\tTrading symbol of an instrument as listed on an exchange."
+    ],
+    "header": "tag\tversion\tcustom\tabstract\tdatatype\tiord\tcrdr\ttlabel\tdoc"
+   },
+   {
+    "name": "dim.tsv",
+    "size": 46940639,
+    "lines": 327634,
+    "trading_symbol_lines": 0,
+    "samples": [],
+    "header": "dimhash\tsegments\tsegt"
+   },
+   {
+    "name": "ren.tsv",
+    "size": 91831312,
+    "lines": 375573,
+    "trading_symbol_lines": 0,
+    "samples": [],
+    "header": "adsh\treport\trfile\tmenucat\tshortname\tlongname\troleuri\tparentroleuri\tparentreport\tultparentrpt"
+   },
+   {
+    "name": "cal.tsv",
+    "size": 85983646,
+    "lines": 665787,
+    "trading_symbol_lines": 0,
+    "samples": [],
+    "header": "adsh\tgrp\tarc\tnegative\tptag\tpversion\tctag\tcversion"
+   },
+   {
+    "name": "pre.tsv",
+    "size": 509571415,
+    "lines": 3913847,
+    "trading_symbol_lines": 3568,
+    "samples": [
+     "0001564590-16-018275\t1\t6\tCP\t0\tTradingSymbol\tdei/2014\tterseLabel\tTrading Symbol\t0",
+     "0001564590-16-018271\t1\t6\tCP\t0\tTradingSymbol\tdei/2014\tterseLabel\tTrading Symbol\t0",
+     "0001564590-16-018278\t1\t6\tCP\t0\tTradingSymbol\tdei/2014\tterseLabel\tTrading Symbol\t0",
+     "0001564590-16-018279\t1\t6\tCP\t0\tTradingSymbol\tdei/2014\tterseLabel\tTrading Symbol\t0",
+     "0001564590-16-018270\t1\t6\tCP\t0\tTradingSymbol\tdei/2014\tterseLabel\tTrading Symbol\t0"
+    ],
+    "header": "adsh\treport\tline\tstmt\tinpth\ttag\tversion\tprole\tplabel\tnegating"
+   },
+   {
+    "name": "num.tsv",
+    "size": 775035658,
+    "lines": 4989125,
+    "trading_symbol_lines": 0,
+    "samples": [],
+    "header": "adsh\ttag\tversion\tddate\tqtrs\tuom\tdimh\tiprx\tvalue\tfootnote\tfootlen\tdimn\tcoreg\tdurp\tdatp\tdcml"
+   },
+   {
+    "name": "txt.tsv",
+    "size": 678919538,
+    "lines": 498925,
+    "trading_symbol_lines": 3563,
+    "samples": [
+     "0000937098-16-000114\tTradingSymbol\tdei/2014\t20151231\t4\t0\ten-US\t32767\t0.01095891\t0.0\t0x00000000\t0\t\t0\t4\t4\t\t0\tFD2015Q4YTD\tTNET",
+     "0001014897-16-000503\tTradingSymbol\tdei/2014\t20151231\t4\t0\ten-US\t32767\t0.01095891\t0.0\t0x00000000\t0\t\t0\t4\t4\t\t0\tY15\tbayn",
+     "0001014897-16-000509\tTradingSymbol\tdei/2014\t20151231\t4\t0\ten-US\t32767\t0.01095891\t0.0\t0x00000000\t0\t\t0\t4\t4\t\t0\tY15\tgthm",
+     "0001014897-16-000513\tTradingSymbol\tdei/2014\t20150331\t1\t0\ten-US\t32767\t0.024658024\t0.0\t0x00000000\t0\t\t0\t4\t4\t\t0\tY15Q1\thutn",
+     "0001014897-16-000514\tTradingSymbol\tdei/2014\t20150630\t2\t0\ten-US\t32767\t0.02739799\t0.0\t0x00000000\t0\t\t0\t4\t4\t\t0\tD150101_150630\thutn"
+    ],
+    "header": "adsh\ttag\tversion\tddate\tqtrs\tiprx\tlang\tdcml\tdurp\tdatp\tdimh\tdimn\tcoreg\tescaped\tsrclen\ttxtlen\tfootnote\tfootlen\tcontext\tvalue"
+   },
+   {
+    "name": "readme.htm",
+    "size": 267323,
+    "lines": 5144,
+    "trading_symbol_lines": 0,
+    "samples": [],
+    "header": "<html>"
+   },
+   {
+    "name": "2016q2_notes-metadata.json",
+    "size": 66554,
+    "lines": 1424,
+    "trading_symbol_lines": 0,
+    "samples": [],
+    "header": "{"
+   }
+  ]
+ },
+ {
+  "file": "2016q2.zip",
+  "size": 73848835,
+  "members": [
+   {
+    "name": "sub.txt",
+    "size": 2228033,
+    "lines": 7519,
+    "trading_symbol_lines": 0,
+    "samples": [],
+    "header": "adsh\tcik\tname\tsic\tcountryba\tstprba\tcityba\tzipba\tbas1\tbas2\tbaph\tcountryma\tstprma\tcityma\tzipma\tmas1\tmas2\tcountryinc\tstprinc\tein\tformer\tchanged\tafs\twksi\tfye\tform\tperiod\tfy\tfp\tfiled\taccepted\tprevrpt\tdetail\tinstance\tnciks\taciks"
+   },
+   {
+    "name": "pre.txt",
+    "size": 86124881,
+    "lines": 727032,
+    "trading_symbol_lines": 0,
+    "samples": [],
+    "header": "adsh\treport\tline\tstmt\tinpth\trfile\ttag\tversion\tplabel\tnegating"
+   },
+   {
+    "name": "num.txt",
+    "size": 301695857,
+    "lines": 2394509,
+    "trading_symbol_lines": 0,
+    "samples": [],
+    "header": "adsh\ttag\tversion\tddate\tqtrs\tuom\tsegments\tcoreg\tvalue\tfootnote"
+   },
+   {
+    "name": "tag.txt",
+    "size": 15824302,
+    "lines": 63957,
+    "trading_symbol_lines": 0,
+    "samples": [],
+    "header": "tag\tversion\tcustom\tabstract\tdatatype\tiord\tcrdr\ttlabel\tdoc"
+   },
+   {
+    "name": "readme.htm",
+    "size": 154786,
+    "lines": 3093,
+    "trading_symbol_lines": 0,
+    "samples": [],
+    "header": "<html>"
+   }
+  ]
+ }
+]

@@ -75,3 +75,32 @@ slice1a_additions:   # DRAFT (added 2026-11-30, user GO t95u). Code: xbrl_items.
   10_known_answer_tests:
     rule:
       - "3 non-financial 10-Ks from different industries, values extracted from the filing's own XBRL instance + primary HTML (not companyfacts); accession numbers cited in test_slice1a.py. Any value not verifiable from the document stays TODO."
+
+slice1a2_additions:   # DRAFT (added 2026-11-30, Slice 1A-2). Code: xbrl_items.py, fsn_bulk.py, hist_tickers.py, cover_fetch.py, tsa_openssl_verify.py.
+  11_ltd_definition:
+    active_in_code: true
+    supersedes: "slice1a_additions.8_long_term_debt (tag order only; the liabilities imputation test is unchanged)"
+    rule:
+      - "Same accession + period end: LongTermDebt (total incl. current) > LongTermDebtNoncurrent + LongTermDebtCurrent (only when the current part is explicitly reported) > LongTermDebtNoncurrent alone (debt_basis=noncurrent_only) > imputed_zero (existing liabilities test) > NULL."
+      - "LongTermDebtAndCapitalLeaseObligations is used (debt_basis=noncurrent_incl_capital_lease, just before imputed_zero) only for period ends <= 2018-12-15 or when no OperatingLeaseLiability* fact exists for that accession/period; subtraction variant not implemented."
+      - "Store debt_basis in {total, total_from_parts, noncurrent_only, noncurrent_incl_capital_lease, imputed_zero, NULL}."
+      - "Delta-leverage requires the same debt_basis in t-1 and t, except any real basis -> imputed_zero is allowed."
+  12_asc842:
+    active_in_code: true
+    rule:
+      - "asc842_transition = 1 when OperatingLeaseRightOfUseAsset or OperatingLeaseLiabilityCurrent is absent/0 in t-1 and > 0 in t; amounts stored (rou, ollc) for a later asc842_adjusted variant (Assets - ROU, LiabilitiesCurrent - lease current liability)."
+      - "Every verdict is dual-run: raw vs asc842_adjusted, and with vs without imputed_zero. Any verdict flip -> label 'fragile'. (Not run yet: no returns/F-scores exist.)"
+  13_book_equity:
+    rule:
+      - "Book_Equity > 0 required before the B/M sort. Counts of equity <= 0 per year are reported; no filter applied yet."
+  14_historical_tickers:
+    active_in_code: true
+    rule:
+      - "Point-in-time ticker source: SEC Financial Statement and Notes data sets, txt.tsv dei:TradingSymbol (per filing, filed date). The plain Financial Statement data sets do not contain it (0 rows measured in 2016q2)."
+      - "Values that are not ticker-shaped are dropped; filings with more than one symbol are not used (multi-class). Ranges per (CIK, ticker) = [first filed, last filed]; same ticker on two CIKs with overlapping ranges -> ticker_unverified."
+      - "Cover-page 32 KB fetch: pilot gate >= 10% hit rate; measured 3.0% on 200 filings -> not run on the rest."
+      - "Recovered tickers go through the Yahoo first-bar identity check (first bar <= first filed date under that ticker + 30 days) and the public-float flag, on a sample <= 300."
+  15_timestamp_verification:
+    active_in_code: true
+    rule:
+      - "RFC 3161 tokens are verified with OpenSSL (Git for Windows) against DigiCert Trusted Root G4 downloaded from cacerts.digicert.com (SHA-256 fingerprint recorded), intermediates taken from the token; must print 'Verification: OK'."

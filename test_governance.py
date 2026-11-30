@@ -1,0 +1,39 @@
+"""Governance tests: RFC 3161 tokens verify with OpenSSL against the DigiCert Trusted Root G4 (skipped if openssl absent)."""
+import os, unittest
+import tsa_openssl_verify as V
+
+BASE = V.BASE
+PAIRS = [("FROZEN_SPEC.sha256", "FROZEN_SPEC.sha256.digicert.tsr"),
+         ("governance_hashes.stamped.txt", "governance_hashes.stamped.txt.digicert.tsr")]
+
+
+class TestTSA(unittest.TestCase):
+    def test_tsr_verification_ok(self):
+        o = V.openssl()
+        if not o:
+            self.skipTest("openssl not found")
+        pem, fp, _ = V.root_pem(o)
+        for data, tsr in PAIRS:
+            with self.subTest(tsr=tsr):
+                rc, out = V.verify(o, os.path.join(BASE, data), os.path.join(BASE, tsr), pem)
+                self.assertEqual(rc, 0, out)
+                self.assertIn("Verification: OK", out)
+
+    def test_tampered_data_fails(self):
+        o = V.openssl()
+        if not o:
+            self.skipTest("openssl not found")
+        pem, _, _ = V.root_pem(o)
+        p = os.path.join(V.D, "tampered.tmp")
+        with open(os.path.join(BASE, "FROZEN_SPEC.sha256"), "rb") as f:
+            b = f.read()
+        with open(p, "wb") as f:
+            f.write(b + b" ")
+        rc, out = V.verify(o, p, os.path.join(BASE, "FROZEN_SPEC.sha256.digicert.tsr"), pem)
+        os.remove(p)
+        self.assertNotEqual(rc, 0)
+        self.assertNotIn("Verification: OK", out)
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)
