@@ -1,0 +1,5 @@
+partition,decision_start,decision_end,outcome_end,tag
+train,2013-01-01,2019-12-31,2020-12-31,exploratory
+validation,2021-01-01,2022-12-31,2023-12-31,selection
+final_confirm,2024-01-01,2024-11-30,2025-11-30,semi-clean
+live_forward,,,,clean
