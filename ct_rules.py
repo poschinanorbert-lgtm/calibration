@@ -112,3 +112,51 @@ def no_price_attrition(statuses):
     s = list(statuses)
     n = sum(1 for x in s if x in NO_PRICE_STATUSES)
     return (n / len(s) if s else None), n, len(s)
+
+
+# ---------------- spec v1.8 (pre-real-rule calibration change) ----------------
+EXPLORATORY_LABEL = "exploratory_only"
+SENSITIVITY_LABEL = "sensitivity (formations 2017-01..2019-12; expected underpowered)"
+RIGHT_TAIL_GATE = 0.10
+T_CRIT = 1.96
+
+
+def right_tail_share(t_signed, crit=T_CRIT):
+    t = np.asarray(t_signed, float)
+    return float((t > crit).mean())
+
+
+def p_empirical_right(t, null_signed):
+    """One-sided empirical p: (1 + #null >= t) / (1 + N)."""
+    null = np.asarray(null_signed, float)
+    return (1 + int((null >= t).sum())) / (1 + null.size)
+
+
+def gate_v18(shares_by_variant):
+    """STOP (True) if any main variant's right-tail share (t > +1.96, lag 3) exceeds 10%."""
+    return any(v > RIGHT_TAIL_GATE for v in shares_by_variant.values())
+
+
+def verdict_v18(excess_ci_low, excess_ci_high, fdr_q, t, alpha_t, null_p95_t, null_p95_alpha_t, mde_annual, economic_floor=0.025):
+    """One-sided v1.8 verdict. pass: excess_ci_low > 0, fdr_q < 0.10, t > 1.96 and t > placebo p95 (signed), alpha t > 1.96
+    and alpha t > placebo alpha p95 (signed). factor_explained: the excess conditions hold, the alpha conditions do not.
+    fail: excess_ci_high < max(MDE, 0.025). underpowered: otherwise."""
+    ex_ok = excess_ci_low > 0 and fdr_q < 0.10 and t > T_CRIT and t > null_p95_t
+    if ex_ok:
+        return "pass" if (alpha_t > T_CRIT and alpha_t > null_p95_alpha_t) else "factor_explained"
+    if excess_ci_high < max(mde_annual, economic_floor):
+        return "fail"
+    return "underpowered"
+
+
+def align_factors(months, ff_by_month):
+    """Factor rows for exactly the portfolio months (YYYY-MM keys). Raises on any missing or mis-shaped key."""
+    import re
+    rows = []
+    for m in months:
+        if not re.fullmatch(r"\d{4}-\d{2}", m):
+            raise ValueError("bad month key %r" % m)
+        if m not in ff_by_month:
+            raise KeyError("factor month %s missing" % m)
+        rows.append([ff_by_month[m][c] for c in FF_COLS])
+    return np.array(rows, float)

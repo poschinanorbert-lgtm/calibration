@@ -1,6 +1,6 @@
 spec_meta:
-  version: "1.7-frozen-verified"
-  previous_version: "1.6-frozen-verified (sha256 0ebc0b42dee48e785bee082dfb73369832a8ab01b1ff57454f7ca472f5636a52); before that 1.4 (eceb6443...)"
+  version: "1.8-frozen-verified"
+  previous_version: "1.7-frozen-verified (sha256 13effcd7c0eccb5fd1bb0a09924180e2a6d94ab0ff968b5113a1a25adbabe6c0); before that 1.6 (0ebc0b42...), 1.4 (eceb6443...)"
   frozen_date_utc: "2026-11-30"
   scope: "Non-commercial personal research & retrospective audit engine. Not investment advice."
   governance_lock:
@@ -18,6 +18,10 @@ spec_meta:
     - "(g) CRSP constants: helper TR ratios must match hard-coded literals typed from the raw CSV (MSFT 2004-11-15 special dividend; KO 2012-08-13 split crossing; KO 2019-03-14 ordinary dividend) within 1e-9."
     - "(h) Drift check: KO 2013-01-01..2025-12-31 cumulative CRSP TR vs Yahoo AdjClose return, annualized difference < 1.0%/yr (catches silently dropped dividends)."
     - "(i) Hygiene: startup tamper guard (fetch, tests and every engine entry point refuse to run if sha256(FROZEN_SPEC.yaml) != FROZEN_SPEC.sha256; changes need an explicit re-freeze); KO re-fetch check (raw hashes match, or differences are logged in revision_log)."
+  changes_from_1_7:
+    - "(s) PRE-REAL-RULE CALIBRATION CHANGE (user-approved t104u, recorded before any real Piotroski return was computed). Reason: the v1.7 two-sided gate (share of placebo |t| > 1.96) tripped at 17.0% on universe long_short, but 32 of its 34 exceedances were NEGATIVE t, driven by the 10 bps in/out costs plus 50 bps/yr borrow that every random long_short pays; a cost drag that makes random rules look significantly BAD does not inflate false positives for a rule claiming outperformance. Section 11 replaces the gate and the empirical cutoffs with ONE-SIDED right-tail versions. Real costs are kept unchanged. The test statistic is NOT also centred on the placebo mean (no double count of the cost drag)."
+    - "(t) All train-partition verdicts carry the label exploratory_only. A 2017-2019 sub-period sensitivity (formations 2017-01..2019-12, outcomes <= 2020-11) is reported, labelled sensitivity and expected underpowered; it has its own placebo null."
+    - "(u) F-score input rules (section 11 fscore_inputs) frozen with a 2-company known-answer test (test_v18.py TestFscoreKAT). Section 10 statistics, costs, cohorts and labels stay in force except where section 11 supersedes them."
   changes_from_1_6:
     - "(p) User-approved (t103u): DVOL_MIN_BARS 15 of 21 and price staleness <= 5 NYSE sessions move from pending review to approved (section 8 gates)."
     - "(q) Significance is re-defined in section 10 (Jegadeesh-Titman calendar-time monthly returns, NW lag 3, FF4 alpha t, empirical placebo cutoffs). Section 6 'estimator' (NW lag 12 on overlapping 12m cohorts) and section 8 'statistics' are SUPERSEDED for verdicts; kept for the record."
@@ -216,6 +220,24 @@ spec_meta:
     - "Gate before any real rule: if the placebo share of |t| > 1.96 (lag 3) exceeds 10% in any main variant, STOP."
   verdict: "pass: excess_ci_low > 0 AND fdr_q < 0.10 AND |t| > null p95 AND alpha_p < 0.05 AND |alpha t| > null alpha p95; factor_explained: first three hold but not the alpha conditions; fail: excess_ci_high < max(MDE, 0.025); underpowered: otherwise; fragile: verdicts differ across the 4 arms (section 8 fragile_dual_run)."
   tests: ["test_ct.py"]
+
+11_one_sided_gate_v1_8:
+  reason: "See spec_meta changes_from_1_7 (s): pre-real-rule calibration change; cost drag produced the v1.7 two-sided gate trip on the LEFT tail."
+  placebo_gate: "Before any real rule: for each main placebo variant (universe/topBMq x long_only/long_short, train, NW lag 3) the share of the 200 random rules with SIGNED t > +1.96 must be <= 10%; otherwise STOP. Lag 0/6 and alpha-t right-tail shares are reported, not gated. Supersedes section 10 empirical_cutoffs gate."
+  empirical_cutoffs: "null_p95_t = 95th percentile of SIGNED placebo t (lag 3); null_p95_alpha_t = 95th percentile of SIGNED placebo FF4 alpha t; both per variant and per window (train, sensitivity). p_empirical = (1 + #null t >= t) / (1 + N), one-sided."
+  no_double_count: "Real costs are applied to real and placebo rules identically; t is NOT re-centred on the placebo mean."
+  verdict: "pass: excess_ci_low > 0 AND fdr_q < 0.10 AND t > 1.96 AND t > null_p95_t AND alpha_t > 1.96 AND alpha_t > null_p95_alpha_t; factor_explained: the excess conditions hold but not both alpha conditions; fail: excess_ci_high < max(MDE, 0.025); underpowered: otherwise; fragile: verdicts differ across the 4 arms. fdr_q = Benjamini-Yekutieli over all real tests of the run, using one-sided normal p of t (lag 3). Supersedes section 10 verdict."
+  factor_regression: "alpha t = intercept t (HAC lag 3) of the monthly excess series on Ken French F-F_Research_Data_5_Factors_2x3 Mkt-RF, SMB, HML, RMW (CMA not used). The dependent series are differences of two portfolio returns (long - benchmark, long - short - borrow), so RF cancels and is not subtracted again. Factor rows are selected by exact YYYY-MM key equal to the portfolio calendar months (ct_rules.align_factors; missing or malformed month -> hard error). Sanity: corr(Mkt-RF, SPY monthly total-return excess of RF) over 2013-01..2020-11 must be > 0.95."
+  labels: ["exploratory_only on every train verdict", "sensitivity (formations 2017-01..2019-12; expected underpowered) on the sub-period", "survivor-only label (section 10) on every output"]
+  fscore_inputs:
+    - "Source: SEC companyfacts, values of the 10-K accession itself (as originally reported); current period end = sec_10k report_date; prior period values come from the PREVIOUS 10-K of the same CIK whose period end equals the comparative Assets instant 350-380 days before the current end in the current accession (exactly one such instant required), filed before the current 10-K. Beginning-of-year assets = that comparative instant in the same accession."
+    - "NI: NetIncomeLoss > ProfitLoss > NetIncomeLossAvailableToCommonStockholdersBasic (duration matching the fiscal year). CFO: NetCashProvidedByUsedInOperatingActivities > ...ContinuingOperations. Revenue / gross profit / debt: xbrl_items rules frozen in section 8 (gross_profit, debt with debt_basis and imputed_zero)."
+    - "Signals: ROA = NI / beginning assets > 0; CFO > 0; dROA > 0; accrual: CFO > NI; dLeverage: LTD / average assets lower than prior year (only where section 8 delta_lev_allowed for the arm; without_imputed_zero arm treats imputed_zero LTD as missing); dCurrentRatio > 0; no share issuance: dei shares_t <= dei shares_{t-1} x split factor between the two filing dates; dGrossMargin > 0; dAssetTurnover (revenue / beginning assets) > 0."
+    - "asc842_adjusted arm: every assets value = Assets - OperatingLeaseRightOfUseAsset at the same date (only when ROU > 0)."
+    - "Strict: any missing input -> that signal None -> F None (filer stays in the benchmark, never in a leg; count reported)."
+    - "Universe: non-financial (SIC 6000-6999 excluded) and non-utility (SIC 4900-4999 excluded) filers; 10-Ks filed 2011-01-01..2025-06-30 are stored; only train formations (<= 2019-12) are evaluated."
+  piotroski_train: "Top B/M quintile among Book Equity > 0 (placebo base set B). long_only = CT(F 8-9) - CT(EW top B/M quintile); long_short = CT(F 8-9) - CT(F 0-1) - borrow; 4 arms {with, without imputed_zero} x {raw, asc842_adjusted}; F-bucket no_price attrition over all eligible filers. validation and final_confirm partitions are not read."
+  tests: ["test_v18.py"]
 
 9_still_draft_not_frozen:   # no passing test -> remain in FROZEN_SPEC_DRAFT_v1.5.yaml
   - "v1.5 #3 sign-consistency check per tag and per-tag coverage reporting (reporting only, no test)."

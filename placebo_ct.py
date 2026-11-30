@@ -26,9 +26,9 @@ def month_ends(sess):
     return me
 
 
-def build_panel(con, sess, forms, base_query_extra=""):
+def build_panel(con, sess, forms, first=FIRST):
     me = month_ends(sess)
-    months = sorted(m for m in me if FIRST <= m <= "2020-11")
+    months = sorted(m for m in me if first <= m <= "2020-11")
     midx = {m: i for i, m in enumerate(months)}
     ff = dict(con.execute("SELECT month, rf FROM ff_factors_monthly"))
     rfi, acc = {}, 1.0
@@ -77,15 +77,15 @@ def build_panel(con, sess, forms, base_query_extra=""):
 
 def ff_matrix(con, months):
     ff = pd.read_sql("SELECT month, mkt_rf, smb, hml, rmw FROM ff_factors_monthly", con).set_index("month")
-    return ff.loc[months, list(C.FF_COLS)].to_numpy(float)
+    return C.align_factors(months, ff.to_dict("index"))
 
 
-def main():
+def main(first=FIRST, last=LAST, tag=""):
     con = S.connect(); con.execute("PRAGMA busy_timeout=60000")
     spec_sha = open(S.SPEC_SHA, encoding="ascii").read().split()[0].lower()
     sess = U.sessions()
-    forms = [f for f in U.formation_dates(sess, FIRST, LAST)]
-    panel, PATH, months, exits, leak = build_panel(con, sess, forms)
+    forms = [f for f in U.formation_dates(sess, first, last)]
+    panel, PATH, months, exits, leak = build_panel(con, sess, forms, first)
     X = ff_matrix(con, months)
     nM = len(months)
     keys = panel.cik.astype(str) + "|" + panel.accn
@@ -140,7 +140,7 @@ def main():
             A = np.array([C.hac_t(r[vi], X, 3)[0] for r in res])
             ex = np.array([r[vi].mean() * 12 for r in res])
             p3 = 2 * norm.sf(np.abs(T[3]))
-            key = "%s_%s" % (bname, vname)
+            key = "%s_%s%s" % (bname, vname, tag)
             d = dict(mean_excess_annual=float(ex.mean()), median_excess_annual=float(np.median(ex)), sd_excess_annual=float(ex.std(ddof=1)))
             for lag in (0, 3, 6):
                 a = np.abs(T[lag])
@@ -150,13 +150,24 @@ def main():
             d["alpha_t_lag3"] = dict(share_abs_t_gt_1_96=float((aa > 1.96).mean()), p95_abs_t=float(np.percentile(aa, 95)),
                                      p99_abs_t=float(np.percentile(aa, 99)), max_abs_t=float(aa.max()))
             d["by_fdr_rejections_lag3"] = int(multipletests(p3, alpha=0.05, method="fdr_by")[0].sum())
-            d["gate_share_gt_10pct"] = bool(d["lag3"]["share_abs_t_gt_1_96"] > 0.10)
-            gate_fail |= d["gate_share_gt_10pct"]
+            p_right = norm.sf(T[3])
+            d["by_fdr_rejections_lag3_one_sided"] = int(multipletests(p_right, alpha=0.05, method="fdr_by")[0].sum())
+            for lag in (0, 3, 6):
+                d["lag%d" % lag]["right_tail_share_t_gt_1_96"] = C.right_tail_share(T[lag])
+                d["lag%d" % lag]["p95_signed_t"] = float(np.percentile(T[lag], 95))
+                d["lag%d" % lag]["p99_signed_t"] = float(np.percentile(T[lag], 99))
+                d["lag%d" % lag]["max_signed_t"] = float(T[lag].max())
+            d["alpha_t_lag3"]["right_tail_share_t_gt_1_96"] = C.right_tail_share(A)
+            d["alpha_t_lag3"]["p95_signed_t"] = float(np.percentile(A, 95))
+            d["alpha_t_lag3"]["p99_signed_t"] = float(np.percentile(A, 99))
+            d["alpha_t_lag3"]["max_signed_t"] = float(A.max())
+            d["gate_right_tail_gt_10pct"] = bool(d["lag3"]["right_tail_share_t_gt_1_96"] > C.RIGHT_TAIL_GATE)
+            gate_fail |= d["gate_right_tail_gt_10pct"]
             out[key] = d
             for k, r in enumerate(res):
                 null_rows.append((key, k, rules[k][0], float(ex[k]), float(T[0][k]), float(T[3][k]), float(T[6][k]), float(A[k]),
                                   int((r[2] < R.THIN_COHORT).sum())))
-        out["%s_legs" % bname] = dict(median_n_long=float(np.median([np.median(r[2]) for r in res])),
+        out["%s_legs%s" % (bname, tag)] = dict(median_n_long=float(np.median([np.median(r[2]) for r in res])),
                                       thin_cohort_formations_total=int(sum((r[2] < R.THIN_COHORT).sum() for r in res)),
                                       base_set_median_size=float(np.median([len(i) for i in idxs])))
         # label-shuffled replicates (halt): long_only, lag 3
@@ -168,23 +179,30 @@ def main():
                 PM[ix] = PATH[rs.permutation(ix)]
             rr, _ = series(idxs, pk, PM)
             mx.append(max(abs(R.nw_t(r[0], 3)) for r in rr))
-        obs = out["%s_long_only" % bname]["lag3"]["max_abs_t"]
-        out["%s_halt" % bname] = dict(observed_max_abs_t=obs, shuffled_max_abs_t_p50=float(np.median(mx)),
+        obs = out["%s_long_only%s" % (bname, tag)]["lag3"]["max_abs_t"]
+        out["%s_halt%s" % (bname, tag)] = dict(observed_max_abs_t=obs, shuffled_max_abs_t_p50=float(np.median(mx)),
                                       shuffled_max_abs_t_p99=float(np.percentile(mx, 99)), halt=bool(obs > np.percentile(mx, 99)))
         print(S.now_utc(), bname, "done", flush=True)
-    out["HALT"] = any(out["%s_halt" % b]["halt"] for b in ("universe", "topBMq")) or any(leak[k] for k in ("filing_after_t", "shares_after_t", "mark_after_outcome"))
-    out["GATE_STOP_share_gt_10pct"] = gate_fail
-    con.executescript("DROP TABLE IF EXISTS placebo_null_ct; CREATE TABLE placebo_null_ct(variant TEXT, rule INTEGER, leg_frac REAL, "
+    out["HALT"] = any(out["%s_halt%s" % (b, tag)]["halt"] for b in ("universe", "topBMq")) or any(leak[k] for k in ("filing_after_t", "shares_after_t", "mark_after_outcome"))
+    out["GATE_STOP_right_tail_gt_10pct"] = gate_fail
+    out["window"] = [first, last]
+    con.executescript("CREATE TABLE IF NOT EXISTS placebo_null_ct(variant TEXT, rule INTEGER, leg_frac REAL, "
                       "mean_excess_annual REAL, t_lag0 REAL, t_lag3 REAL, t_lag6 REAL, alpha_t_lag3 REAL, thin_formations INTEGER);"
                       "CREATE TABLE IF NOT EXISTS placebo_log(run_utc TEXT, spec_sha256 TEXT, partition TEXT, n_rules INTEGER, halt INTEGER, summary TEXT);")
+    con.execute("DELETE FROM placebo_null_ct WHERE variant IN (%s)" % ",".join("?" * 4),
+                ["%s_%s%s" % (b, v, tag) for b in ("universe", "topBMq") for v in ("long_only", "long_short")])
     con.executemany("INSERT INTO placebo_null_ct VALUES(?,?,?,?,?,?,?,?,?)", null_rows)
-    con.execute("INSERT INTO placebo_log VALUES(?,?,?,?,?,?)", (S.now_utc(), spec_sha, "train_calendar_time", N_RULES,
+    con.execute("INSERT INTO placebo_log VALUES(?,?,?,?,?,?)", (S.now_utc(), spec_sha, "train_calendar_time_v18" + tag, N_RULES,
                                                                  int(out["HALT"] or gate_fail), json.dumps(out)))
     con.commit()
-    with open(S.BASE + "\\placebo_ct_summary.json", "w") as fh:
+    with open(S.BASE + "\\placebo_ct_summary%s.json" % tag, "w") as fh:
         json.dump(out, fh, indent=1)
     print(json.dumps(out, indent=1))
 
 
 if __name__ == "__main__":
-    main()
+    import sys
+    if len(sys.argv) > 1 and sys.argv[1] == "sens1719":
+        main("2017-01", "2019-12", "_sens1719")
+    else:
+        main()

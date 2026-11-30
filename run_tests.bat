@@ -16,6 +16,8 @@ echo ==== test_slice1b.py ==== >> run_tests_log.txt
 python test_slice1b.py >> run_tests_log.txt 2>&1 || set FAIL=1
 echo ==== test_ct.py ==== >> run_tests_log.txt
 python test_ct.py >> run_tests_log.txt 2>&1 || set FAIL=1
+echo ==== test_v18.py ==== >> run_tests_log.txt
+python test_v18.py >> run_tests_log.txt 2>&1 || set FAIL=1
 echo ==== test_governance.py ==== >> run_tests_log.txt
 python test_governance.py >> run_tests_log.txt 2>&1 || set FAIL=1
 findstr /b /c:"Ran " /c:"OK" /c:"FAILED" /c:"====" run_tests_log.txt

@@ -1,0 +1,918 @@
+{
+ "0000049826-23-000008": {
+  "cik": 49826,
+  "filing_date": "2023-02-10",
+  "report_date": "2022-12-31",
+  "instance": "itw-20221231_htm.xml",
+  "instance_sha256": "0856edd192757f271b00b708935334e8d50aefb14ffbcca75d62168660e508bb",
+  "primary": "itw-20221231.htm",
+  "primary_sha256": "1828dc5153f3014007506caea8f1c21537d3666368e034a093eb4adf98b9c23b",
+  "values": {
+   "AssetsCurrent||2021-12-31": {
+    "values": [
+     6374000000.0
+    ],
+    "html": [
+     "millions:6,374"
+    ]
+   },
+   "AssetsCurrent||2022-12-31": {
+    "values": [
+     6270000000.0
+    ],
+    "html": [
+     "millions:6,270"
+    ]
+   },
+   "Assets||2020-12-31": {
+    "values": [
+     15612000000.0
+    ],
+    "html": [
+     "millions:15,612"
+    ]
+   },
+   "Assets||2021-12-31": {
+    "values": [
+     16077000000.0
+    ],
+    "html": [
+     "millions:16,077"
+    ]
+   },
+   "Assets||2022-12-31": {
+    "values": [
+     15422000000.0
+    ],
+    "html": [
+     "millions:15,422"
+    ]
+   },
+   "CostOfGoodsAndServicesSold|2020-01-01|2020-12-31": {
+    "values": [
+     7375000000.0
+    ],
+    "html": [
+     "millions:7,375"
+    ]
+   },
+   "CostOfGoodsAndServicesSold|2021-01-01|2021-12-31": {
+    "values": [
+     8489000000.0
+    ],
+    "html": [
+     "millions:8,489"
+    ]
+   },
+   "CostOfGoodsAndServicesSold|2022-01-01|2022-12-31": {
+    "values": [
+     9429000000.0
+    ],
+    "html": [
+     "millions:9,429"
+    ]
+   },
+   "EntityCommonStockSharesOutstanding||2023-01-31": {
+    "values": [
+     305068141.0
+    ],
+    "html": []
+   },
+   "LiabilitiesCurrent||2021-12-31": {
+    "values": [
+     3470000000.0
+    ],
+    "html": [
+     "millions:3,470"
+    ]
+   },
+   "LiabilitiesCurrent||2022-12-31": {
+    "values": [
+     4460000000.0
+    ],
+    "html": [
+     "millions:4,460"
+    ]
+   },
+   "LongTermDebtCurrent||2021-12-31": {
+    "values": [
+     568000000.0
+    ],
+    "html": [
+     "millions:568"
+    ]
+   },
+   "LongTermDebtCurrent||2022-12-31": {
+    "values": [
+     535000000.0
+    ],
+    "html": [
+     "millions:535"
+    ]
+   },
+   "LongTermDebtNoncurrent||2021-12-31": {
+    "values": [
+     6909000000.0
+    ],
+    "html": [
+     "millions:6,909"
+    ]
+   },
+   "LongTermDebtNoncurrent||2022-12-31": {
+    "values": [
+     6173000000.0
+    ],
+    "html": [
+     "millions:6,173"
+    ]
+   },
+   "LongTermDebt||2021-12-31": {
+    "values": [
+     7477000000.0
+    ],
+    "html": [
+     "millions:7,477"
+    ]
+   },
+   "LongTermDebt||2022-12-31": {
+    "values": [
+     6708000000.0
+    ],
+    "html": [
+     "millions:6,708"
+    ]
+   },
+   "NetCashProvidedByUsedInOperatingActivities|2020-01-01|2020-12-31": {
+    "values": [
+     2807000000.0
+    ],
+    "html": [
+     "millions:2,807"
+    ]
+   },
+   "NetCashProvidedByUsedInOperatingActivities|2021-01-01|2021-12-31": {
+    "values": [
+     2557000000.0
+    ],
+    "html": [
+     "millions:2,557"
+    ]
+   },
+   "NetCashProvidedByUsedInOperatingActivities|2022-01-01|2022-12-31": {
+    "values": [
+     2348000000.0
+    ],
+    "html": [
+     "millions:2,348"
+    ]
+   },
+   "OperatingLeaseRightOfUseAsset||2021-12-31": {
+    "values": [
+     222000000.0
+    ],
+    "html": [
+     "millions:222"
+    ]
+   },
+   "OperatingLeaseRightOfUseAsset||2022-12-31": {
+    "values": [
+     212000000.0
+    ],
+    "html": [
+     "millions:212"
+    ]
+   },
+   "ProfitLoss|2020-01-01|2020-12-31": {
+    "values": [
+     2109000000.0
+    ],
+    "html": [
+     "millions:2,109"
+    ]
+   },
+   "ProfitLoss|2021-01-01|2021-12-31": {
+    "values": [
+     2694000000.0
+    ],
+    "html": [
+     "millions:2,694"
+    ]
+   },
+   "ProfitLoss|2022-01-01|2022-12-31": {
+    "values": [
+     3034000000.0
+    ],
+    "html": [
+     "millions:3,034"
+    ]
+   },
+   "RevenueFromContractWithCustomerExcludingAssessedTax|2020-01-01|2020-12-31": {
+    "values": [
+     12574000000.0
+    ],
+    "html": [
+     "millions:12,574"
+    ]
+   },
+   "RevenueFromContractWithCustomerExcludingAssessedTax|2021-01-01|2021-12-31": {
+    "values": [
+     14455000000.0
+    ],
+    "html": [
+     "millions:14,455"
+    ]
+   },
+   "RevenueFromContractWithCustomerExcludingAssessedTax|2022-01-01|2022-12-31": {
+    "values": [
+     15932000000.0
+    ],
+    "html": [
+     "millions:15,932"
+    ]
+   }
+  }
+ },
+ "0000049826-24-000008": {
+  "cik": 49826,
+  "filing_date": "2024-02-09",
+  "report_date": "2023-12-31",
+  "instance": "itw-20231231_htm.xml",
+  "instance_sha256": "c8c4c13a65aff12effa0afddeca51047baec3278943d554a34c7e86c27bfa0c7",
+  "primary": "itw-20231231.htm",
+  "primary_sha256": "20eef57893cc677e3fbd6e0ccf239bd3db8a1c9f0630002ab875b91ba751d895",
+  "values": {
+   "AssetsCurrent||2022-12-31": {
+    "values": [
+     6270000000.0
+    ],
+    "html": [
+     "millions:6,270"
+    ]
+   },
+   "AssetsCurrent||2023-12-31": {
+    "values": [
+     6235000000.0
+    ],
+    "html": [
+     "millions:6,235"
+    ]
+   },
+   "Assets||2021-12-31": {
+    "values": [
+     16077000000.0
+    ],
+    "html": [
+     "millions:16,077"
+    ]
+   },
+   "Assets||2022-12-31": {
+    "values": [
+     15422000000.0
+    ],
+    "html": [
+     "millions:15,422"
+    ]
+   },
+   "Assets||2023-12-31": {
+    "values": [
+     15518000000.0
+    ],
+    "html": [
+     "millions:15,518"
+    ]
+   },
+   "CostOfGoodsAndServicesSold|2021-01-01|2021-12-31": {
+    "values": [
+     8489000000.0
+    ],
+    "html": [
+     "millions:8,489"
+    ]
+   },
+   "CostOfGoodsAndServicesSold|2022-01-01|2022-12-31": {
+    "values": [
+     9429000000.0
+    ],
+    "html": [
+     "millions:9,429"
+    ]
+   },
+   "CostOfGoodsAndServicesSold|2023-01-01|2023-12-31": {
+    "values": [
+     9316000000.0
+    ],
+    "html": [
+     "millions:9,316"
+    ]
+   },
+   "EntityCommonStockSharesOutstanding||2024-01-31": {
+    "values": [
+     298800000.0
+    ],
+    "html": []
+   },
+   "LiabilitiesCurrent||2022-12-31": {
+    "values": [
+     4460000000.0
+    ],
+    "html": [
+     "millions:4,460"
+    ]
+   },
+   "LiabilitiesCurrent||2023-12-31": {
+    "values": [
+     4675000000.0
+    ],
+    "html": [
+     "millions:4,675"
+    ]
+   },
+   "LongTermDebtCurrent||2022-12-31": {
+    "values": [
+     535000000.0
+    ],
+    "html": [
+     "millions:535"
+    ]
+   },
+   "LongTermDebtCurrent||2023-12-31": {
+    "values": [
+     1361000000.0
+    ],
+    "html": [
+     "millions:1,361"
+    ]
+   },
+   "LongTermDebtNoncurrent||2022-12-31": {
+    "values": [
+     6173000000.0
+    ],
+    "html": [
+     "millions:6,173"
+    ]
+   },
+   "LongTermDebtNoncurrent||2023-12-31": {
+    "values": [
+     6339000000.0
+    ],
+    "html": [
+     "millions:6,339"
+    ]
+   },
+   "LongTermDebt||2022-12-31": {
+    "values": [
+     6708000000.0
+    ],
+    "html": [
+     "millions:6,708"
+    ]
+   },
+   "LongTermDebt||2023-12-31": {
+    "values": [
+     7700000000.0
+    ],
+    "html": [
+     "millions:7,700"
+    ]
+   },
+   "NetCashProvidedByUsedInOperatingActivities|2021-01-01|2021-12-31": {
+    "values": [
+     2557000000.0
+    ],
+    "html": [
+     "millions:2,557"
+    ]
+   },
+   "NetCashProvidedByUsedInOperatingActivities|2022-01-01|2022-12-31": {
+    "values": [
+     2348000000.0
+    ],
+    "html": [
+     "millions:2,348"
+    ]
+   },
+   "NetCashProvidedByUsedInOperatingActivities|2023-01-01|2023-12-31": {
+    "values": [
+     3539000000.0
+    ],
+    "html": [
+     "millions:3,539"
+    ]
+   },
+   "OperatingLeaseRightOfUseAsset||2022-12-31": {
+    "values": [
+     212000000.0
+    ],
+    "html": [
+     "millions:212"
+    ]
+   },
+   "OperatingLeaseRightOfUseAsset||2023-12-31": {
+    "values": [
+     248000000.0
+    ],
+    "html": [
+     "millions:248"
+    ]
+   },
+   "ProfitLoss|2021-01-01|2021-12-31": {
+    "values": [
+     2694000000.0
+    ],
+    "html": [
+     "millions:2,694"
+    ]
+   },
+   "ProfitLoss|2022-01-01|2022-12-31": {
+    "values": [
+     3034000000.0
+    ],
+    "html": [
+     "millions:3,034"
+    ]
+   },
+   "ProfitLoss|2023-01-01|2023-12-31": {
+    "values": [
+     2957000000.0
+    ],
+    "html": [
+     "millions:2,957"
+    ]
+   },
+   "RevenueFromContractWithCustomerExcludingAssessedTax|2021-01-01|2021-12-31": {
+    "values": [
+     14455000000.0
+    ],
+    "html": [
+     "millions:14,455"
+    ]
+   },
+   "RevenueFromContractWithCustomerExcludingAssessedTax|2022-01-01|2022-12-31": {
+    "values": [
+     15932000000.0
+    ],
+    "html": [
+     "millions:15,932"
+    ]
+   },
+   "RevenueFromContractWithCustomerExcludingAssessedTax|2023-01-01|2023-12-31": {
+    "values": [
+     16107000000.0
+    ],
+    "html": [
+     "millions:16,107"
+    ]
+   }
+  }
+ },
+ "0000027419-23-000015": {
+  "cik": 27419,
+  "filing_date": "2023-03-08",
+  "report_date": "2023-01-28",
+  "instance": "tgt-20230128_htm.xml",
+  "instance_sha256": "f25c97f4416f11a35016d53963974e7cb5a3864e7936d34e7fd2df0c524534cf",
+  "primary": "tgt-20230128.htm",
+  "primary_sha256": "a593f4be3d7d6b04eb13e55234f3a158acf4e7d160e89624cda7127f28a83177",
+  "values": {
+   "AssetsCurrent||2022-01-29": {
+    "values": [
+     21573000000.0
+    ],
+    "html": [
+     "millions:21,573"
+    ]
+   },
+   "AssetsCurrent||2023-01-28": {
+    "values": [
+     17846000000.0
+    ],
+    "html": [
+     "millions:17,846"
+    ]
+   },
+   "Assets||2022-01-29": {
+    "values": [
+     53811000000.0
+    ],
+    "html": [
+     "millions:53,811"
+    ]
+   },
+   "Assets||2023-01-28": {
+    "values": [
+     53335000000.0
+    ],
+    "html": [
+     "millions:53,335"
+    ]
+   },
+   "CostOfGoodsAndServicesSold|2020-02-02|2021-01-30": {
+    "values": [
+     66177000000.0
+    ],
+    "html": [
+     "millions:66,177"
+    ]
+   },
+   "CostOfGoodsAndServicesSold|2021-01-31|2022-01-29": {
+    "values": [
+     74963000000.0
+    ],
+    "html": [
+     "millions:74,963"
+    ]
+   },
+   "CostOfGoodsAndServicesSold|2022-01-30|2023-01-28": {
+    "values": [
+     82229000000.0
+    ],
+    "html": [
+     "millions:82,229"
+    ]
+   },
+   "EntityCommonStockSharesOutstanding||2023-03-02": {
+    "values": [
+     460363991.0
+    ],
+    "html": []
+   },
+   "LiabilitiesCurrent||2022-01-29": {
+    "values": [
+     21747000000.0
+    ],
+    "html": [
+     "millions:21,747"
+    ]
+   },
+   "LiabilitiesCurrent||2023-01-28": {
+    "values": [
+     19500000000.0
+    ],
+    "html": [
+     "millions:19,500"
+    ]
+   },
+   "LongTermDebt||2022-01-29": {
+    "values": [
+     11568000000.0
+    ],
+    "html": [
+     "millions:11,568"
+    ]
+   },
+   "LongTermDebt||2023-01-28": {
+    "values": [
+     14141000000.0
+    ],
+    "html": [
+     "millions:14,141"
+    ]
+   },
+   "NetCashProvidedByUsedInOperatingActivities|2020-02-02|2021-01-30": {
+    "values": [
+     10525000000.0
+    ],
+    "html": [
+     "millions:10,525"
+    ]
+   },
+   "NetCashProvidedByUsedInOperatingActivities|2021-01-31|2022-01-29": {
+    "values": [
+     8625000000.0
+    ],
+    "html": [
+     "millions:8,625"
+    ]
+   },
+   "NetCashProvidedByUsedInOperatingActivities|2022-01-30|2023-01-28": {
+    "values": [
+     4018000000.0
+    ],
+    "html": [
+     "millions:4,018"
+    ]
+   },
+   "NetIncomeLoss|2020-02-02|2021-01-30": {
+    "values": [
+     4368000000.0
+    ],
+    "html": [
+     "millions:4,368"
+    ]
+   },
+   "NetIncomeLoss|2021-01-31|2022-01-29": {
+    "values": [
+     6946000000.0
+    ],
+    "html": [
+     "millions:6,946"
+    ]
+   },
+   "NetIncomeLoss|2022-01-30|2023-01-28": {
+    "values": [
+     2780000000.0
+    ],
+    "html": [
+     "millions:2,780"
+    ]
+   },
+   "OperatingLeaseRightOfUseAsset||2022-01-29": {
+    "values": [
+     2556000000.0
+    ],
+    "html": [
+     "millions:2,556"
+    ]
+   },
+   "OperatingLeaseRightOfUseAsset||2023-01-28": {
+    "values": [
+     2657000000.0
+    ],
+    "html": [
+     "millions:2,657"
+    ]
+   },
+   "RevenueFromContractWithCustomerExcludingAssessedTax|2020-02-02|2021-01-30": {
+    "values": [
+     93561000000.0
+    ],
+    "html": [
+     "millions:93,561"
+    ]
+   },
+   "RevenueFromContractWithCustomerExcludingAssessedTax|2021-01-31|2022-01-29": {
+    "values": [
+     106005000000.0
+    ],
+    "html": [
+     "millions:106,005"
+    ]
+   },
+   "RevenueFromContractWithCustomerExcludingAssessedTax|2022-01-30|2023-01-28": {
+    "values": [
+     109120000000.0
+    ],
+    "html": [
+     "millions:109,120"
+    ]
+   },
+   "StockholdersEquity||2020-02-01": {
+    "values": [
+     11833000000.0
+    ],
+    "html": [
+     "millions:11,833"
+    ]
+   },
+   "StockholdersEquity||2021-01-30": {
+    "values": [
+     14440000000.0
+    ],
+    "html": [
+     "millions:14,440"
+    ]
+   },
+   "StockholdersEquity||2022-01-29": {
+    "values": [
+     12827000000.0
+    ],
+    "html": [
+     "millions:12,827"
+    ]
+   },
+   "StockholdersEquity||2023-01-28": {
+    "values": [
+     11232000000.0
+    ],
+    "html": [
+     "millions:11,232"
+    ]
+   }
+  }
+ },
+ "0000027419-24-000032": {
+  "cik": 27419,
+  "filing_date": "2024-03-13",
+  "report_date": "2024-02-03",
+  "instance": "tgt-20240203_htm.xml",
+  "instance_sha256": "0dd83275bbe10e53e073d9653aa48d989d759ef49cba6b4c3fca0f67902646b0",
+  "primary": "tgt-20240203.htm",
+  "primary_sha256": "bafab5ae2cac1ee51f50930c2edbbcd876b9ca248fc53f273f69e45937630cd6",
+  "values": {
+   "AssetsCurrent||2023-01-28": {
+    "values": [
+     17846000000.0
+    ],
+    "html": [
+     "millions:17,846"
+    ]
+   },
+   "AssetsCurrent||2024-02-03": {
+    "values": [
+     17498000000.0
+    ],
+    "html": [
+     "millions:17,498"
+    ]
+   },
+   "Assets||2023-01-28": {
+    "values": [
+     53335000000.0
+    ],
+    "html": [
+     "millions:53,335"
+    ]
+   },
+   "Assets||2024-02-03": {
+    "values": [
+     55356000000.0
+    ],
+    "html": [
+     "millions:55,356"
+    ]
+   },
+   "CostOfGoodsAndServicesSold|2021-01-31|2022-01-29": {
+    "values": [
+     74963000000.0
+    ],
+    "html": [
+     "millions:74,963"
+    ]
+   },
+   "CostOfGoodsAndServicesSold|2022-01-30|2023-01-28": {
+    "values": [
+     82229000000.0
+    ],
+    "html": [
+     "millions:82,229"
+    ]
+   },
+   "CostOfGoodsAndServicesSold|2023-01-29|2024-02-03": {
+    "values": [
+     77736000000.0
+    ],
+    "html": [
+     "millions:77,736"
+    ]
+   },
+   "EntityCommonStockSharesOutstanding||2024-03-06": {
+    "values": [
+     461690206.0
+    ],
+    "html": []
+   },
+   "LiabilitiesCurrent||2023-01-28": {
+    "values": [
+     19500000000.0
+    ],
+    "html": [
+     "millions:19,500"
+    ]
+   },
+   "LiabilitiesCurrent||2024-02-03": {
+    "values": [
+     19304000000.0
+    ],
+    "html": [
+     "millions:19,304"
+    ]
+   },
+   "LongTermDebt||2023-01-28": {
+    "values": [
+     14141000000.0
+    ],
+    "html": [
+     "millions:14,141"
+    ]
+   },
+   "LongTermDebt||2024-02-03": {
+    "values": [
+     14151000000.0
+    ],
+    "html": [
+     "millions:14,151"
+    ]
+   },
+   "NetCashProvidedByUsedInOperatingActivities|2021-01-31|2022-01-29": {
+    "values": [
+     8625000000.0
+    ],
+    "html": [
+     "millions:8,625"
+    ]
+   },
+   "NetCashProvidedByUsedInOperatingActivities|2022-01-30|2023-01-28": {
+    "values": [
+     4018000000.0
+    ],
+    "html": [
+     "millions:4,018"
+    ]
+   },
+   "NetCashProvidedByUsedInOperatingActivities|2023-01-29|2024-02-03": {
+    "values": [
+     8621000000.0
+    ],
+    "html": [
+     "millions:8,621"
+    ]
+   },
+   "NetIncomeLoss|2021-01-31|2022-01-29": {
+    "values": [
+     6946000000.0
+    ],
+    "html": [
+     "millions:6,946"
+    ]
+   },
+   "NetIncomeLoss|2022-01-30|2023-01-28": {
+    "values": [
+     2780000000.0
+    ],
+    "html": [
+     "millions:2,780"
+    ]
+   },
+   "NetIncomeLoss|2023-01-29|2024-02-03": {
+    "values": [
+     4138000000.0
+    ],
+    "html": [
+     "millions:4,138"
+    ]
+   },
+   "OperatingLeaseRightOfUseAsset||2023-01-28": {
+    "values": [
+     2657000000.0
+    ],
+    "html": [
+     "millions:2,657"
+    ]
+   },
+   "OperatingLeaseRightOfUseAsset||2024-02-03": {
+    "values": [
+     3362000000.0
+    ],
+    "html": [
+     "millions:3,362"
+    ]
+   },
+   "RevenueFromContractWithCustomerExcludingAssessedTax|2021-01-31|2022-01-29": {
+    "values": [
+     106005000000.0
+    ],
+    "html": [
+     "millions:106,005"
+    ]
+   },
+   "RevenueFromContractWithCustomerExcludingAssessedTax|2022-01-30|2023-01-28": {
+    "values": [
+     109120000000.0
+    ],
+    "html": [
+     "millions:109,120"
+    ]
+   },
+   "RevenueFromContractWithCustomerExcludingAssessedTax|2023-01-29|2024-02-03": {
+    "values": [
+     107412000000.0
+    ],
+    "html": [
+     "millions:107,412"
+    ]
+   },
+   "StockholdersEquity||2021-01-30": {
+    "values": [
+     14440000000.0
+    ],
+    "html": [
+     "millions:14,440"
+    ]
+   },
+   "StockholdersEquity||2022-01-29": {
+    "values": [
+     12827000000.0
+    ],
+    "html": [
+     "millions:12,827"
+    ]
+   },
+   "StockholdersEquity||2023-01-28": {
+    "values": [
+     11232000000.0
+    ],
+    "html": [
+     "millions:11,232"
+    ]
+   },
+   "StockholdersEquity||2024-02-03": {
+    "values": [
+     13432000000.0
+    ],
+    "html": [
+     "millions:13,432"
+    ]
+   }
+  }
+ }
+}

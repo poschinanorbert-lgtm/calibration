@@ -1,0 +1,226 @@
+spec_meta:
+  version: "1.7-frozen-verified"
+  previous_version: "1.6-frozen-verified (sha256 0ebc0b42dee48e785bee082dfb73369832a8ab01b1ff57454f7ca472f5636a52); before that 1.4 (eceb6443...)"
+  frozen_date_utc: "2026-11-30"
+  scope: "Non-commercial personal research & retrospective audit engine. Not investment advice."
+  governance_lock:
+    git_timestamp_policy: "Mandatory push of commit SHA-1 + file SHA-256 to remote timestamped repo before final_confirm or live_forward."
+    live_forward_capacity: 5
+    sqlite_concurrency: "PRAGMA journal_mode=WAL; single-writer queue."
+  changes_from_1_1:
+    - "(a) Multi-class issuers (e.g. GOOG/GOOGL, BRK) are strictly EXCLUDED from Slice 1 B/M ranking; no summing across share classes."
+    - "(b) kat_dividend_plus_split must verify |(Close_t + Div_t)/Close_{t-1} - AdjClose_t/AdjClose_{t-1}| < 1e-5 on every ex-dividend date."
+    - "(c) Ken French source = F-F_Research_Data_5_Factors_2x3 CSV (monthly section), including RF."
+  changes_from_1_2:
+    - "(d) Total-return convention documented (2_price_and_known_answer_tests.total_return_convention). The 1.2 check 'CRSP ratio == AdjClose ratio within 1e-5' was a category error and is replaced by the feed-integrity check in (f)."
+    - "(e) kat_dividend_plus_split guards: non-trading dividend dates are mapped to the next NYSE trading day and logged in dividend_date_shift (expected count exactly 1, the known KO case; any other shift fails loudly); hard-fail if Close_{t-1} <= Div_t; Div_t > 0.25*Close_{t-1} is logged in special_dividend_review; multiple dividends on one trading day are summed; split adjustment (Yahoo split-adjusted Close and Div) is verified before the return formula; zero missing NYSE trading days in the price data at t-1 and t of every ex-date (t-1 = prior NYSE trading day)."
+    - "(f) Feed integrity: Close_t/(Close_{t-1}-Div_t) must equal AdjClose_t/AdjClose_{t-1} within 1e-5 on every KO and MSFT ex-date."
+    - "(g) CRSP constants: helper TR ratios must match hard-coded literals typed from the raw CSV (MSFT 2004-11-15 special dividend; KO 2012-08-13 split crossing; KO 2019-03-14 ordinary dividend) within 1e-9."
+    - "(h) Drift check: KO 2013-01-01..2025-12-31 cumulative CRSP TR vs Yahoo AdjClose return, annualized difference < 1.0%/yr (catches silently dropped dividends)."
+    - "(i) Hygiene: startup tamper guard (fetch, tests and every engine entry point refuse to run if sha256(FROZEN_SPEC.yaml) != FROZEN_SPEC.sha256; changes need an explicit re-freeze); KO re-fetch check (raw hashes match, or differences are logged in revision_log)."
+  changes_from_1_6:
+    - "(p) User-approved (t103u): DVOL_MIN_BARS 15 of 21 and price staleness <= 5 NYSE sessions move from pending review to approved (section 8 gates)."
+    - "(q) Significance is re-defined in section 10 (Jegadeesh-Titman calendar-time monthly returns, NW lag 3, FF4 alpha t, empirical placebo cutoffs). Section 6 'estimator' (NW lag 12 on overlapping 12m cohorts) and section 8 'statistics' are SUPERSEDED for verdicts; kept for the record."
+    - "(r) Survivor-only label on all outputs and no_price attrition reporting (section 10)."
+  changes_from_1_4:
+    - "(m) Promotes the v1.5 DRAFT rules that have passing deterministic tests (section 8, each with its test ids). Rules without a passing test stay DRAFT (section 9, listed)."
+    - "(n) Adds Slice 1B rules: symbol acceptance, no_price_delisted tag, imputed_zero arms, gate timing, cohort machinery with mid-hold exit, assumed delisting stress scenarios, thin_cohort, leg reporting, book equity > 0, fragile dual-run, placebo-before-real ordering (section 8)."
+    - "(o) Sections 1-7 above are unchanged from v1.4 except this spec_meta block."
+  changes_from_1_3:
+    - "(j) known_feed_exclusions (2_price_and_known_answer_tests) holds exactly one record: the KO 2001-09-12 $0.18 Yahoo phantom duplicate. Exclusions are applied BEFORE date shifting, by exact match (ticker + raw ex-date + amount within 1e-9); anything else is not excluded. An exclusion that matches no raw record hard-fails ('stale exclusion, remove it')."
+    - "(k) Supersedes (e) 'sum multiple dividends on the same trading day' and the expected single shift: after exclusions, any non-trading-day dividend (shift) or two dividends on one trading day (collision) HARD-FAILS (never silent dedup); len(dividend_date_shift) must be 0."
+    - "(l) Feed integrity must hold on every KO and MSFT ex-date after exclusions (KO 258/258, MSFT 92/92 at freeze time)."
+
+1_identity_and_universe:
+  schema:
+    security: "sec_id TEXT PRIMARY KEY (9-char CUSIP or FIGI), cik TEXT NOT NULL"
+    ticker_history: "sec_id TEXT, ticker TEXT, valid_from TEXT, valid_to TEXT, PRIMARY KEY (sec_id, ticker, valid_from)"
+  mapping_rule: "Map only single-CIK tickers across the sample; strictly exclude multi-class issuers (e.g. GOOG/GOOGL, BRK) from B/M ranking (no summing across classes); drop recycled tickers as ticker_unverified."
+  berkshire_13f_map: "Committed CSV (berkshire_cusip_map.csv) [cusip, cik, ticker, valid_from, valid_to, notes] for 2013+ 13F CUSIPs."
+  asof_eligibility_gate:
+    market_cap_formula: "asof_mkt_cap = yahoo_split_adj_close(t) * (dei_cover_shares(first_filed <= t) * cum_split_factor_after_filing)"
+    liquidity_formula: "trailing_21d_median_dollar_vol = median(yahoo_split_adj_close * yahoo_volume) over [t-21, t-1]"
+    rule: "Include iff asof_mkt_cap >= $300,000,000 AND trailing_21d_median_dollar_vol >= $1,000,000."
+
+2_price_and_known_answer_tests:
+  yfinance_policy: "Fetch auto_adjust=False + Ticker.splits + Ticker.dividends; store immutable snapshot with fetch_date_utc and SHA-256."
+  total_return_formula: "TR_t = TR_{t-1} * (Close_t + Div_t) / Close_{t-1}  # Close_t and Div_t are split-adjusted by Yahoo."
+  known_feed_exclusions:
+    - {ticker: "KO", raw_ex_date: "2001-09-12", raw_amount: 0.18, reason: "Yahoo post-9/11 market-closure phantom duplicate of 2001-09-17 $0.09 split-adjusted dividend"}
+  total_return_convention: "Yahoo AdjClose implies AdjClose_t/AdjClose_{t-1} = Close_t/(Close_{t-1} - Div_t): it scales the historical price series backwards by (1 - Div_t/Close_{t-1}). Our CRSP-style TR_t = TR_{t-1}*(Close_t + Div_t)/Close_{t-1} models reinvesting the cash dividend at the close of ex-date t. The two differ by about (Div_t/Close_{t-1})*(daily return); the MSFT 2004-11-15 $3.08 special dividend is the textbook divergence (CRSP 1.016683 vs Yahoo 1.018594). TR returns use the CRSP formula; the Yahoo identity is used only as a feed-integrity check."
+  mandatory_known_answer_tests:
+    - id: "kat_aapl_2020_split"
+      check: "Verify AAPL pre-2020-08-31 Close is ~1/4 of unadjusted price (~$125) and TR_t has zero jump across 2020-08-31."
+    - id: "kat_dividend_plus_split"
+      check: "KO/MSFT: CRSP TR ratios match hard-coded literals from the raw CSV within 1e-9 (MSFT 2004-11-15, KO 2012-08-13 split, KO 2019-03-14); feed integrity Close_t/(Close_{t-1}-Div_t) == AdjClose_t/AdjClose_{t-1} within 1e-5 on every ex-date; date-shift, special-dividend, same-day-sum, split-order and NYSE-continuity guards; KO 2013-2025 annualized CRSP-vs-Yahoo drift < 1.0%/yr."
+    - id: "kat_piotroski_components"
+      check: "Hand-verify all 9 F-Score signals against 2 raw 10-K XBRL filings."
+    - id: "kat_berkshire_13f"
+      check: "Hand-verify 1 full quarter of parsed 13F-HR new positions against SEC EDGAR XML."
+
+3_partitions_and_embargo:
+  enforced_by: "Committed partitions.csv verified by automated unit test (entire 12m outcome window must sit inside partition)."
+  fundamentals_track:
+    train_exploratory: "decisions 2013-01-01..2019-12-31 | outcomes <= 2020-12-31"
+    validation_selection: "decisions 2021-01-01..2022-12-31 | outcomes <= 2023-12-31"
+    final_confirm_once_12m: "decisions 2024-01-01..2024-11-30 | outcomes <= 2025-11-30 (tagged 'semi-clean'; single spend)"
+    live_forward: "decisions strictly after remote git commit push (tagged 'clean')"
+  ledger_13f_track:
+    era: "2013-05-15 to present (descriptive ledger; 'not_replicable' at quarter-end vs 'copyable' at acceptance_ts + 1d open)"
+
+4_piotroski_as_published_spec:
+  provenance: "academic_factor (Piotroski 2000)"
+  sec_ingestion: "SEC EDGAR companyfacts (User-Agent with email, <=10 req/sec, cached once). Filter 10-K only (skip 10-K/A), match fact start/end dates, dedupe by earliest accession number (accn)."
+  formation_timing: "First trading day open >= (10-K acceptance_ts + 1 trading day), monthly staggered 12m overlapping portfolios."
+  universe_filter: "Top quintile (top 20%) of Book-to-Market = (Book Equity / asof_mkt_cap_at_formation_date) within eligible universe (multi-class issuers excluded)."
+  signals_9_binary:
+    profitability: ["ROA > 0", "CFO > 0", "Delta_ROA > 0", "CFO > Net_Income"]
+    leverage_liquidity: ["Delta_LongTermDebt_Ratio < 0", "Delta_Current_Ratio > 0", "No_New_Equity_Issued (dei_shares_t <= dei_shares_{t-1})"]
+    efficiency: ["Delta_Gross_Margin > 0", "Delta_Asset_Turnover > 0"]
+  portfolio_variants:
+    - id: "piotroski_long_short_bm_q5"
+      rule: "Long F-Score in {8,9} vs Short F-Score in {0,1} within top B/M quintile."
+    - id: "piotroski_long_only_bm_q5"
+      rule: "Long F-Score in {8,9} vs equal-weight top B/M quintile benchmark."
+
+5_benchmark_cost_and_survivorship:
+  benchmark: "Equal-weight eligible universe (and equal-weight top B/M quintile for Piotroski)."
+  ken_french_source: "F-F_Research_Data_5_Factors_2x3 CSV (monthly section; Mkt-RF, SMB, HML, RMW, CMA, RF) from mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/F-F_Research_Data_5_Factors_2x3_CSV.zip"
+  ken_french_parser: "Dynamic section header parser; map -99.99 -> NaN; divide percent values by 100."
+  costs: "10 bps one-way slippage + commission per trade (20 bps round-trip); 50 bps/yr short borrow fee."
+  survivorship_and_veto_policy:
+    coverage_tag: "Mandatory label: 'survivor-biased universe (X% CIKs mapped; Ken French factor alpha upward-biased vs survivor universe)'."
+    veto_status: "Prolog deferred to v2; veto_flags schema created now; veto tests labeled 'inconclusive_survivor_bias' unless improving returns even on survivors."
+
+6_statistics_power_and_verdicts:
+  estimator: "Monthly return series of staggered 12m overlapping portfolios; Newey-West HAC (lag=12) + date-clustered moving-block bootstrap (block=12m, 2,000 draws)."
+  factor_regression: "Regress monthly excess return on Ken French Mkt-RF, SMB, HML, RMW."
+  multiple_testing: "Benjamini-Yekutieli FDR q-values across entire trial_log + Deflated Sharpe Ratio."
+  power_and_mde:
+    formula: "registered_MDE = 2.8 * sigma_annual(rule_minus_benchmark) / sqrt(T_years_partition)"
+    economic_floor: "0.025 (2.5% annualized net excess return)"
+  four_way_verdict:
+    pass: "excess_ci_low > 0 AND fdr_q < 0.10 AND factor_alpha_p < 0.05"
+    factor_explained: "excess_ci_low > 0 AND fdr_q < 0.10 AND factor_alpha_p >= 0.05"
+    fail: "excess_ci_high < max(registered_MDE, 0.025)"
+    underpowered: "All remaining cases"
+
+7_placebo_harness_and_trial_log_seed:
+  placebo_spec:
+    n_placebos: 200
+    method: "200 random rules + label-shuffled permutations evaluated on train/validation to build empirical correlated null distribution."
+    halt_threshold: "HALT pipeline if shuffled-label placebo max-t exceeds 99th percentile of its own empirical null distribution (proving pipeline leakage)."
+  trial_log_seed_list:
+    - {id: "rule_01", name: "Buy_and_Hold_Benchmark", source: "baseline"}
+    - {id: "rule_02", name: "SMA_200_Trend_Filter", source: "chat_round_1"}
+    - {id: "rule_03", name: "Dual_Momentum_12m", source: "chat_round_1"}
+    - {id: "rule_04", name: "Random_Coin_Flip_Control", source: "baseline"}
+    - {id: "rule_05", name: "Buffett_Quality_ROIC15_LowDebt", source: "chat_round_6"}
+    - {id: "rule_06", name: "Greenblatt_Magic_Formula_EBIT_ROIC", source: "chat_round_6"}
+    - {id: "rule_07", name: "Druckenmiller_WALCL_BAA10Y_Regime", source: "chat_round_6"}
+    - {id: "rule_08", name: "Turtle_Donchian_20_55_Breakout", source: "chat_round_7"}
+    - {id: "rule_09", name: "Piotroski_LongShort_BM_Q5_Published", source: "academic_factor"}
+    - {id: "rule_10", name: "Piotroski_LongOnly_BM_Q5", source: "academic_factor"}
+
+8_rules_frozen_v1_6:   # each rule lists the tests that must pass (run_tests.bat)
+  refetch_revision_rule:
+    rule: "v1.5 #1 verbatim: compare completed dates <= prior frozen max date; undo splits per snapshot before comparing Close; new split after frozen max date = one new_split_expected event; real revision iff unsplit Close or dividend differs > 1e-4 relative or a split/dividend appears/disappears on a frozen date; AdjClose drift ignored. Draft rows go to revision_log_draft15."
+    activation: "Code path draft_v15.py, enabled by env CALIB_DRAFT_SPEC (rebased draft file). run_slice0.bat does not set it (production wiring = open item)."
+    tests: ["test_draft_v15.py"]
+  exclusion_applied_audit:
+    rule: "v1.5 #6 verbatim: exclusion_applied(run_utc, ticker, raw_date, amount, spec_hash), one row per applied known_feed_exclusion per run."
+    activation: "same as refetch_revision_rule"
+    tests: ["test_draft_v15.py TestExclusionAudit"]
+  universe:
+    rule:
+      - "At monthly formation date t (first NYSE session of the month): CIKs whose latest 10-K was filed in (t - 15 months, t), filing_date strictly before t (acceptance + 1 trading day <= t); minus CIKs with a 20-F/40-F in the same window; minus current SIC 6000-6999 and 4900-4999."
+      - "Single-CIK tickers only; CIKs whose dei:EntityCommonStockSharesOutstanding has more than one value in the share-count filing are tagged multi_class and excluded from ranking."
+    tests: ["test_slice1b.py TestUniverse"]
+  ticker_mapping_and_symbol_rule:
+    rule:
+      - "Point-in-time tickers: SEC Financial Statement and Notes data sets, txt.tsv dei:TradingSymbol, upper-cased; accepted only if ticker-shaped AND (matches company_tickers.json/submissions for the same CIK OR passes the Yahoo identity check OR Yahoo has no price -> no_price_delisted)."
+      - "Yahoo identity check: first Yahoo bar <= first filed date under that ticker + 30 days AND no public-float flag (Yahoo close with split adjustment undone x dei shares within 0.25x-4x of dei:EntityPublicFloat) among the checks that can be computed; if none can be computed -> accepted_identity_firstbar_only (counted separately)."
+      - "Same ticker on two CIKs with overlapping ranges -> ticker_unverified (not used)."
+      - "Mapping at t: current verified ticker if it has a Yahoo bar within 5 NYSE sessions before t; else the accepted FSN ticker with the latest range end inside the 15-month window; else tag (no_price_delisted, no_price_at_t, rejected_identity_only, unmapped)."
+      - "no_price_delisted names are kept in the universe with the tag and counted per formation; they are never silently dropped. They cannot pass the gates (no price -> no market cap) and cannot be held (no entry price)."
+    tests: ["test_slice1a.py TestTickers", "test_slice1b.py TestSymbolRule", "test_slice1a.py TestCoverParser"]
+  gates:
+    rule:
+      - "asof_mkt_cap = Yahoo split-adjusted Close of the last session BEFORE t x latest dei:EntityCommonStockSharesOutstanding filed before t (any form) x product of Yahoo splits dated after that filing. (Section 1 says close(t); entry is at the open of t, so the last close before t is used to avoid look-ahead.)"
+      - "trailing_21d_median_dollar_vol = median(Close x Volume) over bars inside the 21 NYSE sessions [t-21, t-1]."
+      - "Include iff asof_mkt_cap >= 300,000,000 USD AND median dollar volume >= 1,000,000 USD."
+    implementation_parameters_approved_v1_7:
+      - "DVOL_MIN_BARS = 15 bars required inside the 21-session window (else insufficient_bars)."
+      - "STALE_SESSIONS = 5: the last bar before t must be within 5 NYSE sessions, else no_price_at_t."
+    tests: ["test_slice1b.py TestGates"]
+  xbrl_items:
+    rule:
+      - "GrossProfit: v1.5 #7 verbatim (direct tag; else Revenue - COGS, same accession/period/unit; ordered tags; never CostsAndExpenses; negative inputs -> flag + NULL; bounds; ambiguity -> NULL)."
+      - "LongTermDebt: v1.5 #11 verbatim (LongTermDebt total > Noncurrent + explicit Current > Noncurrent alone > LongTermDebtAndCapitalLeaseObligations only for period end <= 2018-12-15 or no OperatingLeaseLiability* fact > imputed_zero > NULL; debt_basis stored); imputed_zero test from v1.5 #8 unchanged."
+      - "Delta-leverage arms: with_imputed_zero = same debt_basis, or real -> imputed_zero, or imputed_zero -> real; without_imputed_zero = same real debt_basis only (imputed_zero treated as missing)."
+      - "Known-answer 10-Ks: ITW, Target, Adobe (accessions in test_slice1a.py) from the filing's own XBRL instance + HTML."
+    tests: ["test_slice1a.py TestGrossProfit", "test_slice1a.py TestDebt", "test_slice1a.py TestKnownAnswer10K"]
+  asc842:
+    rule:
+      - "asc842_transition = 1 when OperatingLeaseRightOfUseAsset or OperatingLeaseLiabilityCurrent is absent/0 in t-1 and > 0 in t."
+      - "asc842_adjusted arm: Assets - ROU asset (absent ROU -> unchanged)."
+    tests: ["test_slice1a.py TestDebt.test_asc842_transition", "test_slice1b.py TestEquityLeaseFragile.test_asc842_adjusted"]
+  book_equity:
+    rule: "Book_Equity (StockholdersEquity of the 10-K used) > 0 is required before the B/M sort; <= 0 or missing -> excluded from the B/M quintile."
+    tests: ["test_slice1b.py TestEquityLeaseFragile.test_book_equity"]
+  fragile_dual_run:
+    rule: "Every real-rule verdict is computed in 4 arms: {with_imputed_zero, without_imputed_zero} x {raw, asc842_adjusted}; any disagreement -> label 'fragile'."
+    tests: ["test_slice1b.py TestEquityLeaseFragile.test_fragile"]
+  cohort_machinery:
+    rule:
+      - "Entry at the Open of formation session t (a dividend with ex-date t is not earned). Hold to the last NYSE session before the next-year formation session. TR_d = TR_{d-1} x (Close_d + Div_d)/Close_{d-1} (section 2 formula)."
+      - "No bar on t -> not entered (counted as no_entry_bar)."
+      - "Mid-hold exit: if the stock stops trading before the cohort end, exit at the last TR, then earn RF (Ken French monthly RF spread evenly over that month's NYSE sessions) to cohort maturity; logged in mid_hold_exits."
+      - "Costs: 10 bps one-way (20 bps round trip per leg per 12m cohort); short leg pays 50 bps/yr borrow."
+    tests: ["test_slice1b.py TestMachinery"]
+  assumed_stress_scenarios:
+    label: "assumed_stress_scenarios (NOT measured)"
+    rule: "Delisting returns of 0%, -30%, -55%, -100% applied at a mid-hold exit (TR_exit x (1 + s) x RF to maturity) as sensitivity. no_price_delisted names have no entry price and cannot be held, so the scenario applies to held names whose Yahoo history ends mid-hold; the count of no_price_delisted names per formation is reported next to every result."
+    tests: ["test_slice1b.py TestMachinery.test_mid_hold_exit_rf", "test_slice1b.py TestMachinery.test_stress_ignores_full_holds"]
+  thin_cohort:
+    rule: "A formation whose leg holds < 10 stocks is flagged thin_cohort; counts reported."
+    tests: ["test_slice1b.py TestMachinery.test_thin_cohort"]
+  variants_and_leg_report:
+    rule: "Report long_short and long_only for every rule, plus median as-of market cap and median 21d dollar volume per leg."
+    tests: ["test_slice1b.py TestMachinery.test_leg_costs", "test_slice1b.py TestMachinery.test_leg_medians"]
+  placebo_before_real:
+    rule: "A real rule may be evaluated on any partition only after a placebo run under the same frozen spec sha256 is logged in placebo_log with halt = 0 (slice1b_rules.require_placebo_passed)."
+    tests: ["test_slice1b.py TestPlaceboGuard"]
+  statistics:
+    rule: "Newey-West t of the mean of the monthly overlapping cohort series, Bartlett kernel, lag 12, no small-sample correction (identical to statsmodels HAC use_correction=False)."
+    tests: ["test_slice1b.py TestMachinery.test_nw_matches_statsmodels"]
+  timestamp_verification:
+    rule: "v1.5 #15 verbatim: RFC 3161 tokens verified with OpenSSL against DigiCert Trusted Root G4 (fingerprint recorded), intermediates from the token; must print 'Verification: OK'."
+    tests: ["test_governance.py"]
+
+10_significance_v1_7:
+  survivor_label: "Every output carries: 'survivor-only price universe (~800-1,500 stocks/yr pass the gates; Yahoo has no prices for delisted symbols, so delisted names are absent; no_price attrition reported alongside)'."
+  no_price_attrition: "Report alongside every backtest, per year and per F-score bucket: share of eligible EDGAR 10-K filers (gate_panel rows) with status in {unmapped, rejected_identity_only, no_price_delisted, no_price_at_t}."
+  calendar_time_portfolio:
+    - "Cohorts: formation at the first NYSE session of each month, entry at the open, equal-weight buy-and-hold, valued at the 12 month-end sessions of the holding year; mid-hold exit -> RF, per cohort (section 8 cohort_machinery)."
+    - "Calendar month m return = equal-weight mean of the month-m returns of all cohorts active in m (up to 12). Non-overlapping monthly series."
+    - "Costs: 10 bps charged in each cohort's first month and 10 bps in its last month; short leg: costs added to the short return plus 50 bps/yr borrow (/12 per month). Benchmark: no costs."
+    - "long_only = CT(long) - CT(benchmark); long_short = CT(long) - CT(short) - borrow."
+  statistics:
+    - "t = Newey-West (Bartlett, no small-sample correction) t of the mean monthly excess, lag 3; lag 0 and lag 6 reported as sensitivity."
+    - "alpha t = intercept t (HAC lag 3) of monthly excess on Ken French Mkt-RF, SMB, HML, RMW."
+    - "CI: moving-block bootstrap of the monthly mean (block 12, 2,000 draws), annualised x12."
+    - "MDE = 2.8 x sigma_annual(monthly excess x sqrt 12) / sqrt(T_years)."
+  empirical_cutoffs:
+    - "The placebo (200 random rules, same machinery and partition) gives null |t| and |alpha t| distributions per variant. pass / factor_explained additionally require |t| > null 95th percentile (p_empirical < 0.05); pass also requires |alpha t| > null alpha 95th percentile. Family-wise: report p against the null max-|t|."
+    - "Gate before any real rule: if the placebo share of |t| > 1.96 (lag 3) exceeds 10% in any main variant, STOP."
+  verdict: "pass: excess_ci_low > 0 AND fdr_q < 0.10 AND |t| > null p95 AND alpha_p < 0.05 AND |alpha t| > null alpha p95; factor_explained: first three hold but not the alpha conditions; fail: excess_ci_high < max(MDE, 0.025); underpowered: otherwise; fragile: verdicts differ across the 4 arms (section 8 fragile_dual_run)."
+  tests: ["test_ct.py"]
+
+9_still_draft_not_frozen:   # no passing test -> remain in FROZEN_SPEC_DRAFT_v1.5.yaml
+  - "v1.5 #3 sign-consistency check per tag and per-tag coverage reporting (reporting only, no test)."
+  - "v1.5 #4 attrition split delisted (Form 25 / 8-K 3.01) vs acquired (8-K 2.01) (not implemented)."
+  - "v1.5 #5 governance process rules (red-team before freeze, Qwen roles, no tweaks after seeing returns) (process rules, not testable in code)."
+  - "v1.5 #14 FSN txt.tsv extraction/range building and the cover-page 32 KB pilot gate (data plumbing measured in coverage_report.md; no unit test)."
+  - "v1.5 #12 asc842_adjusted LiabilitiesCurrent - lease current liability (not implemented)."
+  - "Placebo halt operationalisation (7_placebo_harness halt_threshold is kept verbatim; the implementation in placebo.py compares the unshuffled max|t| of the 200 random rules with the 99th percentile of max|t| over 100 label-shuffled replicates; no unit test)."

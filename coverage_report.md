@@ -490,3 +490,52 @@ Halt (label-shuffled max abs t, 100 replicates): universe observed 3.53 vs p99 4
 
 GATE RESULT: STOP. universe_long_short lag-3 share = 17.0% > 10%. Step C (F-score inputs, Piotroski) NOT run.
 
+
+## Spec v1.8 (t104u) - one-sided placebo gate, factor check, Piotroski on TRAIN (exploratory_only)
+
+Factor sanity: corr(Mkt-RF, SPY monthly TR excess of RF), 2013-01..2020-11, n=95: **0.9955** (factor shifted -1 month: -0.1353); 1993-02..2026-09: 0.9874. SPY csv sha256 b64be623f66b94b1a9a7ed5e0d9bd1368fa338392b414d983b09ff8143c59894.
+Alpha regression already used Mkt-RF, SMB, HML, RMW in v1.7 (not market-only); months now aligned by exact YYYY-MM key (ct_rules.align_factors).
+
+| window | variant | right tail t>1.96 lag0 / lag3 / lag6 | alpha-t right tail | p95 signed t (lag3) | p95 signed alpha t | gate |
+|---|---|---|---|---|---|---|
+| train | universe_long_only | 1.5% / 2.0% / 1.5% | 1.0% | 1.33 | 1.49 | ok |
+| train | universe_long_short | 1.0% / 1.0% / 1.0% | 1.0% | 0.88 | 0.90 | ok |
+| train | topBMq_long_only | 0.0% / 0.0% / 0.0% | 0.5% | 1.14 | 1.20 | ok |
+| train | topBMq_long_short | 0.0% / 0.5% / 1.0% | 2.0% | 1.31 | 1.30 | ok |
+| sens 2017-19 | universe_long_only_sens1719 | 1.5% / 2.0% / 2.0% | 3.5% | 1.49 | 1.66 | ok |
+| sens 2017-19 | universe_long_short_sens1719 | 1.0% / 1.0% / 1.0% | 0.5% | 1.10 | 1.41 | ok |
+| sens 2017-19 | topBMq_long_only_sens1719 | 0.0% / 0.0% / 0.0% | 0.0% | 1.13 | 1.25 | ok |
+| sens 2017-19 | topBMq_long_short_sens1719 | 0.5% / 0.5% / 1.0% | 0.5% | 1.13 | 1.33 | ok |
+
+Piotroski (top B/M quintile, BE>0), labels: exploratory_only; survivor-only price universe (~800-1,500 stocks/yr pass the gates; Yahoo has no prices for delisted symbols, so delisted names are absent; no_price attrition reported alongside)
+
+| window | variant | imputed | asc842 | n months | net excess %/yr | t lag3 | p_emp | alpha %/yr | alpha t | alpha p | med mcap long / short ($M) | thin long / short | verdict | fragile |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| train | long_only | with_imputed_zero | raw | 95 | -1.84 | -0.33 | 0.443 | -2.98 | -0.61 | 0.727 | 2123 / n/a | 98.8% / n/a | fail | robust |
+| train | long_short | with_imputed_zero | raw | 29 | -24.03 | -0.90 | 0.667 | -17.61 | -0.65 | 0.742 | 2123 / 367 | 98.8% / 100.0% | fail | fragile |
+| train | long_only | with_imputed_zero | asc842_adjusted | 95 | -1.84 | -0.33 | 0.443 | -2.98 | -0.61 | 0.727 | 2123 / n/a | 98.8% / n/a | fail | robust |
+| train | long_short | with_imputed_zero | asc842_adjusted | 29 | -24.03 | -0.90 | 0.667 | -17.61 | -0.65 | 0.742 | 2123 / 367 | 98.8% / 100.0% | fail | fragile |
+| train | long_only | without_imputed_zero | raw | 95 | -1.84 | -0.33 | 0.443 | -2.98 | -0.61 | 0.727 | 2123 / n/a | 98.8% / n/a | fail | robust |
+| train | long_short | without_imputed_zero | raw | 22 | n/a | n/a | n/a | n/a | n/a | n/a | 2123 / 395 | 98.8% / 100.0% | underpowered | fragile |
+| train | long_only | without_imputed_zero | asc842_adjusted | 95 | -1.84 | -0.33 | 0.443 | -2.98 | -0.61 | 0.727 | 2123 / n/a | 98.8% / n/a | fail | robust |
+| train | long_short | without_imputed_zero | asc842_adjusted | 22 | n/a | n/a | n/a | n/a | n/a | n/a | 2123 / 395 | 98.8% / 100.0% | underpowered | fragile |
+| sens1719 | long_only | with_imputed_zero | raw | 47 | -10.36 | -1.44 | 0.821 | -13.03 | -2.20 | 0.986 | 2406 / n/a | 97.2% / n/a | fail | robust |
+| sens1719 | long_short | with_imputed_zero | raw | 0 | n/a | n/a | n/a | n/a | n/a | n/a | 2406 / n/a | 97.2% / 100.0% | underpowered | robust |
+| sens1719 | long_only | with_imputed_zero | asc842_adjusted | 47 | -10.36 | -1.44 | 0.821 | -13.03 | -2.20 | 0.986 | 2406 / n/a | 97.2% / n/a | fail | robust |
+| sens1719 | long_short | with_imputed_zero | asc842_adjusted | 0 | n/a | n/a | n/a | n/a | n/a | n/a | 2406 / n/a | 97.2% / 100.0% | underpowered | robust |
+| sens1719 | long_only | without_imputed_zero | raw | 47 | -10.36 | -1.44 | 0.821 | -13.03 | -2.20 | 0.986 | 2406 / n/a | 97.2% / n/a | fail | robust |
+| sens1719 | long_short | without_imputed_zero | raw | 0 | n/a | n/a | n/a | n/a | n/a | n/a | 2406 / n/a | 97.2% / 100.0% | underpowered | robust |
+| sens1719 | long_only | without_imputed_zero | asc842_adjusted | 47 | -10.36 | -1.44 | 0.821 | -13.03 | -2.20 | 0.986 | 2406 / n/a | 97.2% / n/a | fail | robust |
+| sens1719 | long_short | without_imputed_zero | asc842_adjusted | 0 | n/a | n/a | n/a | n/a | n/a | n/a | 2406 / n/a | 97.2% / 100.0% | underpowered | robust |
+
+F-bucket no_price attrition (eligible filer-months, with_imputed_zero/raw arm):
+
+- train F0-1: 1656 / 2507 = 66.1%
+- train F2-7: 42873 / 86576 = 49.5%
+- train F8-9: 2669 / 6792 = 39.3%
+- train F_missing: 220886 / 335349 = 65.9%
+- sens1719 F0-1: 593 / 986 = 60.1%
+- sens1719 F2-7: 17362 / 39489 = 44.0%
+- sens1719 F8-9: 1039 / 3122 = 33.3%
+- sens1719 F_missing: 72291 / 124945 = 57.9%
+
