@@ -56,7 +56,8 @@ def require_frozen_spec(spec=SPEC, sha_file=SPEC_SHA):
     Changing the spec requires an explicit re-freeze (regenerating the .sha256 file)."""
     if not os.path.exists(spec) or not os.path.exists(sha_file):
         raise SpecTampered("frozen spec or its .sha256 sidecar is missing")
-    expected = open(sha_file, encoding="ascii").read().split()[0].strip().lower()
+    with open(sha_file, encoding="ascii") as f:
+        expected = f.read().split()[0].strip().lower()
     actual = sha256_file(spec)
     if actual != expected:
         raise SpecTampered("FROZEN_SPEC.yaml was modified without re-freeze (sha256 %s, frozen %s). Refusing to run."
@@ -246,6 +247,9 @@ def log_dividend_checks(con, ticker):
         raise
     con.executemany("INSERT OR IGNORE INTO special_dividend_review VALUES(?,?,?,?,?,?)", [s + (now,) for s in specials])
     con.commit()
+    if excluded and os.environ.get("CALIB_DRAFT_SPEC"):        # DRAFT v1.5 item 6 (inactive in production runs)
+        import draft_v15
+        draft_v15.log_exclusions_applied(con, excluded)
     return events, shifts, specials, excluded
 
 

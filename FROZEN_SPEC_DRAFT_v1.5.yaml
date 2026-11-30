@@ -1,0 +1,45 @@
+spec_meta:
+  version: "1.5-DRAFT"
+  status: "DRAFT"   # NOT frozen. Production runs use FROZEN_SPEC.yaml v1.4. Draft features activate only when env CALIB_DRAFT_SPEC points to this file (test runs).
+  base_spec: "FROZEN_SPEC.yaml v1.4-frozen-verified"
+  base_spec_sha256: "eceb6443da7b6dd50eef79e278909c42f8ad8d14836596a9ec873469ec47d86c"
+  draft_date_utc: "2026-11-30"
+  promotion_rule: "Stays DRAFT until (1) a red-team review and (2) a passing deterministic test run; then merged into FROZEN_SPEC.yaml with an explicit re-freeze."
+
+draft_changes:
+  1_refetch_revision_rule:
+    active_in_code: true
+    rule:
+      - "Exclude the current/incomplete NYSE session; compare only completed dates <= the prior frozen max date for that ticker."
+      - "Undo split adjustment before comparing Close: unsplit_close_t = Close_t * product(split ratios with date > t) using each snapshot's own split list."
+      - "A new split dated after the prior frozen max date is ONE expected, logged event (new_split_expected), not per-row alerts."
+      - "Real revision iff: unsplit historical Close differs by > 1e-4 relative, OR an unsplit dividend differs by > 1e-4 relative, OR a split/dividend appears or disappears on a frozen historical date (<= prior frozen max date)."
+      - "AdjClose drift is ignored entirely."
+  2_slice1_universe_rule_draft:
+    active_in_code: false
+    rule:
+      - "SEC EDGAR US domestic 10-K filers; exclude 20-F/40-F filers; exclude SIC 6000-6999 (financials) and 4900-4999 (utilities)."
+      - "At monthly formation date t: CIKs with a 10-K filed in the prior 15 months."
+      - "Single-CIK tickers only; multi-class issuers excluded."
+      - "Gates: as-of market cap >= 300,000,000 USD and trailing 21-day median dollar volume >= 1,000,000 USD."
+  3_xbrl_rule:
+    active_in_code: false
+    rule:
+      - "Ordered fallback tag list per Piotroski line item; first available tag wins; never sum sibling tags."
+      - "Report coverage % per line item and per fallback tag."
+      - "Sign-consistency check per tag (e.g. capex payments >= 0)."
+      - "Known-answer test vs 3 hand-read 10-Ks from different non-financial industries: TODO (not yet selected or read)."
+  4_attrition_tracking:
+    active_in_code: false
+    rule:
+      - "Split 'missing Yahoo price' into delisted (Form 25 / 8-K Item 3.01) vs acquired (8-K Item 2.01 / merger) where determinable; report per F-score bucket later."
+  5_governance:
+    active_in_code: false
+    rule:
+      - "Any spec change stays DRAFT until a red-team review and a passing deterministic test."
+      - "Qwen roles: extraction + diff linter only (no blind juror)."
+      - "Grok reports numbers and feed anomalies only; no rule tweaks after seeing returns."
+  6_exclusion_applied_audit:
+    active_in_code: true
+    rule:
+      - "Table exclusion_applied(run_utc, ticker, raw_date, amount, spec_hash): one row per known_feed_exclusion applied per run; spec_hash = sha256 of the frozen spec that defined the exclusion."
