@@ -146,30 +146,68 @@ def yahoo_ratio(close_prev, close_t, div_t):
     return close_t / (close_prev - div_t)
 
 
-def dividend_inputs(con, ticker, special_threshold=0.25):
-    """Returns (events, shifts, specials). events: one row per ex-date trading day with prev_close, close, div (summed),
-    adj ratio, crsp and yahoo ratios. Guards: non-trading dividend dates -> next NYSE session (logged as shift);
-    same-day dividends summed; t-1 must be the prior NYSE session and both t-1 and t present in the price data;
-    Close_{t-1} <= Div_t hard-fails; Div_t > threshold*Close_{t-1} is flagged as special.
-    Split order: Yahoo Close and dividends are already split-adjusted (verified by the caller's split tests);
-    the ratio is computed only after that adjustment, never on raw per-share amounts."""
-    import pandas as pd
+def load_exclusions(spec=None):
+    """known_feed_exclusions from the frozen spec (the spec hash is verified first)."""
+    import yaml
+    spec = spec or SPEC
+    if spec == SPEC:
+        require_frozen_spec()
+    with open(spec, encoding="utf-8") as f:
+        d = yaml.safe_load(f)
+    return list(d.get("2_price_and_known_answer_tests", {}).get("known_feed_exclusions") or [])
+
+
+def apply_exclusions(ticker, raw_divs, exclusions, tol=1e-9):
+    """raw_divs: list of (date, amount). Exact match on ticker + raw ex-date + |amount - raw_amount| <= tol.
+    Every exclusion for this ticker must match exactly one raw record, else hard-fail (stale exclusion)."""
+    keep, excluded = list(raw_divs), []
+    for ex in exclusions:
+        if ex["ticker"] != ticker:
+            continue
+        hits = [r for r in keep if r[0] == str(ex["raw_ex_date"]) and abs(r[1] - float(ex["raw_amount"])) <= tol]
+        if len(hits) != 1:
+            raise DividendDataError("stale exclusion, remove it: %s %s %s matched %d raw records"
+                                    % (ticker, ex["raw_ex_date"], ex["raw_amount"], len(hits)))
+        keep.remove(hits[0])
+        excluded.append((ticker, hits[0][0], hits[0][1], ex.get("reason", "")))
+    return keep, excluded
+
+
+def dividend_inputs(con, ticker, special_threshold=0.25, exclusions=None, strict=True):
+    """Returns (events, shifts, specials, excluded). Order: (1) known_feed_exclusions removed (exact match, stale
+    exclusions hard-fail); (2) non-trading dividend dates mapped to the next NYSE session and recorded as shifts;
+    (3) strict mode: any shift or any two dividends on one trading day HARD-FAIL (no silent dedup / summing);
+    (4) t-1 must be the prior NYSE session and both t-1 and t present in the price data; (5) Close_{t-1} <= Div_t
+    hard-fails; Div_t > threshold*Close_{t-1} is flagged as special. Close and Div are Yahoo split-adjusted
+    (verified by the split tests) before any return formula is applied."""
+    import pandas as pd, bisect
+    if exclusions is None:
+        exclusions = load_exclusions()
     px = pd.read_sql_query("SELECT date, close, adj_close FROM price_daily WHERE ticker=? ORDER BY date", con, params=(ticker,))
     dv = pd.read_sql_query("SELECT date, value FROM corp_action WHERE ticker=? AND kind='dividend' ORDER BY date", con, params=(ticker,))
     if px.empty:
         raise DividendDataError("no prices for %s" % ticker)
-    sessions = nyse_sessions(px.date.iloc[0], (pd.Timestamp(px.date.iloc[-1]) + pd.Timedelta(days=10)).strftime("%Y-%m-%d"))
+    raw = [(d, float(v)) for d, v in zip(dv.date, dv.value)]
+    raw, excluded = apply_exclusions(ticker, raw, exclusions)
+    sessions = nyse_sessions(min(px.date.iloc[0], raw[0][0] if raw else px.date.iloc[0]),
+                             (pd.Timestamp(max(px.date.iloc[-1], raw[-1][0] if raw else "")) + pd.Timedelta(days=10)).strftime("%Y-%m-%d"))
     sess_set = set(sessions)
     pos = {d: i for i, d in enumerate(sessions)}
     pxi = px.set_index("date")
-    shifts, rows = [], {}
-    import bisect
-    for d, v in zip(dv.date, dv.value):
+    shifts, rows, collisions = [], {}, []
+    for d, v in raw:
         t = d
         if d not in sess_set:
             t = sessions[bisect.bisect_right(sessions, d)]
-            shifts.append((ticker, d, t, float(v)))
-        rows[t] = rows.get(t, 0.0) + float(v)          # sum multiple dividends on the same trading day
+            shifts.append((ticker, d, t, v))
+        if t in rows:
+            collisions.append((ticker, t, rows[t], v))
+            rows[t] += v
+        else:
+            rows[t] = v
+    if strict and (shifts or collisions):
+        raise DividendDataError("%s: dividend on non-trading day %s / same-day collision %s - add a reviewed "
+                                "known_feed_exclusion or fix the feed; no silent dedup" % (ticker, shifts, collisions))
     events, specials = [], []
     for t, div in sorted(rows.items()):
         if t > px.date.iloc[-1]:
@@ -190,16 +228,25 @@ def dividend_inputs(con, ticker, special_threshold=0.25):
             specials.append((ticker, t, div, c0, div / c0))
         events.append(dict(date=t, prev_date=prev, prev_close=c0, close=c1, div=div, adj_ratio=a1 / a0,
                            crsp=crsp_ratio(c0, c1, div), yahoo=yahoo_ratio(c0, c1, div)))
-    return events, shifts, specials
+    return events, shifts, specials, excluded
 
 
 def log_dividend_checks(con, ticker):
-    events, shifts, specials = dividend_inputs(con, ticker)
+    """Runs the checks and rewrites this ticker's rows in the review logs (so they reflect the current run).
+    A hard failure is still logged to dividend_date_shift before it is re-raised."""
     now = now_utc()
-    con.executemany("INSERT OR IGNORE INTO dividend_date_shift VALUES(?,?,?,?,?)", [s + (now,) for s in shifts])
+    con.execute("DELETE FROM dividend_date_shift WHERE ticker=?", (ticker,))
+    con.execute("DELETE FROM special_dividend_review WHERE ticker=?", (ticker,))
+    try:
+        events, shifts, specials, excluded = dividend_inputs(con, ticker)
+    except DividendDataError:
+        _, shifts, _, _ = dividend_inputs(con, ticker, strict=False)
+        con.executemany("INSERT OR IGNORE INTO dividend_date_shift VALUES(?,?,?,?,?)", [s + (now,) for s in shifts])
+        con.commit()
+        raise
     con.executemany("INSERT OR IGNORE INTO special_dividend_review VALUES(?,?,?,?,?,?)", [s + (now,) for s in specials])
     con.commit()
-    return events, shifts, specials
+    return events, shifts, specials, excluded
 
 
 def crsp_tr_series(con, ticker, start, end):
@@ -207,7 +254,7 @@ def crsp_tr_series(con, ticker, start, end):
     import pandas as pd
     px = pd.read_sql_query("SELECT date, close, adj_close FROM price_daily WHERE ticker=? AND date BETWEEN ? AND ? ORDER BY date",
                            con, params=(ticker, start, end)).set_index("date")
-    events, _, _ = dividend_inputs(con, ticker)
+    events, _, _, _ = dividend_inputs(con, ticker)
     div = pd.Series({e["date"]: e["div"] for e in events}).reindex(px.index).fillna(0.0)
     ratio = (px["close"] + div) / px["close"].shift(1)
     return ratio.fillna(1.0).cumprod(), px

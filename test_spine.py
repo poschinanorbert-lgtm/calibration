@@ -185,53 +185,80 @@ class TestKAT(unittest.TestCase):
         self.assertTrue(((win > 0.8) & (win < 1.25)).all())
         self.assertTrue(((px.tr_ratio.dropna() > 0.4) & (px.tr_ratio.dropna() < 2.0)).all(), "4x/2x-like jump somewhere in AAPL TR")
 
-    # ---- kat_dividend_plus_split (spec 1.3 e-h) ----
-    EXPECTED_SHIFTS = 1          # the one known KO dividend dated on a non-trading day
-
+    # ---- kat_dividend_plus_split (spec 1.3 e-h, 1.4 j-l) ----
     def test_kat_dividend_plus_split(self):
-        """Guards + feed integrity: date shifts (exactly 1), Close_{t-1} > Div_t (hard-fail inside helper), specials logged,
-        NYSE continuity, Close_t/(Close_{t-1}-Div_t) == AdjClose ratio within 1e-5 on every ex-date."""
-        all_shifts = []
+        """After known_feed_exclusions: zero date shifts, zero same-day collisions (strict, hard-fail inside helper),
+        Close_{t-1} > Div_t, specials logged, NYSE continuity, and feed integrity
+        Close_t/(Close_{t-1}-Div_t) == AdjClose_t/AdjClose_{t-1} within 1e-5 on every ex-date."""
+        all_excluded = []
         for t in ("KO", "MSFT"):
-            ev, shifts, specials = S.log_dividend_checks(con(), t)    # raises on missing sessions / C_{t-1} <= D_t
-            all_shifts += shifts
+            ev, shifts, specials, excluded = S.log_dividend_checks(con(), t)
+            all_excluded += excluded
             gaps = [abs(e["yahoo"] - e["adj_ratio"]) for e in ev]
             crsp_gaps = [abs(e["crsp"] - e["adj_ratio"]) for e in ev]
             n_ok = sum(g < TOL for g in gaps)
             print("\n  %s: %d ex-dates; feed integrity %d/%d within 1e-5 (max %.3e, median %.3e); "
-                  "CRSP-vs-AdjClose (expected to differ) max %.3e; shifts %s; specials %s"
-                  % (t, len(ev), n_ok, len(ev), max(gaps), statistics.median(gaps), max(crsp_gaps), shifts, specials))
-            bad = [(e["date"], g) for e, g in zip(ev, gaps) if g >= TOL]
-            self.assertEqual(bad, [], "%s feed-integrity failures" % t)
+                  "CRSP-vs-AdjClose (expected to differ) max %.3e; excluded %s; shifts %s; specials %s"
+                  % (t, len(ev), n_ok, len(ev), max(gaps), statistics.median(gaps), max(crsp_gaps), excluded, shifts, specials))
+            self.assertEqual([(e["date"], g) for e, g in zip(ev, gaps) if g >= TOL], [], "%s feed-integrity failures" % t)
+            self.assertEqual(shifts, [])
             self.assertTrue(all(e["prev_close"] > e["div"] for e in ev))
-        print("  dividend_date_shift: %s" % all_shifts)
-        self.assertEqual(len(all_shifts), self.EXPECTED_SHIFTS, "unexpected dividend date shifts: %s" % all_shifts)
-        self.assertEqual(all_shifts[0][0], "KO")
-        logged = con().execute("SELECT COUNT(*) FROM dividend_date_shift").fetchone()[0]
-        self.assertEqual(logged, self.EXPECTED_SHIFTS)
+        self.assertEqual([x[:3] for x in all_excluded], [("KO", "2001-09-12", 0.18)])
+        self.assertEqual(con().execute("SELECT COUNT(*) FROM dividend_date_shift").fetchone()[0], 0)
         print("  special_dividend_review rows: %d" % con().execute("SELECT COUNT(*) FROM special_dividend_review").fetchone()[0])
 
-    def test_guard_hard_fails_when_dividend_exceeds_prev_close(self):
-        c = sqlite3.connect(":memory:"); c.executescript(S.SCHEMA); self.addCleanup(c.close)
-        c.executemany("INSERT INTO price_daily(ticker,date,close,adj_close) VALUES('ZZ',?,?,?)",
-                      [("2024-01-02", 10.0, 10.0), ("2024-01-03", 1.0, 1.0)])
-        c.execute("INSERT INTO corp_action VALUES('ZZ','2024-01-03','dividend',12.0,NULL)")
-        with self.assertRaises(S.DividendDataError):
-            S.dividend_inputs(c, "ZZ")
+    def test_spec_exclusions_exact(self):
+        ex = S.load_exclusions()
+        self.assertEqual([(e["ticker"], str(e["raw_ex_date"]), e["raw_amount"]) for e in ex], [("KO", "2001-09-12", 0.18)])
 
-    def test_guard_sums_same_day_and_shifts_weekend(self):
+    def _mem(self, divs, prices=(("2024-01-04", 100.0), ("2024-01-05", 100.0), ("2024-01-08", 99.0))):
         c = sqlite3.connect(":memory:"); c.executescript(S.SCHEMA); self.addCleanup(c.close)
-        c.executemany("INSERT INTO price_daily(ticker,date,close,adj_close) VALUES('ZZ',?,?,?)",
-                      [("2024-01-04", 100.0, 1.0), ("2024-01-05", 100.0, 1.0), ("2024-01-08", 99.0, 1.0)])
-        c.executemany("INSERT INTO corp_action VALUES('ZZ',?,'dividend',?,NULL)", [("2024-01-06", 0.5), ("2024-01-08", 0.25)])
-        ev, shifts, specials = S.dividend_inputs(c, "ZZ")
-        self.assertEqual(shifts, [("ZZ", "2024-01-06", "2024-01-08", 0.5)])
-        self.assertEqual(len(ev), 1)
-        self.assertAlmostEqual(ev[0]["div"], 0.75)
-        self.assertEqual(ev[0]["prev_date"], "2024-01-05")
-        c.execute("DELETE FROM price_daily WHERE date='2024-01-05'")          # gap at t-1 must fail
+        c.executemany("INSERT INTO price_daily(ticker,date,close,adj_close) VALUES('ZZ',?,?,1.0)", list(prices))
+        c.executemany("INSERT INTO corp_action VALUES('ZZ',?,'dividend',?,NULL)", list(divs))
+        return c
+
+    def test_guard_hard_fails_when_dividend_exceeds_prev_close(self):
+        c = self._mem([("2024-01-05", 120.0)])
         with self.assertRaises(S.DividendDataError):
-            S.dividend_inputs(c, "ZZ")
+            S.dividend_inputs(c, "ZZ", exclusions=[])
+
+    def test_guard_weekend_shift_and_collision_hard_fail(self):
+        c = self._mem([("2024-01-06", 0.5)])                                  # Saturday -> shift -> hard-fail
+        with self.assertRaises(S.DividendDataError):
+            S.dividend_inputs(c, "ZZ", exclusions=[])
+        ev, shifts, _, _ = S.dividend_inputs(c, "ZZ", exclusions=[], strict=False)   # mapping itself is correct
+        self.assertEqual(shifts, [("ZZ", "2024-01-06", "2024-01-08", 0.5)])
+        self.assertEqual(ev[0]["prev_date"], "2024-01-05")
+        c2 = self._mem([("2024-01-06", 0.5), ("2024-01-08", 0.25)])          # collision on 01-08 -> hard-fail
+        with self.assertRaises(S.DividendDataError):
+            S.dividend_inputs(c2, "ZZ", exclusions=[])
+        c3 = self._mem([("2024-01-08", 0.25)])
+        c3.execute("DELETE FROM price_daily WHERE date='2024-01-05'")        # gap at t-1 must fail
+        with self.assertRaises(S.DividendDataError):
+            S.dividend_inputs(c3, "ZZ", exclusions=[])
+
+    def test_exclusion_applied(self):
+        c = self._mem([("2024-01-06", 0.5), ("2024-01-08", 0.25)])
+        ex = [{"ticker": "ZZ", "raw_ex_date": "2024-01-06", "raw_amount": 0.5, "reason": "synthetic phantom"}]
+        ev, shifts, _, excluded = S.dividend_inputs(c, "ZZ", exclusions=ex)
+        self.assertEqual(excluded, [("ZZ", "2024-01-06", 0.5, "synthetic phantom")])
+        self.assertEqual(shifts, [])
+        self.assertEqual([(e["date"], e["div"]) for e in ev], [("2024-01-08", 0.25)])
+
+    def test_stale_exclusion_fails(self):
+        c = self._mem([("2024-01-08", 0.25)])
+        ex = [{"ticker": "ZZ", "raw_ex_date": "2024-01-06", "raw_amount": 0.5, "reason": "no such record"}]
+        with self.assertRaisesRegex(S.DividendDataError, "stale exclusion"):
+            S.dividend_inputs(c, "ZZ", exclusions=ex)
+
+    def test_near_miss_amount_not_excluded(self):
+        c = self._mem([("2024-01-06", 0.500001), ("2024-01-08", 0.25)])
+        ex = [{"ticker": "ZZ", "raw_ex_date": "2024-01-06", "raw_amount": 0.5, "reason": "amount differs by 1e-6"}]
+        with self.assertRaisesRegex(S.DividendDataError, "stale exclusion"):   # no exact match -> nothing excluded
+            S.dividend_inputs(c, "ZZ", exclusions=ex)
+        c2 = self._mem([("2024-01-06", 0.500001)])
+        with self.assertRaisesRegex(S.DividendDataError, "non-trading"):       # and the record itself still fails loudly
+            S.dividend_inputs(c2, "ZZ", exclusions=[])
 
     def test_crsp_constants_from_raw_csv(self):
         """Literals typed from the raw\\spine\\2026-11-30 CSVs (Close_{t-1}, Close_t, Div_t); expected ratios computed by hand."""

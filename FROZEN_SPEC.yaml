@@ -1,5 +1,5 @@
 spec_meta:
-  version: "1.3-frozen-verified"
+  version: "1.4-frozen-verified"
   frozen_date_utc: "2026-11-30"
   scope: "Non-commercial personal research & retrospective audit engine. Not investment advice."
   governance_lock:
@@ -17,6 +17,10 @@ spec_meta:
     - "(g) CRSP constants: helper TR ratios must match hard-coded literals typed from the raw CSV (MSFT 2004-11-15 special dividend; KO 2012-08-13 split crossing; KO 2019-03-14 ordinary dividend) within 1e-9."
     - "(h) Drift check: KO 2013-01-01..2025-12-31 cumulative CRSP TR vs Yahoo AdjClose return, annualized difference < 1.0%/yr (catches silently dropped dividends)."
     - "(i) Hygiene: startup tamper guard (fetch, tests and every engine entry point refuse to run if sha256(FROZEN_SPEC.yaml) != FROZEN_SPEC.sha256; changes need an explicit re-freeze); KO re-fetch check (raw hashes match, or differences are logged in revision_log)."
+  changes_from_1_3:
+    - "(j) known_feed_exclusions (2_price_and_known_answer_tests) holds exactly one record: the KO 2001-09-12 $0.18 Yahoo phantom duplicate. Exclusions are applied BEFORE date shifting, by exact match (ticker + raw ex-date + amount within 1e-9); anything else is not excluded. An exclusion that matches no raw record hard-fails ('stale exclusion, remove it')."
+    - "(k) Supersedes (e) 'sum multiple dividends on the same trading day' and the expected single shift: after exclusions, any non-trading-day dividend (shift) or two dividends on one trading day (collision) HARD-FAILS (never silent dedup); len(dividend_date_shift) must be 0."
+    - "(l) Feed integrity must hold on every KO and MSFT ex-date after exclusions (KO 258/258, MSFT 92/92 at freeze time)."
 
 1_identity_and_universe:
   schema:
@@ -32,6 +36,8 @@ spec_meta:
 2_price_and_known_answer_tests:
   yfinance_policy: "Fetch auto_adjust=False + Ticker.splits + Ticker.dividends; store immutable snapshot with fetch_date_utc and SHA-256."
   total_return_formula: "TR_t = TR_{t-1} * (Close_t + Div_t) / Close_{t-1}  # Close_t and Div_t are split-adjusted by Yahoo."
+  known_feed_exclusions:
+    - {ticker: "KO", raw_ex_date: "2001-09-12", raw_amount: 0.18, reason: "Yahoo post-9/11 market-closure phantom duplicate of 2001-09-17 $0.09 split-adjusted dividend"}
   total_return_convention: "Yahoo AdjClose implies AdjClose_t/AdjClose_{t-1} = Close_t/(Close_{t-1} - Div_t): it scales the historical price series backwards by (1 - Div_t/Close_{t-1}). Our CRSP-style TR_t = TR_{t-1}*(Close_t + Div_t)/Close_{t-1} models reinvesting the cash dividend at the close of ex-date t. The two differ by about (Div_t/Close_{t-1})*(daily return); the MSFT 2004-11-15 $3.08 special dividend is the textbook divergence (CRSP 1.016683 vs Yahoo 1.018594). TR returns use the CRSP formula; the Yahoo identity is used only as a feed-integrity check."
   mandatory_known_answer_tests:
     - id: "kat_aapl_2020_split"

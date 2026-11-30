@@ -183,8 +183,9 @@ def main():
     for t in TICKERS:
         fetch_ticker(con, t)
     for t in ("KO", "MSFT"):
-        ev, sh, sp = S.log_dividend_checks(con, t)
-        log("  %s dividend checks: %d ex-dates, %d date shifts %s, %d special (>25%% of prior close)" % (t, len(ev), len(sh), sh, len(sp)))
+        ev, sh, sp, exc = S.log_dividend_checks(con, t)
+        log("  %s dividend checks: %d ex-dates, excluded %s, %d date shifts %s, %d special (>25%% of prior close)"
+            % (t, len(ev), exc, len(sh), sh, len(sp)))
     log("fetch_spine done")
 
 
