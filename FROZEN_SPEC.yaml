@@ -1,6 +1,6 @@
 spec_meta:
-  version: "1.6-frozen-verified"
-  previous_version: "1.4-frozen-verified (sha256 eceb6443da7b6dd50eef79e278909c42f8ad8d14836596a9ec873469ec47d86c); v1.5 was DRAFT only, never frozen"
+  version: "1.7-frozen-verified"
+  previous_version: "1.6-frozen-verified (sha256 0ebc0b42dee48e785bee082dfb73369832a8ab01b1ff57454f7ca472f5636a52); before that 1.4 (eceb6443...)"
   frozen_date_utc: "2026-11-30"
   scope: "Non-commercial personal research & retrospective audit engine. Not investment advice."
   governance_lock:
@@ -18,6 +18,10 @@ spec_meta:
     - "(g) CRSP constants: helper TR ratios must match hard-coded literals typed from the raw CSV (MSFT 2004-11-15 special dividend; KO 2012-08-13 split crossing; KO 2019-03-14 ordinary dividend) within 1e-9."
     - "(h) Drift check: KO 2013-01-01..2025-12-31 cumulative CRSP TR vs Yahoo AdjClose return, annualized difference < 1.0%/yr (catches silently dropped dividends)."
     - "(i) Hygiene: startup tamper guard (fetch, tests and every engine entry point refuse to run if sha256(FROZEN_SPEC.yaml) != FROZEN_SPEC.sha256; changes need an explicit re-freeze); KO re-fetch check (raw hashes match, or differences are logged in revision_log)."
+  changes_from_1_6:
+    - "(p) User-approved (t103u): DVOL_MIN_BARS 15 of 21 and price staleness <= 5 NYSE sessions move from pending review to approved (section 8 gates)."
+    - "(q) Significance is re-defined in section 10 (Jegadeesh-Titman calendar-time monthly returns, NW lag 3, FF4 alpha t, empirical placebo cutoffs). Section 6 'estimator' (NW lag 12 on overlapping 12m cohorts) and section 8 'statistics' are SUPERSEDED for verdicts; kept for the record."
+    - "(r) Survivor-only label on all outputs and no_price attrition reporting (section 10)."
   changes_from_1_4:
     - "(m) Promotes the v1.5 DRAFT rules that have passing deterministic tests (section 8, each with its test ids). Rules without a passing test stay DRAFT (section 9, listed)."
     - "(n) Adds Slice 1B rules: symbol acceptance, no_price_delisted tag, imputed_zero arms, gate timing, cohort machinery with mid-hold exit, assumed delisting stress scenarios, thin_cohort, leg reporting, book equity > 0, fragile dual-run, placebo-before-real ordering (section 8)."
@@ -145,7 +149,7 @@ spec_meta:
       - "asof_mkt_cap = Yahoo split-adjusted Close of the last session BEFORE t x latest dei:EntityCommonStockSharesOutstanding filed before t (any form) x product of Yahoo splits dated after that filing. (Section 1 says close(t); entry is at the open of t, so the last close before t is used to avoid look-ahead.)"
       - "trailing_21d_median_dollar_vol = median(Close x Volume) over bars inside the 21 NYSE sessions [t-21, t-1]."
       - "Include iff asof_mkt_cap >= 300,000,000 USD AND median dollar volume >= 1,000,000 USD."
-    implementation_parameters_pending_review:
+    implementation_parameters_approved_v1_7:
       - "DVOL_MIN_BARS = 15 bars required inside the 21-session window (else insufficient_bars)."
       - "STALE_SESSIONS = 5: the last bar before t must be within 5 NYSE sessions, else no_price_at_t."
     tests: ["test_slice1b.py TestGates"]
@@ -193,6 +197,25 @@ spec_meta:
   timestamp_verification:
     rule: "v1.5 #15 verbatim: RFC 3161 tokens verified with OpenSSL against DigiCert Trusted Root G4 (fingerprint recorded), intermediates from the token; must print 'Verification: OK'."
     tests: ["test_governance.py"]
+
+10_significance_v1_7:
+  survivor_label: "Every output carries: 'survivor-only price universe (~800-1,500 stocks/yr pass the gates; Yahoo has no prices for delisted symbols, so delisted names are absent; no_price attrition reported alongside)'."
+  no_price_attrition: "Report alongside every backtest, per year and per F-score bucket: share of eligible EDGAR 10-K filers (gate_panel rows) with status in {unmapped, rejected_identity_only, no_price_delisted, no_price_at_t}."
+  calendar_time_portfolio:
+    - "Cohorts: formation at the first NYSE session of each month, entry at the open, equal-weight buy-and-hold, valued at the 12 month-end sessions of the holding year; mid-hold exit -> RF, per cohort (section 8 cohort_machinery)."
+    - "Calendar month m return = equal-weight mean of the month-m returns of all cohorts active in m (up to 12). Non-overlapping monthly series."
+    - "Costs: 10 bps charged in each cohort's first month and 10 bps in its last month; short leg: costs added to the short return plus 50 bps/yr borrow (/12 per month). Benchmark: no costs."
+    - "long_only = CT(long) - CT(benchmark); long_short = CT(long) - CT(short) - borrow."
+  statistics:
+    - "t = Newey-West (Bartlett, no small-sample correction) t of the mean monthly excess, lag 3; lag 0 and lag 6 reported as sensitivity."
+    - "alpha t = intercept t (HAC lag 3) of monthly excess on Ken French Mkt-RF, SMB, HML, RMW."
+    - "CI: moving-block bootstrap of the monthly mean (block 12, 2,000 draws), annualised x12."
+    - "MDE = 2.8 x sigma_annual(monthly excess x sqrt 12) / sqrt(T_years)."
+  empirical_cutoffs:
+    - "The placebo (200 random rules, same machinery and partition) gives null |t| and |alpha t| distributions per variant. pass / factor_explained additionally require |t| > null 95th percentile (p_empirical < 0.05); pass also requires |alpha t| > null alpha 95th percentile. Family-wise: report p against the null max-|t|."
+    - "Gate before any real rule: if the placebo share of |t| > 1.96 (lag 3) exceeds 10% in any main variant, STOP."
+  verdict: "pass: excess_ci_low > 0 AND fdr_q < 0.10 AND |t| > null p95 AND alpha_p < 0.05 AND |alpha t| > null alpha p95; factor_explained: first three hold but not the alpha conditions; fail: excess_ci_high < max(MDE, 0.025); underpowered: otherwise; fragile: verdicts differ across the 4 arms (section 8 fragile_dual_run)."
+  tests: ["test_ct.py"]
 
 9_still_draft_not_frozen:   # no passing test -> remain in FROZEN_SPEC_DRAFT_v1.5.yaml
   - "v1.5 #3 sign-consistency check per tag and per-tag coverage reporting (reporting only, no test)."

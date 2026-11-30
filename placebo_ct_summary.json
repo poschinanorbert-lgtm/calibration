@@ -1,0 +1,175 @@
+{
+ "label": "survivor-only price universe (~800-1,500 stocks/yr pass the gates; Yahoo has no prices for delisted symbols, so delisted names are absent; no_price attrition reported alongside)",
+ "spec_sha256": "13effcd7c0eccb5fd1bb0a09924180e2a6d94ab0ff968b5113a1a25adbabe6c0",
+ "partition": "train",
+ "formations": 84,
+ "calendar_months": 95,
+ "first_month": "2013-01",
+ "last_month": "2020-11",
+ "panel_rows": 80996,
+ "mid_hold_exits": 0,
+ "date_leak_checks": {
+  "filing_after_t": 0,
+  "shares_after_t": 0,
+  "mark_after_outcome": 0,
+  "no_entry_bar": 0
+ },
+ "universe_active_cohorts_min_max": [
+  1,
+  12
+ ],
+ "universe_months_with_12_cohorts": 73,
+ "universe_long_only": {
+  "mean_excess_annual": -0.0021512243441887163,
+  "median_excess_annual": -0.0025251717003637307,
+  "sd_excess_annual": 0.009399101582273018,
+  "lag0": {
+   "share_abs_t_gt_1_96": 0.085,
+   "p95_abs_t": 2.167592463747866,
+   "p99_abs_t": 2.60674099986129,
+   "max_abs_t": 3.1970920227864137
+  },
+  "lag3": {
+   "share_abs_t_gt_1_96": 0.1,
+   "p95_abs_t": 2.154280988012424,
+   "p99_abs_t": 2.5874764696367802,
+   "max_abs_t": 3.5348912252112226
+  },
+  "lag6": {
+   "share_abs_t_gt_1_96": 0.07,
+   "p95_abs_t": 2.202768724122611,
+   "p99_abs_t": 2.6187554286027024,
+   "max_abs_t": 3.4641388102676367
+  },
+  "alpha_t_lag3": {
+   "share_abs_t_gt_1_96": 0.085,
+   "p95_abs_t": 2.2976214756655513,
+   "p99_abs_t": 2.9092842858545795,
+   "max_abs_t": 3.0497097797694757
+  },
+  "by_fdr_rejections_lag3": 0,
+  "gate_share_gt_10pct": false
+ },
+ "universe_long_short": {
+  "mean_excess_annual": -0.010205349334085408,
+  "median_excess_annual": -0.009813687011172901,
+  "sd_excess_annual": 0.014910513182380328,
+  "lag0": {
+   "share_abs_t_gt_1_96": 0.14,
+   "p95_abs_t": 2.446642385238987,
+   "p99_abs_t": 3.1522550068171458,
+   "max_abs_t": 3.6445201698255985
+  },
+  "lag3": {
+   "share_abs_t_gt_1_96": 0.17,
+   "p95_abs_t": 2.6678726156451886,
+   "p99_abs_t": 3.145155780294448,
+   "max_abs_t": 3.7818023792060838
+  },
+  "lag6": {
+   "share_abs_t_gt_1_96": 0.17,
+   "p95_abs_t": 2.757811796033216,
+   "p99_abs_t": 3.420318538449013,
+   "max_abs_t": 3.745731484964808
+  },
+  "alpha_t_lag3": {
+   "share_abs_t_gt_1_96": 0.2,
+   "p95_abs_t": 2.7262554659358136,
+   "p99_abs_t": 3.6208080871250092,
+   "max_abs_t": 3.7543123887866927
+  },
+  "by_fdr_rejections_lag3": 0,
+  "gate_share_gt_10pct": true
+ },
+ "universe_legs": {
+  "median_n_long": 167.0,
+  "thin_cohort_formations_total": 0,
+  "base_set_median_size": 944.5
+ },
+ "universe_halt": {
+  "observed_max_abs_t": 3.5348912252112226,
+  "shuffled_max_abs_t_p50": 3.42612164988297,
+  "shuffled_max_abs_t_p99": 4.908227036171175,
+  "halt": false
+ },
+ "topBMq_active_cohorts_min_max": [
+  1,
+  12
+ ],
+ "topBMq_months_with_12_cohorts": 73,
+ "topBMq_long_only": {
+  "mean_excess_annual": -0.004283263714355333,
+  "median_excess_annual": -0.010783423359079867,
+  "sd_excess_annual": 0.03293438284542895,
+  "lag0": {
+   "share_abs_t_gt_1_96": 0.06,
+   "p95_abs_t": 2.03983068079756,
+   "p99_abs_t": 2.432687481709902,
+   "max_abs_t": 2.938818332650501
+  },
+  "lag3": {
+   "share_abs_t_gt_1_96": 0.05,
+   "p95_abs_t": 1.958293617349537,
+   "p99_abs_t": 2.6824395954526103,
+   "max_abs_t": 2.820181285844086
+  },
+  "lag6": {
+   "share_abs_t_gt_1_96": 0.055,
+   "p95_abs_t": 1.9932641058577187,
+   "p99_abs_t": 2.4792882044361155,
+   "max_abs_t": 2.9777405118430567
+  },
+  "alpha_t_lag3": {
+   "share_abs_t_gt_1_96": 0.075,
+   "p95_abs_t": 2.189833929040338,
+   "p99_abs_t": 3.010897579741144,
+   "max_abs_t": 3.3368780069849926
+  },
+  "by_fdr_rejections_lag3": 0,
+  "gate_share_gt_10pct": false
+ },
+ "topBMq_long_short": {
+  "mean_excess_annual": -0.014538988169966467,
+  "median_excess_annual": -0.007838921186230615,
+  "sd_excess_annual": 0.05564867642885911,
+  "lag0": {
+   "share_abs_t_gt_1_96": 0.035,
+   "p95_abs_t": 1.7924148480591517,
+   "p99_abs_t": 2.408790262796864,
+   "max_abs_t": 2.9973914817741347
+  },
+  "lag3": {
+   "share_abs_t_gt_1_96": 0.045,
+   "p95_abs_t": 1.915320030625759,
+   "p99_abs_t": 2.5740684735494868,
+   "max_abs_t": 3.2916592577526744
+  },
+  "lag6": {
+   "share_abs_t_gt_1_96": 0.06,
+   "p95_abs_t": 1.98363423802518,
+   "p99_abs_t": 2.8140189418534467,
+   "max_abs_t": 3.340992215695363
+  },
+  "alpha_t_lag3": {
+   "share_abs_t_gt_1_96": 0.075,
+   "p95_abs_t": 2.2136083587389446,
+   "p99_abs_t": 3.1890780852671954,
+   "max_abs_t": 4.527470275858464
+  },
+  "by_fdr_rejections_lag3": 0,
+  "gate_share_gt_10pct": false
+ },
+ "topBMq_legs": {
+  "median_n_long": 29.5,
+  "thin_cohort_formations_total": 401,
+  "base_set_median_size": 168.0
+ },
+ "topBMq_halt": {
+  "observed_max_abs_t": 2.820181285844086,
+  "shuffled_max_abs_t_p50": 2.6153142765950212,
+  "shuffled_max_abs_t_p99": 3.519612215667525,
+  "halt": false
+ },
+ "HALT": false,
+ "GATE_STOP_share_gt_10pct": true
+}

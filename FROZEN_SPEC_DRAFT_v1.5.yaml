@@ -1,8 +1,8 @@
 spec_meta:
   version: "1.5-DRAFT"
-  status: "DRAFT"   # NOT frozen. Production runs use FROZEN_SPEC.yaml v1.6; items with passing tests were promoted into v1.6 section 8, the rest are listed in v1.6 section 9. Draft features activate only when env CALIB_DRAFT_SPEC points to this file (test runs).
-  base_spec: "FROZEN_SPEC.yaml v1.6-frozen-verified (rebased 2026-11-30; v1.4 base was eceb6443da7b6dd50eef79e278909c42f8ad8d14836596a9ec873469ec47d86c)"
-  base_spec_sha256: "0ebc0b42dee48e785bee082dfb73369832a8ab01b1ff57454f7ca472f5636a52"
+  status: "DRAFT"   # NOT frozen. Production runs use FROZEN_SPEC.yaml v1.7; items with passing tests were promoted into v1.6 section 8, the rest are listed in v1.6 section 9. Draft features activate only when env CALIB_DRAFT_SPEC points to this file (test runs).
+  base_spec: "FROZEN_SPEC.yaml v1.7-frozen-verified (rebased 2026-11-30; v1.6 was 0ebc0b42...; v1.4 base was eceb6443da7b6dd50eef79e278909c42f8ad8d14836596a9ec873469ec47d86c)"
+  base_spec_sha256: "13effcd7c0eccb5fd1bb0a09924180e2a6d94ab0ff968b5113a1a25adbabe6c0"
   draft_date_utc: "2026-11-30"
   promotion_rule: "Stays DRAFT until (1) a red-team review and (2) a passing deterministic test run; then merged into FROZEN_SPEC.yaml with an explicit re-freeze."
 

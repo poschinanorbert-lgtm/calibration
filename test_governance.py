@@ -5,6 +5,7 @@ import tsa_openssl_verify as V
 BASE = V.BASE
 PAIRS = [("FROZEN_SPEC.sha256", "FROZEN_SPEC.sha256.digicert.tsr"),                       # current frozen spec (v1.6)
          ("FROZEN_SPEC_v1.4.sha256", "FROZEN_SPEC_v1.4.sha256.digicert.tsr"),             # archived v1.4 stamp (byte copies)
+         ("FROZEN_SPEC_v1.6.sha256", "FROZEN_SPEC_v1.6.sha256.digicert.tsr"),             # archived v1.6 stamp (byte copies)
          ("governance_hashes.stamped.txt", "governance_hashes.stamped.txt.digicert.tsr")]
 if os.path.exists(os.path.join(BASE, "governance_hashes.stamped_v16.txt.digicert.tsr")):
     PAIRS.append(("governance_hashes.stamped_v16.txt", "governance_hashes.stamped_v16.txt.digicert.tsr"))

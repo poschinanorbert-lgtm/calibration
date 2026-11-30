@@ -445,3 +445,48 @@ BLOCKED: https://stooq.com/q/d/l/?s=aapl.us&i=d and ?s=ko.us returned HTTP 200 w
 - mid_hold_exits = 0 in the train placebo: Yahoo has no history for delisted symbols, so every held stock is a survivor; the delisting stress scenarios had nothing to apply to. The gated universe is survivor-biased (no_price_delisted names are tagged but cannot be priced).
 - PLACEBO CALIBRATION FAILURE (not a leak): random rules give |NW t| > 1.96 in 17% (long_only) / 26% (long_short) of 200 rules vs 5% expected, and BY-FDR rejects 4-17 random rules. Label-shuffled replicates show the same inflation (median of max|t| 4.70 universe, 4.13 topBMq), so the halt rule (as operationalised) did not fire: HALT=false. Newey-West lag 12 on 84 overlapping 12m cohorts is oversized; a t-stat from this estimator cannot be read against 1.96 for step 6.
 - Long_short mean excess about -0.86% to -0.98% matches the fixed costs (2 x 20 bps + 50 bps borrow = 0.90%); long_only about -0.16% / -0.38% vs 20 bps cost.
+
+## Spec v1.7 calendar-time placebo (2026-11-30, user GO t103u)
+
+Label: survivor-only price universe (~800-1,500 stocks/yr pass the gates; Yahoo has no prices for delisted symbols, so delisted names are absent; no_price attrition reported alongside)
+
+### no_price attrition per year (all monthly formations pooled; EDGAR eligible filer-months)
+
+| year | filer-months | no_price | rate | pass |
+|---|---|---|---|---|
+| 2013 | 68538 | 48825 | 71.2% | 9633 |
+| 2014 | 66575 | 46012 | 69.1% | 10589 |
+| 2015 | 65415 | 43330 | 66.2% | 11074 |
+| 2016 | 62154 | 38632 | 62.2% | 11283 |
+| 2017 | 58361 | 33878 | 58.0% | 12116 |
+| 2018 | 55849 | 30122 | 53.9% | 12939 |
+| 2019 | 54332 | 27285 | 50.2% | 13362 |
+| 2020 | 52743 | 24579 | 46.6% | 14157 |
+| 2021 | 53370 | 24064 | 45.1% | 16365 |
+| 2022 | 57082 | 24775 | 43.4% | 16343 |
+| 2023 | 57137 | 23094 | 40.4% | 16387 |
+| 2024 | 54186 | 18868 | 34.8% | 17165 |
+| 2025 | 46972 | 13463 | 28.7% | 16275 |
+
+Per-F-bucket attrition: NOT computed (no F-scores built; step C not run).
+
+### Placebo, 200 random rules, train, calendar-time monthly returns (95 months 2013-01..2020-11; months with 12 active cohorts: 73)
+
+| variant | mean excess/yr | share abs t>1.96 lag0 | lag3 | lag6 | alpha-t share | p95 abs t lag3 | p99 | max | alpha p95 | BY rejections | gate >10% |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| universe_long_only | -0.22% | 8.5% | 10.0% | 7.0% | 8.5% | 2.15 | 2.59 | 3.53 | 2.30 | 0 | no |
+| universe_long_short | -1.02% | 14.0% | 17.0% | 17.0% | 20.0% | 2.67 | 3.15 | 3.78 | 2.73 | 0 | YES |
+| topBMq_long_only | -0.43% | 6.0% | 5.0% | 5.5% | 7.5% | 1.96 | 2.68 | 2.82 | 2.19 | 0 | no |
+| topBMq_long_short | -1.45% | 3.5% | 4.5% | 6.0% | 7.5% | 1.92 | 2.57 | 3.29 | 2.21 | 0 | no |
+
+Direction of lag-3 exceedances (positive / negative t):
+
+- topBMq_long_only: mean t -0.446, t>1.96: 0, t<-1.96: 10
+- topBMq_long_short: mean t -0.337, t>1.96: 1, t<-1.96: 8
+- universe_long_only: mean t -0.342, t>1.96: 4, t<-1.96: 16
+- universe_long_short: mean t -0.860, t>1.96: 2, t<-1.96: 32
+
+Halt (label-shuffled max abs t, 100 replicates): universe observed 3.53 vs p99 4.91; topBMq observed 2.82 vs p99 3.52; HALT=False.
+
+GATE RESULT: STOP. universe_long_short lag-3 share = 17.0% > 10%. Step C (F-score inputs, Piotroski) NOT run.
+
