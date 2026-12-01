@@ -1,0 +1,7 @@
+unfreeze_approved_by: t138u
+date: 2026-12-01
+spec_file: SPEC_v2.3.md
+spec_sha256: 928d5aed3f7bcdb9eec94d7a13ecaf2481b9f4169cea0eadbb8b28cf2d7c26cd
+analysis_commit: 2d341c81a21a73aa35662b31790f3cea06476add
+scope: Ken French F-F_Research_Data_Factors monthly + daily, columns Mkt-RF and RF, dates <= 2020-12 only (train)
+reason: v2.3 long-only CAPM alpha + Tier 1 timing, exploratory_posthoc on train <= 2020-12; sign-off #2 done (t138u)
