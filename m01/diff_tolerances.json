@@ -1,0 +1,37 @@
+{
+ "rule": "tolerance = max(1e-3, roundup2sig(5*sqrt(2)*SD across 20 seeds)), B=10000, synthetic file m01/synth/diff_base.csv",
+ "seeds": [
+  1000,
+  1001,
+  1002,
+  1003,
+  1004,
+  1005,
+  1006,
+  1007,
+  1008,
+  1009,
+  1010,
+  1011,
+  1012,
+  1013,
+  1014,
+  1015,
+  1016,
+  1017,
+  1018,
+  1019
+ ],
+ "sd": {
+  "ci_low": 0.0029654524708720834,
+  "ci_high": 0.0035070876612101017,
+  "p_one_sided": 0.005068124789422066,
+  "lower_bound_one_sided": 0.0026929593541194815
+ },
+ "bootstrap_abs_tolerance": {
+  "ci_low": 0.021,
+  "ci_high": 0.025,
+  "p_one_sided": 0.036,
+  "lower_bound_one_sided": 0.02
+ }
+}

@@ -1,0 +1,1299 @@
+{
+ "library_url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html",
+ "library_html_sha256": "dd48316327898aea2e3ad3dd070b34c3325ce3b25ced7f719245efd5ad36146a",
+ "fetched_utc": "2026-12-01T07:23:14+00:00",
+ "n_csv_zip_links_on_page": 297,
+ "files": {
+  "ff3_monthly": {
+   "href": "ftp/F-F_Research_Data_Factors_CSV.zip",
+   "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/F-F_Research_Data_Factors_CSV.zip",
+   "filename": "F-F_Research_Data_Factors_CSV.zip",
+   "sha256": "b03d39e4bb253dda0f14893db3b78e64b40b8d6549a0fc0fd4111dae84c98618",
+   "bytes": 13078,
+   "downloaded_utc": "2026-12-01T07:23:15+00:00",
+   "http_last_modified": null,
+   "inner": [
+    {
+     "name": "F-F_Research_Data_Factors.csv",
+     "sha256": "a3894d74d553cab812eabbe706bdbf443c97eb20b24b05e3e5f3ce47e46b90bb",
+     "bytes": 52533,
+     "zip_datetime": "2026-10-26 13:44:16",
+     "header_lines": [
+      {
+       "line": 1,
+       "text": "This file was created using the 202609 CRSP database."
+      },
+      {
+       "line": 2,
+       "text": "The 1-month TBill rate data until 202405 are from Ibbotson Associates. Starting from 202406, the 1-month TBill rate is from ICE BofA US 1-Month Treasury Bill Index."
+      },
+      {
+       "line": 3,
+       "text": "The annual TBill return is compounded from the monthly T-bill rates from January to December."
+      },
+      {
+       "line": 5,
+       "text": ",Mkt-RF,SMB,HML,RF"
+      },
+      {
+       "line": 1210,
+       "text": "Annual Factors: January-December"
+      },
+      {
+       "line": 1211,
+       "text": ",Mkt-RF,SMB,HML,RF"
+      },
+      {
+       "line": 1312,
+       "text": "Copyright 2026 Eugene F. Fama and Kenneth R. French"
+      }
+     ],
+     "sections": [
+      {
+       "title": "The annual TBill return is compounded from the monthly T-bill rates from January to December.",
+       "column_header_line": 5,
+       "first_date": "192607",
+       "first_line": 6,
+       "n_rows": 1203,
+       "last_date": "202609",
+       "last_line": 1208
+      },
+      {
+       "title": "Annual Factors: January-December",
+       "column_header_line": 1211,
+       "first_date": "1927",
+       "first_line": 1212,
+       "n_rows": 99,
+       "last_date": "2025",
+       "last_line": 1310
+      }
+     ],
+     "vintage_lines": [
+      {
+       "line": 1,
+       "text": "This file was created using the 202609 CRSP database."
+      }
+     ],
+     "rf_lines": [
+      {
+       "line": 2,
+       "text": "The 1-month TBill rate data until 202405 are from Ibbotson Associates. Starting from 202406, the 1-month TBill rate is from ICE BofA US 1-Month Treasury Bill Index."
+      },
+      {
+       "line": 3,
+       "text": "The annual TBill return is compounded from the monthly T-bill rates from January to December."
+      }
+     ]
+    }
+   ]
+  },
+  "ff3_daily": {
+   "href": "ftp/F-F_Research_Data_Factors_daily_CSV.zip",
+   "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/F-F_Research_Data_Factors_daily_CSV.zip",
+   "filename": "F-F_Research_Data_Factors_daily_CSV.zip",
+   "sha256": "96c23b88e651cbfff3740a53f8225e59ee39893371e96385a1d8125ec2cd9c89",
+   "bytes": 178326,
+   "downloaded_utc": "2026-12-01T07:23:15+00:00",
+   "http_last_modified": null,
+   "inner": [
+    {
+     "name": "F-F_Research_Data_Factors_daily.csv",
+     "sha256": "3f7910502dd6f188748210e5145d95642de1d8cff56c2cf0fa85985299610ff0",
+     "bytes": 1211963,
+     "zip_datetime": "2026-10-26 13:44:18",
+     "header_lines": [
+      {
+       "line": 1,
+       "text": "This file was created by using the 202609 CRSP database."
+      },
+      {
+       "line": 2,
+       "text": "The Tbill return is the simple daily rate that, over the number of trading days"
+      },
+      {
+       "line": 3,
+       "text": "compounds to 1-month TBill rate. The 1-month TBill rate data until 202405 are from Ibbotson Associates. Starting from 202406, the 1-month TBill rate is from ICE BofA US 1-Month Treasury Bill Index."
+      },
+      {
+       "line": 5,
+       "text": ",Mkt-RF,SMB,HML,RF"
+      },
+      {
+       "line": 26345,
+       "text": "Copyright 2026 Eugene F. Fama and Kenneth R. French"
+      }
+     ],
+     "sections": [
+      {
+       "title": "compounds to 1-month TBill rate. The 1-month TBill rate data until 202405 are from Ibbotson Associates. Starting from 202406, the 1-month TBill rate is from ICE BofA US 1-Month Treasury Bill Index.",
+       "column_header_line": 5,
+       "first_date": "19260701",
+       "first_line": 6,
+       "n_rows": 26338,
+       "last_date": "20260930",
+       "last_line": 26343
+      }
+     ],
+     "vintage_lines": [
+      {
+       "line": 1,
+       "text": "This file was created by using the 202609 CRSP database."
+      }
+     ],
+     "rf_lines": [
+      {
+       "line": 2,
+       "text": "The Tbill return is the simple daily rate that, over the number of trading days"
+      },
+      {
+       "line": 3,
+       "text": "compounds to 1-month TBill rate. The 1-month TBill rate data until 202405 are from Ibbotson Associates. Starting from 202406, the 1-month TBill rate is from ICE BofA US 1-Month Treasury Bill Index."
+      }
+     ]
+    }
+   ]
+  },
+  "ff5_2x3_monthly": {
+   "href": "ftp/F-F_Research_Data_5_Factors_2x3_CSV.zip",
+   "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/F-F_Research_Data_5_Factors_2x3_CSV.zip",
+   "filename": "F-F_Research_Data_5_Factors_2x3_CSV.zip",
+   "sha256": "17d7a575e71d6764a70ddec3f8d887756c0eebf3a60f64d6ba95d2adde3fed26",
+   "bytes": 11971,
+   "downloaded_utc": "2026-12-01T07:23:16+00:00",
+   "http_last_modified": null,
+   "inner": [
+    {
+     "name": "F-F_Research_Data_5_Factors_2x3.csv",
+     "sha256": "0028f2f3b9f634c34a2bdc0e67dc1e6fc22a2ef18b77177a7926635a785330dd",
+     "bytes": 51371,
+     "zip_datetime": "2026-10-26 13:44:20",
+     "header_lines": [
+      {
+       "line": 1,
+       "text": "This file was created using the 202609 CRSP database."
+      },
+      {
+       "line": 2,
+       "text": "The 1-month TBill rate data until 202405 are from Ibbotson Associates. Starting from 202406, the 1-month TBill rate is from ICE BofA US 1-Month Treasury Bill Index."
+      },
+      {
+       "line": 3,
+       "text": "The annual TBill return is compounded from the monthly T-bill rates from January to December."
+      },
+      {
+       "line": 5,
+       "text": ",Mkt-RF,SMB,HML,RMW,CMA,RF"
+      },
+      {
+       "line": 766,
+       "text": "Annual Factors: January-December"
+      },
+      {
+       "line": 767,
+       "text": ",Mkt-RF,SMB,HML,RMW,CMA,RF"
+      },
+      {
+       "line": 831,
+       "text": "Copyright 2026 Eugene F. Fama and Kenneth R. French"
+      }
+     ],
+     "sections": [
+      {
+       "title": "The annual TBill return is compounded from the monthly T-bill rates from January to December.",
+       "column_header_line": 5,
+       "first_date": "196307",
+       "first_line": 6,
+       "n_rows": 759,
+       "last_date": "202609",
+       "last_line": 764
+      },
+      {
+       "title": "Annual Factors: January-December",
+       "column_header_line": 767,
+       "first_date": "1964",
+       "first_line": 768,
+       "n_rows": 62,
+       "last_date": "2025",
+       "last_line": 829
+      }
+     ],
+     "vintage_lines": [
+      {
+       "line": 1,
+       "text": "This file was created using the 202609 CRSP database."
+      }
+     ],
+     "rf_lines": [
+      {
+       "line": 2,
+       "text": "The 1-month TBill rate data until 202405 are from Ibbotson Associates. Starting from 202406, the 1-month TBill rate is from ICE BofA US 1-Month Treasury Bill Index."
+      },
+      {
+       "line": 3,
+       "text": "The annual TBill return is compounded from the monthly T-bill rates from January to December."
+      }
+     ]
+    }
+   ]
+  },
+  "ff5_2x3_daily": {
+   "href": "ftp/F-F_Research_Data_5_Factors_2x3_daily_CSV.zip",
+   "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/F-F_Research_Data_5_Factors_2x3_daily_CSV.zip",
+   "filename": "F-F_Research_Data_5_Factors_2x3_daily_CSV.zip",
+   "sha256": "e58577223032aa45071a46686f7068900c371b516c9eb04e28e974c34264f84f",
+   "bytes": 150489,
+   "downloaded_utc": "2026-12-01T07:23:17+00:00",
+   "http_last_modified": null,
+   "inner": [
+    {
+     "name": "F-F_Research_Data_5_Factors_2x3_daily.csv",
+     "sha256": "0128e9cae82bc347b9c2c1670dcf7d2bf1f1c3b87ddd0976ba50d229882d3ceb",
+     "bytes": 1019175,
+     "zip_datetime": "2026-10-26 13:44:22",
+     "header_lines": [
+      {
+       "line": 1,
+       "text": "This file was created by using the 202609 CRSP database."
+      },
+      {
+       "line": 2,
+       "text": "The Tbill return is the simple daily rate that, over the number of trading days"
+      },
+      {
+       "line": 3,
+       "text": "compounds to 1-month TBill rate. The 1-month TBill rate data until 202405 are from Ibbotson Associates. Starting from 202406, the 1-month TBill rate is from ICE BofA US 1-Month Treasury Bill Index."
+      },
+      {
+       "line": 5,
+       "text": ",Mkt-RF,SMB,HML,RMW,CMA,RF"
+      },
+      {
+       "line": 15925,
+       "text": "Copyright 2026 Eugene F. Fama and Kenneth R. French"
+      }
+     ],
+     "sections": [
+      {
+       "title": "compounds to 1-month TBill rate. The 1-month TBill rate data until 202405 are from Ibbotson Associates. Starting from 202406, the 1-month TBill rate is from ICE BofA US 1-Month Treasury Bill Index.",
+       "column_header_line": 5,
+       "first_date": "19630701",
+       "first_line": 6,
+       "n_rows": 15918,
+       "last_date": "20260930",
+       "last_line": 15923
+      }
+     ],
+     "vintage_lines": [
+      {
+       "line": 1,
+       "text": "This file was created by using the 202609 CRSP database."
+      }
+     ],
+     "rf_lines": [
+      {
+       "line": 2,
+       "text": "The Tbill return is the simple daily rate that, over the number of trading days"
+      },
+      {
+       "line": 3,
+       "text": "compounds to 1-month TBill rate. The 1-month TBill rate data until 202405 are from Ibbotson Associates. Starting from 202406, the 1-month TBill rate is from ICE BofA US 1-Month Treasury Bill Index."
+      }
+     ]
+    }
+   ]
+  },
+  "mom_monthly": {
+   "href": "ftp/F-F_Momentum_Factor_CSV.zip",
+   "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/F-F_Momentum_Factor_CSV.zip",
+   "filename": "F-F_Momentum_Factor_CSV.zip",
+   "sha256": "27ed60e5b2caa9ea334a261cddfa864a9926f6bf45e9677c95dfd835c5abb315",
+   "bytes": 5603,
+   "downloaded_utc": "2026-12-01T07:23:18+00:00",
+   "http_last_modified": null,
+   "inner": [
+    {
+     "name": "F-F_Momentum_Factor.csv",
+     "sha256": "81ff7cab5517159daa5a66c83fd90d4076a0864be2d5fef179719c0f9049a8cb",
+     "bytes": 21656,
+     "zip_datetime": "2026-10-26 13:51:28",
+     "header_lines": [
+      {
+       "line": 1,
+       "text": "This file was created using the 202609 CRSP database.  It"
+      },
+      {
+       "line": 2,
+       "text": "contains a momentum factor, constructed from six value-weight portfolios formed"
+      },
+      {
+       "line": 3,
+       "text": "using independent sorts on size and prior return of NYSE, AMEX, and NASDAQ stocks"
+      },
+      {
+       "line": 4,
+       "text": "Mom    is the average of the returns on two (big and small) high prior return portfolios"
+      },
+      {
+       "line": 5,
+       "text": "minus the average of the returns on two low prior return portfolios.  The portfolios"
+      },
+      {
+       "line": 6,
+       "text": "are constructed monthly.  Big means a firm is above the median market cap on the NYSE"
+      },
+      {
+       "line": 7,
+       "text": "at the end of the previous month; small firms are below the median NYSE market cap."
+      },
+      {
+       "line": 8,
+       "text": "Prior return is measured from month -12 to - 2.  Firms in the low prior return"
+      },
+      {
+       "line": 9,
+       "text": "portfolio are below the 30th NYSE percentile.  Those in the high portfolio are above"
+      },
+      {
+       "line": 10,
+       "text": "the 70th NYSE percentile."
+      },
+      {
+       "line": 12,
+       "text": "Missing data are indicated by -99.99 or -999."
+      },
+      {
+       "line": 14,
+       "text": ",Mom"
+      },
+      {
+       "line": 1213,
+       "text": "Annual Factors:"
+      },
+      {
+       "line": 1214,
+       "text": "January-December"
+      },
+      {
+       "line": 1215,
+       "text": ",Mom"
+      },
+      {
+       "line": 1316,
+       "text": "Copyright 2026 Eugene F. Fama and Kenneth R. French"
+      }
+     ],
+     "sections": [
+      {
+       "title": "Missing data are indicated by -99.99 or -999.",
+       "column_header_line": 14,
+       "first_date": "192701",
+       "first_line": 15,
+       "n_rows": 1197,
+       "last_date": "202609",
+       "last_line": 1211
+      },
+      {
+       "title": "January-December",
+       "column_header_line": 1215,
+       "first_date": "1927",
+       "first_line": 1216,
+       "n_rows": 99,
+       "last_date": "2025",
+       "last_line": 1314
+      }
+     ],
+     "vintage_lines": [
+      {
+       "line": 1,
+       "text": "This file was created using the 202609 CRSP database.  It"
+      }
+     ],
+     "rf_lines": []
+    }
+   ]
+  },
+  "mom_daily": {
+   "href": "ftp/F-F_Momentum_Factor_daily_CSV.zip",
+   "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/F-F_Momentum_Factor_daily_CSV.zip",
+   "filename": "F-F_Momentum_Factor_daily_CSV.zip",
+   "sha256": "e56d5bc845544e2993e77353b12c611cfce3149ef754f9b59fc67904ddadd369",
+   "bytes": 85338,
+   "downloaded_utc": "2026-12-01T07:23:18+00:00",
+   "http_last_modified": null,
+   "inner": [
+    {
+     "name": "F-F_Momentum_Factor_daily.csv",
+     "sha256": "00b9291e5c7d5c35d4a94b62782a6fe2c0b25ba7999896016474d6d19757b0b4",
+     "bytes": 473140,
+     "zip_datetime": "2026-10-26 13:51:28",
+     "header_lines": [
+      {
+       "line": 1,
+       "text": "This file was created by using the 202609 CRSP database.  It"
+      },
+      {
+       "line": 2,
+       "text": "contains a momentum factor, constructed from six value-weight portfolios formed"
+      },
+      {
+       "line": 3,
+       "text": "using independent sorts on size and prior return of NYSE, AMEX, and NASDAQ stocks."
+      },
+      {
+       "line": 4,
+       "text": "MOM is the average of the returns on two (big and small) high prior return portfolios"
+      },
+      {
+       "line": 5,
+       "text": "minus the average of the returns on two low prior return portfolios.  The portfolios"
+      },
+      {
+       "line": 6,
+       "text": "are constructed daily.  Big means a firm is above the median market cap on the NYSE"
+      },
+      {
+       "line": 7,
+       "text": "at the end of the previous day; small firms are below the median NYSE market cap."
+      },
+      {
+       "line": 8,
+       "text": "Prior return is measured from day - 250 to - 21.  Firms in the low prior return"
+      },
+      {
+       "line": 9,
+       "text": "portfolio are below the 30th NYSE percentile.  Those in the high portfolio are above"
+      },
+      {
+       "line": 10,
+       "text": "the 70th NYSE percentile."
+      },
+      {
+       "line": 12,
+       "text": "Missing data are indicated by -99.99 or -999."
+      },
+      {
+       "line": 14,
+       "text": ",Mom"
+      },
+      {
+       "line": 26253,
+       "text": "Copyright 2026 Eugene F. Fama and Kenneth R. French"
+      }
+     ],
+     "sections": [
+      {
+       "title": "Missing data are indicated by -99.99 or -999.",
+       "column_header_line": 14,
+       "first_date": "19261103",
+       "first_line": 15,
+       "n_rows": 26237,
+       "last_date": "20260930",
+       "last_line": 26251
+      }
+     ],
+     "vintage_lines": [
+      {
+       "line": 1,
+       "text": "This file was created by using the 202609 CRSP database.  It"
+      }
+     ],
+     "rf_lines": []
+    }
+   ]
+  },
+  "ind48_monthly": {
+   "href": "ftp/48_Industry_Portfolios_CSV.zip",
+   "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/48_Industry_Portfolios_CSV.zip",
+   "filename": "48_Industry_Portfolios_CSV.zip",
+   "sha256": "9d0b1f5a4386d7100e657ddd62ac859463f647b5af7dda4824eae5dffd2f4ed0",
+   "bytes": 481583,
+   "downloaded_utc": "2026-12-01T07:23:19+00:00",
+   "http_last_modified": null,
+   "inner": [
+    {
+     "name": "48_Industry_Portfolios.csv",
+     "sha256": "009655a6d12c5b61e687aefbf2de12e89023eab91e406459900bc3a3dae9dcb5",
+     "bytes": 2219184,
+     "zip_datetime": "2026-10-26 13:57:04",
+     "header_lines": [
+      {
+       "line": 1,
+       "text": "This file was created using the 202609 CRSP database."
+      },
+      {
+       "line": 2,
+       "text": "It contains value- and equal-weighted returns for 48 industry portfolios."
+      },
+      {
+       "line": 4,
+       "text": "The portfolios are constructed at the end of June."
+      },
+      {
+       "line": 6,
+       "text": "The annual returns are from January to December."
+      },
+      {
+       "line": 8,
+       "text": "Missing data are indicated by -99.99 or -999."
+      },
+      {
+       "line": 11,
+       "text": "Average Value Weighted Returns -- Monthly"
+      },
+      {
+       "line": 12,
+       "text": ",Agric,Food,Soda,Beer,Smoke,Toys,Fun,Books,Hshld,Clths,Hlth,MedEq,Drugs,Chems,Rubbr,Txtls,BldMt,Cnstr,Steel,FabPr,Mach,ElcEq,Autos,Aero,Ships,Guns,Gold,Mines,Coal,Oil,Util,Telcm,PerSv,BusSv,Comps,Chips,LabEq,Paper,Boxes,Trans,Whlsl,Rtail,Meals,Banks,Insur,RlEst,Fin,Other"
+      },
+      {
+       "line": 1218,
+       "text": "Average Equal Weighted Returns -- Monthly"
+      },
+      {
+       "line": 1219,
+       "text": ",Agric,Food,Soda,Beer,Smoke,Toys,Fun,Books,Hshld,Clths,Hlth,MedEq,Drugs,Chems,Rubbr,Txtls,BldMt,Cnstr,Steel,FabPr,Mach,ElcEq,Autos,Aero,Ships,Guns,Gold,Mines,Coal,Oil,Util,Telcm,PerSv,BusSv,Comps,Chips,LabEq,Paper,Boxes,Trans,Whlsl,Rtail,Meals,Banks,Insur,RlEst,Fin,Other"
+      },
+      {
+       "line": 2425,
+       "text": "Average Value Weighted Returns -- Annual"
+      },
+      {
+       "line": 2426,
+       "text": ",Agric,Food,Soda,Beer,Smoke,Toys,Fun,Books,Hshld,Clths,Hlth,MedEq,Drugs,Chems,Rubbr,Txtls,BldMt,Cnstr,Steel,FabPr,Mach,ElcEq,Autos,Aero,Ships,Guns,Gold,Mines,Coal,Oil,Util,Telcm,PerSv,BusSv,Comps,Chips,LabEq,Paper,Boxes,Trans,Whlsl,Rtail,Meals,Banks,Insur,RlEst,Fin,Other"
+      },
+      {
+       "line": 2528,
+       "text": "Average Equal Weighted Returns -- Annual"
+      },
+      {
+       "line": 2529,
+       "text": ",Agric,Food,Soda,Beer,Smoke,Toys,Fun,Books,Hshld,Clths,Hlth,MedEq,Drugs,Chems,Rubbr,Txtls,BldMt,Cnstr,Steel,FabPr,Mach,ElcEq,Autos,Aero,Ships,Guns,Gold,Mines,Coal,Oil,Util,Telcm,PerSv,BusSv,Comps,Chips,LabEq,Paper,Boxes,Trans,Whlsl,Rtail,Meals,Banks,Insur,RlEst,Fin,Other"
+      },
+      {
+       "line": 2631,
+       "text": "Number of Firms in Portfolios"
+      },
+      {
+       "line": 2632,
+       "text": ",Agric,Food,Soda,Beer,Smoke,Toys,Fun,Books,Hshld,Clths,Hlth,MedEq,Drugs,Chems,Rubbr,Txtls,BldMt,Cnstr,Steel,FabPr,Mach,ElcEq,Autos,Aero,Ships,Guns,Gold,Mines,Coal,Oil,Util,Telcm,PerSv,BusSv,Comps,Chips,LabEq,Paper,Boxes,Trans,Whlsl,Rtail,Meals,Banks,Insur,RlEst,Fin,Other"
+      },
+      {
+       "line": 3838,
+       "text": "Average Firm Size"
+      },
+      {
+       "line": 3839,
+       "text": ",Agric,Food,Soda,Beer,Smoke,Toys,Fun,Books,Hshld,Clths,Hlth,MedEq,Drugs,Chems,Rubbr,Txtls,BldMt,Cnstr,Steel,FabPr,Mach,ElcEq,Autos,Aero,Ships,Guns,Gold,Mines,Coal,Oil,Util,Telcm,PerSv,BusSv,Comps,Chips,LabEq,Paper,Boxes,Trans,Whlsl,Rtail,Meals,Banks,Insur,RlEst,Fin,Other"
+      },
+      {
+       "line": 5045,
+       "text": "Sum of BE / Sum of ME"
+      },
+      {
+       "line": 5046,
+       "text": ",Agric,Food,Soda,Beer,Smoke,Toys,Fun,Books,Hshld,Clths,Hlth,MedEq,Drugs,Chems,Rubbr,Txtls,BldMt,Cnstr,Steel,FabPr,Mach,ElcEq,Autos,Aero,Ships,Guns,Gold,Mines,Coal,Oil,Util,Telcm,PerSv,BusSv,Comps,Chips,LabEq,Paper,Boxes,Trans,Whlsl,Rtail,Meals,Banks,Insur,RlEst,Fin,Other"
+      },
+      {
+       "line": 5150,
+       "text": "Value-Weighted Average of BE/ME"
+      },
+      {
+       "line": 5151,
+       "text": ",Agric,Food,Soda,Beer,Smoke,Toys,Fun,Books,Hshld,Clths,Hlth,MedEq,Drugs,Chems,Rubbr,Txtls,BldMt,Cnstr,Steel,FabPr,Mach,ElcEq,Autos,Aero,Ships,Guns,Gold,Mines,Coal,Oil,Util,Telcm,PerSv,BusSv,Comps,Chips,LabEq,Paper,Boxes,Trans,Whlsl,Rtail,Meals,Banks,Insur,RlEst,Fin,Other"
+      },
+      {
+       "line": 5254,
+       "text": "Copyright 2026 Eugene F. Fama and Kenneth R. French"
+      }
+     ],
+     "sections": [
+      {
+       "title": "Average Value Weighted Returns -- Monthly",
+       "column_header_line": 12,
+       "first_date": "192607",
+       "first_line": 13,
+       "n_rows": 1203,
+       "last_date": "202609",
+       "last_line": 1215
+      },
+      {
+       "title": "Average Equal Weighted Returns -- Monthly",
+       "column_header_line": 1219,
+       "first_date": "192607",
+       "first_line": 1220,
+       "n_rows": 1203,
+       "last_date": "202609",
+       "last_line": 2422
+      },
+      {
+       "title": "Average Value Weighted Returns -- Annual",
+       "column_header_line": 2426,
+       "first_date": "1927",
+       "first_line": 2427,
+       "n_rows": 99,
+       "last_date": "2025",
+       "last_line": 2525
+      },
+      {
+       "title": "Average Equal Weighted Returns -- Annual",
+       "column_header_line": 2529,
+       "first_date": "1927",
+       "first_line": 2530,
+       "n_rows": 99,
+       "last_date": "2025",
+       "last_line": 2628
+      },
+      {
+       "title": "Number of Firms in Portfolios",
+       "column_header_line": 2632,
+       "first_date": "192607",
+       "first_line": 2633,
+       "n_rows": 1203,
+       "last_date": "202609",
+       "last_line": 3835
+      },
+      {
+       "title": "Average Firm Size",
+       "column_header_line": 3839,
+       "first_date": "192607",
+       "first_line": 3840,
+       "n_rows": 1203,
+       "last_date": "202609",
+       "last_line": 5042
+      },
+      {
+       "title": "Sum of BE / Sum of ME",
+       "column_header_line": 5046,
+       "first_date": "1926",
+       "first_line": 5047,
+       "n_rows": 101,
+       "last_date": "2026",
+       "last_line": 5147
+      },
+      {
+       "title": "Value-Weighted Average of BE/ME",
+       "column_header_line": 5151,
+       "first_date": "1926",
+       "first_line": 5152,
+       "n_rows": 101,
+       "last_date": "2026",
+       "last_line": 5252
+      }
+     ],
+     "vintage_lines": [
+      {
+       "line": 1,
+       "text": "This file was created using the 202609 CRSP database."
+      }
+     ],
+     "rf_lines": []
+    }
+   ]
+  },
+  "ind48_daily": {
+   "href": "ftp/48_Industry_Portfolios_daily_CSV.zip",
+   "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/48_Industry_Portfolios_daily_CSV.zip",
+   "filename": "48_Industry_Portfolios_daily_CSV.zip",
+   "sha256": "4d6a301b02714307ae577f219091b89c9bdcbb62a0549ac0aefe262b08d09054",
+   "bytes": 4101877,
+   "downloaded_utc": "2026-12-01T07:23:20+00:00",
+   "http_last_modified": null,
+   "inner": [
+    {
+     "name": "48_Industry_Portfolios_Daily.csv",
+     "sha256": "7309e405af694629effb44bf9e0134ee6ba2423e9a16eac82fe4470ce2d7a853",
+     "bytes": 20755272,
+     "zip_datetime": "2026-10-26 13:57:32",
+     "header_lines": [
+      {
+       "line": 1,
+       "text": "This file was created using the 202609 CRSP database."
+      },
+      {
+       "line": 2,
+       "text": "It contains value- and equal-weighted returns for 48 industry portfolios."
+      },
+      {
+       "line": 4,
+       "text": "The portfolios are constructed at the end of June."
+      },
+      {
+       "line": 6,
+       "text": "Missing data are indicated by -99.99 or -999."
+      },
+      {
+       "line": 9,
+       "text": "Average Value Weighted Returns -- Daily"
+      },
+      {
+       "line": 10,
+       "text": ",Agric,Food,Soda,Beer,Smoke,Toys,Fun,Books,Hshld,Clths,Hlth,MedEq,Drugs,Chems,Rubbr,Txtls,BldMt,Cnstr,Steel,FabPr,Mach,ElcEq,Autos,Aero,Ships,Guns,Gold,Mines,Coal,Oil,Util,Telcm,PerSv,BusSv,Comps,Chips,LabEq,Paper,Boxes,Trans,Whlsl,Rtail,Meals,Banks,Insur,RlEst,Fin,Other"
+      },
+      {
+       "line": 26351,
+       "text": "Average Equal Weighted Returns -- Daily"
+      },
+      {
+       "line": 26352,
+       "text": ",Agric,Food,Soda,Beer,Smoke,Toys,Fun,Books,Hshld,Clths,Hlth,MedEq,Drugs,Chems,Rubbr,Txtls,BldMt,Cnstr,Steel,FabPr,Mach,ElcEq,Autos,Aero,Ships,Guns,Gold,Mines,Coal,Oil,Util,Telcm,PerSv,BusSv,Comps,Chips,LabEq,Paper,Boxes,Trans,Whlsl,Rtail,Meals,Banks,Insur,RlEst,Fin,Other"
+      },
+      {
+       "line": 52692,
+       "text": "Copyright 2026 Eugene F. Fama and Kenneth R. French"
+      }
+     ],
+     "sections": [
+      {
+       "title": "Average Value Weighted Returns -- Daily",
+       "column_header_line": 10,
+       "first_date": "19260701",
+       "first_line": 11,
+       "n_rows": 26338,
+       "last_date": "20260930",
+       "last_line": 26348
+      },
+      {
+       "title": "Average Equal Weighted Returns -- Daily",
+       "column_header_line": 26352,
+       "first_date": "19260701",
+       "first_line": 26353,
+       "n_rows": 26338,
+       "last_date": "20260930",
+       "last_line": 52690
+      }
+     ],
+     "vintage_lines": [
+      {
+       "line": 1,
+       "text": "This file was created using the 202609 CRSP database."
+      }
+     ],
+     "rf_lines": []
+    }
+   ]
+  },
+  "ind49_monthly": {
+   "href": "ftp/49_Industry_Portfolios_CSV.zip",
+   "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/49_Industry_Portfolios_CSV.zip",
+   "filename": "49_Industry_Portfolios_CSV.zip",
+   "sha256": "d1a3b0b9896e1e633ed2aa85e24ca144d7998f8ab2ff344e2379383ebeb7b836",
+   "bytes": 489861,
+   "downloaded_utc": "2026-12-01T07:23:22+00:00",
+   "http_last_modified": null,
+   "inner": [
+    {
+     "name": "49_Industry_Portfolios.csv",
+     "sha256": "633958bf36d25da6d95876bfc468536029db600c32c65b7a3e0f7fba59a04609",
+     "bytes": 2264554,
+     "zip_datetime": "2026-10-26 13:57:36",
+     "header_lines": [
+      {
+       "line": 1,
+       "text": "This file was created using the 202609 CRSP database."
+      },
+      {
+       "line": 2,
+       "text": "It contains value- and equal-weighted returns for 49 industry portfolios."
+      },
+      {
+       "line": 4,
+       "text": "The portfolios are constructed at the end of June."
+      },
+      {
+       "line": 6,
+       "text": "The annual returns are from January to December."
+      },
+      {
+       "line": 8,
+       "text": "Missing data are indicated by -99.99 or -999."
+      },
+      {
+       "line": 11,
+       "text": "Average Value Weighted Returns -- Monthly"
+      },
+      {
+       "line": 12,
+       "text": ",Agric,Food ,Soda ,Beer ,Smoke,Toys ,Fun  ,Books,Hshld,Clths,Hlth ,MedEq,Drugs,Chems,Rubbr,Txtls,BldMt,Cnstr,Steel,FabPr,Mach ,ElcEq,Autos,Aero ,Ships,Guns ,Gold ,Mines,Coal ,Oil  ,Util ,Telcm,PerSv,BusSv,Hardw,Softw,Chips,LabEq,Paper,Boxes,Trans,Whlsl,Rtail,Meals,Banks,Insur,RlEst,Fin  ,Other"
+      },
+      {
+       "line": 1218,
+       "text": "Average Equal Weighted Returns -- Monthly"
+      },
+      {
+       "line": 1219,
+       "text": ",Agric,Food,Soda,Beer,Smoke,Toys,Fun,Books,Hshld,Clths,Hlth,MedEq,Drugs,Chems,Rubbr,Txtls,BldMt,Cnstr,Steel,FabPr,Mach,ElcEq,Autos,Aero,Ships,Guns,Gold,Mines,Coal,Oil,Util,Telcm,PerSv,BusSv,Hardw,Softw,Chips,LabEq,Paper,Boxes,Trans,Whlsl,Rtail,Meals,Banks,Insur,RlEst,Fin,Other"
+      },
+      {
+       "line": 2425,
+       "text": "Average Value Weighted Returns -- Annual"
+      },
+      {
+       "line": 2426,
+       "text": ",Agric,Food,Soda,Beer,Smoke,Toys,Fun,Books,Hshld,Clths,Hlth,MedEq,Drugs,Chems,Rubbr,Txtls,BldMt,Cnstr,Steel,FabPr,Mach,ElcEq,Autos,Aero,Ships,Guns,Gold,Mines,Coal,Oil,Util,Telcm,PerSv,BusSv,Hardw,Softw,Chips,LabEq,Paper,Boxes,Trans,Whlsl,Rtail,Meals,Banks,Insur,RlEst,Fin,Other"
+      },
+      {
+       "line": 2528,
+       "text": "Average Equal Weighted Returns -- Annual"
+      },
+      {
+       "line": 2529,
+       "text": ",Agric,Food,Soda,Beer,Smoke,Toys,Fun,Books,Hshld,Clths,Hlth,MedEq,Drugs,Chems,Rubbr,Txtls,BldMt,Cnstr,Steel,FabPr,Mach,ElcEq,Autos,Aero,Ships,Guns,Gold,Mines,Coal,Oil,Util,Telcm,PerSv,BusSv,Hardw,Softw,Chips,LabEq,Paper,Boxes,Trans,Whlsl,Rtail,Meals,Banks,Insur,RlEst,Fin,Other"
+      },
+      {
+       "line": 2631,
+       "text": "Number of Firms in Portfolios"
+      },
+      {
+       "line": 2632,
+       "text": ",Agric,Food,Soda,Beer,Smoke,Toys,Fun,Books,Hshld,Clths,Hlth,MedEq,Drugs,Chems,Rubbr,Txtls,BldMt,Cnstr,Steel,FabPr,Mach,ElcEq,Autos,Aero,Ships,Guns,Gold,Mines,Coal,Oil,Util,Telcm,PerSv,BusSv,Hardw,Softw,Chips,LabEq,Paper,Boxes,Trans,Whlsl,Rtail,Meals,Banks,Insur,RlEst,Fin,Other"
+      },
+      {
+       "line": 3838,
+       "text": "Average Firm Size"
+      },
+      {
+       "line": 3839,
+       "text": ",Agric,Food,Soda,Beer,Smoke,Toys,Fun,Books,Hshld,Clths,Hlth,MedEq,Drugs,Chems,Rubbr,Txtls,BldMt,Cnstr,Steel,FabPr,Mach,ElcEq,Autos,Aero,Ships,Guns,Gold,Mines,Coal,Oil,Util,Telcm,PerSv,BusSv,Hardw,Softw,Chips,LabEq,Paper,Boxes,Trans,Whlsl,Rtail,Meals,Banks,Insur,RlEst,Fin,Other"
+      },
+      {
+       "line": 5045,
+       "text": "Sum of BE / Sum of ME"
+      },
+      {
+       "line": 5046,
+       "text": ",Agric,Food,Soda,Beer,Smoke,Toys,Fun,Books,Hshld,Clths,Hlth,MedEq,Drugs,Chems,Rubbr,Txtls,BldMt,Cnstr,Steel,FabPr,Mach,ElcEq,Autos,Aero,Ships,Guns,Gold,Mines,Coal,Oil,Util,Telcm,PerSv,BusSv,Hardw,Softw,Chips,LabEq,Paper,Boxes,Trans,Whlsl,Rtail,Meals,Banks,Insur,RlEst,Fin,Other"
+      },
+      {
+       "line": 5150,
+       "text": "Value-Weighted Average of BE/ME"
+      },
+      {
+       "line": 5151,
+       "text": ",Agric,Food,Soda,Beer,Smoke,Toys,Fun,Books,Hshld,Clths,Hlth,MedEq,Drugs,Chems,Rubbr,Txtls,BldMt,Cnstr,Steel,FabPr,Mach,ElcEq,Autos,Aero,Ships,Guns,Gold,Mines,Coal,Oil,Util,Telcm,PerSv,BusSv,Hardw,Softw,Chips,LabEq,Paper,Boxes,Trans,Whlsl,Rtail,Meals,Banks,Insur,RlEst,Fin,Other"
+      },
+      {
+       "line": 5254,
+       "text": "Copyright 2026 Eugene F. Fama and Kenneth R. French"
+      }
+     ],
+     "sections": [
+      {
+       "title": "Average Value Weighted Returns -- Monthly",
+       "column_header_line": 12,
+       "first_date": "192607",
+       "first_line": 13,
+       "n_rows": 1203,
+       "last_date": "202609",
+       "last_line": 1215
+      },
+      {
+       "title": "Average Equal Weighted Returns -- Monthly",
+       "column_header_line": 1219,
+       "first_date": "192607",
+       "first_line": 1220,
+       "n_rows": 1203,
+       "last_date": "202609",
+       "last_line": 2422
+      },
+      {
+       "title": "Average Value Weighted Returns -- Annual",
+       "column_header_line": 2426,
+       "first_date": "1927",
+       "first_line": 2427,
+       "n_rows": 99,
+       "last_date": "2025",
+       "last_line": 2525
+      },
+      {
+       "title": "Average Equal Weighted Returns -- Annual",
+       "column_header_line": 2529,
+       "first_date": "1927",
+       "first_line": 2530,
+       "n_rows": 99,
+       "last_date": "2025",
+       "last_line": 2628
+      },
+      {
+       "title": "Number of Firms in Portfolios",
+       "column_header_line": 2632,
+       "first_date": "192607",
+       "first_line": 2633,
+       "n_rows": 1203,
+       "last_date": "202609",
+       "last_line": 3835
+      },
+      {
+       "title": "Average Firm Size",
+       "column_header_line": 3839,
+       "first_date": "192607",
+       "first_line": 3840,
+       "n_rows": 1203,
+       "last_date": "202609",
+       "last_line": 5042
+      },
+      {
+       "title": "Sum of BE / Sum of ME",
+       "column_header_line": 5046,
+       "first_date": "1926",
+       "first_line": 5047,
+       "n_rows": 101,
+       "last_date": "2026",
+       "last_line": 5147
+      },
+      {
+       "title": "Value-Weighted Average of BE/ME",
+       "column_header_line": 5151,
+       "first_date": "1926",
+       "first_line": 5152,
+       "n_rows": 101,
+       "last_date": "2026",
+       "last_line": 5252
+      }
+     ],
+     "vintage_lines": [
+      {
+       "line": 1,
+       "text": "This file was created using the 202609 CRSP database."
+      }
+     ],
+     "rf_lines": []
+    }
+   ]
+  },
+  "ind49_daily": {
+   "href": "ftp/49_Industry_Portfolios_daily_CSV.zip",
+   "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/49_Industry_Portfolios_daily_CSV.zip",
+   "filename": "49_Industry_Portfolios_daily_CSV.zip",
+   "sha256": "b9d36d571e968d71f7b03207e7fed6398554f953719b8c1bf3ee3ad8d00e7520",
+   "bytes": 4177116,
+   "downloaded_utc": "2026-12-01T07:23:24+00:00",
+   "http_last_modified": null,
+   "inner": [
+    {
+     "name": "49_Industry_Portfolios_Daily.csv",
+     "sha256": "a17d6a29387651d009fe56057dbf241f2e676fef4f671de028c1e35b34d8b3a4",
+     "bytes": 21176692,
+     "zip_datetime": "2026-10-26 13:58:04",
+     "header_lines": [
+      {
+       "line": 1,
+       "text": "This file was created using the 202609 CRSP database."
+      },
+      {
+       "line": 2,
+       "text": "It contains value- and equal-weighted returns for 49 industry portfolios."
+      },
+      {
+       "line": 4,
+       "text": "The portfolios are constructed at the end of June."
+      },
+      {
+       "line": 6,
+       "text": "Missing data are indicated by -99.99 or -999."
+      },
+      {
+       "line": 9,
+       "text": "Average Value Weighted Returns -- Daily"
+      },
+      {
+       "line": 10,
+       "text": ",Agric,Food,Soda,Beer,Smoke,Toys,Fun,Books,Hshld,Clths,Hlth,MedEq,Drugs,Chems,Rubbr,Txtls,BldMt,Cnstr,Steel,FabPr,Mach,ElcEq,Autos,Aero,Ships,Guns,Gold,Mines,Coal,Oil,Util,Telcm,PerSv,BusSv,Hardw,Softw,Chips,LabEq,Paper,Boxes,Trans,Whlsl,Rtail,Meals,Banks,Insur,RlEst,Fin,Other"
+      },
+      {
+       "line": 26351,
+       "text": "Average Equal Weighted Returns -- Daily"
+      },
+      {
+       "line": 26352,
+       "text": ",Agric,Food,Soda,Beer,Smoke,Toys,Fun,Books,Hshld,Clths,Hlth,MedEq,Drugs,Chems,Rubbr,Txtls,BldMt,Cnstr,Steel,FabPr,Mach,ElcEq,Autos,Aero,Ships,Guns,Gold,Mines,Coal,Oil,Util,Telcm,PerSv,BusSv,Hardw,Softw,Chips,LabEq,Paper,Boxes,Trans,Whlsl,Rtail,Meals,Banks,Insur,RlEst,Fin,Other"
+      },
+      {
+       "line": 52692,
+       "text": "Copyright 2026 Eugene F. Fama and Kenneth R. French"
+      }
+     ],
+     "sections": [
+      {
+       "title": "Average Value Weighted Returns -- Daily",
+       "column_header_line": 10,
+       "first_date": "19260701",
+       "first_line": 11,
+       "n_rows": 26338,
+       "last_date": "20260930",
+       "last_line": 26348
+      },
+      {
+       "title": "Average Equal Weighted Returns -- Daily",
+       "column_header_line": 26352,
+       "first_date": "19260701",
+       "first_line": 26353,
+       "n_rows": 26338,
+       "last_date": "20260930",
+       "last_line": 52690
+      }
+     ],
+     "vintage_lines": [
+      {
+       "line": 1,
+       "text": "This file was created using the 202609 CRSP database."
+      }
+     ],
+     "rf_lines": []
+    }
+   ]
+  },
+  "prior_12_2_10port_monthly": {
+   "href": "ftp/10_Portfolios_Prior_12_2_CSV.zip",
+   "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/10_Portfolios_Prior_12_2_CSV.zip",
+   "filename": "10_Portfolios_Prior_12_2_CSV.zip",
+   "sha256": "688467caa28578a8dca70698537c4f03c406b246350b6f3e9c396e15e1e7964f",
+   "bytes": 119215,
+   "downloaded_utc": "2026-12-01T07:23:26+00:00",
+   "http_last_modified": null,
+   "inner": [
+    {
+     "name": "10_Portfolios_Prior_12_2.csv",
+     "sha256": "77cec7b47a669ec9fc8a504cd096b8b4ec8f75d571c7858d2ed932e7072585a4",
+     "bytes": 484517,
+     "zip_datetime": "2026-10-26 13:51:22",
+     "header_lines": [
+      {
+       "line": 1,
+       "text": "This file was created using the 202609 CRSP database."
+      },
+      {
+       "line": 2,
+       "text": "It contains value- and equal-weighted returns for  10 prior-return portfolios."
+      },
+      {
+       "line": 3,
+       "text": "The portfolios are constructed monthly. PRIOR_RET is from -12 to - 2."
+      },
+      {
+       "line": 5,
+       "text": "Annual returns are from January to December."
+      },
+      {
+       "line": 7,
+       "text": "Missing data are indicated by -99.99 or -999."
+      },
+      {
+       "line": 10,
+       "text": "Value Weight Returns -- Monthly"
+      },
+      {
+       "line": 11,
+       "text": ",Lo PRIOR,PRIOR 2,PRIOR 3,PRIOR 4,PRIOR 5,PRIOR 6,PRIOR 7,PRIOR 8,PRIOR 9,Hi PRIOR"
+      },
+      {
+       "line": 1211,
+       "text": "Average Equal Weighted Returns -- Monthly"
+      },
+      {
+       "line": 1212,
+       "text": ",Lo PRIOR,PRIOR 2,PRIOR 3,PRIOR 4,PRIOR 5,PRIOR 6,PRIOR 7,PRIOR 8,PRIOR 9,Hi PRIOR"
+      },
+      {
+       "line": 2412,
+       "text": "Average Value Weighted Returns -- Annual"
+      },
+      {
+       "line": 2413,
+       "text": ",Lo PRIOR,PRIOR 2,PRIOR 3,PRIOR 4,PRIOR 5,PRIOR 6,PRIOR 7,PRIOR 8,PRIOR 9,Hi PRIOR"
+      },
+      {
+       "line": 2515,
+       "text": "Average Equal Weighted Returns -- Annual"
+      },
+      {
+       "line": 2516,
+       "text": ",Lo PRIOR,PRIOR 2,PRIOR 3,PRIOR 4,PRIOR 5,PRIOR 6,PRIOR 7,PRIOR 8,PRIOR 9,Hi PRIOR"
+      },
+      {
+       "line": 2618,
+       "text": "Number of Firms in Portfolios"
+      },
+      {
+       "line": 2619,
+       "text": ",Lo PRIOR,PRIOR 2,PRIOR 3,PRIOR 4,PRIOR 5,PRIOR 6,PRIOR 7,PRIOR 8,PRIOR 9,Hi PRIOR"
+      },
+      {
+       "line": 3819,
+       "text": "Average Firm Size"
+      },
+      {
+       "line": 3820,
+       "text": ",Lo PRIOR,PRIOR 2,PRIOR 3,PRIOR 4,PRIOR 5,PRIOR 6,PRIOR 7,PRIOR 8,PRIOR 9,Hi PRIOR"
+      },
+      {
+       "line": 5020,
+       "text": "Value-Weighted Average of Prior Returns"
+      },
+      {
+       "line": 5021,
+       "text": ",Lo PRIOR,PRIOR 2,PRIOR 3,PRIOR 4,PRIOR 5,PRIOR 6,PRIOR 7,PRIOR 8,PRIOR 9,Hi PRIOR"
+      },
+      {
+       "line": 5123,
+       "text": "Copyright 2026 Eugene F. Fama and Kenneth R. French"
+      }
+     ],
+     "sections": [
+      {
+       "title": "Value Weight Returns -- Monthly",
+       "column_header_line": 11,
+       "first_date": "192701",
+       "first_line": 12,
+       "n_rows": 1197,
+       "last_date": "202609",
+       "last_line": 1208
+      },
+      {
+       "title": "Average Equal Weighted Returns -- Monthly",
+       "column_header_line": 1212,
+       "first_date": "192701",
+       "first_line": 1213,
+       "n_rows": 1197,
+       "last_date": "202609",
+       "last_line": 2409
+      },
+      {
+       "title": "Average Value Weighted Returns -- Annual",
+       "column_header_line": 2413,
+       "first_date": "1927",
+       "first_line": 2414,
+       "n_rows": 99,
+       "last_date": "2025",
+       "last_line": 2512
+      },
+      {
+       "title": "Average Equal Weighted Returns -- Annual",
+       "column_header_line": 2516,
+       "first_date": "1927",
+       "first_line": 2517,
+       "n_rows": 99,
+       "last_date": "2025",
+       "last_line": 2615
+      },
+      {
+       "title": "Number of Firms in Portfolios",
+       "column_header_line": 2619,
+       "first_date": "192701",
+       "first_line": 2620,
+       "n_rows": 1197,
+       "last_date": "202609",
+       "last_line": 3816
+      },
+      {
+       "title": "Average Firm Size",
+       "column_header_line": 3820,
+       "first_date": "192701",
+       "first_line": 3821,
+       "n_rows": 1197,
+       "last_date": "202609",
+       "last_line": 5017
+      },
+      {
+       "title": "Value-Weighted Average of Prior Returns",
+       "column_header_line": 5021,
+       "first_date": "1927",
+       "first_line": 5022,
+       "n_rows": 100,
+       "last_date": "2026",
+       "last_line": 5121
+      }
+     ],
+     "vintage_lines": [
+      {
+       "line": 1,
+       "text": "This file was created using the 202609 CRSP database."
+      }
+     ],
+     "rf_lines": []
+    }
+   ]
+  },
+  "prior_12_2_10port_daily": {
+   "href": "ftp/10_Portfolios_Prior_12_2_Daily_CSV.zip",
+   "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/10_Portfolios_Prior_12_2_Daily_CSV.zip",
+   "filename": "10_Portfolios_Prior_12_2_Daily_CSV.zip",
+   "sha256": "a02527825827d42ac23f6a9e0ec0a27bdaa22ac7274262005053dd96d65189ed",
+   "bytes": 901149,
+   "downloaded_utc": "2026-12-01T07:23:27+00:00",
+   "http_last_modified": null,
+   "inner": [
+    {
+     "name": "10_Portfolios_Prior_12_2_Daily.csv",
+     "sha256": "b54c3c935a5b5953d5ec837fe291cab090e5fc400bf6eab028549706d56eeb88",
+     "bytes": 4723238,
+     "zip_datetime": "2026-10-26 13:51:26",
+     "header_lines": [
+      {
+       "line": 1,
+       "text": "This file was created using the 202609 CRSP database."
+      },
+      {
+       "line": 2,
+       "text": "It contains value- and equally-weighted returns for  10 prior return portfolios."
+      },
+      {
+       "line": 4,
+       "text": "The portfolios are constructed daily.  PRIOR_RET is from - 250 to - 21."
+      },
+      {
+       "line": 6,
+       "text": "Missing data are indicated by -99.99 or -999."
+      },
+      {
+       "line": 9,
+       "text": "Average Value Weighted Returns -- Daily"
+      },
+      {
+       "line": 10,
+       "text": ",Lo PRIOR,PRIOR 2,PRIOR 3,PRIOR 4,PRIOR 5,PRIOR 6,PRIOR 7,PRIOR 8,PRIOR 9,Hi PRIOR"
+      },
+      {
+       "line": 26250,
+       "text": "Average Equal Weighted Returns -- Daily"
+      },
+      {
+       "line": 26251,
+       "text": ",Lo PRIOR,PRIOR 2,PRIOR 3,PRIOR 4,PRIOR 5,PRIOR 6,PRIOR 7,PRIOR 8,PRIOR 9,Hi PRIOR"
+      },
+      {
+       "line": 52490,
+       "text": "Copyright 2026 Eugene F. Fama and Kenneth R. French"
+      }
+     ],
+     "sections": [
+      {
+       "title": "Average Value Weighted Returns -- Daily",
+       "column_header_line": 10,
+       "first_date": "19261103",
+       "first_line": 11,
+       "n_rows": 26237,
+       "last_date": "20260930",
+       "last_line": 26247
+      },
+      {
+       "title": "Average Equal Weighted Returns -- Daily",
+       "column_header_line": 26251,
+       "first_date": "19261103",
+       "first_line": 26252,
+       "n_rows": 26237,
+       "last_date": "20260930",
+       "last_line": 52488
+      }
+     ],
+     "vintage_lines": [
+      {
+       "line": 1,
+       "text": "This file was created using the 202609 CRSP database."
+      }
+     ],
+     "rf_lines": []
+    }
+   ]
+  }
+ },
+ "missing": []
+}
