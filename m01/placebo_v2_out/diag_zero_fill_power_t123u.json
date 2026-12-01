@@ -1,0 +1,123 @@
+{
+ "B": {
+  "T_panel": 564,
+  "block": 23,
+  "reps": 20000,
+  "n_p_lt_005_zero_filled": 15,
+  "n_p_lt_005_in_window": 17,
+  "holm_selected_in_window": [
+   "AssetTurnover",
+   "AssetTurnover_q"
+  ],
+  "min_p_in_window": 0.0,
+  "largest_gaps": [
+   [
+    "BetaBDLeverage",
+    0.9682,
+    0.4355,
+    72
+   ],
+   [
+    "NetDebtPrice_q",
+    0.9577,
+    0.4688,
+    156
+   ],
+   [
+    "EarningsPredictability",
+    0.9769,
+    0.5219,
+    192
+   ],
+   [
+    "ChangeRoE",
+    0.1253,
+    0.024,
+    120
+   ],
+   [
+    "PM",
+    0.8827,
+    0.788,
+    144
+   ],
+   [
+    "ChNCOL",
+    0.9372,
+    0.8649,
+    144
+   ],
+   [
+    "ChangeRoA",
+    0.0843,
+    0.0369,
+    120
+   ],
+   [
+    "IdioVolQF",
+    0.8712,
+    0.827,
+    157
+   ]
+  ]
+ },
+ "A": {
+  "T_panel": 96,
+  "block": 9,
+  "reps": 20000,
+  "n_p_lt_005_zero_filled": 7,
+  "n_p_lt_005_in_window": 7,
+  "holm_selected_in_window": [],
+  "min_p_in_window": 0.00195,
+  "largest_gaps": [
+   [
+    "ReturnSkewQF",
+    0.9308,
+    0.8925,
+    49
+   ],
+   [
+    "BetaBDLeverage",
+    0.98,
+    0.9488,
+    72
+   ],
+   [
+    "AssetLiquidityMarket",
+    0.6155,
+    0.6045,
+    72
+   ],
+   [
+    "BrandCapital",
+    0.3564,
+    0.3484,
+    72
+   ],
+   [
+    "DelayAcct",
+    0.4464,
+    0.442,
+    84
+   ],
+   [
+    "ReturnSkewCAPM",
+    0.4783,
+    0.4752,
+    60
+   ],
+   [
+    "AssetLiquidityMarketQuart",
+    0.5646,
+    0.5632,
+    72
+   ],
+   [
+    "OperProfRDLagAT_q",
+    0.5271,
+    0.5263,
+    48
+   ]
+  ]
+ }
+}

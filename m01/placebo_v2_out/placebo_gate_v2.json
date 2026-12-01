@@ -1,0 +1,3031 @@
+{
+ "spec": "FROZEN_SPEC_v2.md sha256 14d8f6b159aa3f9bc35dde71142c736f0f69c7c211039e6b2df98106fb873c1c",
+ "data_stamp": {
+  "file": "OSAP_PlaceboPortsFull.parquet",
+  "partition": "train",
+  "cutoff": "2020-12-31",
+  "max_date": "2020-12-31",
+  "rows": 484269,
+  "sha256": "8dc456ba220c4baf41d087a6997a1706fea8426bdfb1a10e035023828a2e1911"
+ },
+ "n_family": 114,
+ "gate_max_selected": 10,
+ "reps": 2000,
+ "size": 0.05,
+ "seed": 20261201,
+ "costs": "not applied at the gate (FROZEN_SPEC_v2 s11)",
+ "variants": {
+  "B": {
+   "window": "Option B Jan(Year+1)..2020-12 (GATE)",
+   "n_testable": 114,
+   "n_untestable": 0,
+   "n_selected": 0,
+   "share_selected": 0.0,
+   "selected": [],
+   "panel_T": 564,
+   "block_size": 23,
+   "spa_pvalues": {
+    "lower": 0.014,
+    "consistent": 0.255,
+    "upper": 0.2795
+   },
+   "per_placebo": {
+    "AMq": {
+     "year": 1992,
+     "start": "1993-01",
+     "end": "2020-12",
+     "usable_months": 336,
+     "testable": true,
+     "t_iid": 1.7235555401095042
+    },
+    "AbnormalAccrualsPercent": {
+     "year": 2011,
+     "start": "2012-01",
+     "end": "2020-12",
+     "usable_months": 108,
+     "testable": true,
+     "t_iid": -0.009316864228747555
+    },
+    "AccrualQuality": {
+     "year": 2005,
+     "start": "2006-01",
+     "end": "2020-12",
+     "usable_months": 180,
+     "testable": true,
+     "t_iid": -0.37713183961095736
+    },
+    "AccrualQualityJune": {
+     "year": 2005,
+     "start": "2006-01",
+     "end": "2020-12",
+     "usable_months": 180,
+     "testable": true,
+     "t_iid": -0.6360651905178407
+    },
+    "AssetGrowth_q": {
+     "year": 2008,
+     "start": "2009-01",
+     "end": "2020-12",
+     "usable_months": 144,
+     "testable": true,
+     "t_iid": -1.6473496705149584
+    },
+    "AssetLiquidityBook": {
+     "year": 2014,
+     "start": "2015-01",
+     "end": "2020-12",
+     "usable_months": 72,
+     "testable": true,
+     "t_iid": 1.509494108903529
+    },
+    "AssetLiquidityBookQuart": {
+     "year": 2014,
+     "start": "2015-01",
+     "end": "2020-12",
+     "usable_months": 72,
+     "testable": true,
+     "t_iid": 1.7511735485773867
+    },
+    "AssetLiquidityMarket": {
+     "year": 2014,
+     "start": "2015-01",
+     "end": "2020-12",
+     "usable_months": 72,
+     "testable": true,
+     "t_iid": -0.27420420188004285
+    },
+    "AssetLiquidityMarketQuart": {
+     "year": 2014,
+     "start": "2015-01",
+     "end": "2020-12",
+     "usable_months": 72,
+     "testable": true,
+     "t_iid": -0.169334021143348
+    },
+    "AssetTurnover": {
+     "year": 2008,
+     "start": "2009-01",
+     "end": "2020-12",
+     "usable_months": 144,
+     "testable": true,
+     "t_iid": 3.4185023350260564
+    },
+    "AssetTurnover_q": {
+     "year": 2008,
+     "start": "2009-01",
+     "end": "2020-12",
+     "usable_months": 144,
+     "testable": true,
+     "t_iid": 2.394302667489438
+    },
+    "BMq": {
+     "year": 1985,
+     "start": "1986-01",
+     "end": "2020-12",
+     "usable_months": 420,
+     "testable": true,
+     "t_iid": 4.3438363162478035
+    },
+    "BetaBDLeverage": {
+     "year": 2014,
+     "start": "2015-01",
+     "end": "2020-12",
+     "usable_months": 72,
+     "testable": true,
+     "t_iid": -1.4902194389097785
+    },
+    "BetaDimson": {
+     "year": 1979,
+     "start": "1980-01",
+     "end": "2020-12",
+     "usable_months": 492,
+     "testable": true,
+     "t_iid": -0.5690363913380855
+    },
+    "BetaSquared": {
+     "year": 1973,
+     "start": "1974-01",
+     "end": "2020-12",
+     "usable_months": 564,
+     "testable": true,
+     "t_iid": -0.6439943363520854
+    },
+    "BidAskTAQ": {
+     "year": 2016,
+     "start": "2017-01",
+     "end": "2020-12",
+     "usable_months": 48,
+     "testable": true,
+     "t_iid": 0.5678136008493597
+    },
+    "BookLeverageQuarterly": {
+     "year": 1992,
+     "start": "1993-01",
+     "end": "2020-12",
+     "usable_months": 336,
+     "testable": true,
+     "t_iid": -0.4315140736583285
+    },
+    "BrandCapital": {
+     "year": 2014,
+     "start": "2015-01",
+     "end": "2020-12",
+     "usable_months": 72,
+     "testable": true,
+     "t_iid": 0.5291635980234489
+    },
+    "CBOperProfLagAT": {
+     "year": 2016,
+     "start": "2017-01",
+     "end": "2020-12",
+     "usable_months": 48,
+     "testable": true,
+     "t_iid": -0.25901454227200216
+    },
+    "CBOperProfLagAT_q": {
+     "year": 2016,
+     "start": "2017-01",
+     "end": "2020-12",
+     "usable_months": 48,
+     "testable": true,
+     "t_iid": -0.34514358339393303
+    },
+    "CFq": {
+     "year": 1994,
+     "start": "1995-01",
+     "end": "2020-12",
+     "usable_months": 312,
+     "testable": true,
+     "t_iid": 1.6816889699027784
+    },
+    "CapTurnover": {
+     "year": 1996,
+     "start": "1997-01",
+     "end": "2020-12",
+     "usable_months": 288,
+     "testable": true,
+     "t_iid": 2.1056576147515687
+    },
+    "CapTurnover_q": {
+     "year": 1996,
+     "start": "1997-01",
+     "end": "2020-12",
+     "usable_months": 288,
+     "testable": true,
+     "t_iid": 3.318300571495935
+    },
+    "ChNCOA": {
+     "year": 2008,
+     "start": "2009-01",
+     "end": "2020-12",
+     "usable_months": 144,
+     "testable": true,
+     "t_iid": -1.811922693025829
+    },
+    "ChNCOL": {
+     "year": 2008,
+     "start": "2009-01",
+     "end": "2020-12",
+     "usable_months": 144,
+     "testable": true,
+     "t_iid": -2.555241482395163
+    },
+    "ChPM": {
+     "year": 2008,
+     "start": "2009-01",
+     "end": "2020-12",
+     "usable_months": 144,
+     "testable": true,
+     "t_iid": -0.28049134006137433
+    },
+    "ChangeRoA": {
+     "year": 2010,
+     "start": "2011-01",
+     "end": "2020-12",
+     "usable_months": 120,
+     "testable": true,
+     "t_iid": 1.986785151424363
+    },
+    "ChangeRoE": {
+     "year": 2010,
+     "start": "2011-01",
+     "end": "2020-12",
+     "usable_months": 120,
+     "testable": true,
+     "t_iid": 1.6905313236766601
+    },
+    "DelSTI": {
+     "year": 2005,
+     "start": "2006-01",
+     "end": "2020-12",
+     "usable_months": 180,
+     "testable": true,
+     "t_iid": 0.9414282144996179
+    },
+    "DelayAcct": {
+     "year": 2013,
+     "start": "2014-01",
+     "end": "2020-12",
+     "usable_months": 84,
+     "testable": true,
+     "t_iid": 0.1340653441844831
+    },
+    "DelayNonAcct": {
+     "year": 2013,
+     "start": "2014-01",
+     "end": "2020-12",
+     "usable_months": 84,
+     "testable": true,
+     "t_iid": -1.4810363121257124
+    },
+    "DivYield": {
+     "year": 1998,
+     "start": "1999-01",
+     "end": "2020-12",
+     "usable_months": 264,
+     "testable": true,
+     "t_iid": 0.4712801018233692
+    },
+    "DivYieldAnn": {
+     "year": 1998,
+     "start": "1999-01",
+     "end": "2020-12",
+     "usable_months": 264,
+     "testable": true,
+     "t_iid": -0.39349616103894525
+    },
+    "DownsideBeta": {
+     "year": 2006,
+     "start": "2007-01",
+     "end": "2020-12",
+     "usable_months": 168,
+     "testable": true,
+     "t_iid": 0.7002171058127868
+    },
+    "EBM_q": {
+     "year": 2007,
+     "start": "2008-01",
+     "end": "2020-12",
+     "usable_months": 156,
+     "testable": true,
+     "t_iid": 1.4697381223753134
+    },
+    "EPq": {
+     "year": 1977,
+     "start": "1978-01",
+     "end": "2020-12",
+     "usable_months": 516,
+     "testable": true,
+     "t_iid": 9.086246528729676
+    },
+    "ETR": {
+     "year": 1998,
+     "start": "1999-01",
+     "end": "2020-12",
+     "usable_months": 264,
+     "testable": true,
+     "t_iid": -0.25650156287791925
+    },
+    "EarningsConservatism": {
+     "year": 2004,
+     "start": "2005-01",
+     "end": "2020-12",
+     "usable_months": 192,
+     "testable": true,
+     "t_iid": -0.9777394614889826
+    },
+    "EarningsPersistence": {
+     "year": 2004,
+     "start": "2005-01",
+     "end": "2020-12",
+     "usable_months": 192,
+     "testable": true,
+     "t_iid": -0.5386928663005635
+    },
+    "EarningsPredictability": {
+     "year": 2004,
+     "start": "2005-01",
+     "end": "2020-12",
+     "usable_months": 192,
+     "testable": true,
+     "t_iid": -2.6018614834344977
+    },
+    "EarningsSmoothness": {
+     "year": 2004,
+     "start": "2005-01",
+     "end": "2020-12",
+     "usable_months": 192,
+     "testable": true,
+     "t_iid": 1.6043008908473655
+    },
+    "EarningsTimeliness": {
+     "year": 2004,
+     "start": "2005-01",
+     "end": "2020-12",
+     "usable_months": 192,
+     "testable": true,
+     "t_iid": 1.1749837870955633
+    },
+    "EarningsValueRelevance": {
+     "year": 2004,
+     "start": "2005-01",
+     "end": "2020-12",
+     "usable_months": 192,
+     "testable": true,
+     "t_iid": 2.2458536826089177
+    },
+    "EntMult_q": {
+     "year": 2011,
+     "start": "2012-01",
+     "end": "2020-12",
+     "usable_months": 108,
+     "testable": true,
+     "t_iid": 0.054268495555307036
+    },
+    "FRbook": {
+     "year": 2006,
+     "start": "2007-01",
+     "end": "2020-12",
+     "usable_months": 168,
+     "testable": true,
+     "t_iid": -1.7269764971175128
+    },
+    "FailureProbability": {
+     "year": 2008,
+     "start": "2009-01",
+     "end": "2020-12",
+     "usable_months": 144,
+     "testable": true,
+     "t_iid": -0.2492648605382585
+    },
+    "FailureProbabilityJune": {
+     "year": 2008,
+     "start": "2009-01",
+     "end": "2020-12",
+     "usable_months": 144,
+     "testable": true,
+     "t_iid": 0.5917449244598606
+    },
+    "ForecastDispersionLT": {
+     "year": 2005,
+     "start": "2006-01",
+     "end": "2020-12",
+     "usable_months": 180,
+     "testable": true,
+     "t_iid": 0.7036537097614713
+    },
+    "GPlag": {
+     "year": 2013,
+     "start": "2014-01",
+     "end": "2020-12",
+     "usable_months": 84,
+     "testable": true,
+     "t_iid": 0.677902336495499
+    },
+    "GPlag_q": {
+     "year": 2013,
+     "start": "2014-01",
+     "end": "2020-12",
+     "usable_months": 84,
+     "testable": true,
+     "t_iid": 1.1050306579454579
+    },
+    "GrGMToGrSales": {
+     "year": 1998,
+     "start": "1999-01",
+     "end": "2020-12",
+     "usable_months": 264,
+     "testable": true,
+     "t_iid": 2.349906806299594
+    },
+    "GrSaleToGrReceivables": {
+     "year": 1998,
+     "start": "1999-01",
+     "end": "2020-12",
+     "usable_months": 264,
+     "testable": true,
+     "t_iid": 1.0898618239397277
+    },
+    "IdioVolCAPM": {
+     "year": 2006,
+     "start": "2007-01",
+     "end": "2020-12",
+     "usable_months": 168,
+     "testable": true,
+     "t_iid": -0.18997587274854535
+    },
+    "IdioVolQF": {
+     "year": 2006,
+     "start": "2007-01",
+     "end": "2020-12",
+     "usable_months": 157,
+     "testable": true,
+     "t_iid": -0.8673387951099574
+    },
+    "IntrinsicValue": {
+     "year": 1998,
+     "start": "1999-01",
+     "end": "2020-12",
+     "usable_months": 264,
+     "testable": true,
+     "t_iid": -0.05775220798397886
+    },
+    "KZ": {
+     "year": 2001,
+     "start": "2002-01",
+     "end": "2020-12",
+     "usable_months": 228,
+     "testable": true,
+     "t_iid": -0.5429386163424489
+    },
+    "KZ_q": {
+     "year": 2001,
+     "start": "2002-01",
+     "end": "2020-12",
+     "usable_months": 228,
+     "testable": true,
+     "t_iid": -0.3983708981597495
+    },
+    "LaborforceEfficiency": {
+     "year": 1998,
+     "start": "1999-01",
+     "end": "2020-12",
+     "usable_months": 264,
+     "testable": true,
+     "t_iid": -1.9685774687227244
+    },
+    "Leverage_q": {
+     "year": 1988,
+     "start": "1989-01",
+     "end": "2020-12",
+     "usable_months": 384,
+     "testable": true,
+     "t_iid": 1.2949092393296449
+    },
+    "NetDebtPrice_q": {
+     "year": 2007,
+     "start": "2008-01",
+     "end": "2020-12",
+     "usable_months": 156,
+     "testable": true,
+     "t_iid": -1.638812537848217
+    },
+    "NetPayoutYield_q": {
+     "year": 2007,
+     "start": "2008-01",
+     "end": "2020-12",
+     "usable_months": 156,
+     "testable": true,
+     "t_iid": 0.7211373279044897
+    },
+    "OPLeverage_q": {
+     "year": 2011,
+     "start": "2012-01",
+     "end": "2020-12",
+     "usable_months": 108,
+     "testable": true,
+     "t_iid": 1.5058266836516234
+    },
+    "OScore_q": {
+     "year": 1998,
+     "start": "1999-01",
+     "end": "2020-12",
+     "usable_months": 264,
+     "testable": true,
+     "t_iid": -1.541755746283299
+    },
+    "OperProfLag": {
+     "year": 2006,
+     "start": "2007-01",
+     "end": "2020-12",
+     "usable_months": 168,
+     "testable": true,
+     "t_iid": 0.5707321310951985
+    },
+    "OperProfLag_q": {
+     "year": 2006,
+     "start": "2007-01",
+     "end": "2020-12",
+     "usable_months": 168,
+     "testable": true,
+     "t_iid": 0.5552570837540564
+    },
+    "OperProfRDLagAT": {
+     "year": 2016,
+     "start": "2017-01",
+     "end": "2020-12",
+     "usable_months": 48,
+     "testable": true,
+     "t_iid": -0.4212477394259578
+    },
+    "OperProfRDLagAT_q": {
+     "year": 2016,
+     "start": "2017-01",
+     "end": "2020-12",
+     "usable_months": 48,
+     "testable": true,
+     "t_iid": -0.036017346949224975
+    },
+    "OrgCapNoAdj": {
+     "year": 2013,
+     "start": "2014-01",
+     "end": "2020-12",
+     "usable_months": 84,
+     "testable": true,
+     "t_iid": 2.387053594025249
+    },
+    "PM": {
+     "year": 2008,
+     "start": "2009-01",
+     "end": "2020-12",
+     "usable_months": 144,
+     "testable": true,
+     "t_iid": -1.321191895660061
+    },
+    "PM_q": {
+     "year": 2008,
+     "start": "2009-01",
+     "end": "2020-12",
+     "usable_months": 144,
+     "testable": true,
+     "t_iid": -0.26950644306742166
+    },
+    "PS_q": {
+     "year": 2000,
+     "start": "2001-01",
+     "end": "2020-12",
+     "usable_months": 240,
+     "testable": true,
+     "t_iid": 2.8466985479202904
+    },
+    "PayoutYield_q": {
+     "year": 2007,
+     "start": "2008-01",
+     "end": "2020-12",
+     "usable_months": 156,
+     "testable": true,
+     "t_iid": 0.31818059504463975
+    },
+    "RD_q": {
+     "year": 2001,
+     "start": "2002-01",
+     "end": "2020-12",
+     "usable_months": 228,
+     "testable": true,
+     "t_iid": 2.1845228184030123
+    },
+    "ResidualMomentum6m": {
+     "year": 2011,
+     "start": "2012-01",
+     "end": "2020-12",
+     "usable_months": 108,
+     "testable": true,
+     "t_iid": 0.43452702034916135
+    },
+    "RetNOA": {
+     "year": 2008,
+     "start": "2009-01",
+     "end": "2020-12",
+     "usable_months": 144,
+     "testable": true,
+     "t_iid": 0.7866676376371621
+    },
+    "RetNOA_q": {
+     "year": 2008,
+     "start": "2009-01",
+     "end": "2020-12",
+     "usable_months": 144,
+     "testable": true,
+     "t_iid": 0.2342728348947754
+    },
+    "ReturnSkewCAPM": {
+     "year": 2015,
+     "start": "2016-01",
+     "end": "2020-12",
+     "usable_months": 60,
+     "testable": true,
+     "t_iid": 0.006817427155962673
+    },
+    "ReturnSkewQF": {
+     "year": 2015,
+     "start": "2016-01",
+     "end": "2020-12",
+     "usable_months": 49,
+     "testable": true,
+     "t_iid": -1.0172987519406347
+    },
+    "SP_q": {
+     "year": 1996,
+     "start": "1997-01",
+     "end": "2020-12",
+     "usable_months": 288,
+     "testable": true,
+     "t_iid": 2.6030749478369293
+    },
+    "Tax_q": {
+     "year": 2004,
+     "start": "2005-01",
+     "end": "2020-12",
+     "usable_months": 192,
+     "testable": true,
+     "t_iid": 0.7544941174777433
+    },
+    "WW": {
+     "year": 2006,
+     "start": "2007-01",
+     "end": "2020-12",
+     "usable_months": 168,
+     "testable": true,
+     "t_iid": 1.0356196316958017
+    },
+    "WW_Q": {
+     "year": 2006,
+     "start": "2007-01",
+     "end": "2020-12",
+     "usable_months": 168,
+     "testable": true,
+     "t_iid": 0.8442051651037913
+    },
+    "ZScore": {
+     "year": 1998,
+     "start": "1999-01",
+     "end": "2020-12",
+     "usable_months": 264,
+     "testable": true,
+     "t_iid": -0.14362499242343216
+    },
+    "ZScore_q": {
+     "year": 1998,
+     "start": "1999-01",
+     "end": "2020-12",
+     "usable_months": 264,
+     "testable": true,
+     "t_iid": -1.3406110170832468
+    },
+    "betaCC": {
+     "year": 2005,
+     "start": "2006-01",
+     "end": "2020-12",
+     "usable_months": 180,
+     "testable": true,
+     "t_iid": 0.732918212199556
+    },
+    "betaCR": {
+     "year": 2005,
+     "start": "2006-01",
+     "end": "2020-12",
+     "usable_months": 180,
+     "testable": true,
+     "t_iid": -0.222357971105656
+    },
+    "betaNet": {
+     "year": 2005,
+     "start": "2006-01",
+     "end": "2020-12",
+     "usable_months": 180,
+     "testable": true,
+     "t_iid": 0.913665126296324
+    },
+    "betaRC": {
+     "year": 2005,
+     "start": "2006-01",
+     "end": "2020-12",
+     "usable_months": 180,
+     "testable": true,
+     "t_iid": -1.2314213241385477
+    },
+    "betaRR": {
+     "year": 2005,
+     "start": "2006-01",
+     "end": "2020-12",
+     "usable_months": 180,
+     "testable": true,
+     "t_iid": 1.079405313779696
+    },
+    "cashdebt": {
+     "year": 1989,
+     "start": "1990-01",
+     "end": "2020-12",
+     "usable_months": 372,
+     "testable": true,
+     "t_iid": -0.6845830152726323
+    },
+    "cfpq": {
+     "year": 2004,
+     "start": "2005-01",
+     "end": "2020-12",
+     "usable_months": 192,
+     "testable": true,
+     "t_iid": 2.0118613256619966
+    },
+    "currat": {
+     "year": 1989,
+     "start": "1990-01",
+     "end": "2020-12",
+     "usable_months": 372,
+     "testable": true,
+     "t_iid": 1.3060748210888664
+    },
+    "depr": {
+     "year": 1992,
+     "start": "1993-01",
+     "end": "2020-12",
+     "usable_months": 336,
+     "testable": true,
+     "t_iid": 2.0997901380410453
+    },
+    "fgr5yrNoLag": {
+     "year": 1996,
+     "start": "1997-01",
+     "end": "2020-12",
+     "usable_months": 288,
+     "testable": true,
+     "t_iid": -0.47575762249621256
+    },
+    "grcapx1y": {
+     "year": 2006,
+     "start": "2007-01",
+     "end": "2020-12",
+     "usable_months": 168,
+     "testable": true,
+     "t_iid": -0.07678018510104681
+    },
+    "nanalyst": {
+     "year": 2001,
+     "start": "2002-01",
+     "end": "2020-12",
+     "usable_months": 228,
+     "testable": true,
+     "t_iid": -0.11595458588012413
+    },
+    "pchcurrat": {
+     "year": 1989,
+     "start": "1990-01",
+     "end": "2020-12",
+     "usable_months": 372,
+     "testable": true,
+     "t_iid": -2.6883108835382514
+    },
+    "pchdepr": {
+     "year": 1992,
+     "start": "1993-01",
+     "end": "2020-12",
+     "usable_months": 336,
+     "testable": true,
+     "t_iid": 1.117396259097593
+    },
+    "pchgm_pchsale": {
+     "year": 1998,
+     "start": "1999-01",
+     "end": "2020-12",
+     "usable_months": 264,
+     "testable": true,
+     "t_iid": 1.7865078707373199
+    },
+    "pchquick": {
+     "year": 1989,
+     "start": "1990-01",
+     "end": "2020-12",
+     "usable_months": 372,
+     "testable": true,
+     "t_iid": -2.2520781830834005
+    },
+    "pchsaleinv": {
+     "year": 1989,
+     "start": "1990-01",
+     "end": "2020-12",
+     "usable_months": 372,
+     "testable": true,
+     "t_iid": 2.1718207689777205
+    },
+    "quick": {
+     "year": 1989,
+     "start": "1990-01",
+     "end": "2020-12",
+     "usable_months": 372,
+     "testable": true,
+     "t_iid": 0.7993426395068018
+    },
+    "rd_sale": {
+     "year": 2001,
+     "start": "2002-01",
+     "end": "2020-12",
+     "usable_months": 228,
+     "testable": true,
+     "t_iid": -0.6561526963803885
+    },
+    "rd_sale_q": {
+     "year": 2001,
+     "start": "2002-01",
+     "end": "2020-12",
+     "usable_months": 228,
+     "testable": true,
+     "t_iid": -0.31322906818319735
+    },
+    "roavol": {
+     "year": 2004,
+     "start": "2005-01",
+     "end": "2020-12",
+     "usable_months": 192,
+     "testable": true,
+     "t_iid": 0.1307262471345038
+    },
+    "roic": {
+     "year": 2007,
+     "start": "2008-01",
+     "end": "2020-12",
+     "usable_months": 156,
+     "testable": true,
+     "t_iid": -0.14629944444019807
+    },
+    "salecash": {
+     "year": 1989,
+     "start": "1990-01",
+     "end": "2020-12",
+     "usable_months": 372,
+     "testable": true,
+     "t_iid": 0.07988101629399483
+    },
+    "saleinv": {
+     "year": 1989,
+     "start": "1990-01",
+     "end": "2020-12",
+     "usable_months": 372,
+     "testable": true,
+     "t_iid": 1.5862115965689727
+    },
+    "salerec": {
+     "year": 1989,
+     "start": "1990-01",
+     "end": "2020-12",
+     "usable_months": 372,
+     "testable": true,
+     "t_iid": 1.887937268686458
+    },
+    "secured": {
+     "year": 2016,
+     "start": "2017-01",
+     "end": "2020-12",
+     "usable_months": 48,
+     "testable": true,
+     "t_iid": -0.2952794021732637
+    },
+    "securedind": {
+     "year": 2016,
+     "start": "2017-01",
+     "end": "2020-12",
+     "usable_months": 48,
+     "testable": true,
+     "t_iid": -0.6165536217330522
+    },
+    "sgr": {
+     "year": 1994,
+     "start": "1995-01",
+     "end": "2020-12",
+     "usable_months": 312,
+     "testable": true,
+     "t_iid": -4.373567466576055
+    },
+    "sgr_q": {
+     "year": 1994,
+     "start": "1995-01",
+     "end": "2020-12",
+     "usable_months": 312,
+     "testable": true,
+     "t_iid": 0.6413160433903708
+    },
+    "tang_q": {
+     "year": 2009,
+     "start": "2010-01",
+     "end": "2020-12",
+     "usable_months": 132,
+     "testable": true,
+     "t_iid": -0.2921723571586204
+    }
+   }
+  },
+  "A": {
+   "window": "Option A post-pub within 2013-01..2020-12 (sensitivity, not gated)",
+   "n_testable": 114,
+   "n_untestable": 0,
+   "n_selected": 0,
+   "share_selected": 0.0,
+   "selected": [],
+   "panel_T": 96,
+   "block_size": 9,
+   "spa_pvalues": {
+    "lower": 0.1515,
+    "consistent": 0.206,
+    "upper": 0.2125
+   },
+   "per_placebo": {
+    "AMq": {
+     "year": 1992,
+     "start": "2013-01",
+     "end": "2020-12",
+     "usable_months": 96,
+     "testable": true,
+     "t_iid": -0.5166137903729783
+    },
+    "AbnormalAccrualsPercent": {
+     "year": 2011,
+     "start": "2013-01",
+     "end": "2020-12",
+     "usable_months": 96,
+     "testable": true,
+     "t_iid": 0.03799841926221301
+    },
+    "AccrualQuality": {
+     "year": 2005,
+     "start": "2013-01",
+     "end": "2020-12",
+     "usable_months": 96,
+     "testable": true,
+     "t_iid": 0.2270576961395396
+    },
+    "AccrualQualityJune": {
+     "year": 2005,
+     "start": "2013-01",
+     "end": "2020-12",
+     "usable_months": 96,
+     "testable": true,
+     "t_iid": 0.02444379527363127
+    },
+    "AssetGrowth_q": {
+     "year": 2008,
+     "start": "2013-01",
+     "end": "2020-12",
+     "usable_months": 96,
+     "testable": true,
+     "t_iid": 0.17545231469929587
+    },
+    "AssetLiquidityBook": {
+     "year": 2014,
+     "start": "2015-01",
+     "end": "2020-12",
+     "usable_months": 72,
+     "testable": true,
+     "t_iid": 1.509494108903529
+    },
+    "AssetLiquidityBookQuart": {
+     "year": 2014,
+     "start": "2015-01",
+     "end": "2020-12",
+     "usable_months": 72,
+     "testable": true,
+     "t_iid": 1.7511735485773867
+    },
+    "AssetLiquidityMarket": {
+     "year": 2014,
+     "start": "2015-01",
+     "end": "2020-12",
+     "usable_months": 72,
+     "testable": true,
+     "t_iid": -0.27420420188004285
+    },
+    "AssetLiquidityMarketQuart": {
+     "year": 2014,
+     "start": "2015-01",
+     "end": "2020-12",
+     "usable_months": 72,
+     "testable": true,
+     "t_iid": -0.169334021143348
+    },
+    "AssetTurnover": {
+     "year": 2008,
+     "start": "2013-01",
+     "end": "2020-12",
+     "usable_months": 96,
+     "testable": true,
+     "t_iid": 3.6944949650002963
+    },
+    "AssetTurnover_q": {
+     "year": 2008,
+     "start": "2013-01",
+     "end": "2020-12",
+     "usable_months": 96,
+     "testable": true,
+     "t_iid": 2.0559113795458295
+    },
+    "BMq": {
+     "year": 1985,
+     "start": "2013-01",
+     "end": "2020-12",
+     "usable_months": 96,
+     "testable": true,
+     "t_iid": -0.1035762339983452
+    },
+    "BetaBDLeverage": {
+     "year": 2014,
+     "start": "2015-01",
+     "end": "2020-12",
+     "usable_months": 72,
+     "testable": true,
+     "t_iid": -1.4902194389097785
+    },
+    "BetaDimson": {
+     "year": 1979,
+     "start": "2013-01",
+     "end": "2020-12",
+     "usable_months": 96,
+     "testable": true,
+     "t_iid": 0.7670573263419393
+    },
+    "BetaSquared": {
+     "year": 1973,
+     "start": "2013-01",
+     "end": "2020-12",
+     "usable_months": 96,
+     "testable": true,
+     "t_iid": -0.3127467337048334
+    },
+    "BidAskTAQ": {
+     "year": 2016,
+     "start": "2017-01",
+     "end": "2020-12",
+     "usable_months": 48,
+     "testable": true,
+     "t_iid": 0.5678136008493597
+    },
+    "BookLeverageQuarterly": {
+     "year": 1992,
+     "start": "2013-01",
+     "end": "2020-12",
+     "usable_months": 96,
+     "testable": true,
+     "t_iid": -0.1509762905280169
+    },
+    "BrandCapital": {
+     "year": 2014,
+     "start": "2015-01",
+     "end": "2020-12",
+     "usable_months": 72,
+     "testable": true,
+     "t_iid": 0.5291635980234489
+    },
+    "CBOperProfLagAT": {
+     "year": 2016,
+     "start": "2017-01",
+     "end": "2020-12",
+     "usable_months": 48,
+     "testable": true,
+     "t_iid": -0.25901454227200216
+    },
+    "CBOperProfLagAT_q": {
+     "year": 2016,
+     "start": "2017-01",
+     "end": "2020-12",
+     "usable_months": 48,
+     "testable": true,
+     "t_iid": -0.34514358339393303
+    },
+    "CFq": {
+     "year": 1994,
+     "start": "2013-01",
+     "end": "2020-12",
+     "usable_months": 96,
+     "testable": true,
+     "t_iid": 0.015282974137202162
+    },
+    "CapTurnover": {
+     "year": 1996,
+     "start": "2013-01",
+     "end": "2020-12",
+     "usable_months": 96,
+     "testable": true,
+     "t_iid": 2.2389263459512847
+    },
+    "CapTurnover_q": {
+     "year": 1996,
+     "start": "2013-01",
+     "end": "2020-12",
+     "usable_months": 96,
+     "testable": true,
+     "t_iid": 0.561705061650586
+    },
+    "ChNCOA": {
+     "year": 2008,
+     "start": "2013-01",
+     "end": "2020-12",
+     "usable_months": 96,
+     "testable": true,
+     "t_iid": 0.3721455462061299
+    },
+    "ChNCOL": {
+     "year": 2008,
+     "start": "2013-01",
+     "end": "2020-12",
+     "usable_months": 96,
+     "testable": true,
+     "t_iid": -0.6750966888209174
+    },
+    "ChPM": {
+     "year": 2008,
+     "start": "2013-01",
+     "end": "2020-12",
+     "usable_months": 96,
+     "testable": true,
+     "t_iid": 0.31195006673566555
+    },
+    "ChangeRoA": {
+     "year": 2010,
+     "start": "2013-01",
+     "end": "2020-12",
+     "usable_months": 96,
+     "testable": true,
+     "t_iid": 0.80245188873917
+    },
+    "ChangeRoE": {
+     "year": 2010,
+     "start": "2013-01",
+     "end": "2020-12",
+     "usable_months": 96,
+     "testable": true,
+     "t_iid": 0.4269764761851793
+    },
+    "DelSTI": {
+     "year": 2005,
+     "start": "2013-01",
+     "end": "2020-12",
+     "usable_months": 96,
+     "testable": true,
+     "t_iid": 0.06104098197794144
+    },
+    "DelayAcct": {
+     "year": 2013,
+     "start": "2014-01",
+     "end": "2020-12",
+     "usable_months": 84,
+     "testable": true,
+     "t_iid": 0.1340653441844831
+    },
+    "DelayNonAcct": {
+     "year": 2013,
+     "start": "2014-01",
+     "end": "2020-12",
+     "usable_months": 84,
+     "testable": true,
+     "t_iid": -1.4810363121257124
+    },
+    "DivYield": {
+     "year": 1998,
+     "start": "2013-01",
+     "end": "2020-12",
+     "usable_months": 96,
+     "testable": true,
+     "t_iid": 0.18074211519188915
+    },
+    "DivYieldAnn": {
+     "year": 1998,
+     "start": "2013-01",
+     "end": "2020-12",
+     "usable_months": 96,
+     "testable": true,
+     "t_iid": -0.4184957595827012
+    },
+    "DownsideBeta": {
+     "year": 2006,
+     "start": "2013-01",
+     "end": "2020-12",
+     "usable_months": 96,
+     "testable": true,
+     "t_iid": 0.5611045103836373
+    },
+    "EBM_q": {
+     "year": 2007,
+     "start": "2013-01",
+     "end": "2020-12",
+     "usable_months": 96,
+     "testable": true,
+     "t_iid": 0.4419469786722575
+    },
+    "EPq": {
+     "year": 1977,
+     "start": "2013-01",
+     "end": "2020-12",
+     "usable_months": 96,
+     "testable": true,
+     "t_iid": -0.7615294270416777
+    },
+    "ETR": {
+     "year": 1998,
+     "start": "2013-01",
+     "end": "2020-12",
+     "usable_months": 96,
+     "testable": true,
+     "t_iid": 0.49613857279086093
+    },
+    "EarningsConservatism": {
+     "year": 2004,
+     "start": "2013-01",
+     "end": "2020-12",
+     "usable_months": 96,
+     "testable": true,
+     "t_iid": 1.0423706637062446
+    },
+    "EarningsPersistence": {
+     "year": 2004,
+     "start": "2013-01",
+     "end": "2020-12",
+     "usable_months": 96,
+     "testable": true,
+     "t_iid": 0.09716390314814023
+    },
+    "EarningsPredictability": {
+     "year": 2004,
+     "start": "2013-01",
+     "end": "2020-12",
+     "usable_months": 96,
+     "testable": true,
+     "t_iid": -2.232732694005703
+    },
+    "EarningsSmoothness": {
+     "year": 2004,
+     "start": "2013-01",
+     "end": "2020-12",
+     "usable_months": 96,
+     "testable": true,
+     "t_iid": 0.909298872201282
+    },
+    "EarningsTimeliness": {
+     "year": 2004,
+     "start": "2013-01",
+     "end": "2020-12",
+     "usable_months": 96,
+     "testable": true,
+     "t_iid": 0.737897128468389
+    },
+    "EarningsValueRelevance": {
+     "year": 2004,
+     "start": "2013-01",
+     "end": "2020-12",
+     "usable_months": 96,
+     "testable": true,
+     "t_iid": 1.0859484428444912
+    },
+    "EntMult_q": {
+     "year": 2011,
+     "start": "2013-01",
+     "end": "2020-12",
+     "usable_months": 96,
+     "testable": true,
+     "t_iid": 0.47014543727491503
+    },
+    "FRbook": {
+     "year": 2006,
+     "start": "2013-01",
+     "end": "2020-12",
+     "usable_months": 96,
+     "testable": true,
+     "t_iid": -0.6254104806639219
+    },
+    "FailureProbability": {
+     "year": 2008,
+     "start": "2013-01",
+     "end": "2020-12",
+     "usable_months": 96,
+     "testable": true,
+     "t_iid": 0.7336915037809999
+    },
+    "FailureProbabilityJune": {
+     "year": 2008,
+     "start": "2013-01",
+     "end": "2020-12",
+     "usable_months": 96,
+     "testable": true,
+     "t_iid": -0.27841001771253515
+    },
+    "ForecastDispersionLT": {
+     "year": 2005,
+     "start": "2013-01",
+     "end": "2020-12",
+     "usable_months": 96,
+     "testable": true,
+     "t_iid": 0.2256390779988635
+    },
+    "GPlag": {
+     "year": 2013,
+     "start": "2014-01",
+     "end": "2020-12",
+     "usable_months": 84,
+     "testable": true,
+     "t_iid": 0.677902336495499
+    },
+    "GPlag_q": {
+     "year": 2013,
+     "start": "2014-01",
+     "end": "2020-12",
+     "usable_months": 84,
+     "testable": true,
+     "t_iid": 1.1050306579454579
+    },
+    "GrGMToGrSales": {
+     "year": 1998,
+     "start": "2013-01",
+     "end": "2020-12",
+     "usable_months": 96,
+     "testable": true,
+     "t_iid": 1.544257174101137
+    },
+    "GrSaleToGrReceivables": {
+     "year": 1998,
+     "start": "2013-01",
+     "end": "2020-12",
+     "usable_months": 96,
+     "testable": true,
+     "t_iid": -1.5148928734833742
+    },
+    "IdioVolCAPM": {
+     "year": 2006,
+     "start": "2013-01",
+     "end": "2020-12",
+     "usable_months": 96,
+     "testable": true,
+     "t_iid": 0.3167735952484225
+    },
+    "IdioVolQF": {
+     "year": 2006,
+     "start": "2013-01",
+     "end": "2020-12",
+     "usable_months": 85,
+     "testable": true,
+     "t_iid": -0.6555691569215901
+    },
+    "IntrinsicValue": {
+     "year": 1998,
+     "start": "2013-01",
+     "end": "2020-12",
+     "usable_months": 96,
+     "testable": true,
+     "t_iid": 0.11109640869252636
+    },
+    "KZ": {
+     "year": 2001,
+     "start": "2013-01",
+     "end": "2020-12",
+     "usable_months": 96,
+     "testable": true,
+     "t_iid": 0.9966811549615296
+    },
+    "KZ_q": {
+     "year": 2001,
+     "start": "2013-01",
+     "end": "2020-12",
+     "usable_months": 96,
+     "testable": true,
+     "t_iid": -1.1167601533282494
+    },
+    "LaborforceEfficiency": {
+     "year": 1998,
+     "start": "2013-01",
+     "end": "2020-12",
+     "usable_months": 96,
+     "testable": true,
+     "t_iid": -2.9079374892998233
+    },
+    "Leverage_q": {
+     "year": 1988,
+     "start": "2013-01",
+     "end": "2020-12",
+     "usable_months": 96,
+     "testable": true,
+     "t_iid": -0.5726574783918975
+    },
+    "NetDebtPrice_q": {
+     "year": 2007,
+     "start": "2013-01",
+     "end": "2020-12",
+     "usable_months": 96,
+     "testable": true,
+     "t_iid": -1.7492301207958414
+    },
+    "NetPayoutYield_q": {
+     "year": 2007,
+     "start": "2013-01",
+     "end": "2020-12",
+     "usable_months": 96,
+     "testable": true,
+     "t_iid": 0.2686012644433388
+    },
+    "OPLeverage_q": {
+     "year": 2011,
+     "start": "2013-01",
+     "end": "2020-12",
+     "usable_months": 96,
+     "testable": true,
+     "t_iid": 1.6423678366492178
+    },
+    "OScore_q": {
+     "year": 1998,
+     "start": "2013-01",
+     "end": "2020-12",
+     "usable_months": 96,
+     "testable": true,
+     "t_iid": -1.2978265586263793
+    },
+    "OperProfLag": {
+     "year": 2006,
+     "start": "2013-01",
+     "end": "2020-12",
+     "usable_months": 96,
+     "testable": true,
+     "t_iid": -0.35251111866247575
+    },
+    "OperProfLag_q": {
+     "year": 2006,
+     "start": "2013-01",
+     "end": "2020-12",
+     "usable_months": 96,
+     "testable": true,
+     "t_iid": -0.0656457583321707
+    },
+    "OperProfRDLagAT": {
+     "year": 2016,
+     "start": "2017-01",
+     "end": "2020-12",
+     "usable_months": 48,
+     "testable": true,
+     "t_iid": -0.4212477394259578
+    },
+    "OperProfRDLagAT_q": {
+     "year": 2016,
+     "start": "2017-01",
+     "end": "2020-12",
+     "usable_months": 48,
+     "testable": true,
+     "t_iid": -0.036017346949224975
+    },
+    "OrgCapNoAdj": {
+     "year": 2013,
+     "start": "2014-01",
+     "end": "2020-12",
+     "usable_months": 84,
+     "testable": true,
+     "t_iid": 2.387053594025249
+    },
+    "PM": {
+     "year": 2008,
+     "start": "2013-01",
+     "end": "2020-12",
+     "usable_months": 96,
+     "testable": true,
+     "t_iid": -0.770432796938853
+    },
+    "PM_q": {
+     "year": 2008,
+     "start": "2013-01",
+     "end": "2020-12",
+     "usable_months": 96,
+     "testable": true,
+     "t_iid": 0.25377291887069714
+    },
+    "PS_q": {
+     "year": 2000,
+     "start": "2013-01",
+     "end": "2020-12",
+     "usable_months": 96,
+     "testable": true,
+     "t_iid": 0.43486163894064556
+    },
+    "PayoutYield_q": {
+     "year": 2007,
+     "start": "2013-01",
+     "end": "2020-12",
+     "usable_months": 96,
+     "testable": true,
+     "t_iid": 0.21816744201691246
+    },
+    "RD_q": {
+     "year": 2001,
+     "start": "2013-01",
+     "end": "2020-12",
+     "usable_months": 96,
+     "testable": true,
+     "t_iid": 2.001186877290886
+    },
+    "ResidualMomentum6m": {
+     "year": 2011,
+     "start": "2013-01",
+     "end": "2020-12",
+     "usable_months": 96,
+     "testable": true,
+     "t_iid": 0.6499304198591787
+    },
+    "RetNOA": {
+     "year": 2008,
+     "start": "2013-01",
+     "end": "2020-12",
+     "usable_months": 96,
+     "testable": true,
+     "t_iid": -0.1025896052555356
+    },
+    "RetNOA_q": {
+     "year": 2008,
+     "start": "2013-01",
+     "end": "2020-12",
+     "usable_months": 96,
+     "testable": true,
+     "t_iid": 0.5502736284159833
+    },
+    "ReturnSkewCAPM": {
+     "year": 2015,
+     "start": "2016-01",
+     "end": "2020-12",
+     "usable_months": 60,
+     "testable": true,
+     "t_iid": 0.006817427155962673
+    },
+    "ReturnSkewQF": {
+     "year": 2015,
+     "start": "2016-01",
+     "end": "2020-12",
+     "usable_months": 49,
+     "testable": true,
+     "t_iid": -1.0172987519406347
+    },
+    "SP_q": {
+     "year": 1996,
+     "start": "2013-01",
+     "end": "2020-12",
+     "usable_months": 96,
+     "testable": true,
+     "t_iid": 0.07668404438146709
+    },
+    "Tax_q": {
+     "year": 2004,
+     "start": "2013-01",
+     "end": "2020-12",
+     "usable_months": 96,
+     "testable": true,
+     "t_iid": -0.34533581560961213
+    },
+    "WW": {
+     "year": 2006,
+     "start": "2013-01",
+     "end": "2020-12",
+     "usable_months": 96,
+     "testable": true,
+     "t_iid": 1.2290317634893166
+    },
+    "WW_Q": {
+     "year": 2006,
+     "start": "2013-01",
+     "end": "2020-12",
+     "usable_months": 96,
+     "testable": true,
+     "t_iid": 0.7557878294561424
+    },
+    "ZScore": {
+     "year": 1998,
+     "start": "2013-01",
+     "end": "2020-12",
+     "usable_months": 96,
+     "testable": true,
+     "t_iid": -0.9943942070281143
+    },
+    "ZScore_q": {
+     "year": 1998,
+     "start": "2013-01",
+     "end": "2020-12",
+     "usable_months": 96,
+     "testable": true,
+     "t_iid": 0.537981611128425
+    },
+    "betaCC": {
+     "year": 2005,
+     "start": "2013-01",
+     "end": "2020-12",
+     "usable_months": 96,
+     "testable": true,
+     "t_iid": 1.2962405845635154
+    },
+    "betaCR": {
+     "year": 2005,
+     "start": "2013-01",
+     "end": "2020-12",
+     "usable_months": 96,
+     "testable": true,
+     "t_iid": -0.5912203565287223
+    },
+    "betaNet": {
+     "year": 2005,
+     "start": "2013-01",
+     "end": "2020-12",
+     "usable_months": 96,
+     "testable": true,
+     "t_iid": 1.1045164555618483
+    },
+    "betaRC": {
+     "year": 2005,
+     "start": "2013-01",
+     "end": "2020-12",
+     "usable_months": 96,
+     "testable": true,
+     "t_iid": -0.60746046132475
+    },
+    "betaRR": {
+     "year": 2005,
+     "start": "2013-01",
+     "end": "2020-12",
+     "usable_months": 96,
+     "testable": true,
+     "t_iid": 0.7514709065919822
+    },
+    "cashdebt": {
+     "year": 1989,
+     "start": "2013-01",
+     "end": "2020-12",
+     "usable_months": 96,
+     "testable": true,
+     "t_iid": -0.2750051020490225
+    },
+    "cfpq": {
+     "year": 2004,
+     "start": "2013-01",
+     "end": "2020-12",
+     "usable_months": 96,
+     "testable": true,
+     "t_iid": 0.15453318609299455
+    },
+    "currat": {
+     "year": 1989,
+     "start": "2013-01",
+     "end": "2020-12",
+     "usable_months": 96,
+     "testable": true,
+     "t_iid": 2.2208347001274973
+    },
+    "depr": {
+     "year": 1992,
+     "start": "2013-01",
+     "end": "2020-12",
+     "usable_months": 96,
+     "testable": true,
+     "t_iid": 2.0135480145676135
+    },
+    "fgr5yrNoLag": {
+     "year": 1996,
+     "start": "2013-01",
+     "end": "2020-12",
+     "usable_months": 96,
+     "testable": true,
+     "t_iid": 0.46206086917685335
+    },
+    "grcapx1y": {
+     "year": 2006,
+     "start": "2013-01",
+     "end": "2020-12",
+     "usable_months": 96,
+     "testable": true,
+     "t_iid": -0.21564050413823113
+    },
+    "nanalyst": {
+     "year": 2001,
+     "start": "2013-01",
+     "end": "2020-12",
+     "usable_months": 96,
+     "testable": true,
+     "t_iid": 1.0767786648985698
+    },
+    "pchcurrat": {
+     "year": 1989,
+     "start": "2013-01",
+     "end": "2020-12",
+     "usable_months": 96,
+     "testable": true,
+     "t_iid": -0.95141830469889
+    },
+    "pchdepr": {
+     "year": 1992,
+     "start": "2013-01",
+     "end": "2020-12",
+     "usable_months": 96,
+     "testable": true,
+     "t_iid": -1.6874418416769157
+    },
+    "pchgm_pchsale": {
+     "year": 1998,
+     "start": "2013-01",
+     "end": "2020-12",
+     "usable_months": 96,
+     "testable": true,
+     "t_iid": 0.9026439316956255
+    },
+    "pchquick": {
+     "year": 1989,
+     "start": "2013-01",
+     "end": "2020-12",
+     "usable_months": 96,
+     "testable": true,
+     "t_iid": -1.077923722855159
+    },
+    "pchsaleinv": {
+     "year": 1989,
+     "start": "2013-01",
+     "end": "2020-12",
+     "usable_months": 96,
+     "testable": true,
+     "t_iid": -2.4056701181707516
+    },
+    "quick": {
+     "year": 1989,
+     "start": "2013-01",
+     "end": "2020-12",
+     "usable_months": 96,
+     "testable": true,
+     "t_iid": 0.9219376613567499
+    },
+    "rd_sale": {
+     "year": 2001,
+     "start": "2013-01",
+     "end": "2020-12",
+     "usable_months": 96,
+     "testable": true,
+     "t_iid": 0.2302046999726618
+    },
+    "rd_sale_q": {
+     "year": 2001,
+     "start": "2013-01",
+     "end": "2020-12",
+     "usable_months": 96,
+     "testable": true,
+     "t_iid": 0.5450221877800272
+    },
+    "roavol": {
+     "year": 2004,
+     "start": "2013-01",
+     "end": "2020-12",
+     "usable_months": 96,
+     "testable": true,
+     "t_iid": -0.5430343295760254
+    },
+    "roic": {
+     "year": 2007,
+     "start": "2013-01",
+     "end": "2020-12",
+     "usable_months": 96,
+     "testable": true,
+     "t_iid": -0.13261148358502192
+    },
+    "salecash": {
+     "year": 1989,
+     "start": "2013-01",
+     "end": "2020-12",
+     "usable_months": 96,
+     "testable": true,
+     "t_iid": -0.7564717575345125
+    },
+    "saleinv": {
+     "year": 1989,
+     "start": "2013-01",
+     "end": "2020-12",
+     "usable_months": 96,
+     "testable": true,
+     "t_iid": 0.1633679957300972
+    },
+    "salerec": {
+     "year": 1989,
+     "start": "2013-01",
+     "end": "2020-12",
+     "usable_months": 96,
+     "testable": true,
+     "t_iid": 0.4616699186619978
+    },
+    "secured": {
+     "year": 2016,
+     "start": "2017-01",
+     "end": "2020-12",
+     "usable_months": 48,
+     "testable": true,
+     "t_iid": -0.2952794021732637
+    },
+    "securedind": {
+     "year": 2016,
+     "start": "2017-01",
+     "end": "2020-12",
+     "usable_months": 48,
+     "testable": true,
+     "t_iid": -0.6165536217330522
+    },
+    "sgr": {
+     "year": 1994,
+     "start": "2013-01",
+     "end": "2020-12",
+     "usable_months": 96,
+     "testable": true,
+     "t_iid": -1.6113028764927546
+    },
+    "sgr_q": {
+     "year": 1994,
+     "start": "2013-01",
+     "end": "2020-12",
+     "usable_months": 96,
+     "testable": true,
+     "t_iid": 0.8955058814025212
+    },
+    "tang_q": {
+     "year": 2009,
+     "start": "2013-01",
+     "end": "2020-12",
+     "usable_months": 96,
+     "testable": true,
+     "t_iid": -0.19779184479971273
+    }
+   }
+  }
+ },
+ "gate": {
+  "rule": "PASS iff StepM-selected (Option B, gross) <= 10 of 114",
+  "n_selected": 0,
+  "verdict": "PASS"
+ },
+ "wolf_legs_B": {
+  "n_tested": 114,
+  "n_p_one_sided_lt_005": 18,
+  "n_p_two_sided_lt_005": 23,
+  "max_abs_LS_minus_hi_lo": 1.0302869668521453e-13,
+  "per_placebo": {
+   "AMq": {
+    "long_port": "05",
+    "short_port": "01",
+    "T": 336,
+    "max_abs_LS_minus_hi_lo": 9.947598300641403e-14,
+    "b": 7,
+    "Delta_hat_annual": 0.3197832414117305,
+    "p_two_sided": 0.10838916108389161,
+    "p_one_sided": 0.06319368063193681
+   },
+   "AbnormalAccrualsPercent": {
+    "long_port": "05",
+    "short_port": "01",
+    "T": 108,
+    "max_abs_LS_minus_hi_lo": 7.216449660063518e-14,
+    "b": 5,
+    "Delta_hat_annual": 0.01790921126496034,
+    "p_two_sided": 0.7545245475452454,
+    "p_one_sided": 0.38406159384061594
+   },
+   "AccrualQuality": {
+    "long_port": "05",
+    "short_port": "01",
+    "T": 180,
+    "max_abs_LS_minus_hi_lo": 5.906386491005833e-14,
+    "b": 6,
+    "Delta_hat_annual": -0.20207656855071013,
+    "p_two_sided": 0.20357964203579643,
+    "p_one_sided": 0.869013098690131
+   },
+   "AccrualQualityJune": {
+    "long_port": "05",
+    "short_port": "01",
+    "T": 180,
+    "max_abs_LS_minus_hi_lo": 8.149037000748649e-14,
+    "b": 6,
+    "Delta_hat_annual": -0.23067423542131116,
+    "p_two_sided": 0.15648435156484353,
+    "p_one_sided": 0.8919108089191081
+   },
+   "AssetGrowth_q": {
+    "long_port": "05",
+    "short_port": "01",
+    "T": 144,
+    "max_abs_LS_minus_hi_lo": 1.0125233984581428e-13,
+    "b": 6,
+    "Delta_hat_annual": -0.05919543220851122,
+    "p_two_sided": 0.6658334166583342,
+    "p_one_sided": 0.694930506949305
+   },
+   "AssetLiquidityBook": {
+    "long_port": "05",
+    "short_port": "01",
+    "T": 72,
+    "max_abs_LS_minus_hi_lo": 8.038014698286133e-14,
+    "b": 5,
+    "Delta_hat_annual": 0.1737721319713657,
+    "p_two_sided": 0.47055294470552944,
+    "p_one_sided": 0.1912808719128087
+   },
+   "AssetLiquidityBookQuart": {
+    "long_port": "05",
+    "short_port": "01",
+    "T": 72,
+    "max_abs_LS_minus_hi_lo": 7.860379014346108e-14,
+    "b": 5,
+    "Delta_hat_annual": 0.1926126607744972,
+    "p_two_sided": 0.4360563943605639,
+    "p_one_sided": 0.15498450154984503
+   },
+   "AssetLiquidityMarket": {
+    "long_port": "05",
+    "short_port": "01",
+    "T": 72,
+    "max_abs_LS_minus_hi_lo": 4.474198789239381e-14,
+    "b": 5,
+    "Delta_hat_annual": -0.16521635106609028,
+    "p_two_sided": 0.20027997200279973,
+    "p_one_sided": 0.9038096190380962
+   },
+   "AssetLiquidityMarketQuart": {
+    "long_port": "05",
+    "short_port": "01",
+    "T": 72,
+    "max_abs_LS_minus_hi_lo": 7.105427357601002e-14,
+    "b": 5,
+    "Delta_hat_annual": -0.20074325754105293,
+    "p_two_sided": 0.19168083191680832,
+    "p_one_sided": 0.9026097390260974
+   },
+   "AssetTurnover": {
+    "long_port": "05",
+    "short_port": "01",
+    "T": 144,
+    "max_abs_LS_minus_hi_lo": 7.949196856316121e-14,
+    "b": 6,
+    "Delta_hat_annual": 0.399281570648083,
+    "p_two_sided": 0.006199380061993801,
+    "p_one_sided": 0.00029997000299970003
+   },
+   "AssetTurnover_q": {
+    "long_port": "05",
+    "short_port": "01",
+    "T": 144,
+    "max_abs_LS_minus_hi_lo": 5.140332604014475e-14,
+    "b": 6,
+    "Delta_hat_annual": 0.4797897531360231,
+    "p_two_sided": 0.0053994600539946005,
+    "p_one_sided": 0.0012998700129987
+   },
+   "BMq": {
+    "long_port": "05",
+    "short_port": "01",
+    "T": 420,
+    "max_abs_LS_minus_hi_lo": 1.0125233984581428e-13,
+    "b": 8,
+    "Delta_hat_annual": 0.43522899425713757,
+    "p_two_sided": 0.0006999300069993001,
+    "p_one_sided": 0.0004999500049995
+   },
+   "BetaBDLeverage": {
+    "long_port": "05",
+    "short_port": "01",
+    "T": 72,
+    "max_abs_LS_minus_hi_lo": 4.973799150320701e-14,
+    "b": 5,
+    "Delta_hat_annual": -0.359477509690993,
+    "p_two_sided": 0.1151884811518848,
+    "p_one_sided": 0.9478052194780522
+   },
+   "BetaDimson": {
+    "long_port": "05",
+    "short_port": "01",
+    "T": 492,
+    "max_abs_LS_minus_hi_lo": 9.947598300641403e-14,
+    "b": 8,
+    "Delta_hat_annual": -0.2611493333687702,
+    "p_two_sided": 0.0018998100189981002,
+    "p_one_sided": 0.9992000799920008
+   },
+   "BetaSquared": {
+    "long_port": "05",
+    "short_port": "01",
+    "T": 564,
+    "max_abs_LS_minus_hi_lo": 9.947598300641403e-14,
+    "b": 9,
+    "Delta_hat_annual": 0.7202340446387999,
+    "p_two_sided": 0.00019998000199980003,
+    "p_one_sided": 9.999000099990002e-05
+   },
+   "BidAskTAQ": {
+    "long_port": "05",
+    "short_port": "01",
+    "T": 48,
+    "max_abs_LS_minus_hi_lo": 6.750155989720952e-14,
+    "b": 4,
+    "Delta_hat_annual": -0.07262177971258645,
+    "p_two_sided": 0.8635136486351365,
+    "p_one_sided": 0.5027497250274973
+   },
+   "BookLeverageQuarterly": {
+    "long_port": "05",
+    "short_port": "01",
+    "T": 336,
+    "max_abs_LS_minus_hi_lo": 9.059419880941277e-14,
+    "b": 7,
+    "Delta_hat_annual": 0.14085415058623735,
+    "p_two_sided": 0.42195780421957807,
+    "p_one_sided": 0.21737826217378262
+   },
+   "BrandCapital": {
+    "long_port": "05",
+    "short_port": "01",
+    "T": 72,
+    "max_abs_LS_minus_hi_lo": 9.769962616701378e-14,
+    "b": 5,
+    "Delta_hat_annual": 0.04324101236753706,
+    "p_two_sided": 0.9033096690330967,
+    "p_one_sided": 0.4443555644435556
+   },
+   "CBOperProfLagAT": {
+    "long_port": "05",
+    "short_port": "01",
+    "T": 48,
+    "max_abs_LS_minus_hi_lo": 8.038014698286133e-14,
+    "b": 4,
+    "Delta_hat_annual": 0.2003219845464286,
+    "p_two_sided": 0.6295370462953704,
+    "p_one_sided": 0.36526347365263473
+   },
+   "CBOperProfLagAT_q": {
+    "long_port": "05",
+    "short_port": "01",
+    "T": 48,
+    "max_abs_LS_minus_hi_lo": 9.947598300641403e-14,
+    "b": 4,
+    "Delta_hat_annual": 0.18172377751068056,
+    "p_two_sided": 0.6554344565543445,
+    "p_one_sided": 0.38576142385761425
+   },
+   "CFq": {
+    "long_port": "05",
+    "short_port": "01",
+    "T": 312,
+    "max_abs_LS_minus_hi_lo": 9.947598300641403e-14,
+    "b": 7,
+    "Delta_hat_annual": 0.5171942936358758,
+    "p_two_sided": 0.014698530146985302,
+    "p_one_sided": 0.012398760123987601
+   },
+   "CapTurnover": {
+    "long_port": "05",
+    "short_port": "01",
+    "T": 288,
+    "max_abs_LS_minus_hi_lo": 6.39349684306012e-14,
+    "b": 7,
+    "Delta_hat_annual": 0.1653243012384828,
+    "p_two_sided": 0.09409059094090591,
+    "p_one_sided": 0.0461953804619538
+   },
+   "CapTurnover_q": {
+    "long_port": "05",
+    "short_port": "01",
+    "T": 288,
+    "max_abs_LS_minus_hi_lo": 8.08242361927114e-14,
+    "b": 7,
+    "Delta_hat_annual": 0.2545244491665522,
+    "p_two_sided": 0.018098190180981903,
+    "p_one_sided": 0.009999000099990002
+   },
+   "ChNCOA": {
+    "long_port": "05",
+    "short_port": "01",
+    "T": 144,
+    "max_abs_LS_minus_hi_lo": 6.972200594645983e-14,
+    "b": 6,
+    "Delta_hat_annual": -0.10552677953513187,
+    "p_two_sided": 0.34706529347065296,
+    "p_one_sided": 0.8362163783621638
+   },
+   "ChNCOL": {
+    "long_port": "05",
+    "short_port": "01",
+    "T": 144,
+    "max_abs_LS_minus_hi_lo": 6.17284001691587e-14,
+    "b": 6,
+    "Delta_hat_annual": -0.13259459953389283,
+    "p_two_sided": 0.13708629137086292,
+    "p_one_sided": 0.927007299270073
+   },
+   "ChPM": {
+    "long_port": "05",
+    "short_port": "01",
+    "T": 144,
+    "max_abs_LS_minus_hi_lo": 4.973799150320701e-14,
+    "b": 6,
+    "Delta_hat_annual": 0.008168207988211239,
+    "p_two_sided": 0.9048095190480951,
+    "p_one_sided": 0.4674532546745325
+   },
+   "ChangeRoA": {
+    "long_port": "05",
+    "short_port": "01",
+    "T": 120,
+    "max_abs_LS_minus_hi_lo": 7.271960811294775e-14,
+    "b": 5,
+    "Delta_hat_annual": 0.24709476044171894,
+    "p_two_sided": 0.007499250074992501,
+    "p_one_sided": 0.0040995900409959
+   },
+   "ChangeRoE": {
+    "long_port": "05",
+    "short_port": "01",
+    "T": 120,
+    "max_abs_LS_minus_hi_lo": 8.060219158778636e-14,
+    "b": 5,
+    "Delta_hat_annual": 0.21073842846142088,
+    "p_two_sided": 0.038196180381961806,
+    "p_one_sided": 0.0225977402259774
+   },
+   "DelSTI": {
+    "long_port": "05",
+    "short_port": "01",
+    "T": 180,
+    "max_abs_LS_minus_hi_lo": 7.138734048339757e-14,
+    "b": 6,
+    "Delta_hat_annual": 0.027551708509942936,
+    "p_two_sided": 0.5025497450254974,
+    "p_one_sided": 0.22367763223677634
+   },
+   "DelayAcct": {
+    "long_port": "05",
+    "short_port": "01",
+    "T": 84,
+    "max_abs_LS_minus_hi_lo": 5.062616992290714e-14,
+    "b": 5,
+    "Delta_hat_annual": -0.18637136222015915,
+    "p_two_sided": 0.42045795420457954,
+    "p_one_sided": 0.7724227577242275
+   },
+   "DelayNonAcct": {
+    "long_port": "05",
+    "short_port": "01",
+    "T": 84,
+    "max_abs_LS_minus_hi_lo": 8.038014698286133e-14,
+    "b": 5,
+    "Delta_hat_annual": -0.18277159043633323,
+    "p_two_sided": 0.2303769623037696,
+    "p_one_sided": 0.8604139586041396
+   },
+   "DivYield": {
+    "long_port": "04",
+    "short_port": "01",
+    "T": 264,
+    "max_abs_LS_minus_hi_lo": 7.194245199571014e-14,
+    "b": 7,
+    "Delta_hat_annual": 0.0871327749159836,
+    "p_two_sided": 0.3584641535846415,
+    "p_one_sided": 0.17818218178182182
+   },
+   "DivYieldAnn": {
+    "long_port": "05",
+    "short_port": "01",
+    "T": 264,
+    "max_abs_LS_minus_hi_lo": 8.881784197001252e-14,
+    "b": 7,
+    "Delta_hat_annual": 0.19256929871660802,
+    "p_two_sided": 0.3554644535546445,
+    "p_one_sided": 0.18958104189581043
+   },
+   "DownsideBeta": {
+    "long_port": "05",
+    "short_port": "01",
+    "T": 168,
+    "max_abs_LS_minus_hi_lo": 1.0302869668521453e-13,
+    "b": 6,
+    "Delta_hat_annual": -0.2726068993765783,
+    "p_two_sided": 0.2435756424357564,
+    "p_one_sided": 0.8596140385961404
+   },
+   "EBM_q": {
+    "long_port": "05",
+    "short_port": "01",
+    "T": 156,
+    "max_abs_LS_minus_hi_lo": 6.561418075534675e-14,
+    "b": 6,
+    "Delta_hat_annual": 0.06003248534561547,
+    "p_two_sided": 0.48625137486251374,
+    "p_one_sided": 0.23757624237576241
+   },
+   "EPq": {
+    "long_port": "05",
+    "short_port": "01",
+    "T": 516,
+    "max_abs_LS_minus_hi_lo": 8.149037000748649e-14,
+    "b": 9,
+    "Delta_hat_annual": 0.6152139997348863,
+    "p_two_sided": 9.999000099990002e-05,
+    "p_one_sided": 9.999000099990002e-05
+   },
+   "ETR": {
+    "long_port": "05",
+    "short_port": "01",
+    "T": 264,
+    "max_abs_LS_minus_hi_lo": 8.01581023779363e-14,
+    "b": 7,
+    "Delta_hat_annual": 0.011470934873442728,
+    "p_two_sided": 0.7196280371962803,
+    "p_one_sided": 0.39176082391760825
+   },
+   "EarningsConservatism": {
+    "long_port": "05",
+    "short_port": "01",
+    "T": 192,
+    "max_abs_LS_minus_hi_lo": 7.072120666862247e-14,
+    "b": 6,
+    "Delta_hat_annual": -0.02234240720972961,
+    "p_two_sided": 0.5451454854514548,
+    "p_one_sided": 0.7289271072892711
+   },
+   "EarningsPersistence": {
+    "long_port": "05",
+    "short_port": "01",
+    "T": 192,
+    "max_abs_LS_minus_hi_lo": 7.271960811294775e-14,
+    "b": 6,
+    "Delta_hat_annual": 0.05393056166159199,
+    "p_two_sided": 0.43155684431556846,
+    "p_one_sided": 0.20987901209879012
+   },
+   "EarningsPredictability": {
+    "long_port": "05",
+    "short_port": "01",
+    "T": 192,
+    "max_abs_LS_minus_hi_lo": 9.947598300641403e-14,
+    "b": 6,
+    "Delta_hat_annual": -0.7107411742885037,
+    "p_two_sided": 0.0017998200179982,
+    "p_one_sided": 0.9984001599840016
+   },
+   "EarningsSmoothness": {
+    "long_port": "05",
+    "short_port": "01",
+    "T": 192,
+    "max_abs_LS_minus_hi_lo": 5.1514348342607263e-14,
+    "b": 6,
+    "Delta_hat_annual": 0.09875698728372634,
+    "p_two_sided": 0.5432456754324567,
+    "p_one_sided": 0.25277472252774724
+   },
+   "EarningsTimeliness": {
+    "long_port": "05",
+    "short_port": "01",
+    "T": 192,
+    "max_abs_LS_minus_hi_lo": 8.01581023779363e-14,
+    "b": 6,
+    "Delta_hat_annual": 0.006113932262955095,
+    "p_two_sided": 0.8887111288871112,
+    "p_one_sided": 0.4350564943505649
+   },
+   "EarningsValueRelevance": {
+    "long_port": "05",
+    "short_port": "01",
+    "T": 192,
+    "max_abs_LS_minus_hi_lo": 9.015010959956271e-14,
+    "b": 6,
+    "Delta_hat_annual": 0.10133471274616605,
+    "p_two_sided": 0.09349065093490651,
+    "p_one_sided": 0.052594740525947405
+   },
+   "EntMult_q": {
+    "long_port": "05",
+    "short_port": "01",
+    "T": 108,
+    "max_abs_LS_minus_hi_lo": 8.038014698286133e-14,
+    "b": 5,
+    "Delta_hat_annual": 0.19464803782226703,
+    "p_two_sided": 0.37906209379062095,
+    "p_one_sided": 0.16878312168783122
+   },
+   "FRbook": {
+    "long_port": "05",
+    "short_port": "01",
+    "T": 168,
+    "max_abs_LS_minus_hi_lo": 7.605027718682322e-14,
+    "b": 6,
+    "Delta_hat_annual": -0.05255444379180744,
+    "p_two_sided": 0.5348465153484652,
+    "p_one_sided": 0.7236276372362763
+   },
+   "FailureProbability": {
+    "long_port": "05",
+    "short_port": "01",
+    "T": 144,
+    "max_abs_LS_minus_hi_lo": 8.881784197001252e-14,
+    "b": 6,
+    "Delta_hat_annual": 0.5273622972926599,
+    "p_two_sided": 0.010798920107989201,
+    "p_one_sided": 0.007399260073992601
+   },
+   "FailureProbabilityJune": {
+    "long_port": "05",
+    "short_port": "01",
+    "T": 144,
+    "max_abs_LS_minus_hi_lo": 9.947598300641403e-14,
+    "b": 6,
+    "Delta_hat_annual": -0.46548709179243053,
+    "p_two_sided": 0.08899110088991101,
+    "p_one_sided": 0.9279072092790721
+   },
+   "ForecastDispersionLT": {
+    "long_port": "02",
+    "short_port": "01",
+    "T": 180,
+    "max_abs_LS_minus_hi_lo": 4.973799150320701e-14,
+    "b": 6,
+    "Delta_hat_annual": -0.07260991815048096,
+    "p_two_sided": 0.5488451154884512,
+    "p_one_sided": 0.6879312068793121
+   },
+   "GPlag": {
+    "long_port": "05",
+    "short_port": "01",
+    "T": 84,
+    "max_abs_LS_minus_hi_lo": 6.106226635438361e-14,
+    "b": 5,
+    "Delta_hat_annual": 0.20545210550916088,
+    "p_two_sided": 0.2856714328567143,
+    "p_one_sided": 0.1513848615138486
+   },
+   "GPlag_q": {
+    "long_port": "05",
+    "short_port": "01",
+    "T": 84,
+    "max_abs_LS_minus_hi_lo": 8.08242361927114e-14,
+    "b": 5,
+    "Delta_hat_annual": 0.41908336178933175,
+    "p_two_sided": 0.21247875212478753,
+    "p_one_sided": 0.1451854814518548
+   },
+   "GrGMToGrSales": {
+    "long_port": "05",
+    "short_port": "01",
+    "T": 264,
+    "max_abs_LS_minus_hi_lo": 9.103828801926284e-14,
+    "b": 7,
+    "Delta_hat_annual": 0.16335659299128297,
+    "p_two_sided": 0.0044995500449955,
+    "p_one_sided": 0.0017998200179982
+   },
+   "GrSaleToGrReceivables": {
+    "long_port": "05",
+    "short_port": "01",
+    "T": 264,
+    "max_abs_LS_minus_hi_lo": 9.059419880941277e-14,
+    "b": 7,
+    "Delta_hat_annual": 0.009607800199584982,
+    "p_two_sided": 0.7977202279772023,
+    "p_one_sided": 0.39266073392660733
+   },
+   "IdioVolCAPM": {
+    "long_port": "05",
+    "short_port": "01",
+    "T": 168,
+    "max_abs_LS_minus_hi_lo": 9.237055564881302e-14,
+    "b": 6,
+    "Delta_hat_annual": -0.41769009801381407,
+    "p_two_sided": 0.13658634136586342,
+    "p_one_sided": 0.9069093090690931
+   },
+   "IdioVolQF": {
+    "long_port": "05",
+    "short_port": "01",
+    "T": 157,
+    "max_abs_LS_minus_hi_lo": 7.993605777301127e-14,
+    "b": 6,
+    "Delta_hat_annual": -0.5243624476182711,
+    "p_two_sided": 0.14998500149985,
+    "p_one_sided": 0.8778122187781222
+   },
+   "IntrinsicValue": {
+    "long_port": "05",
+    "short_port": "01",
+    "T": 264,
+    "max_abs_LS_minus_hi_lo": 9.947598300641403e-14,
+    "b": 7,
+    "Delta_hat_annual": 0.17966787044564886,
+    "p_two_sided": 0.2999700029997,
+    "p_one_sided": 0.1640835916408359
+   },
+   "KZ": {
+    "long_port": "03",
+    "short_port": "01",
+    "T": 228,
+    "max_abs_LS_minus_hi_lo": 8.970602038971265e-14,
+    "b": 7,
+    "Delta_hat_annual": 0.01627277715363023,
+    "p_two_sided": 0.894010598940106,
+    "p_one_sided": 0.45635436456354367
+   },
+   "KZ_q": {
+    "long_port": "05",
+    "short_port": "01",
+    "T": 228,
+    "max_abs_LS_minus_hi_lo": 8.992806499463768e-14,
+    "b": 7,
+    "Delta_hat_annual": -0.13068405534063948,
+    "p_two_sided": 0.29557044295570445,
+    "p_one_sided": 0.8581141885811419
+   },
+   "LaborforceEfficiency": {
+    "long_port": "05",
+    "short_port": "01",
+    "T": 264,
+    "max_abs_LS_minus_hi_lo": 7.949196856316121e-14,
+    "b": 7,
+    "Delta_hat_annual": -0.1074380498171598,
+    "p_two_sided": 0.014298570142985701,
+    "p_one_sided": 0.9926007399260074
+   },
+   "Leverage_q": {
+    "long_port": "05",
+    "short_port": "01",
+    "T": 384,
+    "max_abs_LS_minus_hi_lo": 9.947598300641403e-14,
+    "b": 8,
+    "Delta_hat_annual": 0.2460441800122023,
+    "p_two_sided": 0.1825817418258174,
+    "p_one_sided": 0.0948905109489051
+   },
+   "NetDebtPrice_q": {
+    "long_port": "05",
+    "short_port": "01",
+    "T": 156,
+    "max_abs_LS_minus_hi_lo": 9.947598300641403e-14,
+    "b": 6,
+    "Delta_hat_annual": -0.4749026202407912,
+    "p_two_sided": 0.0007999200079992001,
+    "p_one_sided": 0.9997000299970003
+   },
+   "NetPayoutYield_q": {
+    "long_port": "05",
+    "short_port": "01",
+    "T": 156,
+    "max_abs_LS_minus_hi_lo": 8.126832540256146e-14,
+    "b": 6,
+    "Delta_hat_annual": 0.1774154767079583,
+    "p_two_sided": 0.4363563643635636,
+    "p_one_sided": 0.2772722727727227
+   },
+   "OPLeverage_q": {
+    "long_port": "05",
+    "short_port": "01",
+    "T": 108,
+    "max_abs_LS_minus_hi_lo": 4.1744385725905886e-14,
+    "b": 5,
+    "Delta_hat_annual": 0.13932352689710562,
+    "p_two_sided": 0.5709429057094291,
+    "p_one_sided": 0.27017298270172985
+   },
+   "OScore_q": {
+    "long_port": "02",
+    "short_port": "01",
+    "T": 264,
+    "max_abs_LS_minus_hi_lo": 1.0302869668521453e-13,
+    "b": 7,
+    "Delta_hat_annual": -0.4150257650781699,
+    "p_two_sided": 0.0100989901009899,
+    "p_one_sided": 0.9907009299070093
+   },
+   "OperProfLag": {
+    "long_port": "05",
+    "short_port": "01",
+    "T": 168,
+    "max_abs_LS_minus_hi_lo": 8.970602038971265e-14,
+    "b": 6,
+    "Delta_hat_annual": 0.11722287890853239,
+    "p_two_sided": 0.19968003199680032,
+    "p_one_sided": 0.11078892110788921
+   },
+   "OperProfLag_q": {
+    "long_port": "05",
+    "short_port": "01",
+    "T": 168,
+    "max_abs_LS_minus_hi_lo": 8.970602038971265e-14,
+    "b": 6,
+    "Delta_hat_annual": 0.18732258936201798,
+    "p_two_sided": 0.2940705929407059,
+    "p_one_sided": 0.18858114188581143
+   },
+   "OperProfRDLagAT": {
+    "long_port": "05",
+    "short_port": "01",
+    "T": 48,
+    "max_abs_LS_minus_hi_lo": 9.947598300641403e-14,
+    "b": 4,
+    "Delta_hat_annual": 0.0851505119532411,
+    "p_two_sided": 0.8258174182581742,
+    "p_one_sided": 0.47315268473152683
+   },
+   "OperProfRDLagAT_q": {
+    "long_port": "05",
+    "short_port": "01",
+    "T": 48,
+    "max_abs_LS_minus_hi_lo": 9.947598300641403e-14,
+    "b": 4,
+    "Delta_hat_annual": 0.29037222520476774,
+    "p_two_sided": 0.4961503849615039,
+    "p_one_sided": 0.2927707229277072
+   },
+   "OrgCapNoAdj": {
+    "long_port": "05",
+    "short_port": "01",
+    "T": 84,
+    "max_abs_LS_minus_hi_lo": 4.973799150320701e-14,
+    "b": 5,
+    "Delta_hat_annual": 0.5755981031317132,
+    "p_two_sided": 0.016698330166983303,
+    "p_one_sided": 0.009499050094990502
+   },
+   "PM": {
+    "long_port": "05",
+    "short_port": "01",
+    "T": 144,
+    "max_abs_LS_minus_hi_lo": 6.927791673660977e-14,
+    "b": 6,
+    "Delta_hat_annual": 0.0062466514219718635,
+    "p_two_sided": 0.9715028497150285,
+    "p_one_sided": 0.5042495750424958
+   },
+   "PM_q": {
+    "long_port": "05",
+    "short_port": "01",
+    "T": 144,
+    "max_abs_LS_minus_hi_lo": 1.0125233984581428e-13,
+    "b": 6,
+    "Delta_hat_annual": 0.3087549064905603,
+    "p_two_sided": 0.1685831416858314,
+    "p_one_sided": 0.12038796120387961
+   },
+   "PS_q": {
+    "long_port": "05",
+    "short_port": "01",
+    "T": 240,
+    "max_abs_LS_minus_hi_lo": 1.0125233984581428e-13,
+    "b": 7,
+    "Delta_hat_annual": 0.33535408118121873,
+    "p_two_sided": 0.006099390060993901,
+    "p_one_sided": 0.0046995300469953
+   },
+   "PayoutYield_q": {
+    "long_port": "05",
+    "short_port": "01",
+    "T": 156,
+    "max_abs_LS_minus_hi_lo": 8.881784197001252e-14,
+    "b": 6,
+    "Delta_hat_annual": 0.13545788100955808,
+    "p_two_sided": 0.385961403859614,
+    "p_one_sided": 0.2518748125187481
+   },
+   "RD_q": {
+    "long_port": "05",
+    "short_port": "01",
+    "T": 228,
+    "max_abs_LS_minus_hi_lo": 1.0302869668521453e-13,
+    "b": 7,
+    "Delta_hat_annual": 0.0913971746554613,
+    "p_two_sided": 0.5683431656834317,
+    "p_one_sided": 0.26517348265173485
+   },
+   "ResidualMomentum6m": {
+    "long_port": "05",
+    "short_port": "01",
+    "T": 108,
+    "max_abs_LS_minus_hi_lo": 6.794564910705958e-14,
+    "b": 5,
+    "Delta_hat_annual": 0.1661761531779591,
+    "p_two_sided": 0.3013698630136986,
+    "p_one_sided": 0.16078392160783922
+   },
+   "RetNOA": {
+    "long_port": "05",
+    "short_port": "01",
+    "T": 144,
+    "max_abs_LS_minus_hi_lo": 5.972999872483342e-14,
+    "b": 6,
+    "Delta_hat_annual": 0.08128160900979055,
+    "p_two_sided": 0.2862713728627137,
+    "p_one_sided": 0.15748425157484253
+   },
+   "RetNOA_q": {
+    "long_port": "05",
+    "short_port": "01",
+    "T": 144,
+    "max_abs_LS_minus_hi_lo": 5.995204332975845e-14,
+    "b": 6,
+    "Delta_hat_annual": 0.24947496628983687,
+    "p_two_sided": 0.09199080091990801,
+    "p_one_sided": 0.05219478052194781
+   },
+   "ReturnSkewCAPM": {
+    "long_port": "05",
+    "short_port": "01",
+    "T": 60,
+    "max_abs_LS_minus_hi_lo": 8.992806499463768e-14,
+    "b": 4,
+    "Delta_hat_annual": -0.1135829014965997,
+    "p_two_sided": 0.49125087491250874,
+    "p_one_sided": 0.6944305569443056
+   },
+   "ReturnSkewQF": {
+    "long_port": "05",
+    "short_port": "01",
+    "T": 49,
+    "max_abs_LS_minus_hi_lo": 4.04121180963557e-14,
+    "b": 4,
+    "Delta_hat_annual": -0.2523251762029502,
+    "p_two_sided": 0.09109089091090891,
+    "p_one_sided": 0.9473052694730527
+   },
+   "SP_q": {
+    "long_port": "05",
+    "short_port": "01",
+    "T": 288,
+    "max_abs_LS_minus_hi_lo": 9.947598300641403e-14,
+    "b": 7,
+    "Delta_hat_annual": 0.35647217201067205,
+    "p_two_sided": 0.044995500449955005,
+    "p_one_sided": 0.030896910308969103
+   },
+   "Tax_q": {
+    "long_port": "05",
+    "short_port": "01",
+    "T": 192,
+    "max_abs_LS_minus_hi_lo": 9.947598300641403e-14,
+    "b": 6,
+    "Delta_hat_annual": 0.05234407114124709,
+    "p_two_sided": 0.49835016498350165,
+    "p_one_sided": 0.28927107289271076
+   },
+   "WW": {
+    "long_port": "03",
+    "short_port": "01",
+    "T": 168,
+    "max_abs_LS_minus_hi_lo": 8.970602038971265e-14,
+    "b": 6,
+    "Delta_hat_annual": 0.06840195538915422,
+    "p_two_sided": 0.6566343365663434,
+    "p_one_sided": 0.2960703929607039
+   },
+   "WW_Q": {
+    "long_port": "05",
+    "short_port": "01",
+    "T": 168,
+    "max_abs_LS_minus_hi_lo": 1.0125233984581428e-13,
+    "b": 6,
+    "Delta_hat_annual": 0.03941121336963158,
+    "p_two_sided": 0.8615138486151385,
+    "p_one_sided": 0.39386061393860616
+   },
+   "ZScore": {
+    "long_port": "05",
+    "short_port": "01",
+    "T": 264,
+    "max_abs_LS_minus_hi_lo": 9.947598300641403e-14,
+    "b": 7,
+    "Delta_hat_annual": -0.3324241923627921,
+    "p_two_sided": 0.016998300169983,
+    "p_one_sided": 0.9952004799520048
+   },
+   "ZScore_q": {
+    "long_port": "05",
+    "short_port": "01",
+    "T": 264,
+    "max_abs_LS_minus_hi_lo": 1.0302869668521453e-13,
+    "b": 7,
+    "Delta_hat_annual": -0.03501092315997493,
+    "p_two_sided": 0.783021697830217,
+    "p_one_sided": 0.6314368563143685
+   },
+   "betaCC": {
+    "long_port": "05",
+    "short_port": "01",
+    "T": 180,
+    "max_abs_LS_minus_hi_lo": 8.08242361927114e-14,
+    "b": 6,
+    "Delta_hat_annual": -0.0121155855629426,
+    "p_two_sided": 0.9078092190780922,
+    "p_one_sided": 0.5105489451054894
+   },
+   "betaCR": {
+    "long_port": "05",
+    "short_port": "01",
+    "T": 180,
+    "max_abs_LS_minus_hi_lo": 6.017408793468348e-14,
+    "b": 6,
+    "Delta_hat_annual": 0.0679233653520024,
+    "p_two_sided": 0.5012498750124987,
+    "p_one_sided": 0.28017198280171984
+   },
+   "betaNet": {
+    "long_port": "05",
+    "short_port": "01",
+    "T": 180,
+    "max_abs_LS_minus_hi_lo": 6.283862319378386e-14,
+    "b": 6,
+    "Delta_hat_annual": -0.057701231268323064,
+    "p_two_sided": 0.7037296270372962,
+    "p_one_sided": 0.5928407159284071
+   },
+   "betaRC": {
+    "long_port": "05",
+    "short_port": "01",
+    "T": 180,
+    "max_abs_LS_minus_hi_lo": 7.105427357601002e-14,
+    "b": 6,
+    "Delta_hat_annual": 0.050538491875702966,
+    "p_two_sided": 0.7644235576442355,
+    "p_one_sided": 0.42485751424857515
+   },
+   "betaRR": {
+    "long_port": "05",
+    "short_port": "01",
+    "T": 180,
+    "max_abs_LS_minus_hi_lo": 9.592326932761353e-14,
+    "b": 6,
+    "Delta_hat_annual": -0.1447822500388845,
+    "p_two_sided": 0.5553444655534446,
+    "p_one_sided": 0.688931106889311
+   },
+   "cashdebt": {
+    "long_port": "05",
+    "short_port": "01",
+    "T": 372,
+    "max_abs_LS_minus_hi_lo": 1.0302869668521453e-13,
+    "b": 8,
+    "Delta_hat_annual": 0.24849668608328987,
+    "p_two_sided": 0.055594440555944404,
+    "p_one_sided": 0.0403959604039596
+   },
+   "cfpq": {
+    "long_port": "05",
+    "short_port": "01",
+    "T": 192,
+    "max_abs_LS_minus_hi_lo": 1.0125233984581428e-13,
+    "b": 6,
+    "Delta_hat_annual": 0.2491583834542445,
+    "p_two_sided": 0.20057994200579943,
+    "p_one_sided": 0.14428557144285573
+   },
+   "currat": {
+    "long_port": "05",
+    "short_port": "01",
+    "T": 372,
+    "max_abs_LS_minus_hi_lo": 7.80486786311485e-14,
+    "b": 8,
+    "Delta_hat_annual": 0.0005950106350987358,
+    "p_two_sided": 0.9955004499550045,
+    "p_one_sided": 0.49455054494550543
+   },
+   "depr": {
+    "long_port": "05",
+    "short_port": "01",
+    "T": 336,
+    "max_abs_LS_minus_hi_lo": 9.237055564881302e-14,
+    "b": 7,
+    "Delta_hat_annual": 0.04465154485353422,
+    "p_two_sided": 0.7534246575342466,
+    "p_one_sided": 0.36936306369363064
+   },
+   "fgr5yrNoLag": {
+    "long_port": "05",
+    "short_port": "01",
+    "T": 288,
+    "max_abs_LS_minus_hi_lo": 1.0125233984581428e-13,
+    "b": 7,
+    "Delta_hat_annual": -0.2987040713487411,
+    "p_two_sided": 0.1548845115488451,
+    "p_one_sided": 0.9339066093390661
+   },
+   "grcapx1y": {
+    "long_port": "05",
+    "short_port": "01",
+    "T": 168,
+    "max_abs_LS_minus_hi_lo": 6.925016116099414e-14,
+    "b": 6,
+    "Delta_hat_annual": 0.007132783138469109,
+    "p_two_sided": 0.9218078192180782,
+    "p_one_sided": 0.47165283471652836
+   },
+   "nanalyst": {
+    "long_port": "02",
+    "short_port": "01",
+    "T": 228,
+    "max_abs_LS_minus_hi_lo": 7.441269822550112e-14,
+    "b": 7,
+    "Delta_hat_annual": -0.02729411073819086,
+    "p_two_sided": 0.7409259074092591,
+    "p_one_sided": 0.644035596440356
+   },
+   "pchcurrat": {
+    "long_port": "05",
+    "short_port": "01",
+    "T": 372,
+    "max_abs_LS_minus_hi_lo": 9.015010959956271e-14,
+    "b": 8,
+    "Delta_hat_annual": -0.04349569024528178,
+    "p_two_sided": 0.1962803719628037,
+    "p_one_sided": 0.919008099190081
+   },
+   "pchdepr": {
+    "long_port": "05",
+    "short_port": "01",
+    "T": 336,
+    "max_abs_LS_minus_hi_lo": 8.08242361927114e-14,
+    "b": 7,
+    "Delta_hat_annual": -0.019473176617846956,
+    "p_two_sided": 0.6641335866413358,
+    "p_one_sided": 0.656934306569343
+   },
+   "pchgm_pchsale": {
+    "long_port": "05",
+    "short_port": "01",
+    "T": 264,
+    "max_abs_LS_minus_hi_lo": 9.015010959956271e-14,
+    "b": 7,
+    "Delta_hat_annual": 0.13923345936041404,
+    "p_two_sided": 0.0040995900409959,
+    "p_one_sided": 0.0014998500149985001
+   },
+   "pchquick": {
+    "long_port": "05",
+    "short_port": "01",
+    "T": 372,
+    "max_abs_LS_minus_hi_lo": 1.0125233984581428e-13,
+    "b": 8,
+    "Delta_hat_annual": -0.020533164160747765,
+    "p_two_sided": 0.543945605439456,
+    "p_one_sided": 0.7477252274772522
+   },
+   "pchsaleinv": {
+    "long_port": "05",
+    "short_port": "01",
+    "T": 372,
+    "max_abs_LS_minus_hi_lo": 7.105427357601002e-14,
+    "b": 8,
+    "Delta_hat_annual": 0.06114078912900763,
+    "p_two_sided": 0.1872812718728127,
+    "p_one_sided": 0.09929007099290071
+   },
+   "quick": {
+    "long_port": "05",
+    "short_port": "01",
+    "T": 372,
+    "max_abs_LS_minus_hi_lo": 9.592326932761353e-14,
+    "b": 8,
+    "Delta_hat_annual": -0.11118830645434868,
+    "p_two_sided": 0.5508449155084492,
+    "p_one_sided": 0.7202279772022798
+   },
+   "rd_sale": {
+    "long_port": "05",
+    "short_port": "01",
+    "T": 228,
+    "max_abs_LS_minus_hi_lo": 9.947598300641403e-14,
+    "b": 7,
+    "Delta_hat_annual": -0.29530583203961663,
+    "p_two_sided": 0.1999800019998,
+    "p_one_sided": 0.8804119588041196
+   },
+   "rd_sale_q": {
+    "long_port": "05",
+    "short_port": "01",
+    "T": 228,
+    "max_abs_LS_minus_hi_lo": 8.926193117986259e-14,
+    "b": 7,
+    "Delta_hat_annual": -0.21939192199000887,
+    "p_two_sided": 0.288971102889711,
+    "p_one_sided": 0.8336166383361664
+   },
+   "roavol": {
+    "long_port": "05",
+    "short_port": "01",
+    "T": 192,
+    "max_abs_LS_minus_hi_lo": 9.947598300641403e-14,
+    "b": 6,
+    "Delta_hat_annual": -0.1726280807161456,
+    "p_two_sided": 0.5278472152784721,
+    "p_one_sided": 0.7037296270372962
+   },
+   "roic": {
+    "long_port": "05",
+    "short_port": "01",
+    "T": 156,
+    "max_abs_LS_minus_hi_lo": 7.016609515630989e-14,
+    "b": 6,
+    "Delta_hat_annual": 0.13877594248576838,
+    "p_two_sided": 0.45595440455954406,
+    "p_one_sided": 0.27687231276872315
+   },
+   "salecash": {
+    "long_port": "05",
+    "short_port": "01",
+    "T": 372,
+    "max_abs_LS_minus_hi_lo": 7.904787935331115e-14,
+    "b": 8,
+    "Delta_hat_annual": 0.14442122592744824,
+    "p_two_sided": 0.3113688631136886,
+    "p_one_sided": 0.1670832916708329
+   },
+   "saleinv": {
+    "long_port": "05",
+    "short_port": "01",
+    "T": 372,
+    "max_abs_LS_minus_hi_lo": 6.927791673660977e-14,
+    "b": 8,
+    "Delta_hat_annual": 0.12415012726005757,
+    "p_two_sided": 0.026997300269973004,
+    "p_one_sided": 0.015398460153984602
+   },
+   "salerec": {
+    "long_port": "05",
+    "short_port": "01",
+    "T": 372,
+    "max_abs_LS_minus_hi_lo": 9.947598300641403e-14,
+    "b": 8,
+    "Delta_hat_annual": 0.04181569345533174,
+    "p_two_sided": 0.6487351264873512,
+    "p_one_sided": 0.32896710328967105
+   },
+   "secured": {
+    "long_port": "05",
+    "short_port": "01",
+    "T": 48,
+    "max_abs_LS_minus_hi_lo": 1.0014211682118912e-13,
+    "b": 4,
+    "Delta_hat_annual": -0.19115403017166005,
+    "p_two_sided": 0.06059394060593941,
+    "p_one_sided": 0.9773022697730227
+   },
+   "securedind": {
+    "long_port": "02",
+    "short_port": "01",
+    "T": 48,
+    "max_abs_LS_minus_hi_lo": 5.062616992290714e-14,
+    "b": 4,
+    "Delta_hat_annual": -0.20997551979176496,
+    "p_two_sided": 0.05019498050194981,
+    "p_one_sided": 0.9793020697930207
+   },
+   "sgr": {
+    "long_port": "05",
+    "short_port": "01",
+    "T": 312,
+    "max_abs_LS_minus_hi_lo": 8.310019339319297e-14,
+    "b": 7,
+    "Delta_hat_annual": -0.27311927929283464,
+    "p_two_sided": 9.999000099990002e-05,
+    "p_one_sided": 1.0
+   },
+   "sgr_q": {
+    "long_port": "05",
+    "short_port": "01",
+    "T": 312,
+    "max_abs_LS_minus_hi_lo": 1.0125233984581428e-13,
+    "b": 7,
+    "Delta_hat_annual": 0.10472624137049039,
+    "p_two_sided": 0.17618238176182383,
+    "p_one_sided": 0.09119088091190881
+   },
+   "tang_q": {
+    "long_port": "05",
+    "short_port": "01",
+    "T": 132,
+    "max_abs_LS_minus_hi_lo": 9.947598300641403e-14,
+    "b": 6,
+    "Delta_hat_annual": -0.2235284853478094,
+    "p_two_sided": 0.06359364063593641,
+    "p_one_sided": 0.961003899610039
+   }
+  }
+ },
+ "runtime_s": 37.4
+}

@@ -1,0 +1,51 @@
+{
+ "spec": "FROZEN_SPEC_v2.md sha256 14d8f6b159aa3f9bc35dde71142c736f0f69c7c211039e6b2df98106fb873c1c",
+ "data_stamp": {
+  "file": "OSAP_PlaceboPortsFull.parquet",
+  "partition": "train",
+  "cutoff": "2020-12-31",
+  "max_date": "2020-12-31",
+  "rows": 484269,
+  "sha256": "8dc456ba220c4baf41d087a6997a1706fea8426bdfb1a10e035023828a2e1911"
+ },
+ "n_family": 114,
+ "gate_max_selected": 10,
+ "reps": 2000,
+ "size": 0.05,
+ "seed": 20261201,
+ "costs": "not applied at the gate (FROZEN_SPEC_v2 s11)",
+ "gate": {
+  "rule": "PASS iff StepM-selected (Option B, gross) <= 10 of 114",
+  "n_selected": 0,
+  "verdict": "PASS"
+ },
+ "runtime_s": 37.4,
+ "variants": {
+  "B": {
+   "window": "Option B Jan(Year+1)..2020-12 (GATE)",
+   "n_testable": 114,
+   "n_untestable": 0,
+   "n_selected": 0,
+   "share_selected": 0.0,
+   "selected": [],
+   "panel_T": 564,
+   "block_size": 23
+  },
+  "A": {
+   "window": "Option A post-pub within 2013-01..2020-12 (sensitivity, not gated)",
+   "n_testable": 114,
+   "n_untestable": 0,
+   "n_selected": 0,
+   "share_selected": 0.0,
+   "selected": [],
+   "panel_T": 96,
+   "block_size": 9
+  }
+ },
+ "wolf_legs_B": {
+  "n_tested": 114,
+  "n_p_one_sided_lt_005": 18,
+  "n_p_two_sided_lt_005": 23,
+  "max_abs_LS_minus_hi_lo": 1.0302869668521453e-13
+ }
+}
