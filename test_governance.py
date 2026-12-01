@@ -13,6 +13,8 @@ if os.path.exists(os.path.join(BASE, "governance_hashes.stamped_v16.txt.digicert
 for _v in ("v17", "v18"):
     if os.path.exists(os.path.join(BASE, "governance_hashes.stamped_%s.txt.digicert.tsr" % _v)):
         PAIRS.append(("governance_hashes.stamped_%s.txt" % _v, "governance_hashes.stamped_%s.txt.digicert.tsr" % _v))
+if os.path.exists(os.path.join(BASE, "FROZEN_SPEC_v2.sha256.digicert.tsr")):   # t123u: frozen spec v2 (PLAN_v2)
+    PAIRS.append(("FROZEN_SPEC_v2.sha256", "FROZEN_SPEC_v2.sha256.digicert.tsr"))
 
 
 class TestTSA(unittest.TestCase):

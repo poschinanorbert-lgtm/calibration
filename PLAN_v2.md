@@ -1,6 +1,8 @@
-# PLAN_v2 — evidence-ranked rule search (DRAFT, ALL ITEMS PROPOSAL; NOT frozen, NOT run)
+# PLAN_v2 — evidence-ranked rule search (APPROVED t123u; frozen copy = FROZEN_SPEC_v2.md, hash in FROZEN_SPEC_v2.sha256)
 Revisions: t118u 2026-12-01 (first draft, commit 28203f5); t120u 2026-12-01 (partition sealing s1b, s2 window decision,
-s6 cost-data verdict, citation check s9, deliverable + step order s8).
+s6 cost-data verdict, citation check s9, deliverable + step order s8, commit 4699e89); t123u 2026-12-01 owner approval
+(pt123u) -> s10 approved decisions + s11 frozen execution details for steps 2-3; FROZEN. Earlier 'PROPOSAL' labels in
+s1-s9 are superseded by s10 where s10 speaks; everything else in s1-s9 is frozen as written.
 
 Principle (AGENT_RULES.md s4): no rule is chosen by fame. Every candidate enters one pre-registered family and is ranked
 only by measured post-publication, out-of-sample, cost-adjusted evidence with family-wise error control.
@@ -148,3 +150,37 @@ https://api.crossref.org/works/10.1017/S0022109022000874 and the PDF title page.
 is WRONG: Crossref lists JF 78(2) pp. 795-833 = Aubry, Kraussl, Manso "Biased Auctioneers" (10.1111/jofi.13203) and
 pp. 835-885 = Boyer, Nadauld, Vorkink "Discount-Rate Risk in Private Equity" (10.1111/jofi.13202); a Crossref bibliographic
 search for the title returns only the JFQA DOI and the FEDS 2020-039 working paper.
+
+## 10. APPROVED DECISIONS (owner GO t123u, pt123u; FROZEN)
+D1 Train window = Option B: per predictor/placebo Jan(Year+1)..2020-12 (Year = SignalDoc 'Year'); the 2013-01..2020-12
+   post-publication window (Option A) is a pre-registered sensitivity, reported, never gated.
+D2 Costs: K1 = turnover from OSAP signal ranks x 0.5 x Corwin-Schultz BidAskSpread (s6); plus short-sale cost 10 and 20
+   bps/month (both reported); plus the OSAP liquidity-screened portfolios (ME > NYSE 20th pct, Price > 5); K1 reported at
+   BOTH 1x and 2x (K1 is an UNVERIFIED proxy).
+D3 Combinations use only predictors with Year <= 2005, tested 2006-01..2020-12.
+D4 Step order = s8 / summary item 16. Execution approved THROUGH STEP 3 (placebo gate) ONLY; then HALT for owner review.
+D5 Sealing (s1b) unchanged: validation 2021-01..2023-12 and final_confirm 2024-01..2025-11 are not loaded.
+
+## 11. FROZEN EXECUTION DETAILS FOR STEPS 2-3 (written before any placebo return is loaded)
+Data: raw/ext/20261201/OSAP_PlaceboPortsFull.parquet (sha256 pinned in m01/data_pin_t116u.json, verified before the run),
+  loaded ONLY via m01/partition_guard.py with partition='train' (cut at 2020-12-31). Portfolio 'LS' = the rule return.
+  Universe = all 114 SignalDoc rows with Cat.Signal == 'Placebo'. Real predictor returns, KF and FRED values: not opened.
+Window per placebo: Option B months with non-missing LS return; untestable if < 24 usable months (m01/config.py
+  MIN_USABLE_MONTHS) -> counted as not selected; denominator stays 114.
+Family test (GATE): arch 9.0.0 StepM(benchmark = 0 loss, models = -LS return), size 0.05, reps 2000, bootstrap
+  'stationary', block_size None (arch default int(sqrt(T))), studentize True, seed 20261201 (m01/config.py BOOT_SEED).
+  Panel = calendar months from the earliest window start to 2020-12; months outside a placebo's window are set to 0
+  (zero loss differential). GLUE NOTE: arch needs a balanced panel; zero-filling keeps one joint block bootstrap over
+  calendar time (preserves cross-correlation) and, with studentization, leaves each model's t-statistic approximately
+  equal to its in-window t (mean and variance both scale by n/T).
+Cross-check: arch SPA with the same inputs/settings; report lower/consistent/upper p-values (not gated).
+Per-rule test (reported, not gated): the Ledoit-Wolf statistic needs two return series; the LS rule's benchmark (zero
+  return) has zero variance, so Wolf's Sharpe-difference test is applied to the rule's two legs (top vs bottom portfolio,
+  i.e. H0: Sharpe(long leg) = Sharpe(short leg)) with m01/lw_sharpe.bootstrap_sharpe, b = max(2, ceil(T^(1/3)))
+  (m01/config.py BLOCK_RULE), M = 10,000, seed 20261201; plus the arch per-model SPA p-value of the LS mean.
+GATE (pre-registered): PASS iff #placebos selected by StepM (Option B, gross) <= 10 of 114, where 10 = 0.95-quantile of
+  Binomial(114, 0.05) (P(X <= 10) = 0.972; scipy.stats.binom). Else FAIL -> STOP.
+Sensitivity (reported, not gated): same pipeline on Option A windows (2013-01..2020-12 post-publication).
+Costs at the gate: NOT applied. s5 runs s2-s4 only; costs can only lower returns and therefore selections, so the gross
+  gate is the conservative test of false selections. K1 1x/2x and short-cost variants start at step 4 on candidates.
+Outputs: m01/placebo_v2_out/*.json (counts, per-placebo window length, t, p; no real predictor values).
