@@ -20,6 +20,8 @@ echo ==== test_v18.py ==== >> run_tests_log.txt
 python test_v18.py >> run_tests_log.txt 2>&1 || set FAIL=1
 echo ==== test_governance.py ==== >> run_tests_log.txt
 python test_governance.py >> run_tests_log.txt 2>&1 || set FAIL=1
+echo ==== m01.test_m01 (M0.1) ==== >> run_tests_log.txt
+python -m unittest -v m01.test_m01 >> run_tests_log.txt 2>&1 || set FAIL=1
 findstr /b /c:"Ran " /c:"OK" /c:"FAILED" /c:"====" run_tests_log.txt
 if "%FAIL%"=="1" (echo SOME SUITE FAILED) else (echo ALL SUITES PASSED)
 exit /b %FAIL%
