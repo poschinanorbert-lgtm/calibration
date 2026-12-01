@@ -58,6 +58,28 @@ class TestK1(unittest.TestCase):
         self.assertTrue(np.allclose(n2.values, [0.010 - 0.004 - 0.002, 0.020 - 0.002 - 0.002]))
         self.assertTrue(np.isnan(K.net_returns(g, k.iloc[:1]).iloc[1]))
 
+    def test_long_only_leg_and_exit_charged(self):
+        s1 = [(p, 202001, float(p)) for p in range(1, 9)]
+        s2 = [(p, 202002, float(p)) for p in range(1, 9) if p != 8] + [(9, 202002, 100.0)]
+        sp = spr([(p, m, 0.01) for m in (202001, 202002) for p in range(1, 10)])
+        k = K.k1_series(sig(s1 + s2), sp, 0.25, legs=(1,))
+        self.assertAlmostEqual(k[202001], 1.0 * 0.005)      # long leg entry only
+        self.assertAlmostEqual(k[202002], 1.0 * 0.005)      # 8 exits 0.5 + 9 enters 0.5
+
+    def test_month_without_spreads_is_nan(self):
+        s = sig([(1, 202001, 1.0), (2, 202001, 2.0), (1, 202002, 1.0), (2, 202002, 2.0)])
+        sp = spr([(1, 202001, 0.02), (2, 202001, 0.02)])
+        k = K.k1_series(s, sp, 0.5)
+        self.assertAlmostEqual(k[202001], 0.02)
+        self.assertTrue(np.isnan(k[202002]))
+
+    def test_infinite_signals_sort_to_extremes(self):
+        s = sig([(i, 202001, float(i)) for i in range(1, 9)] + [(9, 202001, np.inf), (10, 202001, -np.inf)])
+        m = K.membership(s, 0.2)
+        self.assertIn(9, set(m[m.leg == 1].permno))
+        self.assertIn(10, set(m[m.leg == -1].permno))
+        self.assertTrue(len(m[m.leg == 1]) >= 2 and len(m[m.leg == -1]) >= 2)
+
     def test_bad_q(self):
         with self.assertRaises(ValueError):
             K.membership(sig([(1, 202001, 1.0)]), 0.6)

@@ -1,0 +1,203 @@
+{
+ "spec": "FROZEN_SPEC_v2.2.md sha256 f4800b14b7871edbe7811ed60e7427cbfef9c34eca3edaf4f1f33a879fbeabcc",
+ "data_stamp": {
+  "file": "OSAP_PlaceboPortsFull.parquet",
+  "partition": "train",
+  "cutoff": "2020-12-31",
+  "max_date": "2020-12-31",
+  "rows": 484269,
+  "sha256": "8dc456ba220c4baf41d087a6997a1706fea8426bdfb1a10e035023828a2e1911"
+ },
+ "cost_log": {
+  "spread_stamp": {
+   "file": "OSAP_Predictors.parquet",
+   "partition": "train",
+   "cutoff_yyyymm": 202012,
+   "max_yyyymm": 202012,
+   "rows": 4860640,
+   "sha256": "8ed1aae86e820bfe0233dcc49d8bee057e087c64afabd3a15dbe016d96171edd"
+  },
+  "spread_unit_check_median_by_year": {
+   "1965": 0.0063112799,
+   "1990": 0.01683291465,
+   "2010": 0.0076062189
+  },
+  "placebo_firm_stamp": {
+   "file": "OSAP_Placebos.parquet",
+   "partition": "train",
+   "cutoff_yyyymm": 202012,
+   "max_yyyymm": 202012,
+   "rows": 4842037,
+   "sha256": "319f5ced3b67c054163794fbc0d45d92cd1f83fb2aad5cdebfad8794f876d717"
+  }
+ },
+ "n_family": 114,
+ "gate_max_selected": 10,
+ "fwer": 0.05,
+ "seed": 20261201,
+ "boot_reps": 10000,
+ "long_only_log": "not computed at the gate: market benchmark = Ken French Mkt-RF + RF, locked by m01/kf_loader pre-freeze guard; computed from step 4 onward (FROZEN_SPEC_v2.2 s18)",
+ "gate": {
+  "rule": "PASS iff Holm-selected (NW one-sided p, NET 1x, Option B) <= 10 of 114",
+  "n_selected": 2,
+  "verdict": "PASS"
+ },
+ "runtime_s": 845.1,
+ "variants": {
+  "B": {
+   "role": "GATE (net1x)",
+   "n_testable": 114,
+   "secondary_gross": {
+    "wolf_legs_holm": {
+     "n_selected": 3,
+     "selected": [
+      "AssetTurnover",
+      "BetaSquared",
+      "EPq"
+     ]
+    },
+    "stepm_zero_filled": {
+     "n_selected": 0,
+     "selected": []
+    },
+    "spa": {
+     "lower": 0.014,
+     "consistent": 0.255,
+     "upper": 0.2795
+    }
+   },
+   "tests": {
+    "net1x": {
+     "primary_holm_nw": {
+      "n_selected": 2,
+      "share": 0.017543859649122806,
+      "selected": [
+       "BMq",
+       "EPq"
+      ],
+      "n_raw_p_lt_005": 17
+     },
+     "robustness_holm_boot": {
+      "n_selected": 1,
+      "selected": [
+       "AssetTurnover"
+      ],
+      "n_raw_p_lt_005": 15
+     }
+    },
+    "net2x": {
+     "primary_holm_nw": {
+      "n_selected": 2,
+      "share": 0.017543859649122806,
+      "selected": [
+       "BMq",
+       "EPq"
+      ],
+      "n_raw_p_lt_005": 17
+     },
+     "robustness_holm_boot": {
+      "n_selected": 1,
+      "selected": [
+       "AssetTurnover"
+      ],
+      "n_raw_p_lt_005": 14
+     }
+    },
+    "gross": {
+     "primary_holm_nw": {
+      "n_selected": 2,
+      "share": 0.017543859649122806,
+      "selected": [
+       "BMq",
+       "EPq"
+      ],
+      "n_raw_p_lt_005": 17
+     },
+     "robustness_holm_boot": {
+      "n_selected": 1,
+      "selected": [
+       "AssetTurnover"
+      ],
+      "n_raw_p_lt_005": 15
+     }
+    }
+   },
+   "k1_mean_median": 0.001758961259900261,
+   "k1_sources": {
+    "own": 113,
+    "family_median": 1
+   }
+  },
+  "A": {
+   "role": "sensitivity (not gated)",
+   "n_testable": 114,
+   "secondary_gross": {
+    "wolf_legs_holm": {
+     "n_selected": 0,
+     "selected": []
+    },
+    "stepm_zero_filled": {
+     "n_selected": 0,
+     "selected": []
+    },
+    "spa": {
+     "lower": 0.1515,
+     "consistent": 0.206,
+     "upper": 0.2125
+    }
+   },
+   "tests": {
+    "net1x": {
+     "primary_holm_nw": {
+      "n_selected": 1,
+      "share": 0.008771929824561403,
+      "selected": [
+       "AssetTurnover"
+      ],
+      "n_raw_p_lt_005": 7
+     },
+     "robustness_holm_boot": {
+      "n_selected": 0,
+      "selected": [],
+      "n_raw_p_lt_005": 7
+     }
+    },
+    "net2x": {
+     "primary_holm_nw": {
+      "n_selected": 1,
+      "share": 0.008771929824561403,
+      "selected": [
+       "AssetTurnover"
+      ],
+      "n_raw_p_lt_005": 7
+     },
+     "robustness_holm_boot": {
+      "n_selected": 0,
+      "selected": [],
+      "n_raw_p_lt_005": 7
+     }
+    },
+    "gross": {
+     "primary_holm_nw": {
+      "n_selected": 1,
+      "share": 0.008771929824561403,
+      "selected": [
+       "AssetTurnover"
+      ],
+      "n_raw_p_lt_005": 7
+     },
+     "robustness_holm_boot": {
+      "n_selected": 0,
+      "selected": [],
+      "n_raw_p_lt_005": 7
+     }
+    }
+   },
+   "k1_mean_median": 0.0014350520145372863,
+   "k1_sources": {
+    "own": 113,
+    "family_median": 1
+   }
+  }
+ }
+}

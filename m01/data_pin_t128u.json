@@ -1,0 +1,20 @@
+{
+ "osap_placebos_firm_level": {
+  "url": "https://huggingface.co/datasets/OpenSourceAP/CrossSection/resolve/Data-Release-2026.10/Firm%20Level%20Characteristics/Placebos.parquet",
+  "file": "raw\\ext\\20261201\\OSAP_Placebos.parquet",
+  "licence": "CC-BY-4.0 (HF dataset card, ungated)",
+  "bytes": 1011301142,
+  "sha256": "319f5ced3b67c054163794fbc0d45d92cd1f83fb2aad5cdebfad8794f876d717",
+  "hf_lfs_sha256": "319f5ced3b67c054163794fbc0d45d92cd1f83fb2aad5cdebfad8794f876d717",
+  "sha_matches_hf": true,
+  "num_rows": 5522178,
+  "num_columns": 115,
+  "dtypes": {
+   "int32": 2,
+   "double": 113
+  },
+  "missing_placebo_column": "BidAskTAQ (TAQ spreads not distributed, Release Notes line 73)",
+  "downloaded_bucharest": "2026-12-01T15:23:02+02:00",
+  "note": "pinned t128u; sha re-verified by partition_guard at each gate run"
+ }
+}

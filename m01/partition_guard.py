@@ -88,3 +88,28 @@ def filter_alfred(df, partition, unseal=False, flag_dir=FLAG_DIR, partitions_csv
     d = df[date_col].map(lambda x: x if isinstance(x, dt.date) and not isinstance(x, dt.datetime) else x.date())
     v = df[vintage_col].map(lambda x: x if isinstance(x, dt.date) and not isinstance(x, dt.datetime) else x.date())
     return df[(d <= end) & (v <= end)].copy()
+
+
+def load_firm_parquet(path, partition, columns, ym_col="yyyymm", unseal=False, flag_dir=FLAG_DIR,
+                      partitions_csv=PARTITIONS_CSV, expected_sha256=None, check_sha=True):
+    """Firm-level OSAP files (permno, yyyymm int, signals...). Keeps rows with yyyymm <= YYYYMM of cutoff(partition);
+    the filter is applied by pyarrow while reading. Returns (DataFrame, stamp)."""
+    end = cutoff(partition, unseal, flag_dir, partitions_csv)
+    lim = end.year * 100 + end.month
+    sha = sha256_file(path) if (check_sha or expected_sha256) else None
+    if expected_sha256 is not None and sha != expected_sha256:
+        raise ValueError("sha256 mismatch for %s" % path)
+    cols = list(columns)
+    if ym_col not in cols:
+        cols = [ym_col] + cols
+    df = pq.read_table(path, columns=cols, filters=[(ym_col, "<=", lim)]).to_pandas()
+    mx = int(df[ym_col].max()) if len(df) else None
+    if mx is not None and mx > lim:
+        raise AssertionError("guard failure: %s > %s" % (mx, lim))
+    return df, dict(file=os.path.basename(path), partition=partition, cutoff_yyyymm=lim, max_yyyymm=mx,
+                    rows=int(len(df)), sha256=sha)
+
+
+def parquet_columns(path):
+    """Header only: column names of a parquet file (no values)."""
+    return list(pq.ParquetFile(path).schema_arrow.names)

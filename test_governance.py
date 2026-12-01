@@ -17,6 +17,8 @@ if os.path.exists(os.path.join(BASE, "FROZEN_SPEC_v2.sha256.digicert.tsr")):   #
     PAIRS.append(("FROZEN_SPEC_v2.sha256", "FROZEN_SPEC_v2.sha256.digicert.tsr"))
 if os.path.exists(os.path.join(BASE, "FROZEN_SPEC_v2.1.sha256.digicert.tsr")):   # t127u: frozen spec v2.1 amendment
     PAIRS.append(("FROZEN_SPEC_v2.1.sha256", "FROZEN_SPEC_v2.1.sha256.digicert.tsr"))
+if os.path.exists(os.path.join(BASE, "FROZEN_SPEC_v2.2.sha256.digicert.tsr")):   # t128u: frozen spec v2.2 amendment
+    PAIRS.append(("FROZEN_SPEC_v2.2.sha256", "FROZEN_SPEC_v2.2.sha256.digicert.tsr"))
 
 
 class TestTSA(unittest.TestCase):

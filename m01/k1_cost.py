@@ -15,8 +15,11 @@ def membership(sig, q):
     if not 0 < q <= 0.5:
         raise ValueError("q must be in (0, 0.5]")
     s = sig.dropna(subset=["signal"])
-    lo = s.groupby("yyyymm")["signal"].transform(lambda x: x.quantile(q))
-    hi = s.groupby("yyyymm")["signal"].transform(lambda x: x.quantile(1 - q))
+    # t128u repair: breakpoints from FINITE values only (OSAP signals contain +/-inf; linear interpolation with inf gives
+    # NaN breakpoints and empty legs). +inf / -inf stocks still sort to the extremes and join the long / short leg.
+    fin = s["signal"].where(np.isfinite(s["signal"]))
+    lo = fin.groupby(s["yyyymm"]).transform(lambda x: x.quantile(q))
+    hi = fin.groupby(s["yyyymm"]).transform(lambda x: x.quantile(1 - q))
     leg = np.where(s["signal"] >= hi, 1, np.where(s["signal"] <= lo, -1, 0))
     out = s.assign(leg=leg)
     out = out[out.leg != 0]
@@ -38,24 +41,27 @@ def half_spreads(spreads, spread_col="BidAskSpread"):
     return s.assign(hs=0.5 * s[spread_col])[["permno", "yyyymm", "hs"]]
 
 
-def k1_series(sig, spreads, q, spread_col="BidAskSpread"):
-    """Monthly K1 cost (fraction of $1 per leg) for one signal. First month = full entry of both legs."""
+def k1_series(sig, spreads, q, spread_col="BidAskSpread", legs=(1, -1)):
+    """Monthly K1 cost (fraction of $1 per leg) for one signal, indexed by SIGNAL month (trade at the end of that month).
+    First month = full entry. legs=(1,) gives the long-only cost. Vectorised (t128u); a stock leaving the portfolio is
+    charged in the month it leaves. A month with no spread data at all gives NaN (not 0)."""
     w = weights(membership(sig, q))
-    months = sorted(w["yyyymm"].unique())
+    w = w[w["leg"].isin(legs)][["permno", "yyyymm", "w"]]
+    months = np.sort(w["yyyymm"].unique())
+    if len(months) == 0:
+        return pd.Series(dtype=float, name="k1")
+    pos = np.searchsorted(months, w["yyyymm"].values)
+    prev = w.assign(yyyymm=np.where(pos + 1 < len(months), months[np.minimum(pos + 1, len(months) - 1)], -1))
+    prev = prev[prev["yyyymm"] != -1].rename(columns={"w": "w_prev"})
+    m = w.merge(prev, on=["permno", "yyyymm"], how="outer")
+    m["dw"] = (m["w"].fillna(0.0) - m["w_prev"].fillna(0.0)).abs()
     hs = half_spreads(spreads, spread_col)
-    hs_all_med = hs.groupby("yyyymm")["hs"].median()
-    out = {}
-    prev = pd.Series(dtype=float)
-    for m in months:
-        cur = w[w.yyyymm == m].set_index("permno")["w"]
-        allp = cur.index.union(prev.index)
-        dw = (cur.reindex(allp).fillna(0.0) - prev.reindex(allp).fillna(0.0)).abs()
-        h = hs[hs.yyyymm == m].set_index("permno")["hs"].reindex(allp)
-        if h.isna().any():
-            h = h.fillna(hs_all_med.get(m, np.nan))
-        out[m] = float((dw * h).sum())
-        prev = cur
-    return pd.Series(out, name="k1").sort_index()
+    med = hs.groupby("yyyymm")["hs"].median()
+    m = m.merge(hs, on=["permno", "yyyymm"], how="left")
+    m["hs"] = m["hs"].fillna(m["yyyymm"].map(med))
+    k = (m["dw"] * m["hs"]).groupby(m["yyyymm"]).sum(min_count=1)
+    k[m.groupby("yyyymm")["hs"].apply(lambda s: s.isna().all())] = np.nan
+    return k.reindex(months).rename("k1")
 
 
 def net_returns(gross, k1, multiple=1.0, short_cost_bps=0.0):

@@ -68,6 +68,16 @@ class TestGuard(unittest.TestCase):
         self.assertEqual(len(out), 1)
         self.assertEqual(out.iloc[0]["realtime_start"], dt.date(2020, 12, 4))
 
+    def test_5_firm_level_yyyymm_cut(self):
+        t = pa.table({"permno": [1, 1, 1, 1, 2, 2], "yyyymm": pa.array([202010, 202011, 202012, 202101, 202012, 202103], pa.int32()),
+                      "BidAskSpread": [0.1, 0.2, 0.3, 0.4, 0.5, 0.6]})
+        f = os.path.join(self.d, "firm.parquet"); pq.write_table(t, f)
+        df, st = G.load_firm_parquet(f, "train", ["permno", "BidAskSpread"], **self.kw())
+        self.assertEqual(st["max_yyyymm"], 202012)
+        self.assertEqual(len(df), 4)
+        with self.assertRaises(G.SealedPartitionError):
+            G.load_firm_parquet(f, "validation", ["permno"], **self.kw())
+
     def test_sha_mismatch(self):
         with self.assertRaises(ValueError):
             G.load_parquet(self.pq, "train", expected_sha256="0" * 64, **self.kw())
