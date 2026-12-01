@@ -1,0 +1,8 @@
+{
+ "spec_section": "FROZEN_SPEC_v2.2 s18 + v2.1 s14",
+ "kf_file": "F-F_Research_Data_Factors_CSV.zip",
+ "kf_sha256_pinned": "b03d39e4bb253dda0f14893db3b78e64b40b8d6549a0fc0fd4111dae84c98618",
+ "status": "BLOCKED",
+ "reason": "pre-freeze data access rule: return values are locked until decisions/UNFREEZE_M1.flag is approved AND unfreeze=True is passed",
+ "to_unblock": "owner creates decisions/UNFREEZE_M1.flag with a line 'unfreeze_approved_by: <id>', then python -m m01.step4 m01\\step4_out --longonly-only"
+}

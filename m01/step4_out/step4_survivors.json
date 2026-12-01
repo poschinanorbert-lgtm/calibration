@@ -1,0 +1,38 @@
+{
+ "order": "t129u",
+ "label": "exploratory_only",
+ "option": "B",
+ "variant": "net1x (primary)",
+ "survivors": [
+  {
+   "rule": "STreversal",
+   "window": "1991-01..2020-12",
+   "T": 360,
+   "nw_lag": 5,
+   "gross_mean": 0.0182,
+   "k1_mean": 0.00346,
+   "k1_source": "family_median (no firm-level signal; v2.2 s19)",
+   "net1x_mean": 0.01374248983143212,
+   "nw_t": 3.6998977249541305,
+   "p": 0.00010784318612007285,
+   "p_holm": 0.022862755457455444,
+   "p_boot": 0.0013,
+   "p_boot_holm": 0.273,
+   "breakeven_k1": 0.0172,
+   "credible": false,
+   "reason": "cost imputed at family median for a monthly-turnover rule; fails bootstrap-Holm, net2x, Option A",
+   "long_only_excess": "BLOCKED (kf_loader guard; decisions/UNFREEZE_M1.flag absent)",
+   "losing_side": {
+    "text": "Impatient liquidity demanders (urgent buyers/sellers whose trades push prices temporarily) pay the contrarian liquidity supplier.",
+    "cls": "(i) compensation for liquidity provision",
+    "original_paper": "Jegadeesh 1990, JF 45(3) 881-898 (abstract states no mechanism)",
+    "mechanism_source": "Nagel 2012, RFS 25(7) 2005-2039, abstract: 'The returns of short-term reversal strategies in equity markets can be interpreted as a proxy for the returns from liquidity provision.'",
+    "unverified": "bid-ask bounce share of measured reversal not checked"
+   }
+  }
+ ],
+ "robustness_only": {
+  "rule": "IO_ShortInterest",
+  "note": "selected by bootstrap-Holm only (B and A), not by the primary NW-Holm"
+ }
+}

@@ -68,3 +68,38 @@ def net_returns(gross, k1, multiple=1.0, short_cost_bps=0.0):
     """gross, k1: Series indexed by month (aligned; missing K1 -> NaN net). Returns gross - multiple*K1 - short cost."""
     k = k1.reindex(gross.index)
     return gross - multiple * k - short_cost_bps / 1e4
+
+
+def _k1_from_weights(w, hs, med):
+    """Body of k1_series for given signed weights w (permno, yyyymm, w) and precomputed half spreads hs
+    (permno, yyyymm, hs) with month medians med. Indexed by signal month."""
+    months = np.sort(w["yyyymm"].unique())
+    if len(months) == 0:
+        return pd.Series(dtype=float, name="k1")
+    pos = np.searchsorted(months, w["yyyymm"].values)
+    prev = w.assign(yyyymm=np.where(pos + 1 < len(months), months[np.minimum(pos + 1, len(months) - 1)], -1))
+    prev = prev[prev["yyyymm"] != -1].rename(columns={"w": "w_prev"})
+    m = w.merge(prev, on=["permno", "yyyymm"], how="outer")
+    m["dw"] = (m["w"].fillna(0.0) - m["w_prev"].fillna(0.0)).abs()
+    m = m.merge(hs, on=["permno", "yyyymm"], how="left")
+    m["hs"] = m["hs"].fillna(m["yyyymm"].map(med))
+    k = (m["dw"] * m["hs"]).groupby(m["yyyymm"]).sum(min_count=1)
+    k[m.groupby("yyyymm")["hs"].apply(lambda s: s.isna().all())] = np.nan
+    return k.reindex(months).rename("k1")
+
+
+def k1_by_leg(sig, hs, q, sign=1.0):
+    """t129u (step 4): K1 per leg from ONE membership pass. sig: permno, yyyymm, signal (raw OSAP Predictors.parquet value);
+    sign = SignalDoc 'Sign' (Release Notes 2026.10 lines 75-77: Predictors.parquet is unsigned; signed = signal x Sign, higher
+    = higher mean return), so the long leg = top q of sign x signal. hs = half_spreads(spreads) computed once by the caller.
+    Returns DataFrame (index = signal month) with columns long, short, total; total = long + short equals
+    k1_series(sign x signal, ...) (both legs: a stock moving long -> short pays exit + entry in either form)."""
+    s = sig.assign(signal=sig["signal"] * float(sign))
+    w = weights(membership(s, q))
+    med = hs.groupby("yyyymm")["hs"].median()
+    out = {name: _k1_from_weights(w[w["leg"] == leg][["permno", "yyyymm", "w"]], hs, med)
+           for leg, name in ((1, "long"), (-1, "short"))}
+    df = pd.DataFrame(out)
+    df["total"] = df["long"].add(df["short"], fill_value=0.0)
+    df.loc[df["long"].isna() & df["short"].isna(), "total"] = np.nan
+    return df

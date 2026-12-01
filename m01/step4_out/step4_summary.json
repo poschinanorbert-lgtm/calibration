@@ -1,0 +1,220 @@
+{
+ "spec": "FROZEN_SPEC_v2.2.md sha256 f4800b14b7871edbe7811ed60e7427cbfef9c34eca3edaf4f1f33a879fbeabcc (commit c740135)",
+ "order": "t129u (pt129u 'go step 4')",
+ "label": "exploratory_only (FROZEN_SPEC_v2 s8 step 4)",
+ "data_stamp": {
+  "file": "OSAP_PredictorPortsFull.parquet",
+  "partition": "train",
+  "cutoff": "2020-12-31",
+  "max_date": "2020-12-31",
+  "rows": 1157456,
+  "sha256": "76599d94beab94cc8973d8a126e8efbed98ee79f677738c55b2389f17387ba96"
+ },
+ "cost_log": {
+  "return_units": "OSAP ret in percent (Release Notes 2026.10 line 81) -> decimal before costs",
+  "signal_sign": "Predictors.parquet unsigned (Release Notes lines 75-77): long leg = top q of Sign x signal",
+  "n_q_from_doc": 130,
+  "n_q_default_0p2": 82,
+  "max_abs_LS_minus_hi_lo": 6.110667527536862e-13,
+  "spread_stamp": {
+   "file": "OSAP_Predictors.parquet",
+   "partition": "train",
+   "cutoff_yyyymm": 202012,
+   "max_yyyymm": 202012,
+   "rows": 4860640,
+   "sha256": "8ed1aae86e820bfe0233dcc49d8bee057e087c64afabd3a15dbe016d96171edd"
+  },
+  "no_firm_signal": [
+   "Price",
+   "STreversal",
+   "Size"
+  ],
+  "k1_runtime_s": 356.8
+ },
+ "fwer": 0.05,
+ "boot_reps": 10000,
+ "runtime_s": 1551.8,
+ "options": {
+  "B": {
+   "n_family": 215,
+   "n_testable": 212,
+   "combos": {
+    "eligible": 102,
+    "start": "2006-01",
+    "end": "2020-12",
+    "C1_mean_n": 98.76666666666667,
+    "C2_months_all_nonpositive": 0,
+    "C3_mean_n_held": 58.31111111111111,
+    "C3_months_none_held": 0
+   },
+   "tests": {
+    "net1x": {
+     "primary_holm_nw": {
+      "n_selected": 1,
+      "selected": [
+       "STreversal"
+      ],
+      "n_raw_p_lt_005": 5
+     },
+     "robustness_holm_boot": {
+      "n_selected": 1,
+      "selected": [
+       "IO_ShortInterest"
+      ],
+      "n_raw_p_lt_005": 7
+     }
+    },
+    "net2x": {
+     "primary_holm_nw": {
+      "n_selected": 0,
+      "selected": [],
+      "n_raw_p_lt_005": 2
+     },
+     "robustness_holm_boot": {
+      "n_selected": 0,
+      "selected": [],
+      "n_raw_p_lt_005": 5
+     }
+    },
+    "gross": {
+     "primary_holm_nw": {
+      "n_selected": 12,
+      "selected": [
+       "AnalystRevision",
+       "AnnouncementReturn",
+       "C1",
+       "C3",
+       "DivYieldST",
+       "EarningsSurprise",
+       "ExchSwitch",
+       "IO_ShortInterest",
+       "STreversal",
+       "ShortInterest",
+       "SmileSlope",
+       "VolumeTrend"
+      ],
+      "n_raw_p_lt_005": 57
+     },
+     "robustness_holm_boot": {
+      "n_selected": 11,
+      "selected": [
+       "AnnouncementReturn",
+       "C2",
+       "C3",
+       "ChangeInRecommendation",
+       "DivYieldST",
+       "IO_ShortInterest",
+       "IndRetBig",
+       "ShortInterest",
+       "Tax",
+       "UpRecomm",
+       "dVolCall"
+      ],
+      "n_raw_p_lt_005": 51
+     }
+    }
+   },
+   "secondary_gross": {
+    "wolf_legs_holm": {
+     "n_selected": 7,
+     "selected": [
+      "AnalystRevision",
+      "AnnouncementReturn",
+      "DivYieldST",
+      "EarningsSurprise",
+      "ExchSwitch",
+      "MS",
+      "VolumeTrend"
+     ]
+    },
+    "stepm_zero_filled": {
+     "n_selected": 0,
+     "selected": []
+    },
+    "spa": {
+     "lower": 0.001,
+     "consistent": 0.1425,
+     "upper": 0.1425
+    },
+    "panel_T": 564
+   }
+  },
+  "A": {
+   "n_family": 215,
+   "n_testable": 210,
+   "combos": {
+    "eligible": 191,
+    "start": "2013-01",
+    "end": "2020-12",
+    "C1_mean_n": 187.125,
+    "C2_months_all_nonpositive": 0,
+    "C3_mean_n_held": 111.13541666666667,
+    "C3_months_none_held": 0
+   },
+   "tests": {
+    "net1x": {
+     "primary_holm_nw": {
+      "n_selected": 0,
+      "selected": [],
+      "n_raw_p_lt_005": 1
+     },
+     "robustness_holm_boot": {
+      "n_selected": 1,
+      "selected": [
+       "IO_ShortInterest"
+      ],
+      "n_raw_p_lt_005": 2
+     }
+    },
+    "net2x": {
+     "primary_holm_nw": {
+      "n_selected": 0,
+      "selected": [],
+      "n_raw_p_lt_005": 1
+     },
+     "robustness_holm_boot": {
+      "n_selected": 0,
+      "selected": [],
+      "n_raw_p_lt_005": 1
+     }
+    },
+    "gross": {
+     "primary_holm_nw": {
+      "n_selected": 1,
+      "selected": [
+       "SmileSlope"
+      ],
+      "n_raw_p_lt_005": 39
+     },
+     "robustness_holm_boot": {
+      "n_selected": 2,
+      "selected": [
+       "IO_ShortInterest",
+       "dVolCall"
+      ],
+      "n_raw_p_lt_005": 43
+     }
+    }
+   },
+   "secondary_gross": {
+    "wolf_legs_holm": {
+     "n_selected": 2,
+     "selected": [
+      "CompEquIss",
+      "CredRatDG"
+     ]
+    },
+    "stepm_zero_filled": {
+     "n_selected": 0,
+     "selected": []
+    },
+    "spa": {
+     "lower": 0.061,
+     "consistent": 0.1195,
+     "upper": 0.12
+    },
+    "panel_T": 96
+   }
+  }
+ }
+}
