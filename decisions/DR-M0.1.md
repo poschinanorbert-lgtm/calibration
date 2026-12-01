@@ -48,3 +48,36 @@ Ken French files pinned in m01/kf_pinning.json (filenames from the data-library 
 vintage line, header-detected section start/end dates). Pre-freeze rule: only header text and date stamps are read;
 m01/kf_loader.py load_values refuses return values unless decisions/UNFREEZE_M1.flag carries an
 'unfreeze_approved_by:' line AND unfreeze=True is passed. The flag does not exist.
+
+## 9. Owner approvals t114u (2026-12-01) [OWNER-APPROVED]
+Recorded verbatim in substance from owner order t114u; supersedes the "to sign off" wording of section 4 (a)-(c).
+- fail iff ci_high < SESOI; an exact tie ci_high == SESOI is NOT fail and falls through (to underpowered when no
+  raw pass). Code: m01/verdict.py verdict(), step 2 (strict '<'). Test: m01/test_t114u.py.
+- pass requires strict FDR q < 0.10; q == 0.10 is NOT pass. Code: verdict() raw_pass (strict '<'). Test: test_t114u.py.
+- Hard error (ValueError) when the factor check is missing on a pass candidate. Code: verdict() raw-pass branch.
+- Default factor check for stock-picking (single_stock) rules: Mkt-RF, SMB, HML, RMW + UMD alpha.
+  Code carries only the label 'factor_umd_alpha' (m01/verdict.py FACTOR_KINDS); the factor set is fixed by this record
+  and must be implemented as exactly these five factors when the check is built (M1). Not implemented in M0.1.
+- Not covered by t114u (still PROPOSAL): point_estimate == SESOI can pass; MDE == SESOI is not pass_underpowered;
+  the factor set for industry rules.
+
+## 10. t114u bootstrap calibration result and owner gate
+Script m01/calib_t114u.py (synthetic only), outputs m01/calib_t114u_out/{iid,ar1,garch}.json; R = 1,000, T = 240,
+B = 10,000, null true (dSR = 0), one-sided nominal 0.05; Clopper-Pearson 95% CIs.
+| DGP | b | size (rej/1000) | size 95% CI | coverage of 2-sided 95% CI |
+| iid   | 7  | 0.048 (48) | 0.036-0.063 | 0.948 |
+| iid   | 12 | 0.048 (48) | 0.036-0.063 | 0.955 |
+| AR(1) phi=0.2 | 7  | 0.057 (57) | 0.044-0.073 | 0.940 |
+| AR(1) phi=0.2 | 12 | 0.051 (51) | 0.038-0.067 | 0.942 |
+| GARCH(1,1) a=0.10 b=0.85 | 7  | 0.048 (48) | 0.036-0.063 | 0.944 |
+| GARCH(1,1) a=0.10 b=0.85 | 12 | 0.041 (41) | 0.030-0.055 | 0.942 |
+Owner gate (t114u): size <= 0.07 in every cell -> current bootstrap (b = max(2, ceil(T^(1/3)))) LOCKED per the gate;
+Politis-White not adopted. Limits: a and b are independent in these DGPs (Ledoit-Wolf 2008 sec. 4.2 uses within-pair
+correlation 0.5; a Tier-1 strategy vs buy-and-hold pair is typically far more correlated) - correlated pairs UNTESTED.
+
+## 11. Citation check t114u (m01/citation_check_t114u.md)
+Ledoit & Wolf (2008 WP 320) sec. 3.2.2 uses the circular block bootstrap with block size chosen by calibration
+(Algorithm 3.1); {1, 2, 4, 6, 8, 10} is their suggested grid for T = 120 and the grid of their simulations.
+DEVIATION FOUND: for the ORIGINAL-sample standard error s(dSR-hat) the paper uses kernel estimation ("prewhitened QS
+kernel of Andrews and Monahan (1992)"); m01/sr_boot.py se_dsr uses the block estimator with block b instead. The
+bootstrap-world standard error (Psi*) matches the paper's formula. Not changed (read-only order); owner decision.
