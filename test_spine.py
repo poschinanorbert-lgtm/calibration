@@ -1,3 +1,4 @@
+import json
 """Slice 0 tests (stdlib unittest). Run: python test_spine.py
 kat_dividend_plus_split uses the FROZEN tolerance 1e-5 and is NOT loosened; on failure it prints which formula
 reproduces Yahoo's AdjClose so the spec owner can decide."""
@@ -119,7 +120,12 @@ class TestInfra(unittest.TestCase):
 
     def test_trial_log_seed(self):
         rows = con().execute("SELECT id, name, source FROM trial_log ORDER BY id").fetchall()
-        self.assertEqual(rows, S.TRIAL_SEED)
+        seed_ids = {r[0] for r in S.TRIAL_SEED}                    # t138u: seed rows unchanged; every other row must be
+        self.assertEqual([r for r in rows if r[0] in seed_ids], S.TRIAL_SEED)   # in a committed freeze record
+        rec = os.path.join(BASE, "m01", "trial_log_v23_frozen.json")
+        reg = json.load(open(rec, encoding="utf-8"))["rows"] if os.path.exists(rec) else []
+        self.assertEqual(sorted(tuple(r) for r in rows if r[0] not in seed_ids),
+                         sorted((x["id"], x["name"], x["source"]) for x in reg))
 
     def test_raw_snapshot_immutable(self):
         with tempfile.TemporaryDirectory(dir=BASE) as d:          # same drive as BASE (relative source_doc paths)

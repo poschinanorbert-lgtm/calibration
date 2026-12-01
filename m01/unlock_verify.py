@@ -3,7 +3,7 @@ The flag decisions/UNFREEZE_M1.flag is created and committed BY THE OWNER ONLY (
 these 'key: value' lines (order free):
   unfreeze_approved_by, date, spec_file, spec_sha256, analysis_commit, scope, reason
 verify() raises UnlockError unless ALL hold:
- 1. flag parses; scope names the train cut ('<= 2020-12'); spec_sha256 = sha256(spec_file) = first token of <spec>.sha256;
+ 1. flag parses; scope names the train cut ('<= 2020-12'); spec_sha256 = sha256(spec_file) = first token of <spec stem>.sha256;
  2. spine.db trial_log has a row id 'spec_v2.3' whose source starts with 'sha256:<spec_sha256>' (freeze recorded);
  3. spec_file, its .sha256 and the flag are tracked by git and identical to HEAD (no uncommitted edits);
  4. analysis_commit is an ancestor of the flag's commit, the commit that last changed spec_file is an ancestor of the
@@ -40,6 +40,12 @@ def _sha(path):
     return h.hexdigest()
 
 
+def sha_file(spec):
+    """t138u repair: the hash file follows the repo convention FROZEN_SPEC_v2.2.md -> FROZEN_SPEC_v2.2.sha256,
+    i.e. SPEC_v2.3.md -> SPEC_v2.3.sha256 (extension replaced, not appended)."""
+    return os.path.splitext(spec)[0] + ".sha256"
+
+
 def _git(repo, *args, check=True):
     r = subprocess.run(["git", "-C", repo] + list(args), capture_output=True, text=True)
     if check and r.returncode != 0:
@@ -51,7 +57,7 @@ def parse_flag(path):
     if not os.path.exists(path):
         raise UnlockError("no flag: %s (only the owner creates it)" % path)
     out = {}
-    with open(path, encoding="utf-8") as fh:
+    with open(path, encoding="utf-8-sig") as fh:   # t138u: tolerate a UTF-8 BOM (PowerShell 5)
         for line in fh:
             m = re.match(r"^\s*([a-z_0-9]+)\s*:\s*(.+?)\s*$", line)
             if m:
@@ -74,7 +80,7 @@ def verify(purpose, repo=BASE, flag=FLAG, spine_db=SPINE_DB, ledger=LEDGER, anal
     spec = os.path.join(repo, f["spec_file"])
     if not os.path.exists(spec) or _sha(spec) != f["spec_sha256"].lower():
         raise UnlockError("spec_sha256 does not match %s" % f["spec_file"])
-    with open(spec + ".sha256", encoding="utf-8") as fh:
+    with open(sha_file(spec), encoding="utf-8") as fh:
         if fh.read().split()[0].lower() != f["spec_sha256"].lower():
             raise UnlockError("spec .sha256 file disagrees with the flag")
     con = sqlite3.connect(pathlib.Path(spine_db).resolve().as_uri() + "?mode=ro", uri=True)
@@ -84,7 +90,7 @@ def verify(purpose, repo=BASE, flag=FLAG, spine_db=SPINE_DB, ledger=LEDGER, anal
         con.close()
     if row is None or not row[0].lower().startswith("sha256:" + f["spec_sha256"].lower()):
         raise UnlockError("trial_log has no '%s' entry with this spec hash" % TRIAL_ID)
-    for p in (f["spec_file"], f["spec_file"] + ".sha256", rel_flag):
+    for p in (f["spec_file"], sha_file(f["spec_file"]), rel_flag):
         if _git(repo, "ls-files", "--error-unmatch", p, check=False).returncode != 0:
             raise UnlockError("not tracked by git: %s" % p)
         if _git(repo, "diff", "--quiet", "HEAD", "--", p, check=False).returncode != 0:
@@ -133,10 +139,10 @@ def require_frozen_spec(spec_file="SPEC_v2.3.md", repo=BASE, spine_db=SPINE_DB):
     """Analysis entry points refuse to run on real data until the spec is frozen: SPEC file + .sha256 exist, hashes agree,
     and trial_log carries the 'spec_v2.3' freeze row with that hash. Returns the spec sha256."""
     spec = os.path.join(repo, spec_file)
-    if not (os.path.exists(spec) and os.path.exists(spec + ".sha256")):
+    if not (os.path.exists(spec) and os.path.exists(sha_file(spec))):
         raise UnlockError("spec not frozen: %s(.sha256) missing (the DRAFT is not runnable)" % spec_file)
     sha = _sha(spec)
-    with open(spec + ".sha256", encoding="utf-8") as fh:
+    with open(sha_file(spec), encoding="utf-8") as fh:
         if fh.read().split()[0].lower() != sha:
             raise UnlockError("spec sha256 mismatch")
     con = sqlite3.connect(pathlib.Path(spine_db).resolve().as_uri() + "?mode=ro", uri=True)

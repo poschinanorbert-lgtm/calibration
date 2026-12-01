@@ -1,5 +1,5 @@
 """t136u: SYNTHETIC tests for the v2.3 DRAFT code (no real OSAP, Ken French or FRED value is read)."""
-import os, io, json, sqlite3, hashlib, zipfile, tempfile, subprocess, unittest, datetime as dt
+import os, io, json, shutil, sqlite3, hashlib, zipfile, tempfile, subprocess, unittest, datetime as dt
 import numpy as np, pandas as pd
 import statsmodels.api as sm
 from m01 import k1_cost as K, ls_v23 as L, longonly_v23 as LO, tier1 as T1, kf_loader as KL, kf_slice as KS, unlock_verify as U
@@ -238,7 +238,7 @@ class TestUnlockVerify(unittest.TestCase):
         with open(self.spec, "w") as fh:
             fh.write("frozen spec\n")
         self.sha = U._sha(self.spec)
-        with open(self.spec + ".sha256", "w") as fh:
+        with open(U.sha_file(self.spec), "w") as fh:
             fh.write(self.sha + "  SPEC_v2.3.md\n")
         with open(os.path.join(self.d, "m01", "a.py"), "w") as fh:
             fh.write("x = 1\n")
@@ -307,6 +307,23 @@ class TestUnlockVerify(unittest.TestCase):
             fh.write("unfreeze_approved_by: x\n")
         with self.assertRaises(U.UnlockError):
             U.parse_flag(self.flag)
+
+
+class TestFlagBom(unittest.TestCase):
+    def test_sha_file_convention(self):
+        self.assertEqual(os.path.basename(U.sha_file(os.path.join("x", "SPEC_v2.3.md"))), "SPEC_v2.3.sha256")
+
+    def test_bom_flag_parses(self):
+        d = tempfile.mkdtemp()
+        try:
+            p = os.path.join(d, "f.flag")
+            keys = ["unfreeze_approved_by", "date", "spec_file", "spec_sha256", "analysis_commit", "scope", "reason"]
+            with open(p, "w", encoding="utf-8-sig") as fh:
+                fh.write("".join("%s: v\n" % k for k in keys))
+            self.assertEqual(U.parse_flag(p)["unfreeze_approved_by"], "v")
+            self.assertTrue(KL.unfrozen(p))
+        finally:
+            shutil.rmtree(d, ignore_errors=True)
 
 
 class TestTrialLogPending(unittest.TestCase):

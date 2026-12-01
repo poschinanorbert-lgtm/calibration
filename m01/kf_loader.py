@@ -17,7 +17,7 @@ class PreFreezeAccessError(PermissionError):
 def unfrozen(flag=FLAG):
     if not os.path.exists(flag):
         return False
-    with open(flag, encoding="utf-8") as fh:
+    with open(flag, encoding="utf-8-sig") as fh:   # t138u: tolerate a UTF-8 BOM (PowerShell 5)
         return any(re.match(r"^unfreeze_approved_by:\s*\S+", l) for l in fh)
 
 
