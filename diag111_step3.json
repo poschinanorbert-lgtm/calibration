@@ -1,0 +1,143 @@
+{
+ "n_months": 95,
+ "months": [
+  "2013-01",
+  "2020-11"
+ ],
+ "panel_rows": 80996,
+ "leak": {
+  "filing_after_t": 0,
+  "shares_after_t": 0,
+  "mark_after_outcome": 0,
+  "no_entry_bar": 0
+ },
+ "draws": 200,
+ "method": "each formation: K random stocks (without replacement) from the base cohort; EW buy-and-hold, 10 bps in/out; long_only = CT(pick) - CT(base, no cost); long_short = CT(K long) - CT(K short, disjoint, costs added) - 50 bps/yr borrow; sigma = sample std (ddof=1) of the monthly series; seeds 5000 + 1000*K + draw",
+ "inA": {
+  "cohort_size_min_median_max": [
+   759,
+   944.5,
+   1137
+  ],
+  "K4": {
+   "sigma_m_long_only": {
+    "median": 0.01886395682671045,
+    "p10": 0.015450517416147879,
+    "p90": 0.024870321139046588
+   },
+   "sigma_m_long_short": {
+    "median": 0.026786763814837338,
+    "p10": 0.022431909783388704,
+    "p90": 0.03387825967643977
+   },
+   "cohorts_where_K_exceeds_base": 0,
+   "long_short_leg_size_capped_at_half_base": 0
+  },
+  "K10": {
+   "sigma_m_long_only": {
+    "median": 0.01226366628744133,
+    "p10": 0.01021220263821211,
+    "p90": 0.016047726663059175
+   },
+   "sigma_m_long_short": {
+    "median": 0.017483597077335662,
+    "p10": 0.014203973175129078,
+    "p90": 0.02250557589146801
+   },
+   "cohorts_where_K_exceeds_base": 0,
+   "long_short_leg_size_capped_at_half_base": 0
+  },
+  "K30": {
+   "sigma_m_long_only": {
+    "median": 0.007442325973792859,
+    "p10": 0.006163446321662886,
+    "p90": 0.010928960788959797
+   },
+   "sigma_m_long_short": {
+    "median": 0.010486412974478963,
+    "p10": 0.008592240751513063,
+    "p90": 0.014708967190090228
+   },
+   "cohorts_where_K_exceeds_base": 0,
+   "long_short_leg_size_capped_at_half_base": 0
+  },
+  "K100": {
+   "sigma_m_long_only": {
+    "median": 0.004091144015514643,
+    "p10": 0.003218767611395472,
+    "p90": 0.00624816964927775
+   },
+   "sigma_m_long_short": {
+    "median": 0.006049028765770625,
+    "p10": 0.004825585338703684,
+    "p90": 0.014728715441160391
+   },
+   "cohorts_where_K_exceeds_base": 0,
+   "long_short_leg_size_capped_at_half_base": 0
+  }
+ },
+ "inB": {
+  "cohort_size_min_median_max": [
+   131,
+   168.0,
+   200
+  ],
+  "K4": {
+   "sigma_m_long_only": {
+    "median": 0.02211844140972,
+    "p10": 0.017716648534685204,
+    "p90": 0.030620105723679396
+   },
+   "sigma_m_long_short": {
+    "median": 0.03010851591853669,
+    "p10": 0.02477453365281335,
+    "p90": 0.040799764740585595
+   },
+   "cohorts_where_K_exceeds_base": 0,
+   "long_short_leg_size_capped_at_half_base": 0
+  },
+  "K10": {
+   "sigma_m_long_only": {
+    "median": 0.015653126310960226,
+    "p10": 0.011646124051064594,
+    "p90": 0.022249686917290443
+   },
+   "sigma_m_long_short": {
+    "median": 0.019705275058039137,
+    "p10": 0.015459011202081707,
+    "p90": 0.15033972906465679
+   },
+   "cohorts_where_K_exceeds_base": 0,
+   "long_short_leg_size_capped_at_half_base": 0
+  },
+  "K30": {
+   "sigma_m_long_only": {
+    "median": 0.011202319587664596,
+    "p10": 0.007572757632607034,
+    "p90": 0.05244229668405067
+   },
+   "sigma_m_long_short": {
+    "median": 0.01277623652456036,
+    "p10": 0.009625975556485531,
+    "p90": 0.06803877437259649
+   },
+   "cohorts_where_K_exceeds_base": 0,
+   "long_short_leg_size_capped_at_half_base": 0
+  },
+  "K100": {
+   "sigma_m_long_only": {
+    "median": 0.009340134905558937,
+    "p10": 0.00710333695220139,
+    "p90": 0.011794442219677584
+   },
+   "sigma_m_long_short": {
+    "median": 0.0189740526671415,
+    "p10": 0.014968164648628495,
+    "p90": 0.024124843622124893
+   },
+   "cohorts_where_K_exceeds_base": 0,
+   "long_short_leg_size_capped_at_half_base": 83
+  }
+ },
+ "runtime_s": 36.1
+}

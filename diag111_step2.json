@@ -1,0 +1,180 @@
+{
+ "n_pass_rows": 80996,
+ "n_topBM_rows": 14272,
+ "n_formations": 84,
+ "n_calendar_months": 95,
+ "note": "top B/M = bm >= 80th pct within formation among pass rows with BE>0 (as placebo_ct.build_panel; panel there drops rows with no entry bar, 0 in train)",
+ "with_imputed_zero|raw": {
+  "n_F_missing_in_topBM": 9173,
+  "cohort_K_long": {
+   "min": 0.0,
+   "median": 4.0,
+   "p90": 7.0,
+   "max": 10.0
+  },
+  "cohort_K_short": {
+   "min": 0.0,
+   "median": 0.0,
+   "p90": 1.0,
+   "max": 2.0
+  },
+  "cohorts_with_K_long_0": 1,
+  "cohorts_with_K_short_0": 69,
+  "calendar_K_long_all95": {
+   "min": 1.0,
+   "median": 46.0,
+   "p90": 74.60000000000001,
+   "max": 90.0
+  },
+  "calendar_K_short_all95": {
+   "min": 0.0,
+   "median": 0.0,
+   "p90": 9.600000000000009,
+   "max": 12.0
+  },
+  "usable_months_rule09": 29,
+  "usable_months_rule10": 95,
+  "calendar_K_long_usable09": {
+   "min": 1.0,
+   "median": 15.0,
+   "p90": 50.0,
+   "max": 62.0
+  },
+  "calendar_K_short_usable09": {
+   "min": 1.0,
+   "median": 6.0,
+   "p90": 11.0,
+   "max": 12.0
+  }
+ },
+ "with_imputed_zero|asc842_adjusted": {
+  "n_F_missing_in_topBM": 9173,
+  "cohort_K_long": {
+   "min": 0.0,
+   "median": 4.0,
+   "p90": 7.0,
+   "max": 10.0
+  },
+  "cohort_K_short": {
+   "min": 0.0,
+   "median": 0.0,
+   "p90": 1.0,
+   "max": 2.0
+  },
+  "cohorts_with_K_long_0": 1,
+  "cohorts_with_K_short_0": 69,
+  "calendar_K_long_all95": {
+   "min": 1.0,
+   "median": 46.0,
+   "p90": 74.60000000000001,
+   "max": 90.0
+  },
+  "calendar_K_short_all95": {
+   "min": 0.0,
+   "median": 0.0,
+   "p90": 9.600000000000009,
+   "max": 12.0
+  },
+  "usable_months_rule09": 29,
+  "usable_months_rule10": 95,
+  "calendar_K_long_usable09": {
+   "min": 1.0,
+   "median": 15.0,
+   "p90": 50.0,
+   "max": 62.0
+  },
+  "calendar_K_short_usable09": {
+   "min": 1.0,
+   "median": 6.0,
+   "p90": 11.0,
+   "max": 12.0
+  }
+ },
+ "without_imputed_zero|raw": {
+  "n_F_missing_in_topBM": 9744,
+  "cohort_K_long": {
+   "min": 0.0,
+   "median": 4.0,
+   "p90": 7.0,
+   "max": 10.0
+  },
+  "cohort_K_short": {
+   "min": 0.0,
+   "median": 0.0,
+   "p90": 0.7000000000000028,
+   "max": 1.0
+  },
+  "cohorts_with_K_long_0": 1,
+  "cohorts_with_K_short_0": 75,
+  "calendar_K_long_all95": {
+   "min": 1.0,
+   "median": 46.0,
+   "p90": 74.60000000000001,
+   "max": 90.0
+  },
+  "calendar_K_short_all95": {
+   "min": 0.0,
+   "median": 0.0,
+   "p90": 5.6000000000000085,
+   "max": 9.0
+  },
+  "usable_months_rule09": 22,
+  "usable_months_rule10": 95,
+  "calendar_K_long_usable09": {
+   "min": 1.0,
+   "median": 13.5,
+   "p90": 22.900000000000002,
+   "max": 29.0
+  },
+  "calendar_K_short_usable09": {
+   "min": 1.0,
+   "median": 5.0,
+   "p90": 8.0,
+   "max": 9.0
+  }
+ },
+ "without_imputed_zero|asc842_adjusted": {
+  "n_F_missing_in_topBM": 9744,
+  "cohort_K_long": {
+   "min": 0.0,
+   "median": 4.0,
+   "p90": 7.0,
+   "max": 10.0
+  },
+  "cohort_K_short": {
+   "min": 0.0,
+   "median": 0.0,
+   "p90": 0.7000000000000028,
+   "max": 1.0
+  },
+  "cohorts_with_K_long_0": 1,
+  "cohorts_with_K_short_0": 75,
+  "calendar_K_long_all95": {
+   "min": 1.0,
+   "median": 46.0,
+   "p90": 74.60000000000001,
+   "max": 90.0
+  },
+  "calendar_K_short_all95": {
+   "min": 0.0,
+   "median": 0.0,
+   "p90": 5.6000000000000085,
+   "max": 9.0
+  },
+  "usable_months_rule09": 22,
+  "usable_months_rule10": 95,
+  "calendar_K_long_usable09": {
+   "min": 1.0,
+   "median": 13.5,
+   "p90": 22.900000000000002,
+   "max": 29.0
+  },
+  "calendar_K_short_usable09": {
+   "min": 1.0,
+   "median": 5.0,
+   "p90": 8.0,
+   "max": 9.0
+  }
+ },
+ "runtime_s": 4.7
+}
