@@ -1,0 +1,34 @@
+{
+ "created_utc": "2026-12-01T17:39:10.781215+00:00",
+ "unlock": {
+  "flag_sha256": "ee4911dd7478c09be0ad3feaa33c947ec7e7963ac7c7a3e5e61e26644e2d6011",
+  "flag_commit": "f03081e64a040dfe46586420411a83941d93733c",
+  "flag_commit_utc": "2026-12-01T17:29:11+00:00",
+  "analysis_commit": "2d341c81a21a73aa35662b31790f3cea06476add",
+  "spec_sha256": "928d5aed3f7bcdb9eec94d7a13ecaf2481b9f4169cea0eadbb8b28cf2d7c26cd",
+  "head": "f03081e64a040dfe46586420411a83941d93733c",
+  "scope": "Ken French F-F_Research_Data_Factors monthly + daily, columns Mkt-RF and RF, dates <= 2020-12 only (train)",
+  "approved_by": "t138u",
+  "purpose": "slice"
+ },
+ "files": {
+  "monthly": {
+   "rows": 1134,
+   "first_date": "192607",
+   "last_date": "202012",
+   "sha256": "1d72452ed52035bda909fc1baf742c145a6e3bf4650d7ca1f8ea2fd5d7ec8d3c",
+   "source_sha256": "b03d39e4bb253dda0f14893db3b78e64b40b8d6549a0fc0fd4111dae84c98618",
+   "file": "mktrf_rf_through_2020.csv",
+   "source": "F-F_Research_Data_Factors_CSV.zip"
+  },
+  "daily": {
+   "rows": 24896,
+   "first_date": "19260701",
+   "last_date": "20201231",
+   "sha256": "ce2abc4e99a29552d7f82a12b789da356d1c9fef5595421f021d254c7c8fe69a",
+   "source_sha256": "96c23b88e651cbfff3740a53f8225e59ee39893371e96385a1d8125ec2cd9c89",
+   "file": "mktrf_rf_through_2020_daily.csv",
+   "source": "F-F_Research_Data_Factors_daily_CSV.zip"
+  }
+ }
+}
