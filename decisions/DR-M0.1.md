@@ -81,3 +81,22 @@ Ledoit & Wolf (2008 WP 320) sec. 3.2.2 uses the circular block bootstrap with bl
 DEVIATION FOUND: for the ORIGINAL-sample standard error s(dSR-hat) the paper uses kernel estimation ("prewhitened QS
 kernel of Andrews and Monahan (1992)"); m01/sr_boot.py se_dsr uses the block estimator with block b instead. The
 bootstrap-world standard error (Psi*) matches the paper's formula. Not changed (read-only order); owner decision.
+
+## 12. t116u (2026-12-01): FIND/PORT LAW applied to the Sharpe-difference test
+- Owner rule t116u: search for existing expert answers/tested free tools before writing non-trivial code or asking the
+  owner; port with permissive licence (MIT/Apache/BSD-type), thin glue only.
+- Found: Michael Wolf's own R/Matlab code for Ledoit & Wolf (2008), BSD 2-clause (m01/third_party/wolf_sharpe_R/).
+  Ported line by line to m01/lw_sharpe.py; verified against the original R code (R 4.6.2) on 6 synthetic cases with
+  identical bootstrap indices: max deviation 6.3e-15 (m01/wolf_ref_out/wolf_ref_diff_report.json; regression test
+  m01/test_lw_sharpe.py).
+- Consequence: m01/sr_boot.py (hand-made, section 6/10) is SUPERSEDED by m01/lw_sharpe.py for all future use; it is kept
+  unchanged for traceability. The section-10 'lock' applied to sr_boot and is replaced by the t116u calibration of the
+  port (m01/calib_t116u_out). The SE question of section 11 is answered by the source: prewhitened kernel HAC
+  (Parzen in Wolf's current code) for the original sample, block estimator inside the bootstrap.
+- Open (PROPOSAL): verdict layer needs ci_low/ci_high; Wolf's code gives the two-sided symmetric p-value; the paper's
+  symmetric studentized interval (sec. 3.2) is the source-backed way to get a CI - to be added as glue in a later step.
+- Expert sources and tool/data inventory: m01/EXPERT_ANSWERS_t116u.md.
+- t116u size calibration of the PORT (m01/calib_t116u_out/g0..g6.json; R = 1,000, T = 240, M = 10,000, nominal 0.05;
+  one-sided p1 / Wolf two-sided p2; blocks 7, 12, pw = arch Politis-White): all 42 sizes in [0.023, 0.064];
+  max 0.064 (AR(1) rho 0.9, pw, two-sided). Owner gate size <= 0.07: MET in every cell. Correlated pairs rho 0.5/0.9
+  now covered. Still untested: strategy-vs-buy-and-hold null with unequal marginals.
