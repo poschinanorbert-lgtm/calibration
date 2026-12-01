@@ -1,0 +1,109 @@
+{
+ "checked_bucharest": "2026-12-01T11:45:57.449511+02:00",
+ "crossref_cv": {
+  "DOI": "10.1017/s0022109022000874",
+  "title": [
+   "Zeroing In on the Expected Returns of Anomalies"
+  ],
+  "container-title": [
+   "Journal of Financial and Quantitative Analysis"
+  ],
+  "volume": "58",
+  "issue": "3",
+  "page": "968-1004"
+ },
+ "crossref_jf_78_2": {
+  "795-833": "10.1111/jofi.13203 Biased Auctioneers (Aubry, Kraussl, Manso)",
+  "835-885": "10.1111/jofi.13202 Discount-Rate Risk in Private Equity (Boyer, Nadauld, Vorkink)"
+ },
+ "osap_2026_10_files": [
+  ".gitattributes 2706",
+  "DailyPortfolios/CtsPredictorDecile.parquet 324216632",
+  "DailyPortfolios/CtsPredictorDecileVW.parquet 324363850",
+  "DailyPortfolios/CtsPredictorQuintile.parquet 181658464",
+  "DailyPortfolios/CtsPredictorQuintileVW.parquet 181720467",
+  "DailyPortfolios/DailyPortSummary.xlsx 8591",
+  "DailyPortfolios/Predictor.parquet 252218603",
+  "DailyPortfolios/PredictorVW.parquet 252316520",
+  "Firm Level Characteristics/Placebos.parquet 1011301142",
+  "Firm Level Characteristics/Predictors.parquet 1934347395",
+  "Firm Level Characteristics/signed_predictors_dl_wide.parquet 1934624051",
+  "Portfolios/Full Sets Alt/PlaceboPortsFull.parquet 7936539",
+  "Portfolios/Full Sets Alt/PredictorAltPorts_Deciles.parquet 25146849",
+  "Portfolios/Full Sets Alt/PredictorAltPorts_DecilesEW.parquet 25118736",
+  "Portfolios/Full Sets Alt/PredictorAltPorts_DecilesVW.parquet 25651817",
+  "Portfolios/Full Sets Alt/PredictorAltPorts_FF93style.parquet 16200712",
+  "Portfolios/Full Sets Alt/PredictorAltPorts_HoldPer_1.parquet 18753833",
+  "Portfolios/Full Sets Alt/PredictorAltPorts_HoldPer_12.parquet 18785280",
+  "Portfolios/Full Sets Alt/PredictorAltPorts_HoldPer_3.parquet 19004713",
+  "Portfolios/Full Sets Alt/PredictorAltPorts_HoldPer_6.parquet 18906511",
+  "Portfolios/Full Sets Alt/PredictorAltPorts_LiqScreen_ME_gt_NYSE20pct.parquet 18770749",
+  "Portfolios/Full Sets Alt/PredictorAltPorts_LiqScreen_NYSEonly.parquet 18168656",
+  "Portfolios/Full Sets Alt/PredictorAltPorts_LiqScreen_Price_gt_5.parquet 18924495",
+  "Portfolios/Full Sets Alt/PredictorAltPorts_LiqScreen_VWforce.parquet 19003921",
+  "Portfolios/Full Sets Alt/PredictorAltPorts_Quintiles.parquet 13732473",
+  "Portfolios/Full Sets Alt/PredictorAltPorts_QuintilesEW.parquet 13717986",
+  "Portfolios/Full Sets Alt/PredictorAltPorts_QuintilesVW.parquet 13896457",
+  "Portfolios/Full Sets OP/PlaceboPortsFull.parquet 7936539",
+  "Portfolios/Full Sets OP/PlaceboSummary.xlsx 408563",
+  "Portfolios/Full Sets OP/PredictorLSretWide.parquet 1439671",
+  "Portfolios/Full Sets OP/PredictorPortsFull.parquet 18651119",
+  "Portfolios/Full Sets OP/PredictorSummary.xlsx 1070303",
+  "Release Notes 2026.10.md 12112",
+  "Results/Rplots.pdf 55231",
+  "Results/bigSignalTableClear.tex 20051",
+  "Results/bigSignalTableLikely.tex 6013",
+  "Results/bigSignalTablePlacebos.tex 14950",
+  "Results/fig1Port_jointly.pdf 18968",
+  "Results/fig1aPort_pairwisecorrelations.pdf 14607",
+  "Results/fig1bPort_correlationSMB.pdf 14216",
+  "Results/fig1cPort_correlationHML.pdf 14441",
+  "Results/fig1dPort_correlationMom.pdf 14131",
+  "Results/fig1ePort_correlationOP.pdf 14196",
+  "Results/fig1fPort_correlationCMA.pdf 13965",
+  "Results/fig2b_reprate_PredictorPlacebo_Jitter.pdf 21093",
+  "Results/fig2b_reprate_data.pdf 14322",
+  "Results/fig2b_reprate_data_Jitter.pdf 16527",
+  "Results/fig4_holding_period_boxplot_meanJitter.pdf 43303",
+  "Results/fig4_liquidity_boxplot_meanJitter.pdf 44274",
+  "Results/fig5_MP_both.pdf 30115",
+  "Results/fig_Decile_boxplot_meanJitter.pdf 64554",
+  "Results/fig_mono.pdf 58958",
+  "Results/fig_reprate_HXZ.pdf 17596",
+  "Results/fig_reprate_MP.pdf 13818",
+  "Results/fig_reprate_ourstudy.pdf 20632",
+  "Results/fig_tstathand_vs_tstatOP.pdf 32046",
+  "Results/fig_tstathand_vs_tstatOP_withHighlights.pdf 32118",
+  "Results/xfig_altquant_check.pdf 15385",
+  "SignalDoc.csv 183100",
+  "SignalDoc.parquet 65672",
+  "storage_checks.txt 69757"
+ ],
+ "schemas_read_headers_only": {
+  "Portfolios/Full Sets OP/PredictorPortsFull.parquet": [
+   "signalname",
+   "port",
+   "date",
+   "ret",
+   "signallag",
+   "Nlong",
+   "Nshort"
+  ],
+  "Portfolios/Full Sets Alt/PredictorAltPorts_LiqScreen_ME_gt_NYSE20pct.parquet": [
+   "signalname",
+   "port",
+   "date",
+   "ret",
+   "signallag",
+   "Nlong",
+   "Nshort"
+  ],
+  "Firm Level Characteristics/Predictors.parquet": "211 cols: permno, yyyymm, 209 signals incl. BidAskSpread"
+ },
+ "repo_licences_github_api": {
+  "chenandrewy/hf-spreads-all": null,
+  "velikov-mihail/Chen-Velikov": null,
+  "velikov-mihail/AssayingAnomalies": "MIT (needs WRDS subscription per README)"
+ },
+ "verdict": "no free net-of-cost LS returns, per-anomaly costs or turnover; measured CV spreads need WRDS (paid); free proxy = OSAP BidAskSpread (Corwin-Schultz), CC-BY-4.0"
+}

@@ -1,84 +1,150 @@
-# PLAN_v2 — evidence-ranked rule search (DRAFT, ALL ITEMS PROPOSAL; NOT frozen, NOT run) — t118u, 2026-12-01
+# PLAN_v2 — evidence-ranked rule search (DRAFT, ALL ITEMS PROPOSAL; NOT frozen, NOT run)
+Revisions: t118u 2026-12-01 (first draft, commit 28203f5); t120u 2026-12-01 (partition sealing s1b, s2 window decision,
+s6 cost-data verdict, citation check s9, deliverable + step order s8).
 
 Principle (AGENT_RULES.md s4): no rule is chosen by fame. Every candidate enters one pre-registered family and is ranked
 only by measured post-publication, out-of-sample, cost-adjusted evidence with family-wise error control.
-Pre-freeze rule stays in force: nothing below has been computed; only headers/dates of the data were read.
+Pre-freeze rule stays in force: nothing below has been computed; only headers/dates/documentation were read.
 
 ## 1. Candidate universe (whole family, fixed before any value is read)
 | Block | Source (pinned) | Count | Notes |
 |---|---|---|---|
-| A. Published cross-sectional predictors | Chen-Zimmermann OSAP release 2026.10: SignalDoc.csv (331 rows), PredictorPortsFull / PredictorLSretWide (m01/data_pin_t116u.json) | all predictors in SignalDoc (predictor/placebo split from column Cat.Signal: UNVERIFIED count, not yet read) | long-short portfolio returns built by CZ from CRSP; licence CC-BY-4.0 |
-| B. Factor rules | Ken French files pinned in m01/kf_pinning.json (FF3/FF5, MOM, 48/49 industries, prior 12-2 deciles) | fixed list in spec | timing / industry rules |
-| C. Macro timing rules | FRED 14 series pinned (m01/data_pin_t116u.json); ALFRED vintages via m01/fred_api.py | fixed list in spec | must use ALFRED as-of values (real-time) to avoid revision look-ahead |
-| D. Combinations of A | section 4 | fixed list | built only from predictors published before the evaluation window |
-Placebos (OSAP PlaceboPortsFull) are NOT candidates; they are the calibration null (section 5).
+| A. Published cross-sectional predictors | Chen-Zimmermann OSAP release 2026.10: SignalDoc.csv, PredictorPortsFull / PredictorLSretWide (m01/data_pin_t116u.json) | 212 predictors (SignalDoc column Cat.Signal: 212 Predictor, 114 Placebo, 5 Drop; publication years 1973-2016, none after 2020) | LS returns built by CZ from CRSP; data licence CC-BY-4.0 (HF dataset card) |
+| B. Factor rules | Ken French files pinned in m01/kf_pinning.json | fixed list in spec | timing / industry rules |
+| C. Macro timing rules | FRED 14 series (m01/data_pin_t116u.json); ALFRED vintages via m01/fred_api.py (FRED_API_KEY) | fixed list in spec | real-time (as-of) values only |
+| D. Combinations of A | section 4 | fixed list | inputs published before the evaluation window |
+Placebos (114, OSAP PlaceboPortsFull) are NOT candidates; they are the calibration null (section 5).
+
+## 1b. Partition sealing (t120u) — dates copied from FROZEN_SPEC.yaml v1.8 (sha256 28c72e21...) lines 65-71 and partitions.csv lines 2-4
+| Partition | FROZEN_SPEC v1.8 (fundamentals_track) | Rule for CZ / KF / FRED / ALFRED data in PLAN_v2 |
+|---|---|---|
+| train_exploratory | decisions 2013-01-01..2019-12-31, outcomes <= 2020-12-31 (line 68) | every series truncated at 2020-12 (last return month 2020-12; ALFRED: vintage/realtime_start <= 2020-12-31) |
+| validation_selection | decisions 2021-01-01..2022-12-31, outcomes <= 2023-12-31 (line 69) | SEALED: months 2021-01..2023-12 not loaded until step 6 |
+| final_confirm_once_12m | decisions 2024-01-01..2024-11-30, outcomes <= 2025-11-30 (line 70) | SEALED: months 2024-01..2025-11 not loaded until step 7 (single spend) |
+| (none) | - | months after 2025-11 (CZ data run to 2025-12 per openassetpricing.com/data): never used before live_forward |
+Steps 3 (placebo) and 4 (train) — numbering of section 8 — load data ONLY through a partition guard.
+PROPOSAL loader guard m01/partition_guard.py (modelled on m01/kf_loader.py lines 1-45: PreFreezeAccessError + flag + explicit arg):
+- load_series(name, partition) reads partitions.csv, keeps rows with month <= outcome_end of the partition; for 'train'
+  the cut is 2020-12 and is applied at read time (parquet filter on date), before any column other than date is touched.
+- Any request with partition in {validation, final_confirm} raises SealedPartitionError unless decisions/UNSEAL_<partition>.flag
+  exists with 'unseal_approved_by: <id>' AND unseal=True is passed (same two-key design as kf_loader.load_values).
+- ALFRED: rows kept only if observation_date <= 2020-12-31 AND realtime_start <= 2020-12-31 (no later revision leaks).
+- Every loaded frame is stamped (partition, max_date, sha256 of source file) into the run log.
+Test idea (synthetic only, test_partition_guard.py): (1) synthetic parquet with months 2020-10..2021-03 -> train load
+returns max 2020-12 and zero rows > 2020-12; (2) partition='validation' without flag -> SealedPartitionError; with flag but
+unseal=False -> error; (3) ALFRED fixture: observation 2020-11 with vintages 2020-12-04 and 2021-01-08 -> only the
+2020-12-04 value returned; (4) a grep-style test that no module outside partition_guard opens the raw CZ/KF/FRED files.
 
 ## 2. Selection rule = post-publication out-of-sample evidence only
-- For each CZ predictor, the evaluation window starts after its publication year (SignalDoc column 'Year').
-  Source for decay: McLean & Pontiff (2016, JF 71(1)) report lower returns out-of-sample and post-publication
-  (verbatim abstract not fetched: UNVERIFIED wording). Chen & Velikov (2023, JFQA 58(3) 968-1004) evaluate
-  combinations only on anomalies "published in 2005 or earlier" so that "our post-2005 results do not inherit
-  look-ahead bias from the original studies" (sec. V.A, p.988;
-  https://www.cambridge.org/core/services/aop-cambridge-core/content/view/945133D5A3ECEEAF466AEE91551FD225/S0022109022000874a.pdf).
-- In-sample (pre-publication) returns are never used to rank. Held-out partitions (validation/final_confirm) stay untouched
-  until their own sign-off.
+- For each CZ predictor the evaluation sample starts in January of the year after its publication year (SignalDoc 'Year').
+  Pre-publication returns are never used to rank. McLean & Pontiff (2016, JF 71(1)) document lower returns post-publication
+  (their abstract wording: UNVERIFIED, SSRN/Wiley blocked our fetch).
+- Combinations follow Chen & Velikov (2023, JFQA 58(3) 968-1004), p.988 (pdf p.21), verbatim: "We restrict our analysis to
+  anomalies that were published in 2005 or earlier. This restriction reduces the number of anomalies from 204 to 103, but
+  ensures that our post-2005 results do not inherit look-ahead bias from the original studies." In our SignalDoc 102 of the
+  212 predictors have Year <= 2005.
+
+### 2a. Train window decision (t120u; resolves the s2-vs-s1b conflict) — PROPOSAL
+Option A: train = post-publication months inside 2013-01..2020-12 only (literal copy of v1.8 decision dates).
+Option B: train = full post-publication history from Jan(Year+1) to 2020-12 (CZ series start as early as 1926;
+          actual first month per signal = UNVERIFIED until a dates-only scan).
+Sample length per predictor (upper bound from SignalDoc Year; computed from metadata only):
+| | min | p25 | median | p75 | max | predictors < 60 months |
+|---|---|---|---|---|---|---|
+| A | 48 m | 96 m | 96 m | 96 m | 96 m | 4 |
+| B | 48 m | 132 m | 168 m | 228 m | 564 m | 4 |
+Power (our registered MDE logic, FROZEN_SPEC.yaml line 104: MDE = 2.8 * sigma_annual / sqrt(T_years)); in Sharpe units
+MDE = 2.8/sqrt(T_years): A -> 0.99 for the typical predictor (8 y); B -> 0.75 at the median (14 y), 0.84 at p25 (11 y).
+Combinations: CV rule (eligible = Year <= 2005, OOS 2006-01..2020-12 = 180 m) -> MDE 0.72; under A (eligible Year <= 2012,
+191 predictors, 96 m) -> 0.99.
+RECOMMENDATION: Option B as the primary train sample, with Option A (2013-01..2020-12) reported as a pre-registered
+'sensitivity' sub-period exactly as FROZEN_SPEC line 23 (t) already does for 2017-2019. Evidence: (i) A has 18-32% higher
+MDE than B (0.99 vs 0.84 at p25, 0.75 at median) for the same family; (ii) the published designs we follow use the full post-publication / post-2005
+history (McLean-Pontiff design, UNVERIFIED wording; CV p.988 quote above); (iii) sealing is unaffected: B adds only months
+<= 2012, which belong to no sealed partition (partitions.csv lines 2-4). Known cost: B mixes older regimes; decay continues
+after publication (McLean-Pontiff), so a B-pass that fails in sub-period A is labelled 'decaying'.
+NOTE: B departs from the literal v1.8 train dates (which were written for the 10-K stock rules); this is a scope change that
+needs owner sign-off at freeze. Validation/final_confirm dates are unchanged.
 
 ## 3. Statistics (library-first)
-- Single comparison vs benchmark: Ledoit-Wolf studentized circular block bootstrap, Michael Wolf's own code (BSD-2) ported in
-  m01/lw_sharpe.py, verified vs R (DR-M0.1 s12); size calibrated <= 0.064 on 42 synthetic cells (m01/calib_t116u_out).
+- Single comparison vs benchmark: Ledoit-Wolf studentized circular block bootstrap, Michael Wolf's code (BSD-2) ported in
+  m01/lw_sharpe.py, verified vs R (DR-M0.1 s12); size 0.023-0.064 on 42 synthetic cells (m01/calib_t116u_out).
 - Family-wise control across ALL candidates: Romano-Wolf StepM via arch.bootstrap.StepM ("StepM multiple comparison
-  procedure of Romano and Wolf" ... "The size controls the Family Wise Error Rate (FWER)"; ref. Romano & Wolf (2005),
+  procedure of Romano and Wolf" ... "The size controls the Family Wise Error Rate (FWER)"; Romano & Wolf (2005),
   Econometrica 73(4) 1237-1282; https://arch.readthedocs.io/en/stable/multiple-comparison/generated/arch.bootstrap.StepM.html),
-  plus Hansen SPA (arch.bootstrap.SPA) as a cross-check. Wolf's README names boot.stats.sharpe as the ingredient for
-  Romano-Wolf stepdown on Sharpe differences (Romano & Wolf 2016, Stat. Prob. Letters 113:38-40).
-- SESOI / verdict precedence / action mapping: as approved in decisions/DR-M0.1.md s2-s4, s9.
+  Hansen SPA (arch.bootstrap.SPA) as cross-check.
+- SESOI / verdict precedence / action mapping: decisions/DR-M0.1.md s2-s4, s9.
 
-## 4. Combination methods (from the literature; portfolio-level adaptations flagged)
-Chen & Velikov (2023) sec. V.B, p.989-990 (verbatim): "We examine four ways of fitting equation (13): 1. Fama–Macbeth
-regressions ... 2. Weighted Average Rank ... the weight for anomaly j is the mean gross long-short return from sorting on
-anomaly j over the past 120 months of data ... 3. Instrumented Principle Component Analysis (IPCA) ... 4. LASSO regression".
-Result (abstract, verbatim): "Several methods for combining anomalies net around 20 bps."
-Feasibility here: methods 1-4 need STOCK-level returns (CRSP via WRDS = paid subscription: not available). Portfolio-level
-adaptations we can run on CZ long-short returns:
-- C1 Equal-weight composite of all eligible LS portfolios (1/N).
-- C2 Past-performance-weighted composite: weights = trailing 120-month mean LS return (portfolio analogue of CV method 2;
-  OUR ADAPTATION, flagged).
-- C3 Factor momentum (Ehsani & Linnainmaa 2022, JF 77(3), verbatim: "Most factors are positively autocorrelated: the
-  average factor earns a monthly return of six basis points following a year of losses and 51 basis points following a
-  positive year." https://ideas.repec.org/a/bla/jfinan/v77y2022i3p1877-1919.html): hold LS portfolios with positive
+## 4. Combination methods (portfolio-level adaptations flagged)
+Chen & Velikov (2023) p.989-990 fit four methods (Fama-MacBeth, Weighted Average Rank, IPCA, LASSO) on stock-level data;
+abstract, verbatim: "Several methods for combining anomalies net around 20 bps." Stock-level CRSP = WRDS subscription: not
+available. Portfolio-level methods we can run on CZ long-short returns:
+- C1 equal-weight composite (1/N) of eligible LS portfolios;
+- C2 composite weighted by trailing 120-month mean LS return (portfolio analogue of CV method 2; OUR ADAPTATION, flagged);
+- C3 factor momentum, Ehsani & Linnainmaa (2022, JF 77(3)), verbatim: "the average factor earns a monthly return of six basis
+  points following a year of losses and 51 basis points following a positive year." -> hold LS portfolios with positive
   trailing 12-month return.
-- Eligibility for every combination: predictor published before the start of the evaluation window (CV rule above).
-- Stock-level rank-average (CV method 2 exactly) is possible only if stock-level returns become available: REPORT, not planned.
 
 ## 5. Placebo calibration
-Run the full pipeline (section 2-4, same code, same seeds) on OSAP PlaceboPortsFull. Pre-registered pass condition:
-share of placebos "selected" by StepM <= nominal FWER (0.05) within binomial error. If it fails, the pipeline is not used.
+Full pipeline (s2-s4, same code and seeds, same partition guard, train only) on OSAP PlaceboPortsFull (114 placebos).
+Pass condition (pre-registered): share selected by StepM <= 0.05 within binomial error; else STOP.
 
-## 6. Cost model (literature)
-- Chen & Velikov (2023) measure costs as the effective half spread paid on each entry and exit (sec. II.B, verbatim:
-  "each time a position is entered or exited, we assume the effective half spread is paid"); abstract: "the average
-  anomaly's expected return is a measly 4 bps per month. The strongest anomalies net, at best, 10 bps after controlling
-  for data mining." Footnote 3: "short-sale costs average roughly 10–20 basis points per month (Cohen, Diether, and Malloy
-  (2007), Drechsler and Drechsler (2016))".
-- Their low-frequency spread data: https://sites.google.com/site/chenandrewy/ (free download: UNVERIFIED, not tested).
-  Their replication code https://github.com/velikov-mihail/Chen-Velikov has NO licence (GitHub API: license null) ->
-  may not be copied; data use only.
-- Applying half-spreads needs stock-level turnover, which portfolio returns do not contain. PROPOSAL: (a) primary = report
-  gross and net-of-haircut results with haircuts taken from CV's published per-anomaly cost estimates if downloadable
-  (UNVERIFIED availability); (b) conservative sensitivity: subtract 10-20 bps/month short-leg cost (CV fn. 3).
-- Our own 1x cost (10 bps per unit turnover, m01/config.py) stays for timing rules on index/factor returns.
+## 6. Cost model — verified data availability (t120u)
+What exists, checked 2026-12-01:
+| Item | Exists free, no signup? | Evidence |
+|---|---|---|
+| Net-of-cost LS returns per anomaly (CV or OSAP) | NO | OSAP 2026.10 file list (HF API tree, 67 entries) has none; portfolio files have columns signalname, port, date, ret, signallag, Nlong, Nshort only (parquet schemas, PredictorPortsFull + LiqScreen file) |
+| Per-anomaly turnover | NO | same schemas; no turnover file in the release |
+| Per-anomaly cost estimates (CV) | NO downloadable file | CV paper reports aggregates (Tables 2-7); no per-anomaly table or data file found; github.com/velikov-mihail/Chen-Velikov has no licence and needs hf_monthly.csv |
+| CV high-frequency effective spreads (TAQ/ISSM, 1983-2020) | NO (needs WRDS = paid subscription) | github.com/chenandrewy/hf-spreads-all README: "upload to wrds server, run qsub main.sh"; licence: none |
+| CV combined low-frequency spread | NOT FOUND | paper p.971 says "We make our combined low-frequency measure available at https://sites.google.com/site/chenandrewy/"; that site's Data page (fetched 2026-12-01) lists no spread file |
+| AssayingAnomalies toolkit (Novy-Marx & Velikov) | code MIT, but needs WRDS subscription | README: "You need a WRDS subscription." |
+| Firm-level Corwin-Schultz spread (OSAP predictor BidAskSpread) | YES, CC-BY-4.0, no signup | Firm Level Characteristics/Predictors.parquet has columns permno, yyyymm, ..., BidAskSpread (schema only read); SignalDoc: "Effective bid ask spread based on Corwin-Schulz scaled by stock price" (CV's 'HL' proxy family, paper Appendix B) |
+| Liquidity-screened LS portfolios | YES, CC-BY-4.0 | Portfolios/Full Sets Alt/PredictorAltPorts_LiqScreen_{ME_gt_NYSE20pct, NYSEonly, Price_gt_5, VWforce}; OSAP Release Notes 2026.10 lines 108-109 |
+| Holding-period variants (lower turnover) | YES | PredictorAltPorts_HoldPer_{1,3,6,12} |
+Verdict: Gemini's request ("use CV's net-of-cost return series / turnover x half-spread series from OSAP") cannot be met:
+no such series is published; the measured-cost inputs CV used require WRDS (paid) -> REPORTED, not pursued.
+Cost model PROPOSAL (all free):
+- K1 primary: estimated cost_t = turnover_t x half-spread_t per anomaly, where turnover = monthly change in extreme-portfolio
+  membership rebuilt from Predictors.parquet ranks (OSAP signals; CZ breakpoints per SignalDoc 'LS Quantile') and half-spread
+  = 0.5 x BidAskSpread of traded stocks (CV method: "each time a position is entered or exited, we assume the effective half
+  spread is paid", p.973). Limitation: no CRSP price/size/exchange filters ("downloadable predictors do not include size,
+  price", Release Notes line 73), so equal-weight approximation; accuracy vs CV = UNVERIFIED.
+- K2 implementability screen: re-run on LiqScreen_ME_gt_NYSE20pct (CV also drop stocks below the 20th market-cap percentile,
+  p.988-989) and HoldPer_12.
+- K3 short-sale cost: 10-20 bps/month on the short leg (CV fn.3, quoting Cohen-Diether-Malloy 2007, Drechsler-Drechsler 2016).
+- Benchmarks to compare against (CV abstract): average anomaly 4 bps/month net; strongest 10 bps; combinations ~20 bps.
+- Our 1x cost (10 bps per unit turnover, m01/config.py) stays for timing rules on index/factor returns.
 
-## 7. Delisting returns in CZ data (verbatim, OpenSourceAP/CrossSection Docs/CRSP-v2-Migration.md lines 134-142,
+## 7. Delisting returns in CZ data (verbatim, OpenSourceAP/CrossSection Docs/CRSP-v2-Migration.md lines 134-139,
 https://github.com/OpenSourceAP/CrossSection/blob/master/Docs/CRSP-v2-Migration.md)
-"- Delisting returns: `ret` is native `mthret`, which includes the delisting return for `mthdelflg` A, P and V. The legacy
+"Delisting returns: `ret` is native `mthret`, which includes the delisting return for `mthdelflg` A, P and V. The legacy
 portfolio code compounded `msf.ret` with `msedelist.dlret` and imputed −35% (NYSE/AMEX) or −55% (NASDAQ) for
 performance-related delistings (codes 500, 520–584) without a delisting return. Neither step is applied now, matching
-`Signals/`. Months with `mthdelflg` G or M have no delisting return in CIZ and none is imputed.
-- Mid-month delistings: `mthret` is missing when there is no month-end price, so these months drop out of `crspmret` as
+`Signals/`. Months with `mthdelflg` G or M have no delisting return in CIZ and none is imputed."
+"Mid-month delistings: `mthret` is missing when there is no month-end price, so these months drop out of `crspmret` as
 they did in v1 when `msf.ret` was missing; in v1 the delisting return could still enter through `dlret`."
-Implication (PROPOSAL): residual survivorship bias from G/M-flag and mid-month delistings is possible; quantify later from
-CZ docs only; licence of CZ code is GPL-2.0 (GitHub API) -> run/read only, never copy into our code; CZ data CC-BY-4.0.
+Implication (PROPOSAL): residual survivorship bias possible (G/M flags, mid-month delistings). CZ code GPL-2.0 -> run/read only.
 
-## 8. Order of work (each step needs owner go)
-1. Freeze this plan as spec v2 (external hash) after sign-off. 2. Placebo calibration (section 5). 3. Unfreeze train
-partition only; run family on train. 4. Validation / final_confirm only after their own sign-offs.
+## 8. Deliverable and full step order (t120u) — PROPOSAL
+Final deliverable: a lightweight static HTML report (single file, generated by a Python script from the frozen output JSONs
+and hashed; no server, no database). Local Streamlit viewer only as an optional extra on the same JSONs. Content: ranked table
+of surviving strategies, gross and net-of-cost returns (K1-K3), drawdowns, verdict labels, and a plain-English line per signal
+saying what it buys and sells (taken from SignalDoc LongDescription / Detailed Definition, CC-BY-4.0, cited).
+Step order to the product (8 steps; each needs owner go):
+1. Sign-off of this text; freeze PLAN_v2 as spec v2 (sha256 + external timestamp, as for v1.8).
+2. Build + test partition_guard (s1b) and cost proxies K1 code on synthetic data only.
+3. Placebo calibration on train (s5). STOP if it fails.
+4. Train run of the full family (Option B + sensitivity A), verdicts labelled exploratory_only.
+5. Pre-register the validation shortlist from train results (frozen list, hashed) before unsealing.
+6. Validation 2021-01..2023-12: unseal once, run the shortlist only.
+7. final_confirm 2024-01..2025-11: single spend on the survivors.
+8. Static HTML report from frozen outputs (deliverable); then live_forward ledger.
+
+## 9. Citation check (t120u)
+Chen, A.Y. and M. Velikov, "Zeroing In on the Expected Returns of Anomalies", Journal of Financial and Quantitative Analysis
+58(3), May 2023, pp. 968-1004, doi 10.1017/S0022109022000874 (online 2022-08-12). Verified via Crossref
+https://api.crossref.org/works/10.1017/S0022109022000874 and the PDF title page. The claim "Journal of Finance 78(2), 809-846"
+is WRONG: Crossref lists JF 78(2) pp. 795-833 = Aubry, Kraussl, Manso "Biased Auctioneers" (10.1111/jofi.13203) and
+pp. 835-885 = Boyer, Nadauld, Vorkink "Discount-Rate Risk in Private Equity" (10.1111/jofi.13202); a Crossref bibliographic
+search for the title returns only the JFQA DOI and the FEDS 2020-039 working paper.
