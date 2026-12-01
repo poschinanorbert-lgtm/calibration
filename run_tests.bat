@@ -32,6 +32,8 @@ echo ==== m01.test_k1_cost (t123u K1 cost) ==== >> run_tests_log.txt
 python -m unittest -v m01.test_k1_cost >> run_tests_log.txt 2>&1 || set FAIL=1
 echo ==== m01.test_placebo_v2 (t123u placebo machinery) ==== >> run_tests_log.txt
 python -m unittest -v m01.test_placebo_v2 >> run_tests_log.txt 2>&1 || set FAIL=1
+echo ==== m01.test_placebo_v21 (t127u v2.1 Holm) ==== >> run_tests_log.txt
+python -m unittest -v m01.test_placebo_v21 >> run_tests_log.txt 2>&1 || set FAIL=1
 findstr /b /c:"Ran " /c:"OK" /c:"FAILED" /c:"====" run_tests_log.txt
 if "%FAIL%"=="1" (echo SOME SUITE FAILED) else (echo ALL SUITES PASSED)
 exit /b %FAIL%

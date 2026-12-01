@@ -1,0 +1,2357 @@
+{
+ "spec": "FROZEN_SPEC_v2.1.md sha256 4670720bfb607d551a0a30265ed87d16f237b50b4b02750676e9fa9b99825a9f",
+ "data_stamp": {
+  "file": "OSAP_PlaceboPortsFull.parquet",
+  "partition": "train",
+  "cutoff": "2020-12-31",
+  "max_date": "2020-12-31",
+  "rows": 484269,
+  "sha256": "8dc456ba220c4baf41d087a6997a1706fea8426bdfb1a10e035023828a2e1911"
+ },
+ "n_family": 114,
+ "gate_max_selected": 10,
+ "fwer": 0.05,
+ "seed": 20261201,
+ "wolf_M": 10000,
+ "costs": "not applied at the gate (v2 s11, unchanged in v2.1)",
+ "variants": {
+  "B": {
+   "role": "GATE",
+   "primary_holm_wolf": {
+    "n_tested": 114,
+    "n_selected": 3,
+    "share": 0.02631578947368421,
+    "selected": [
+     "AssetTurnover",
+     "BetaSquared",
+     "EPq"
+    ],
+    "n_raw_p_lt_005": 18,
+    "min_p": 9.999000099990002e-05
+   },
+   "crosscheck_stepm_zero_filled": {
+    "n_selected": 0,
+    "selected": [],
+    "panel_T": 564,
+    "block_size": 23
+   },
+   "crosscheck_spa": {
+    "lower": 0.014,
+    "consistent": 0.255,
+    "upper": 0.2795
+   },
+   "per_placebo_wolf": {
+    "AMq": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 336,
+     "max_abs_LS_minus_hi_lo": 9.947598300641403e-14,
+     "b": 7,
+     "Delta_hat_annual": 0.3197832414117305,
+     "p_two_sided": 0.10838916108389161,
+     "p_one_sided": 0.06319368063193681
+    },
+    "AbnormalAccrualsPercent": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 108,
+     "max_abs_LS_minus_hi_lo": 7.216449660063518e-14,
+     "b": 5,
+     "Delta_hat_annual": 0.01790921126496034,
+     "p_two_sided": 0.7545245475452454,
+     "p_one_sided": 0.38406159384061594
+    },
+    "AccrualQuality": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 180,
+     "max_abs_LS_minus_hi_lo": 5.906386491005833e-14,
+     "b": 6,
+     "Delta_hat_annual": -0.20207656855071013,
+     "p_two_sided": 0.20357964203579643,
+     "p_one_sided": 0.869013098690131
+    },
+    "AccrualQualityJune": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 180,
+     "max_abs_LS_minus_hi_lo": 8.149037000748649e-14,
+     "b": 6,
+     "Delta_hat_annual": -0.23067423542131116,
+     "p_two_sided": 0.15648435156484353,
+     "p_one_sided": 0.8919108089191081
+    },
+    "AssetGrowth_q": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 144,
+     "max_abs_LS_minus_hi_lo": 1.0125233984581428e-13,
+     "b": 6,
+     "Delta_hat_annual": -0.05919543220851122,
+     "p_two_sided": 0.6658334166583342,
+     "p_one_sided": 0.694930506949305
+    },
+    "AssetLiquidityBook": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 72,
+     "max_abs_LS_minus_hi_lo": 8.038014698286133e-14,
+     "b": 5,
+     "Delta_hat_annual": 0.1737721319713657,
+     "p_two_sided": 0.47055294470552944,
+     "p_one_sided": 0.1912808719128087
+    },
+    "AssetLiquidityBookQuart": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 72,
+     "max_abs_LS_minus_hi_lo": 7.860379014346108e-14,
+     "b": 5,
+     "Delta_hat_annual": 0.1926126607744972,
+     "p_two_sided": 0.4360563943605639,
+     "p_one_sided": 0.15498450154984503
+    },
+    "AssetLiquidityMarket": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 72,
+     "max_abs_LS_minus_hi_lo": 4.474198789239381e-14,
+     "b": 5,
+     "Delta_hat_annual": -0.16521635106609028,
+     "p_two_sided": 0.20027997200279973,
+     "p_one_sided": 0.9038096190380962
+    },
+    "AssetLiquidityMarketQuart": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 72,
+     "max_abs_LS_minus_hi_lo": 7.105427357601002e-14,
+     "b": 5,
+     "Delta_hat_annual": -0.20074325754105293,
+     "p_two_sided": 0.19168083191680832,
+     "p_one_sided": 0.9026097390260974
+    },
+    "AssetTurnover": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 144,
+     "max_abs_LS_minus_hi_lo": 7.949196856316121e-14,
+     "b": 6,
+     "Delta_hat_annual": 0.399281570648083,
+     "p_two_sided": 0.006199380061993801,
+     "p_one_sided": 0.00029997000299970003
+    },
+    "AssetTurnover_q": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 144,
+     "max_abs_LS_minus_hi_lo": 5.140332604014475e-14,
+     "b": 6,
+     "Delta_hat_annual": 0.4797897531360231,
+     "p_two_sided": 0.0053994600539946005,
+     "p_one_sided": 0.0012998700129987
+    },
+    "BMq": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 420,
+     "max_abs_LS_minus_hi_lo": 1.0125233984581428e-13,
+     "b": 8,
+     "Delta_hat_annual": 0.43522899425713757,
+     "p_two_sided": 0.0006999300069993001,
+     "p_one_sided": 0.0004999500049995
+    },
+    "BetaBDLeverage": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 72,
+     "max_abs_LS_minus_hi_lo": 4.973799150320701e-14,
+     "b": 5,
+     "Delta_hat_annual": -0.359477509690993,
+     "p_two_sided": 0.1151884811518848,
+     "p_one_sided": 0.9478052194780522
+    },
+    "BetaDimson": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 492,
+     "max_abs_LS_minus_hi_lo": 9.947598300641403e-14,
+     "b": 8,
+     "Delta_hat_annual": -0.2611493333687702,
+     "p_two_sided": 0.0018998100189981002,
+     "p_one_sided": 0.9992000799920008
+    },
+    "BetaSquared": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 564,
+     "max_abs_LS_minus_hi_lo": 9.947598300641403e-14,
+     "b": 9,
+     "Delta_hat_annual": 0.7202340446387999,
+     "p_two_sided": 0.00019998000199980003,
+     "p_one_sided": 9.999000099990002e-05
+    },
+    "BidAskTAQ": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 48,
+     "max_abs_LS_minus_hi_lo": 6.750155989720952e-14,
+     "b": 4,
+     "Delta_hat_annual": -0.07262177971258645,
+     "p_two_sided": 0.8635136486351365,
+     "p_one_sided": 0.5027497250274973
+    },
+    "BookLeverageQuarterly": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 336,
+     "max_abs_LS_minus_hi_lo": 9.059419880941277e-14,
+     "b": 7,
+     "Delta_hat_annual": 0.14085415058623735,
+     "p_two_sided": 0.42195780421957807,
+     "p_one_sided": 0.21737826217378262
+    },
+    "BrandCapital": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 72,
+     "max_abs_LS_minus_hi_lo": 9.769962616701378e-14,
+     "b": 5,
+     "Delta_hat_annual": 0.04324101236753706,
+     "p_two_sided": 0.9033096690330967,
+     "p_one_sided": 0.4443555644435556
+    },
+    "CBOperProfLagAT": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 48,
+     "max_abs_LS_minus_hi_lo": 8.038014698286133e-14,
+     "b": 4,
+     "Delta_hat_annual": 0.2003219845464286,
+     "p_two_sided": 0.6295370462953704,
+     "p_one_sided": 0.36526347365263473
+    },
+    "CBOperProfLagAT_q": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 48,
+     "max_abs_LS_minus_hi_lo": 9.947598300641403e-14,
+     "b": 4,
+     "Delta_hat_annual": 0.18172377751068056,
+     "p_two_sided": 0.6554344565543445,
+     "p_one_sided": 0.38576142385761425
+    },
+    "CFq": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 312,
+     "max_abs_LS_minus_hi_lo": 9.947598300641403e-14,
+     "b": 7,
+     "Delta_hat_annual": 0.5171942936358758,
+     "p_two_sided": 0.014698530146985302,
+     "p_one_sided": 0.012398760123987601
+    },
+    "CapTurnover": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 288,
+     "max_abs_LS_minus_hi_lo": 6.39349684306012e-14,
+     "b": 7,
+     "Delta_hat_annual": 0.1653243012384828,
+     "p_two_sided": 0.09409059094090591,
+     "p_one_sided": 0.0461953804619538
+    },
+    "CapTurnover_q": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 288,
+     "max_abs_LS_minus_hi_lo": 8.08242361927114e-14,
+     "b": 7,
+     "Delta_hat_annual": 0.2545244491665522,
+     "p_two_sided": 0.018098190180981903,
+     "p_one_sided": 0.009999000099990002
+    },
+    "ChNCOA": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 144,
+     "max_abs_LS_minus_hi_lo": 6.972200594645983e-14,
+     "b": 6,
+     "Delta_hat_annual": -0.10552677953513187,
+     "p_two_sided": 0.34706529347065296,
+     "p_one_sided": 0.8362163783621638
+    },
+    "ChNCOL": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 144,
+     "max_abs_LS_minus_hi_lo": 6.17284001691587e-14,
+     "b": 6,
+     "Delta_hat_annual": -0.13259459953389283,
+     "p_two_sided": 0.13708629137086292,
+     "p_one_sided": 0.927007299270073
+    },
+    "ChPM": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 144,
+     "max_abs_LS_minus_hi_lo": 4.973799150320701e-14,
+     "b": 6,
+     "Delta_hat_annual": 0.008168207988211239,
+     "p_two_sided": 0.9048095190480951,
+     "p_one_sided": 0.4674532546745325
+    },
+    "ChangeRoA": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 120,
+     "max_abs_LS_minus_hi_lo": 7.271960811294775e-14,
+     "b": 5,
+     "Delta_hat_annual": 0.24709476044171894,
+     "p_two_sided": 0.007499250074992501,
+     "p_one_sided": 0.0040995900409959
+    },
+    "ChangeRoE": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 120,
+     "max_abs_LS_minus_hi_lo": 8.060219158778636e-14,
+     "b": 5,
+     "Delta_hat_annual": 0.21073842846142088,
+     "p_two_sided": 0.038196180381961806,
+     "p_one_sided": 0.0225977402259774
+    },
+    "DelSTI": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 180,
+     "max_abs_LS_minus_hi_lo": 7.138734048339757e-14,
+     "b": 6,
+     "Delta_hat_annual": 0.027551708509942936,
+     "p_two_sided": 0.5025497450254974,
+     "p_one_sided": 0.22367763223677634
+    },
+    "DelayAcct": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 84,
+     "max_abs_LS_minus_hi_lo": 5.062616992290714e-14,
+     "b": 5,
+     "Delta_hat_annual": -0.18637136222015915,
+     "p_two_sided": 0.42045795420457954,
+     "p_one_sided": 0.7724227577242275
+    },
+    "DelayNonAcct": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 84,
+     "max_abs_LS_minus_hi_lo": 8.038014698286133e-14,
+     "b": 5,
+     "Delta_hat_annual": -0.18277159043633323,
+     "p_two_sided": 0.2303769623037696,
+     "p_one_sided": 0.8604139586041396
+    },
+    "DivYield": {
+     "long_port": "04",
+     "short_port": "01",
+     "T": 264,
+     "max_abs_LS_minus_hi_lo": 7.194245199571014e-14,
+     "b": 7,
+     "Delta_hat_annual": 0.0871327749159836,
+     "p_two_sided": 0.3584641535846415,
+     "p_one_sided": 0.17818218178182182
+    },
+    "DivYieldAnn": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 264,
+     "max_abs_LS_minus_hi_lo": 8.881784197001252e-14,
+     "b": 7,
+     "Delta_hat_annual": 0.19256929871660802,
+     "p_two_sided": 0.3554644535546445,
+     "p_one_sided": 0.18958104189581043
+    },
+    "DownsideBeta": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 168,
+     "max_abs_LS_minus_hi_lo": 1.0302869668521453e-13,
+     "b": 6,
+     "Delta_hat_annual": -0.2726068993765783,
+     "p_two_sided": 0.2435756424357564,
+     "p_one_sided": 0.8596140385961404
+    },
+    "EBM_q": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 156,
+     "max_abs_LS_minus_hi_lo": 6.561418075534675e-14,
+     "b": 6,
+     "Delta_hat_annual": 0.06003248534561547,
+     "p_two_sided": 0.48625137486251374,
+     "p_one_sided": 0.23757624237576241
+    },
+    "EPq": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 516,
+     "max_abs_LS_minus_hi_lo": 8.149037000748649e-14,
+     "b": 9,
+     "Delta_hat_annual": 0.6152139997348863,
+     "p_two_sided": 9.999000099990002e-05,
+     "p_one_sided": 9.999000099990002e-05
+    },
+    "ETR": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 264,
+     "max_abs_LS_minus_hi_lo": 8.01581023779363e-14,
+     "b": 7,
+     "Delta_hat_annual": 0.011470934873442728,
+     "p_two_sided": 0.7196280371962803,
+     "p_one_sided": 0.39176082391760825
+    },
+    "EarningsConservatism": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 192,
+     "max_abs_LS_minus_hi_lo": 7.072120666862247e-14,
+     "b": 6,
+     "Delta_hat_annual": -0.02234240720972961,
+     "p_two_sided": 0.5451454854514548,
+     "p_one_sided": 0.7289271072892711
+    },
+    "EarningsPersistence": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 192,
+     "max_abs_LS_minus_hi_lo": 7.271960811294775e-14,
+     "b": 6,
+     "Delta_hat_annual": 0.05393056166159199,
+     "p_two_sided": 0.43155684431556846,
+     "p_one_sided": 0.20987901209879012
+    },
+    "EarningsPredictability": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 192,
+     "max_abs_LS_minus_hi_lo": 9.947598300641403e-14,
+     "b": 6,
+     "Delta_hat_annual": -0.7107411742885037,
+     "p_two_sided": 0.0017998200179982,
+     "p_one_sided": 0.9984001599840016
+    },
+    "EarningsSmoothness": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 192,
+     "max_abs_LS_minus_hi_lo": 5.1514348342607263e-14,
+     "b": 6,
+     "Delta_hat_annual": 0.09875698728372634,
+     "p_two_sided": 0.5432456754324567,
+     "p_one_sided": 0.25277472252774724
+    },
+    "EarningsTimeliness": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 192,
+     "max_abs_LS_minus_hi_lo": 8.01581023779363e-14,
+     "b": 6,
+     "Delta_hat_annual": 0.006113932262955095,
+     "p_two_sided": 0.8887111288871112,
+     "p_one_sided": 0.4350564943505649
+    },
+    "EarningsValueRelevance": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 192,
+     "max_abs_LS_minus_hi_lo": 9.015010959956271e-14,
+     "b": 6,
+     "Delta_hat_annual": 0.10133471274616605,
+     "p_two_sided": 0.09349065093490651,
+     "p_one_sided": 0.052594740525947405
+    },
+    "EntMult_q": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 108,
+     "max_abs_LS_minus_hi_lo": 8.038014698286133e-14,
+     "b": 5,
+     "Delta_hat_annual": 0.19464803782226703,
+     "p_two_sided": 0.37906209379062095,
+     "p_one_sided": 0.16878312168783122
+    },
+    "FRbook": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 168,
+     "max_abs_LS_minus_hi_lo": 7.605027718682322e-14,
+     "b": 6,
+     "Delta_hat_annual": -0.05255444379180744,
+     "p_two_sided": 0.5348465153484652,
+     "p_one_sided": 0.7236276372362763
+    },
+    "FailureProbability": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 144,
+     "max_abs_LS_minus_hi_lo": 8.881784197001252e-14,
+     "b": 6,
+     "Delta_hat_annual": 0.5273622972926599,
+     "p_two_sided": 0.010798920107989201,
+     "p_one_sided": 0.007399260073992601
+    },
+    "FailureProbabilityJune": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 144,
+     "max_abs_LS_minus_hi_lo": 9.947598300641403e-14,
+     "b": 6,
+     "Delta_hat_annual": -0.46548709179243053,
+     "p_two_sided": 0.08899110088991101,
+     "p_one_sided": 0.9279072092790721
+    },
+    "ForecastDispersionLT": {
+     "long_port": "02",
+     "short_port": "01",
+     "T": 180,
+     "max_abs_LS_minus_hi_lo": 4.973799150320701e-14,
+     "b": 6,
+     "Delta_hat_annual": -0.07260991815048096,
+     "p_two_sided": 0.5488451154884512,
+     "p_one_sided": 0.6879312068793121
+    },
+    "GPlag": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 84,
+     "max_abs_LS_minus_hi_lo": 6.106226635438361e-14,
+     "b": 5,
+     "Delta_hat_annual": 0.20545210550916088,
+     "p_two_sided": 0.2856714328567143,
+     "p_one_sided": 0.1513848615138486
+    },
+    "GPlag_q": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 84,
+     "max_abs_LS_minus_hi_lo": 8.08242361927114e-14,
+     "b": 5,
+     "Delta_hat_annual": 0.41908336178933175,
+     "p_two_sided": 0.21247875212478753,
+     "p_one_sided": 0.1451854814518548
+    },
+    "GrGMToGrSales": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 264,
+     "max_abs_LS_minus_hi_lo": 9.103828801926284e-14,
+     "b": 7,
+     "Delta_hat_annual": 0.16335659299128297,
+     "p_two_sided": 0.0044995500449955,
+     "p_one_sided": 0.0017998200179982
+    },
+    "GrSaleToGrReceivables": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 264,
+     "max_abs_LS_minus_hi_lo": 9.059419880941277e-14,
+     "b": 7,
+     "Delta_hat_annual": 0.009607800199584982,
+     "p_two_sided": 0.7977202279772023,
+     "p_one_sided": 0.39266073392660733
+    },
+    "IdioVolCAPM": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 168,
+     "max_abs_LS_minus_hi_lo": 9.237055564881302e-14,
+     "b": 6,
+     "Delta_hat_annual": -0.41769009801381407,
+     "p_two_sided": 0.13658634136586342,
+     "p_one_sided": 0.9069093090690931
+    },
+    "IdioVolQF": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 157,
+     "max_abs_LS_minus_hi_lo": 7.993605777301127e-14,
+     "b": 6,
+     "Delta_hat_annual": -0.5243624476182711,
+     "p_two_sided": 0.14998500149985,
+     "p_one_sided": 0.8778122187781222
+    },
+    "IntrinsicValue": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 264,
+     "max_abs_LS_minus_hi_lo": 9.947598300641403e-14,
+     "b": 7,
+     "Delta_hat_annual": 0.17966787044564886,
+     "p_two_sided": 0.2999700029997,
+     "p_one_sided": 0.1640835916408359
+    },
+    "KZ": {
+     "long_port": "03",
+     "short_port": "01",
+     "T": 228,
+     "max_abs_LS_minus_hi_lo": 8.970602038971265e-14,
+     "b": 7,
+     "Delta_hat_annual": 0.01627277715363023,
+     "p_two_sided": 0.894010598940106,
+     "p_one_sided": 0.45635436456354367
+    },
+    "KZ_q": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 228,
+     "max_abs_LS_minus_hi_lo": 8.992806499463768e-14,
+     "b": 7,
+     "Delta_hat_annual": -0.13068405534063948,
+     "p_two_sided": 0.29557044295570445,
+     "p_one_sided": 0.8581141885811419
+    },
+    "LaborforceEfficiency": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 264,
+     "max_abs_LS_minus_hi_lo": 7.949196856316121e-14,
+     "b": 7,
+     "Delta_hat_annual": -0.1074380498171598,
+     "p_two_sided": 0.014298570142985701,
+     "p_one_sided": 0.9926007399260074
+    },
+    "Leverage_q": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 384,
+     "max_abs_LS_minus_hi_lo": 9.947598300641403e-14,
+     "b": 8,
+     "Delta_hat_annual": 0.2460441800122023,
+     "p_two_sided": 0.1825817418258174,
+     "p_one_sided": 0.0948905109489051
+    },
+    "NetDebtPrice_q": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 156,
+     "max_abs_LS_minus_hi_lo": 9.947598300641403e-14,
+     "b": 6,
+     "Delta_hat_annual": -0.4749026202407912,
+     "p_two_sided": 0.0007999200079992001,
+     "p_one_sided": 0.9997000299970003
+    },
+    "NetPayoutYield_q": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 156,
+     "max_abs_LS_minus_hi_lo": 8.126832540256146e-14,
+     "b": 6,
+     "Delta_hat_annual": 0.1774154767079583,
+     "p_two_sided": 0.4363563643635636,
+     "p_one_sided": 0.2772722727727227
+    },
+    "OPLeverage_q": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 108,
+     "max_abs_LS_minus_hi_lo": 4.1744385725905886e-14,
+     "b": 5,
+     "Delta_hat_annual": 0.13932352689710562,
+     "p_two_sided": 0.5709429057094291,
+     "p_one_sided": 0.27017298270172985
+    },
+    "OScore_q": {
+     "long_port": "02",
+     "short_port": "01",
+     "T": 264,
+     "max_abs_LS_minus_hi_lo": 1.0302869668521453e-13,
+     "b": 7,
+     "Delta_hat_annual": -0.4150257650781699,
+     "p_two_sided": 0.0100989901009899,
+     "p_one_sided": 0.9907009299070093
+    },
+    "OperProfLag": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 168,
+     "max_abs_LS_minus_hi_lo": 8.970602038971265e-14,
+     "b": 6,
+     "Delta_hat_annual": 0.11722287890853239,
+     "p_two_sided": 0.19968003199680032,
+     "p_one_sided": 0.11078892110788921
+    },
+    "OperProfLag_q": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 168,
+     "max_abs_LS_minus_hi_lo": 8.970602038971265e-14,
+     "b": 6,
+     "Delta_hat_annual": 0.18732258936201798,
+     "p_two_sided": 0.2940705929407059,
+     "p_one_sided": 0.18858114188581143
+    },
+    "OperProfRDLagAT": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 48,
+     "max_abs_LS_minus_hi_lo": 9.947598300641403e-14,
+     "b": 4,
+     "Delta_hat_annual": 0.0851505119532411,
+     "p_two_sided": 0.8258174182581742,
+     "p_one_sided": 0.47315268473152683
+    },
+    "OperProfRDLagAT_q": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 48,
+     "max_abs_LS_minus_hi_lo": 9.947598300641403e-14,
+     "b": 4,
+     "Delta_hat_annual": 0.29037222520476774,
+     "p_two_sided": 0.4961503849615039,
+     "p_one_sided": 0.2927707229277072
+    },
+    "OrgCapNoAdj": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 84,
+     "max_abs_LS_minus_hi_lo": 4.973799150320701e-14,
+     "b": 5,
+     "Delta_hat_annual": 0.5755981031317132,
+     "p_two_sided": 0.016698330166983303,
+     "p_one_sided": 0.009499050094990502
+    },
+    "PM": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 144,
+     "max_abs_LS_minus_hi_lo": 6.927791673660977e-14,
+     "b": 6,
+     "Delta_hat_annual": 0.0062466514219718635,
+     "p_two_sided": 0.9715028497150285,
+     "p_one_sided": 0.5042495750424958
+    },
+    "PM_q": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 144,
+     "max_abs_LS_minus_hi_lo": 1.0125233984581428e-13,
+     "b": 6,
+     "Delta_hat_annual": 0.3087549064905603,
+     "p_two_sided": 0.1685831416858314,
+     "p_one_sided": 0.12038796120387961
+    },
+    "PS_q": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 240,
+     "max_abs_LS_minus_hi_lo": 1.0125233984581428e-13,
+     "b": 7,
+     "Delta_hat_annual": 0.33535408118121873,
+     "p_two_sided": 0.006099390060993901,
+     "p_one_sided": 0.0046995300469953
+    },
+    "PayoutYield_q": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 156,
+     "max_abs_LS_minus_hi_lo": 8.881784197001252e-14,
+     "b": 6,
+     "Delta_hat_annual": 0.13545788100955808,
+     "p_two_sided": 0.385961403859614,
+     "p_one_sided": 0.2518748125187481
+    },
+    "RD_q": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 228,
+     "max_abs_LS_minus_hi_lo": 1.0302869668521453e-13,
+     "b": 7,
+     "Delta_hat_annual": 0.0913971746554613,
+     "p_two_sided": 0.5683431656834317,
+     "p_one_sided": 0.26517348265173485
+    },
+    "ResidualMomentum6m": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 108,
+     "max_abs_LS_minus_hi_lo": 6.794564910705958e-14,
+     "b": 5,
+     "Delta_hat_annual": 0.1661761531779591,
+     "p_two_sided": 0.3013698630136986,
+     "p_one_sided": 0.16078392160783922
+    },
+    "RetNOA": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 144,
+     "max_abs_LS_minus_hi_lo": 5.972999872483342e-14,
+     "b": 6,
+     "Delta_hat_annual": 0.08128160900979055,
+     "p_two_sided": 0.2862713728627137,
+     "p_one_sided": 0.15748425157484253
+    },
+    "RetNOA_q": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 144,
+     "max_abs_LS_minus_hi_lo": 5.995204332975845e-14,
+     "b": 6,
+     "Delta_hat_annual": 0.24947496628983687,
+     "p_two_sided": 0.09199080091990801,
+     "p_one_sided": 0.05219478052194781
+    },
+    "ReturnSkewCAPM": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 60,
+     "max_abs_LS_minus_hi_lo": 8.992806499463768e-14,
+     "b": 4,
+     "Delta_hat_annual": -0.1135829014965997,
+     "p_two_sided": 0.49125087491250874,
+     "p_one_sided": 0.6944305569443056
+    },
+    "ReturnSkewQF": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 49,
+     "max_abs_LS_minus_hi_lo": 4.04121180963557e-14,
+     "b": 4,
+     "Delta_hat_annual": -0.2523251762029502,
+     "p_two_sided": 0.09109089091090891,
+     "p_one_sided": 0.9473052694730527
+    },
+    "SP_q": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 288,
+     "max_abs_LS_minus_hi_lo": 9.947598300641403e-14,
+     "b": 7,
+     "Delta_hat_annual": 0.35647217201067205,
+     "p_two_sided": 0.044995500449955005,
+     "p_one_sided": 0.030896910308969103
+    },
+    "Tax_q": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 192,
+     "max_abs_LS_minus_hi_lo": 9.947598300641403e-14,
+     "b": 6,
+     "Delta_hat_annual": 0.05234407114124709,
+     "p_two_sided": 0.49835016498350165,
+     "p_one_sided": 0.28927107289271076
+    },
+    "WW": {
+     "long_port": "03",
+     "short_port": "01",
+     "T": 168,
+     "max_abs_LS_minus_hi_lo": 8.970602038971265e-14,
+     "b": 6,
+     "Delta_hat_annual": 0.06840195538915422,
+     "p_two_sided": 0.6566343365663434,
+     "p_one_sided": 0.2960703929607039
+    },
+    "WW_Q": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 168,
+     "max_abs_LS_minus_hi_lo": 1.0125233984581428e-13,
+     "b": 6,
+     "Delta_hat_annual": 0.03941121336963158,
+     "p_two_sided": 0.8615138486151385,
+     "p_one_sided": 0.39386061393860616
+    },
+    "ZScore": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 264,
+     "max_abs_LS_minus_hi_lo": 9.947598300641403e-14,
+     "b": 7,
+     "Delta_hat_annual": -0.3324241923627921,
+     "p_two_sided": 0.016998300169983,
+     "p_one_sided": 0.9952004799520048
+    },
+    "ZScore_q": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 264,
+     "max_abs_LS_minus_hi_lo": 1.0302869668521453e-13,
+     "b": 7,
+     "Delta_hat_annual": -0.03501092315997493,
+     "p_two_sided": 0.783021697830217,
+     "p_one_sided": 0.6314368563143685
+    },
+    "betaCC": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 180,
+     "max_abs_LS_minus_hi_lo": 8.08242361927114e-14,
+     "b": 6,
+     "Delta_hat_annual": -0.0121155855629426,
+     "p_two_sided": 0.9078092190780922,
+     "p_one_sided": 0.5105489451054894
+    },
+    "betaCR": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 180,
+     "max_abs_LS_minus_hi_lo": 6.017408793468348e-14,
+     "b": 6,
+     "Delta_hat_annual": 0.0679233653520024,
+     "p_two_sided": 0.5012498750124987,
+     "p_one_sided": 0.28017198280171984
+    },
+    "betaNet": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 180,
+     "max_abs_LS_minus_hi_lo": 6.283862319378386e-14,
+     "b": 6,
+     "Delta_hat_annual": -0.057701231268323064,
+     "p_two_sided": 0.7037296270372962,
+     "p_one_sided": 0.5928407159284071
+    },
+    "betaRC": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 180,
+     "max_abs_LS_minus_hi_lo": 7.105427357601002e-14,
+     "b": 6,
+     "Delta_hat_annual": 0.050538491875702966,
+     "p_two_sided": 0.7644235576442355,
+     "p_one_sided": 0.42485751424857515
+    },
+    "betaRR": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 180,
+     "max_abs_LS_minus_hi_lo": 9.592326932761353e-14,
+     "b": 6,
+     "Delta_hat_annual": -0.1447822500388845,
+     "p_two_sided": 0.5553444655534446,
+     "p_one_sided": 0.688931106889311
+    },
+    "cashdebt": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 372,
+     "max_abs_LS_minus_hi_lo": 1.0302869668521453e-13,
+     "b": 8,
+     "Delta_hat_annual": 0.24849668608328987,
+     "p_two_sided": 0.055594440555944404,
+     "p_one_sided": 0.0403959604039596
+    },
+    "cfpq": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 192,
+     "max_abs_LS_minus_hi_lo": 1.0125233984581428e-13,
+     "b": 6,
+     "Delta_hat_annual": 0.2491583834542445,
+     "p_two_sided": 0.20057994200579943,
+     "p_one_sided": 0.14428557144285573
+    },
+    "currat": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 372,
+     "max_abs_LS_minus_hi_lo": 7.80486786311485e-14,
+     "b": 8,
+     "Delta_hat_annual": 0.0005950106350987358,
+     "p_two_sided": 0.9955004499550045,
+     "p_one_sided": 0.49455054494550543
+    },
+    "depr": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 336,
+     "max_abs_LS_minus_hi_lo": 9.237055564881302e-14,
+     "b": 7,
+     "Delta_hat_annual": 0.04465154485353422,
+     "p_two_sided": 0.7534246575342466,
+     "p_one_sided": 0.36936306369363064
+    },
+    "fgr5yrNoLag": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 288,
+     "max_abs_LS_minus_hi_lo": 1.0125233984581428e-13,
+     "b": 7,
+     "Delta_hat_annual": -0.2987040713487411,
+     "p_two_sided": 0.1548845115488451,
+     "p_one_sided": 0.9339066093390661
+    },
+    "grcapx1y": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 168,
+     "max_abs_LS_minus_hi_lo": 6.925016116099414e-14,
+     "b": 6,
+     "Delta_hat_annual": 0.007132783138469109,
+     "p_two_sided": 0.9218078192180782,
+     "p_one_sided": 0.47165283471652836
+    },
+    "nanalyst": {
+     "long_port": "02",
+     "short_port": "01",
+     "T": 228,
+     "max_abs_LS_minus_hi_lo": 7.441269822550112e-14,
+     "b": 7,
+     "Delta_hat_annual": -0.02729411073819086,
+     "p_two_sided": 0.7409259074092591,
+     "p_one_sided": 0.644035596440356
+    },
+    "pchcurrat": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 372,
+     "max_abs_LS_minus_hi_lo": 9.015010959956271e-14,
+     "b": 8,
+     "Delta_hat_annual": -0.04349569024528178,
+     "p_two_sided": 0.1962803719628037,
+     "p_one_sided": 0.919008099190081
+    },
+    "pchdepr": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 336,
+     "max_abs_LS_minus_hi_lo": 8.08242361927114e-14,
+     "b": 7,
+     "Delta_hat_annual": -0.019473176617846956,
+     "p_two_sided": 0.6641335866413358,
+     "p_one_sided": 0.656934306569343
+    },
+    "pchgm_pchsale": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 264,
+     "max_abs_LS_minus_hi_lo": 9.015010959956271e-14,
+     "b": 7,
+     "Delta_hat_annual": 0.13923345936041404,
+     "p_two_sided": 0.0040995900409959,
+     "p_one_sided": 0.0014998500149985001
+    },
+    "pchquick": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 372,
+     "max_abs_LS_minus_hi_lo": 1.0125233984581428e-13,
+     "b": 8,
+     "Delta_hat_annual": -0.020533164160747765,
+     "p_two_sided": 0.543945605439456,
+     "p_one_sided": 0.7477252274772522
+    },
+    "pchsaleinv": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 372,
+     "max_abs_LS_minus_hi_lo": 7.105427357601002e-14,
+     "b": 8,
+     "Delta_hat_annual": 0.06114078912900763,
+     "p_two_sided": 0.1872812718728127,
+     "p_one_sided": 0.09929007099290071
+    },
+    "quick": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 372,
+     "max_abs_LS_minus_hi_lo": 9.592326932761353e-14,
+     "b": 8,
+     "Delta_hat_annual": -0.11118830645434868,
+     "p_two_sided": 0.5508449155084492,
+     "p_one_sided": 0.7202279772022798
+    },
+    "rd_sale": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 228,
+     "max_abs_LS_minus_hi_lo": 9.947598300641403e-14,
+     "b": 7,
+     "Delta_hat_annual": -0.29530583203961663,
+     "p_two_sided": 0.1999800019998,
+     "p_one_sided": 0.8804119588041196
+    },
+    "rd_sale_q": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 228,
+     "max_abs_LS_minus_hi_lo": 8.926193117986259e-14,
+     "b": 7,
+     "Delta_hat_annual": -0.21939192199000887,
+     "p_two_sided": 0.288971102889711,
+     "p_one_sided": 0.8336166383361664
+    },
+    "roavol": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 192,
+     "max_abs_LS_minus_hi_lo": 9.947598300641403e-14,
+     "b": 6,
+     "Delta_hat_annual": -0.1726280807161456,
+     "p_two_sided": 0.5278472152784721,
+     "p_one_sided": 0.7037296270372962
+    },
+    "roic": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 156,
+     "max_abs_LS_minus_hi_lo": 7.016609515630989e-14,
+     "b": 6,
+     "Delta_hat_annual": 0.13877594248576838,
+     "p_two_sided": 0.45595440455954406,
+     "p_one_sided": 0.27687231276872315
+    },
+    "salecash": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 372,
+     "max_abs_LS_minus_hi_lo": 7.904787935331115e-14,
+     "b": 8,
+     "Delta_hat_annual": 0.14442122592744824,
+     "p_two_sided": 0.3113688631136886,
+     "p_one_sided": 0.1670832916708329
+    },
+    "saleinv": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 372,
+     "max_abs_LS_minus_hi_lo": 6.927791673660977e-14,
+     "b": 8,
+     "Delta_hat_annual": 0.12415012726005757,
+     "p_two_sided": 0.026997300269973004,
+     "p_one_sided": 0.015398460153984602
+    },
+    "salerec": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 372,
+     "max_abs_LS_minus_hi_lo": 9.947598300641403e-14,
+     "b": 8,
+     "Delta_hat_annual": 0.04181569345533174,
+     "p_two_sided": 0.6487351264873512,
+     "p_one_sided": 0.32896710328967105
+    },
+    "secured": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 48,
+     "max_abs_LS_minus_hi_lo": 1.0014211682118912e-13,
+     "b": 4,
+     "Delta_hat_annual": -0.19115403017166005,
+     "p_two_sided": 0.06059394060593941,
+     "p_one_sided": 0.9773022697730227
+    },
+    "securedind": {
+     "long_port": "02",
+     "short_port": "01",
+     "T": 48,
+     "max_abs_LS_minus_hi_lo": 5.062616992290714e-14,
+     "b": 4,
+     "Delta_hat_annual": -0.20997551979176496,
+     "p_two_sided": 0.05019498050194981,
+     "p_one_sided": 0.9793020697930207
+    },
+    "sgr": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 312,
+     "max_abs_LS_minus_hi_lo": 8.310019339319297e-14,
+     "b": 7,
+     "Delta_hat_annual": -0.27311927929283464,
+     "p_two_sided": 9.999000099990002e-05,
+     "p_one_sided": 1.0
+    },
+    "sgr_q": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 312,
+     "max_abs_LS_minus_hi_lo": 1.0125233984581428e-13,
+     "b": 7,
+     "Delta_hat_annual": 0.10472624137049039,
+     "p_two_sided": 0.17618238176182383,
+     "p_one_sided": 0.09119088091190881
+    },
+    "tang_q": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 132,
+     "max_abs_LS_minus_hi_lo": 9.947598300641403e-14,
+     "b": 6,
+     "Delta_hat_annual": -0.2235284853478094,
+     "p_two_sided": 0.06359364063593641,
+     "p_one_sided": 0.961003899610039
+    }
+   }
+  },
+  "A": {
+   "role": "sensitivity (not gated)",
+   "primary_holm_wolf": {
+    "n_tested": 114,
+    "n_selected": 0,
+    "share": 0.0,
+    "selected": [],
+    "n_raw_p_lt_005": 10,
+    "min_p": 0.0007999200079992001
+   },
+   "crosscheck_stepm_zero_filled": {
+    "n_selected": 0,
+    "selected": [],
+    "panel_T": 96,
+    "block_size": 9
+   },
+   "crosscheck_spa": {
+    "lower": 0.1515,
+    "consistent": 0.206,
+    "upper": 0.2125
+   },
+   "per_placebo_wolf": {
+    "AMq": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 96,
+     "max_abs_LS_minus_hi_lo": 9.947598300641403e-14,
+     "b": 5,
+     "Delta_hat_annual": -0.2612393067728179,
+     "p_two_sided": 0.33436656334366566,
+     "p_one_sided": 0.8368163183681632
+    },
+    "AbnormalAccrualsPercent": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 96,
+     "max_abs_LS_minus_hi_lo": 7.216449660063518e-14,
+     "b": 5,
+     "Delta_hat_annual": 0.015305290851790084,
+     "p_two_sided": 0.7921207879212079,
+     "p_one_sided": 0.39976002399760024
+    },
+    "AccrualQuality": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 96,
+     "max_abs_LS_minus_hi_lo": 4.085620730620576e-14,
+     "b": 5,
+     "Delta_hat_annual": -0.18903042219964694,
+     "p_two_sided": 0.507949205079492,
+     "p_one_sided": 0.7015298470152985
+    },
+    "AccrualQualityJune": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 96,
+     "max_abs_LS_minus_hi_lo": 4.1744385725905886e-14,
+     "b": 5,
+     "Delta_hat_annual": -0.22945566076065121,
+     "p_two_sided": 0.4173582641735826,
+     "p_one_sided": 0.7393260673932607
+    },
+    "AssetGrowth_q": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 96,
+     "max_abs_LS_minus_hi_lo": 1.0125233984581428e-13,
+     "b": 5,
+     "Delta_hat_annual": 0.13618810542758383,
+     "p_two_sided": 0.39076092390760925,
+     "p_one_sided": 0.21597840215978403
+    },
+    "AssetLiquidityBook": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 72,
+     "max_abs_LS_minus_hi_lo": 8.038014698286133e-14,
+     "b": 5,
+     "Delta_hat_annual": 0.1737721319713657,
+     "p_two_sided": 0.47055294470552944,
+     "p_one_sided": 0.1912808719128087
+    },
+    "AssetLiquidityBookQuart": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 72,
+     "max_abs_LS_minus_hi_lo": 7.860379014346108e-14,
+     "b": 5,
+     "Delta_hat_annual": 0.1926126607744972,
+     "p_two_sided": 0.4360563943605639,
+     "p_one_sided": 0.15498450154984503
+    },
+    "AssetLiquidityMarket": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 72,
+     "max_abs_LS_minus_hi_lo": 4.474198789239381e-14,
+     "b": 5,
+     "Delta_hat_annual": -0.16521635106609028,
+     "p_two_sided": 0.20027997200279973,
+     "p_one_sided": 0.9038096190380962
+    },
+    "AssetLiquidityMarketQuart": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 72,
+     "max_abs_LS_minus_hi_lo": 7.105427357601002e-14,
+     "b": 5,
+     "Delta_hat_annual": -0.20074325754105293,
+     "p_two_sided": 0.19168083191680832,
+     "p_one_sided": 0.9026097390260974
+    },
+    "AssetTurnover": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 96,
+     "max_abs_LS_minus_hi_lo": 7.949196856316121e-14,
+     "b": 5,
+     "Delta_hat_annual": 0.5649389489374175,
+     "p_two_sided": 0.0057994200579942,
+     "p_one_sided": 0.0007999200079992001
+    },
+    "AssetTurnover_q": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 96,
+     "max_abs_LS_minus_hi_lo": 4.973799150320701e-14,
+     "b": 5,
+     "Delta_hat_annual": 0.5358157296415778,
+     "p_two_sided": 0.0476952304769523,
+     "p_one_sided": 0.0231976802319768
+    },
+    "BMq": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 96,
+     "max_abs_LS_minus_hi_lo": 1.0125233984581428e-13,
+     "b": 5,
+     "Delta_hat_annual": -0.22340929711146781,
+     "p_two_sided": 0.24697530246975302,
+     "p_one_sided": 0.8624137586241376
+    },
+    "BetaBDLeverage": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 72,
+     "max_abs_LS_minus_hi_lo": 4.973799150320701e-14,
+     "b": 5,
+     "Delta_hat_annual": -0.359477509690993,
+     "p_two_sided": 0.1151884811518848,
+     "p_one_sided": 0.9478052194780522
+    },
+    "BetaDimson": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 96,
+     "max_abs_LS_minus_hi_lo": 6.394884621840902e-14,
+     "b": 5,
+     "Delta_hat_annual": -0.15184929234161276,
+     "p_two_sided": 0.43485651434856515,
+     "p_one_sided": 0.7921207879212079
+    },
+    "BetaSquared": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 96,
+     "max_abs_LS_minus_hi_lo": 9.947598300641403e-14,
+     "b": 5,
+     "Delta_hat_annual": 0.5770696050573138,
+     "p_two_sided": 0.15508449155084492,
+     "p_one_sided": 0.12238776122387761
+    },
+    "BidAskTAQ": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 48,
+     "max_abs_LS_minus_hi_lo": 6.750155989720952e-14,
+     "b": 4,
+     "Delta_hat_annual": -0.07262177971258645,
+     "p_two_sided": 0.8635136486351365,
+     "p_one_sided": 0.5027497250274973
+    },
+    "BookLeverageQuarterly": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 96,
+     "max_abs_LS_minus_hi_lo": 5.062616992290714e-14,
+     "b": 5,
+     "Delta_hat_annual": 0.01613744775952031,
+     "p_two_sided": 0.953004699530047,
+     "p_one_sided": 0.5110488951104889
+    },
+    "BrandCapital": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 72,
+     "max_abs_LS_minus_hi_lo": 9.769962616701378e-14,
+     "b": 5,
+     "Delta_hat_annual": 0.04324101236753706,
+     "p_two_sided": 0.9033096690330967,
+     "p_one_sided": 0.4443555644435556
+    },
+    "CBOperProfLagAT": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 48,
+     "max_abs_LS_minus_hi_lo": 8.038014698286133e-14,
+     "b": 4,
+     "Delta_hat_annual": 0.2003219845464286,
+     "p_two_sided": 0.6295370462953704,
+     "p_one_sided": 0.36526347365263473
+    },
+    "CBOperProfLagAT_q": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 48,
+     "max_abs_LS_minus_hi_lo": 9.947598300641403e-14,
+     "b": 4,
+     "Delta_hat_annual": 0.18172377751068056,
+     "p_two_sided": 0.6554344565543445,
+     "p_one_sided": 0.38576142385761425
+    },
+    "CFq": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 96,
+     "max_abs_LS_minus_hi_lo": 7.993605777301127e-14,
+     "b": 5,
+     "Delta_hat_annual": 0.1035088392393002,
+     "p_two_sided": 0.7553244675532447,
+     "p_one_sided": 0.4286571342865713
+    },
+    "CapTurnover": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 96,
+     "max_abs_LS_minus_hi_lo": 6.39349684306012e-14,
+     "b": 5,
+     "Delta_hat_annual": 0.24749551883494797,
+     "p_two_sided": 0.11198880111988802,
+     "p_one_sided": 0.036396360363963605
+    },
+    "CapTurnover_q": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 96,
+     "max_abs_LS_minus_hi_lo": 7.194245199571014e-14,
+     "b": 5,
+     "Delta_hat_annual": 0.10927343775650361,
+     "p_two_sided": 0.5375462453754625,
+     "p_one_sided": 0.29647035296470353
+    },
+    "ChNCOA": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 96,
+     "max_abs_LS_minus_hi_lo": 5.906386491005833e-14,
+     "b": 5,
+     "Delta_hat_annual": 0.06005679551415116,
+     "p_two_sided": 0.6017398260173983,
+     "p_one_sided": 0.3183681631836816
+    },
+    "ChNCOL": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 96,
+     "max_abs_LS_minus_hi_lo": 6.128431095930864e-14,
+     "b": 5,
+     "Delta_hat_annual": 0.02241583162320944,
+     "p_two_sided": 0.8252174782521747,
+     "p_one_sided": 0.41615838416158385
+    },
+    "ChPM": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 96,
+     "max_abs_LS_minus_hi_lo": 4.973799150320701e-14,
+     "b": 5,
+     "Delta_hat_annual": 0.04581777482651468,
+     "p_two_sided": 0.6160383961603839,
+     "p_one_sided": 0.3053694630536946
+    },
+    "ChangeRoA": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 96,
+     "max_abs_LS_minus_hi_lo": 7.271960811294775e-14,
+     "b": 5,
+     "Delta_hat_annual": 0.18206400635956627,
+     "p_two_sided": 0.0524947505249475,
+     "p_one_sided": 0.0244975502449755
+    },
+    "ChangeRoE": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 96,
+     "max_abs_LS_minus_hi_lo": 8.060219158778636e-14,
+     "b": 5,
+     "Delta_hat_annual": 0.13115483351206217,
+     "p_two_sided": 0.1526847315268473,
+     "p_one_sided": 0.0842915708429157
+    },
+    "DelSTI": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 96,
+     "max_abs_LS_minus_hi_lo": 6.744604874597826e-14,
+     "b": 5,
+     "Delta_hat_annual": -0.032520131273111624,
+     "p_two_sided": 0.5338466153384661,
+     "p_one_sided": 0.7141285871412859
+    },
+    "DelayAcct": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 84,
+     "max_abs_LS_minus_hi_lo": 5.062616992290714e-14,
+     "b": 5,
+     "Delta_hat_annual": -0.18637136222015915,
+     "p_two_sided": 0.42045795420457954,
+     "p_one_sided": 0.7724227577242275
+    },
+    "DelayNonAcct": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 84,
+     "max_abs_LS_minus_hi_lo": 8.038014698286133e-14,
+     "b": 5,
+     "Delta_hat_annual": -0.18277159043633323,
+     "p_two_sided": 0.2303769623037696,
+     "p_one_sided": 0.8604139586041396
+    },
+    "DivYield": {
+     "long_port": "04",
+     "short_port": "01",
+     "T": 96,
+     "max_abs_LS_minus_hi_lo": 7.194245199571014e-14,
+     "b": 5,
+     "Delta_hat_annual": 0.0808460938180307,
+     "p_two_sided": 0.5337466253374663,
+     "p_one_sided": 0.27377262273772623
+    },
+    "DivYieldAnn": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 96,
+     "max_abs_LS_minus_hi_lo": 5.240252676230739e-14,
+     "b": 5,
+     "Delta_hat_annual": 0.0635541906939967,
+     "p_two_sided": 0.8306169383061693,
+     "p_one_sided": 0.45395460453954606
+    },
+    "DownsideBeta": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 96,
+     "max_abs_LS_minus_hi_lo": 8.171241461241152e-14,
+     "b": 5,
+     "Delta_hat_annual": -0.34565434637513603,
+     "p_two_sided": 0.25777422257774224,
+     "p_one_sided": 0.8583141685831417
+    },
+    "EBM_q": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 96,
+     "max_abs_LS_minus_hi_lo": 3.019806626980426e-14,
+     "b": 5,
+     "Delta_hat_annual": -0.021103449659191403,
+     "p_two_sided": 0.8327167283271673,
+     "p_one_sided": 0.565043495650435
+    },
+    "EPq": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 96,
+     "max_abs_LS_minus_hi_lo": 4.629630012686903e-14,
+     "b": 5,
+     "Delta_hat_annual": -0.2941014419144168,
+     "p_two_sided": 0.1800819918008199,
+     "p_one_sided": 0.9338066193380662
+    },
+    "ETR": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 96,
+     "max_abs_LS_minus_hi_lo": 4.241051954068098e-14,
+     "b": 5,
+     "Delta_hat_annual": 0.029613222357957325,
+     "p_two_sided": 0.6196380361963804,
+     "p_one_sided": 0.30556944305569445
+    },
+    "EarningsConservatism": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 96,
+     "max_abs_LS_minus_hi_lo": 7.072120666862247e-14,
+     "b": 5,
+     "Delta_hat_annual": 0.04961984198887093,
+     "p_two_sided": 0.30746925307469253,
+     "p_one_sided": 0.15098490150984903
+    },
+    "EarningsPersistence": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 96,
+     "max_abs_LS_minus_hi_lo": 4.929390229335695e-14,
+     "b": 5,
+     "Delta_hat_annual": 0.10472010474526379,
+     "p_two_sided": 0.23267673232676733,
+     "p_one_sided": 0.11788821117888211
+    },
+    "EarningsPredictability": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 96,
+     "max_abs_LS_minus_hi_lo": 9.769962616701378e-14,
+     "b": 5,
+     "Delta_hat_annual": -0.8496049504364989,
+     "p_two_sided": 0.015298470152984701,
+     "p_one_sided": 0.989001099890011
+    },
+    "EarningsSmoothness": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 96,
+     "max_abs_LS_minus_hi_lo": 4.796163466380676e-14,
+     "b": 5,
+     "Delta_hat_annual": -0.018128712967350254,
+     "p_two_sided": 0.9542045795420458,
+     "p_one_sided": 0.48525147485251474
+    },
+    "EarningsTimeliness": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 96,
+     "max_abs_LS_minus_hi_lo": 7.283063041541027e-14,
+     "b": 5,
+     "Delta_hat_annual": -0.04775207783659951,
+     "p_two_sided": 0.3912608739126087,
+     "p_one_sided": 0.8461153884611539
+    },
+    "EarningsValueRelevance": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 96,
+     "max_abs_LS_minus_hi_lo": 7.138734048339757e-14,
+     "b": 5,
+     "Delta_hat_annual": 0.03527528298436706,
+     "p_two_sided": 0.7010298970102989,
+     "p_one_sided": 0.39676032396760325
+    },
+    "EntMult_q": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 96,
+     "max_abs_LS_minus_hi_lo": 8.038014698286133e-14,
+     "b": 5,
+     "Delta_hat_annual": 0.26142335463886984,
+     "p_two_sided": 0.2542745725427457,
+     "p_one_sided": 0.11598840115988401
+    },
+    "FRbook": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 96,
+     "max_abs_LS_minus_hi_lo": 7.605027718682322e-14,
+     "b": 5,
+     "Delta_hat_annual": 0.033257275467145894,
+     "p_two_sided": 0.7011298870112989,
+     "p_one_sided": 0.3554644535546445
+    },
+    "FailureProbability": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 96,
+     "max_abs_LS_minus_hi_lo": 6.084022174945858e-14,
+     "b": 5,
+     "Delta_hat_annual": 0.5837977305415348,
+     "p_two_sided": 0.0226977302269773,
+     "p_one_sided": 0.010698930106989302
+    },
+    "FailureProbabilityJune": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 96,
+     "max_abs_LS_minus_hi_lo": 9.947598300641403e-14,
+     "b": 5,
+     "Delta_hat_annual": -0.6489104606133693,
+     "p_two_sided": 0.12938706129387062,
+     "p_one_sided": 0.8913108689131087
+    },
+    "ForecastDispersionLT": {
+     "long_port": "02",
+     "short_port": "01",
+     "T": 96,
+     "max_abs_LS_minus_hi_lo": 4.973799150320701e-14,
+     "b": 5,
+     "Delta_hat_annual": -0.19614661440662434,
+     "p_two_sided": 0.18798120187981202,
+     "p_one_sided": 0.8996100389961004
+    },
+    "GPlag": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 84,
+     "max_abs_LS_minus_hi_lo": 6.106226635438361e-14,
+     "b": 5,
+     "Delta_hat_annual": 0.20545210550916088,
+     "p_two_sided": 0.2856714328567143,
+     "p_one_sided": 0.1513848615138486
+    },
+    "GPlag_q": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 84,
+     "max_abs_LS_minus_hi_lo": 8.08242361927114e-14,
+     "b": 5,
+     "Delta_hat_annual": 0.41908336178933175,
+     "p_two_sided": 0.21247875212478753,
+     "p_one_sided": 0.1451854814518548
+    },
+    "GrGMToGrSales": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 96,
+     "max_abs_LS_minus_hi_lo": 5.506879674488374e-14,
+     "b": 5,
+     "Delta_hat_annual": 0.16262572419917273,
+     "p_two_sided": 0.17528247175282471,
+     "p_one_sided": 0.08089191080891911
+    },
+    "GrSaleToGrReceivables": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 96,
+     "max_abs_LS_minus_hi_lo": 7.105427357601002e-14,
+     "b": 5,
+     "Delta_hat_annual": -0.16129123022824116,
+     "p_two_sided": 0.015298470152984701,
+     "p_one_sided": 0.9968003199680032
+    },
+    "IdioVolCAPM": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 96,
+     "max_abs_LS_minus_hi_lo": 9.237055564881302e-14,
+     "b": 5,
+     "Delta_hat_annual": -0.5668997998243439,
+     "p_two_sided": 0.1568843115688431,
+     "p_one_sided": 0.8891110888911109
+    },
+    "IdioVolQF": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 85,
+     "max_abs_LS_minus_hi_lo": 6.217248937900877e-14,
+     "b": 5,
+     "Delta_hat_annual": -0.9662249326965198,
+     "p_two_sided": 0.0030996900309969004,
+     "p_one_sided": 0.9993000699930007
+    },
+    "IntrinsicValue": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 96,
+     "max_abs_LS_minus_hi_lo": 5.062616992290714e-14,
+     "b": 5,
+     "Delta_hat_annual": 0.0946539520974064,
+     "p_two_sided": 0.7071292870712929,
+     "p_one_sided": 0.41385861413858616
+    },
+    "KZ": {
+     "long_port": "03",
+     "short_port": "01",
+     "T": 96,
+     "max_abs_LS_minus_hi_lo": 8.970602038971265e-14,
+     "b": 5,
+     "Delta_hat_annual": 0.31353513760439766,
+     "p_two_sided": 0.05369463053694631,
+     "p_one_sided": 0.027897210278972105
+    },
+    "KZ_q": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 96,
+     "max_abs_LS_minus_hi_lo": 8.260059303211165e-14,
+     "b": 5,
+     "Delta_hat_annual": -0.3245082034285473,
+     "p_two_sided": 0.0964903509649035,
+     "p_one_sided": 0.951004899510049
+    },
+    "LaborforceEfficiency": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 96,
+     "max_abs_LS_minus_hi_lo": 4.1300296516055823e-14,
+     "b": 5,
+     "Delta_hat_annual": -0.2646796666274862,
+     "p_two_sided": 0.0014998500149985001,
+     "p_one_sided": 0.9997000299970003
+    },
+    "Leverage_q": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 96,
+     "max_abs_LS_minus_hi_lo": 7.949196856316121e-14,
+     "b": 5,
+     "Delta_hat_annual": -0.2619620394264542,
+     "p_two_sided": 0.35596440355964404,
+     "p_one_sided": 0.83001699830017
+    },
+    "NetDebtPrice_q": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 96,
+     "max_abs_LS_minus_hi_lo": 9.592326932761353e-14,
+     "b": 5,
+     "Delta_hat_annual": -0.6019599963043794,
+     "p_two_sided": 0.008599140085991401,
+     "p_one_sided": 0.9954004599540046
+    },
+    "NetPayoutYield_q": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 96,
+     "max_abs_LS_minus_hi_lo": 4.5852210917018965e-14,
+     "b": 5,
+     "Delta_hat_annual": 0.14909731274740723,
+     "p_two_sided": 0.7014298570142986,
+     "p_one_sided": 0.40715928407159285
+    },
+    "OPLeverage_q": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 96,
+     "max_abs_LS_minus_hi_lo": 4.1744385725905886e-14,
+     "b": 5,
+     "Delta_hat_annual": 0.1865944369417136,
+     "p_two_sided": 0.4791520847915208,
+     "p_one_sided": 0.22817718228177183
+    },
+    "OScore_q": {
+     "long_port": "02",
+     "short_port": "01",
+     "T": 96,
+     "max_abs_LS_minus_hi_lo": 9.592326932761353e-14,
+     "b": 5,
+     "Delta_hat_annual": -0.4924153976697684,
+     "p_two_sided": 0.18548145185481452,
+     "p_one_sided": 0.853014698530147
+    },
+    "OperProfLag": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 96,
+     "max_abs_LS_minus_hi_lo": 8.970602038971265e-14,
+     "b": 5,
+     "Delta_hat_annual": 0.04345375521224395,
+     "p_two_sided": 0.775922407759224,
+     "p_one_sided": 0.42385761423857615
+    },
+    "OperProfLag_q": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 96,
+     "max_abs_LS_minus_hi_lo": 8.970602038971265e-14,
+     "b": 5,
+     "Delta_hat_annual": 0.17333893816317736,
+     "p_two_sided": 0.5481451854814519,
+     "p_one_sided": 0.34366563343665635
+    },
+    "OperProfRDLagAT": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 48,
+     "max_abs_LS_minus_hi_lo": 9.947598300641403e-14,
+     "b": 4,
+     "Delta_hat_annual": 0.0851505119532411,
+     "p_two_sided": 0.8258174182581742,
+     "p_one_sided": 0.47315268473152683
+    },
+    "OperProfRDLagAT_q": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 48,
+     "max_abs_LS_minus_hi_lo": 9.947598300641403e-14,
+     "b": 4,
+     "Delta_hat_annual": 0.29037222520476774,
+     "p_two_sided": 0.4961503849615039,
+     "p_one_sided": 0.2927707229277072
+    },
+    "OrgCapNoAdj": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 84,
+     "max_abs_LS_minus_hi_lo": 4.973799150320701e-14,
+     "b": 5,
+     "Delta_hat_annual": 0.5755981031317132,
+     "p_two_sided": 0.016698330166983303,
+     "p_one_sided": 0.009499050094990502
+    },
+    "PM": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 96,
+     "max_abs_LS_minus_hi_lo": 6.927791673660977e-14,
+     "b": 5,
+     "Delta_hat_annual": 0.0468406494621371,
+     "p_two_sided": 0.8655134486551345,
+     "p_one_sided": 0.4684531546845315
+    },
+    "PM_q": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 96,
+     "max_abs_LS_minus_hi_lo": 6.17284001691587e-14,
+     "b": 5,
+     "Delta_hat_annual": 0.40443689262809707,
+     "p_two_sided": 0.3163683631636836,
+     "p_one_sided": 0.24567543245675433
+    },
+    "PS_q": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 96,
+     "max_abs_LS_minus_hi_lo": 9.947598300641403e-14,
+     "b": 5,
+     "Delta_hat_annual": 0.21474643858558423,
+     "p_two_sided": 0.38306169383061695,
+     "p_one_sided": 0.22577742225777422
+    },
+    "PayoutYield_q": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 96,
+     "max_abs_LS_minus_hi_lo": 3.064215547965432e-14,
+     "b": 5,
+     "Delta_hat_annual": 0.1275511646848064,
+     "p_two_sided": 0.6322367763223677,
+     "p_one_sided": 0.38176182381761825
+    },
+    "RD_q": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 96,
+     "max_abs_LS_minus_hi_lo": 7.815970093361102e-14,
+     "b": 5,
+     "Delta_hat_annual": 0.21393429323781366,
+     "p_two_sided": 0.46535346465353467,
+     "p_one_sided": 0.18738126187381263
+    },
+    "ResidualMomentum6m": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 96,
+     "max_abs_LS_minus_hi_lo": 6.794564910705958e-14,
+     "b": 5,
+     "Delta_hat_annual": 0.1764231212805905,
+     "p_two_sided": 0.294970502949705,
+     "p_one_sided": 0.15058494150584942
+    },
+    "RetNOA": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 96,
+     "max_abs_LS_minus_hi_lo": 5.972999872483342e-14,
+     "b": 5,
+     "Delta_hat_annual": 0.01920806515669894,
+     "p_two_sided": 0.8611138886111389,
+     "p_one_sided": 0.44295570442955706
+    },
+    "RetNOA_q": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 96,
+     "max_abs_LS_minus_hi_lo": 5.773159728050814e-14,
+     "b": 5,
+     "Delta_hat_annual": 0.26119703928469856,
+     "p_two_sided": 0.19978002199780023,
+     "p_one_sided": 0.10278972102789721
+    },
+    "ReturnSkewCAPM": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 60,
+     "max_abs_LS_minus_hi_lo": 8.992806499463768e-14,
+     "b": 4,
+     "Delta_hat_annual": -0.1135829014965997,
+     "p_two_sided": 0.49125087491250874,
+     "p_one_sided": 0.6944305569443056
+    },
+    "ReturnSkewQF": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 49,
+     "max_abs_LS_minus_hi_lo": 4.04121180963557e-14,
+     "b": 4,
+     "Delta_hat_annual": -0.2523251762029502,
+     "p_two_sided": 0.09109089091090891,
+     "p_one_sided": 0.9473052694730527
+    },
+    "SP_q": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 96,
+     "max_abs_LS_minus_hi_lo": 9.947598300641403e-14,
+     "b": 5,
+     "Delta_hat_annual": -0.08064925202289291,
+     "p_two_sided": 0.7577242275772422,
+     "p_one_sided": 0.6376362363763624
+    },
+    "Tax_q": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 96,
+     "max_abs_LS_minus_hi_lo": 9.947598300641403e-14,
+     "b": 5,
+     "Delta_hat_annual": -0.06596714767583386,
+     "p_two_sided": 0.5398460153984601,
+     "p_one_sided": 0.7704229577042295
+    },
+    "WW": {
+     "long_port": "03",
+     "short_port": "01",
+     "T": 96,
+     "max_abs_LS_minus_hi_lo": 8.970602038971265e-14,
+     "b": 5,
+     "Delta_hat_annual": 0.08735017430123504,
+     "p_two_sided": 0.7570242975702429,
+     "p_one_sided": 0.3330666933306669
+    },
+    "WW_Q": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 96,
+     "max_abs_LS_minus_hi_lo": 1.0125233984581428e-13,
+     "b": 5,
+     "Delta_hat_annual": -0.02774886637708146,
+     "p_two_sided": 0.9427057294270573,
+     "p_one_sided": 0.48355164483551644
+    },
+    "ZScore": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 96,
+     "max_abs_LS_minus_hi_lo": 9.947598300641403e-14,
+     "b": 5,
+     "Delta_hat_annual": -0.71719305965866,
+     "p_two_sided": 0.012998700129987,
+     "p_one_sided": 0.9955004499550045
+    },
+    "ZScore_q": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 96,
+     "max_abs_LS_minus_hi_lo": 9.947598300641403e-14,
+     "b": 5,
+     "Delta_hat_annual": 0.4647762431936841,
+     "p_two_sided": 0.0570942905709429,
+     "p_one_sided": 0.0225977402259774
+    },
+    "betaCC": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 96,
+     "max_abs_LS_minus_hi_lo": 6.128431095930864e-14,
+     "b": 5,
+     "Delta_hat_annual": -0.03566313729437791,
+     "p_two_sided": 0.7275272472752725,
+     "p_one_sided": 0.631036896310369
+    },
+    "betaCR": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 96,
+     "max_abs_LS_minus_hi_lo": 5.861977570020827e-14,
+     "b": 5,
+     "Delta_hat_annual": 0.18560455066281167,
+     "p_two_sided": 0.23647635236476353,
+     "p_one_sided": 0.1466853314668533
+    },
+    "betaNet": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 96,
+     "max_abs_LS_minus_hi_lo": 6.039613253960852e-14,
+     "b": 5,
+     "Delta_hat_annual": -0.21426916483553993,
+     "p_two_sided": 0.3701629837016298,
+     "p_one_sided": 0.7752224777522247
+    },
+    "betaRC": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 96,
+     "max_abs_LS_minus_hi_lo": 4.973799150320701e-14,
+     "b": 5,
+     "Delta_hat_annual": 0.20768945266981154,
+     "p_two_sided": 0.27817218278172184,
+     "p_one_sided": 0.1374862513748625
+    },
+    "betaRR": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 96,
+     "max_abs_LS_minus_hi_lo": 9.059419880941277e-14,
+     "b": 5,
+     "Delta_hat_annual": -0.39350683906768724,
+     "p_two_sided": 0.26417358264173585,
+     "p_one_sided": 0.8325167483251675
+    },
+    "cashdebt": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 96,
+     "max_abs_LS_minus_hi_lo": 7.904787935331115e-14,
+     "b": 5,
+     "Delta_hat_annual": 0.19010877370355891,
+     "p_two_sided": 0.5825417458254175,
+     "p_one_sided": 0.3518648135186481
+    },
+    "cfpq": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 96,
+     "max_abs_LS_minus_hi_lo": 1.0125233984581428e-13,
+     "b": 5,
+     "Delta_hat_annual": 0.06571291893522792,
+     "p_two_sided": 0.8394160583941606,
+     "p_one_sided": 0.46265373462653736
+    },
+    "currat": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 96,
+     "max_abs_LS_minus_hi_lo": 6.0285110237146e-14,
+     "b": 5,
+     "Delta_hat_annual": 0.3670705509765283,
+     "p_two_sided": 0.0387961203879612,
+     "p_one_sided": 0.0188981101889811
+    },
+    "depr": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 96,
+     "max_abs_LS_minus_hi_lo": 5.062616992290714e-14,
+     "b": 5,
+     "Delta_hat_annual": 0.26194216984015345,
+     "p_two_sided": 0.2501749825017498,
+     "p_one_sided": 0.1260873912608739
+    },
+    "fgr5yrNoLag": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 96,
+     "max_abs_LS_minus_hi_lo": 6.128431095930864e-14,
+     "b": 5,
+     "Delta_hat_annual": 0.13200627054043407,
+     "p_two_sided": 0.5073492650734927,
+     "p_one_sided": 0.25637436256374363
+    },
+    "grcapx1y": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 96,
+     "max_abs_LS_minus_hi_lo": 4.263256414560601e-14,
+     "b": 5,
+     "Delta_hat_annual": -0.012422738348396254,
+     "p_two_sided": 0.9105089491050895,
+     "p_one_sided": 0.5532446755324467
+    },
+    "nanalyst": {
+     "long_port": "02",
+     "short_port": "01",
+     "T": 96,
+     "max_abs_LS_minus_hi_lo": 7.105427357601002e-14,
+     "b": 5,
+     "Delta_hat_annual": 0.08990399323045344,
+     "p_two_sided": 0.41675832416758324,
+     "p_one_sided": 0.24677532246775322
+    },
+    "pchcurrat": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 96,
+     "max_abs_LS_minus_hi_lo": 9.015010959956271e-14,
+     "b": 5,
+     "Delta_hat_annual": -0.03227056180457739,
+     "p_two_sided": 0.6059394060593941,
+     "p_one_sided": 0.7228277172282772
+    },
+    "pchdepr": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 96,
+     "max_abs_LS_minus_hi_lo": 8.08242361927114e-14,
+     "b": 5,
+     "Delta_hat_annual": -0.15537258889920613,
+     "p_two_sided": 0.10698930106989302,
+     "p_one_sided": 0.956004399560044
+    },
+    "pchgm_pchsale": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 96,
+     "max_abs_LS_minus_hi_lo": 7.016609515630989e-14,
+     "b": 5,
+     "Delta_hat_annual": 0.11515636252694271,
+     "p_two_sided": 0.35826417358264173,
+     "p_one_sided": 0.19738026197380262
+    },
+    "pchquick": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 96,
+     "max_abs_LS_minus_hi_lo": 8.01581023779363e-14,
+     "b": 5,
+     "Delta_hat_annual": -0.035027009155240395,
+     "p_two_sided": 0.6044395560443956,
+     "p_one_sided": 0.726027397260274
+    },
+    "pchsaleinv": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 96,
+     "max_abs_LS_minus_hi_lo": 7.083222897108499e-14,
+     "b": 5,
+     "Delta_hat_annual": -0.19951776762355408,
+     "p_two_sided": 0.006199380061993801,
+     "p_one_sided": 0.9956004399560044
+    },
+    "quick": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 96,
+     "max_abs_LS_minus_hi_lo": 5.950795411990839e-14,
+     "b": 5,
+     "Delta_hat_annual": 0.09191767358879038,
+     "p_two_sided": 0.7713228677132287,
+     "p_one_sided": 0.3574642535746425
+    },
+    "rd_sale": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 96,
+     "max_abs_LS_minus_hi_lo": 7.993605777301127e-14,
+     "b": 5,
+     "Delta_hat_annual": -0.18623075848941623,
+     "p_two_sided": 0.6159384061593841,
+     "p_one_sided": 0.6501349865013498
+    },
+    "rd_sale_q": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 96,
+     "max_abs_LS_minus_hi_lo": 7.815970093361102e-14,
+     "b": 5,
+     "Delta_hat_annual": -0.07959762232937156,
+     "p_two_sided": 0.8047195280471953,
+     "p_one_sided": 0.5623437656234377
+    },
+    "roavol": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 96,
+     "max_abs_LS_minus_hi_lo": 9.947598300641403e-14,
+     "b": 5,
+     "Delta_hat_annual": -0.4544628120616275,
+     "p_two_sided": 0.41985801419858015,
+     "p_one_sided": 0.7081291870812919
+    },
+    "roic": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 96,
+     "max_abs_LS_minus_hi_lo": 7.016609515630989e-14,
+     "b": 5,
+     "Delta_hat_annual": 0.22427084307618209,
+     "p_two_sided": 0.5348465153484652,
+     "p_one_sided": 0.33726627337266274
+    },
+    "salecash": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 96,
+     "max_abs_LS_minus_hi_lo": 7.904787935331115e-14,
+     "b": 5,
+     "Delta_hat_annual": -0.11391914902450201,
+     "p_two_sided": 0.6533346665333467,
+     "p_one_sided": 0.7012298770122988
+    },
+    "saleinv": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 96,
+     "max_abs_LS_minus_hi_lo": 4.746203430272544e-14,
+     "b": 5,
+     "Delta_hat_annual": 0.0701730365674443,
+     "p_two_sided": 0.44215578442155784,
+     "p_one_sided": 0.24967503249675033
+    },
+    "salerec": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 96,
+     "max_abs_LS_minus_hi_lo": 3.9190872769268026e-14,
+     "b": 5,
+     "Delta_hat_annual": -0.024216007473602138,
+     "p_two_sided": 0.89001099890011,
+     "p_one_sided": 0.5431456854314568
+    },
+    "secured": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 48,
+     "max_abs_LS_minus_hi_lo": 1.0014211682118912e-13,
+     "b": 4,
+     "Delta_hat_annual": -0.19115403017166005,
+     "p_two_sided": 0.06059394060593941,
+     "p_one_sided": 0.9773022697730227
+    },
+    "securedind": {
+     "long_port": "02",
+     "short_port": "01",
+     "T": 48,
+     "max_abs_LS_minus_hi_lo": 5.062616992290714e-14,
+     "b": 4,
+     "Delta_hat_annual": -0.20997551979176496,
+     "p_two_sided": 0.05019498050194981,
+     "p_one_sided": 0.9793020697930207
+    },
+    "sgr": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 96,
+     "max_abs_LS_minus_hi_lo": 8.08242361927114e-14,
+     "b": 5,
+     "Delta_hat_annual": -0.18144165727983752,
+     "p_two_sided": 0.08919108089191082,
+     "p_one_sided": 0.9501049895010499
+    },
+    "sgr_q": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 96,
+     "max_abs_LS_minus_hi_lo": 9.947598300641403e-14,
+     "b": 5,
+     "Delta_hat_annual": 0.24136779874469996,
+     "p_two_sided": 0.08859114088591141,
+     "p_one_sided": 0.036196380361963806
+    },
+    "tang_q": {
+     "long_port": "05",
+     "short_port": "01",
+     "T": 96,
+     "max_abs_LS_minus_hi_lo": 9.947598300641403e-14,
+     "b": 5,
+     "Delta_hat_annual": -0.25614014350314385,
+     "p_two_sided": 0.1377862213778622,
+     "p_one_sided": 0.8906109389061094
+    }
+   }
+  }
+ },
+ "gate": {
+  "rule": "PASS iff Holm-selected (Wolf one-sided p, Option B, gross) <= 10 of 114",
+  "n_selected": 3,
+  "verdict": "PASS"
+ },
+ "runtime_s": 54.8
+}

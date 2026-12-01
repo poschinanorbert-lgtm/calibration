@@ -1,0 +1,73 @@
+{
+ "spec": "FROZEN_SPEC_v2.1.md sha256 4670720bfb607d551a0a30265ed87d16f237b50b4b02750676e9fa9b99825a9f",
+ "data_stamp": {
+  "file": "OSAP_PlaceboPortsFull.parquet",
+  "partition": "train",
+  "cutoff": "2020-12-31",
+  "max_date": "2020-12-31",
+  "rows": 484269,
+  "sha256": "8dc456ba220c4baf41d087a6997a1706fea8426bdfb1a10e035023828a2e1911"
+ },
+ "n_family": 114,
+ "gate_max_selected": 10,
+ "fwer": 0.05,
+ "seed": 20261201,
+ "wolf_M": 10000,
+ "costs": "not applied at the gate (v2 s11, unchanged in v2.1)",
+ "gate": {
+  "rule": "PASS iff Holm-selected (Wolf one-sided p, Option B, gross) <= 10 of 114",
+  "n_selected": 3,
+  "verdict": "PASS"
+ },
+ "runtime_s": 54.8,
+ "variants": {
+  "B": {
+   "role": "GATE",
+   "primary_holm_wolf": {
+    "n_tested": 114,
+    "n_selected": 3,
+    "share": 0.02631578947368421,
+    "selected": [
+     "AssetTurnover",
+     "BetaSquared",
+     "EPq"
+    ],
+    "n_raw_p_lt_005": 18,
+    "min_p": 9.999000099990002e-05
+   },
+   "crosscheck_stepm_zero_filled": {
+    "n_selected": 0,
+    "selected": [],
+    "panel_T": 564,
+    "block_size": 23
+   },
+   "crosscheck_spa": {
+    "lower": 0.014,
+    "consistent": 0.255,
+    "upper": 0.2795
+   }
+  },
+  "A": {
+   "role": "sensitivity (not gated)",
+   "primary_holm_wolf": {
+    "n_tested": 114,
+    "n_selected": 0,
+    "share": 0.0,
+    "selected": [],
+    "n_raw_p_lt_005": 10,
+    "min_p": 0.0007999200079992001
+   },
+   "crosscheck_stepm_zero_filled": {
+    "n_selected": 0,
+    "selected": [],
+    "panel_T": 96,
+    "block_size": 9
+   },
+   "crosscheck_spa": {
+    "lower": 0.1515,
+    "consistent": 0.206,
+    "upper": 0.2125
+   }
+  }
+ }
+}

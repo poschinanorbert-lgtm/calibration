@@ -73,8 +73,9 @@ class TestGuard(unittest.TestCase):
             G.load_parquet(self.pq, "train", expected_sha256="0" * 64, **self.kw())
 
     def test_4_no_direct_raw_reads(self):
-        """Only partition_guard.py (and the t116u header-only pinning script) may open parquet files of the repo."""
+        """Only partition_guard.py (and the t116u/t127u header-only pinning scripts) may open parquet files of the repo."""
         allowed = {os.path.join("m01", "partition_guard.py"), os.path.join("m01", "data_pin_t116u.py"),
+                   os.path.join("m01", "data_pin_t127u.py"),
                    os.path.join("m01", "test_partition_guard.py")}
         pat = re.compile(r"read_parquet|pq\.read_table|ParquetFile\(|pd\.read_csv\([^)]*(PortsFull|LSret|Predictors|Placebos)")
         bad = []
