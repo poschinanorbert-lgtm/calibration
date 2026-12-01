@@ -87,13 +87,14 @@ def build_long(longret, k1_long, doc, opt):
     return out
 
 
-def combos(series, ls_full, doc, opt):
+def combos(series, ls_full, doc, opt, variants=None, exclude=()):
     """C1 1/N, C2 trailing-120m-mean weights (positive part, normalised; OUR ADAPTATION v2 s4), C3 factor momentum (hold
     components with positive trailing 12-month gross sum, equal weight; none held -> 0). Weights use gross LS returns of
     months <= t-1 only; they are applied to each variant's component series (component K1 + short cost; switching cost
     between components NOT charged and netting across components ignored: approximation)."""
     c = COMBOS[opt]
-    elig = sorted(s for s in series if doc[s]["year"] <= c["max_year"])
+    # v2.3 DRAFT: variants / exclude (no_cost_data components) are optional; defaults reproduce step 4 exactly
+    elig = sorted(s for s in series if doc[s]["year"] <= c["max_year"] and s not in set(exclude))
     months = pd.period_range(c["start"], P.TRAIN_END, freq="M")
     full = pd.period_range(ls_full.index.min(), P.TRAIN_END, freq="M")
     Gf = ls_full[elig].reindex(full)
@@ -101,7 +102,7 @@ def combos(series, ls_full, doc, opt):
     m3 = Gf.shift(1).rolling(C3_LOOKBACK, min_periods=C3_LOOKBACK).sum().reindex(months)
     out = {k: {} for k in ("C1", "C2", "C3")}
     diag = dict(eligible=len(elig), start=c["start"], end=str(P.TRAIN_END))
-    for var in V.VARIANTS:
+    for var in (variants or V.VARIANTS):
         R = pd.DataFrame({s: series[s][var] for s in elig}).reindex(months)
         ok = R.notna()
         out["C1"][var] = R.mean(axis=1).dropna()

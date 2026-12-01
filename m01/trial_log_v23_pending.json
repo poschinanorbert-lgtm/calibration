@@ -1,0 +1,3252 @@
+{
+ "notes": {
+  "existing_rows_used": {
+   "rule_01": "benchmark (buy-and-hold)",
+   "rule_02": "= T2 BLL 1-200 day SMA",
+   "rule_03": "tested as T3 long/flat 12-month TSMOM (dual/relative part not implementable)",
+   "rule_04": "control (coin flip), reported",
+   "rule_07": "NOT tested in v2.3 (no published source)",
+   "rule_08": "NOT tested in v2.3 (no verified published source)"
+  },
+  "n_new_rows": 647,
+  "n_new_trials": 646,
+  "status": "PENDING: not inserted; insert only after sign-off #2"
+ },
+ "rows": [
+  {
+   "id": "spec_v2.3",
+   "name": "SPEC_v2.3 FROZEN (owner sign-off #2)",
+   "source": "sha256:<SPEC_v2.3 sha256 at freeze> commit <freeze commit>"
+  },
+  {
+   "id": "ls22_AM",
+   "name": "LS_AM_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_AOP",
+   "name": "LS_AOP_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_AbnormalAccruals",
+   "name": "LS_AbnormalAccruals_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_Accruals",
+   "name": "LS_Accruals_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_AccrualsBM",
+   "name": "LS_AccrualsBM_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_Activism1",
+   "name": "LS_Activism1_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_Activism2",
+   "name": "LS_Activism2_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_AdExp",
+   "name": "LS_AdExp_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_AgeIPO",
+   "name": "LS_AgeIPO_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_AnalystRevision",
+   "name": "LS_AnalystRevision_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_AnalystValue",
+   "name": "LS_AnalystValue_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_AnnouncementReturn",
+   "name": "LS_AnnouncementReturn_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_AssetGrowth",
+   "name": "LS_AssetGrowth_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_BM",
+   "name": "LS_BM_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_BMdec",
+   "name": "LS_BMdec_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_BPEBM",
+   "name": "LS_BPEBM_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_Beta",
+   "name": "LS_Beta_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_BetaFP",
+   "name": "LS_BetaFP_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_BetaLiquidityPS",
+   "name": "LS_BetaLiquidityPS_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_BetaTailRisk",
+   "name": "LS_BetaTailRisk_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_BidAskSpread",
+   "name": "LS_BidAskSpread_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_BookLeverage",
+   "name": "LS_BookLeverage_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_BrandInvest",
+   "name": "LS_BrandInvest_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_CBOperProf",
+   "name": "LS_CBOperProf_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_CF",
+   "name": "LS_CF_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_CPVolSpread",
+   "name": "LS_CPVolSpread_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_Cash",
+   "name": "LS_Cash_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_CashProd",
+   "name": "LS_CashProd_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_ChAssetTurnover",
+   "name": "LS_ChAssetTurnover_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_ChEQ",
+   "name": "LS_ChEQ_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_ChForecastAccrual",
+   "name": "LS_ChForecastAccrual_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_ChInv",
+   "name": "LS_ChInv_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_ChInvIA",
+   "name": "LS_ChInvIA_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_ChNAnalyst",
+   "name": "LS_ChNAnalyst_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_ChNNCOA",
+   "name": "LS_ChNNCOA_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_ChNWC",
+   "name": "LS_ChNWC_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_ChTax",
+   "name": "LS_ChTax_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_ChangeInRecommendation",
+   "name": "LS_ChangeInRecommendation_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_CitationsRD",
+   "name": "LS_CitationsRD_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_CompEquIss",
+   "name": "LS_CompEquIss_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_CompositeDebtIssuance",
+   "name": "LS_CompositeDebtIssuance_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_ConsRecomm",
+   "name": "LS_ConsRecomm_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_ConvDebt",
+   "name": "LS_ConvDebt_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_CoskewACX",
+   "name": "LS_CoskewACX_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_Coskewness",
+   "name": "LS_Coskewness_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_CredRatDG",
+   "name": "LS_CredRatDG_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_CustomerMomentum",
+   "name": "LS_CustomerMomentum_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_DebtIssuance",
+   "name": "LS_DebtIssuance_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_DelBreadth",
+   "name": "LS_DelBreadth_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_DelCOA",
+   "name": "LS_DelCOA_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_DelCOL",
+   "name": "LS_DelCOL_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_DelDRC",
+   "name": "LS_DelDRC_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_DelEqu",
+   "name": "LS_DelEqu_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_DelFINL",
+   "name": "LS_DelFINL_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_DelLTI",
+   "name": "LS_DelLTI_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_DelNetFin",
+   "name": "LS_DelNetFin_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_DivInit",
+   "name": "LS_DivInit_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_DivOmit",
+   "name": "LS_DivOmit_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_DivSeason",
+   "name": "LS_DivSeason_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_DivYieldST",
+   "name": "LS_DivYieldST_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_DolVol",
+   "name": "LS_DolVol_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_DownRecomm",
+   "name": "LS_DownRecomm_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_EBM",
+   "name": "LS_EBM_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_EP",
+   "name": "LS_EP_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_EarnSupBig",
+   "name": "LS_EarnSupBig_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_EarningsConsistency",
+   "name": "LS_EarningsConsistency_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_EarningsForecastDisparity",
+   "name": "LS_EarningsForecastDisparity_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_EarningsStreak",
+   "name": "LS_EarningsStreak_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_EarningsSurprise",
+   "name": "LS_EarningsSurprise_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_EntMult",
+   "name": "LS_EntMult_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_EquityDuration",
+   "name": "LS_EquityDuration_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_ExchSwitch",
+   "name": "LS_ExchSwitch_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_ExclExp",
+   "name": "LS_ExclExp_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_FEPS",
+   "name": "LS_FEPS_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_FR",
+   "name": "LS_FR_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_FirmAge",
+   "name": "LS_FirmAge_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_FirmAgeMom",
+   "name": "LS_FirmAgeMom_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_ForecastDispersion",
+   "name": "LS_ForecastDispersion_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_Frontier",
+   "name": "LS_Frontier_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_GP",
+   "name": "LS_GP_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_Governance",
+   "name": "LS_Governance_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_GrAdExp",
+   "name": "LS_GrAdExp_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_GrLTNOA",
+   "name": "LS_GrLTNOA_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_GrSaleToGrInv",
+   "name": "LS_GrSaleToGrInv_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_GrSaleToGrOverhead",
+   "name": "LS_GrSaleToGrOverhead_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_Herf",
+   "name": "LS_Herf_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_HerfAsset",
+   "name": "LS_HerfAsset_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_HerfBE",
+   "name": "LS_HerfBE_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_High52",
+   "name": "LS_High52_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_IO_ShortInterest",
+   "name": "LS_IO_ShortInterest_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_IdioVol3F",
+   "name": "LS_IdioVol3F_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_IdioVolAHT",
+   "name": "LS_IdioVolAHT_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_Illiquidity",
+   "name": "LS_Illiquidity_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_IndIPO",
+   "name": "LS_IndIPO_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_IndMom",
+   "name": "LS_IndMom_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_IndRetBig",
+   "name": "LS_IndRetBig_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_IntMom",
+   "name": "LS_IntMom_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_IntanBM",
+   "name": "LS_IntanBM_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_IntanCFP",
+   "name": "LS_IntanCFP_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_IntanEP",
+   "name": "LS_IntanEP_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_IntanSP",
+   "name": "LS_IntanSP_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_InvGrowth",
+   "name": "LS_InvGrowth_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_InvestPPEInv",
+   "name": "LS_InvestPPEInv_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_Investment",
+   "name": "LS_Investment_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_LRreversal",
+   "name": "LS_LRreversal_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_Leverage",
+   "name": "LS_Leverage_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_MRreversal",
+   "name": "LS_MRreversal_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_MS",
+   "name": "LS_MS_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_MaxRet",
+   "name": "LS_MaxRet_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_MeanRankRevGrowth",
+   "name": "LS_MeanRankRevGrowth_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_Mom12m",
+   "name": "LS_Mom12m_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_Mom12mOffSeason",
+   "name": "LS_Mom12mOffSeason_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_Mom6m",
+   "name": "LS_Mom6m_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_Mom6mJunk",
+   "name": "LS_Mom6mJunk_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_MomOffSeason",
+   "name": "LS_MomOffSeason_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_MomOffSeason06YrPlus",
+   "name": "LS_MomOffSeason06YrPlus_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_MomOffSeason11YrPlus",
+   "name": "LS_MomOffSeason11YrPlus_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_MomOffSeason16YrPlus",
+   "name": "LS_MomOffSeason16YrPlus_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_MomRev",
+   "name": "LS_MomRev_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_MomSeason",
+   "name": "LS_MomSeason_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_MomSeason06YrPlus",
+   "name": "LS_MomSeason06YrPlus_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_MomSeason11YrPlus",
+   "name": "LS_MomSeason11YrPlus_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_MomSeason16YrPlus",
+   "name": "LS_MomSeason16YrPlus_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_MomSeasonShort",
+   "name": "LS_MomSeasonShort_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_MomVol",
+   "name": "LS_MomVol_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_NOA",
+   "name": "LS_NOA_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_NetDebtFinance",
+   "name": "LS_NetDebtFinance_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_NetDebtPrice",
+   "name": "LS_NetDebtPrice_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_NetEquityFinance",
+   "name": "LS_NetEquityFinance_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_NetPayoutYield",
+   "name": "LS_NetPayoutYield_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_NumEarnIncrease",
+   "name": "LS_NumEarnIncrease_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_OPLeverage",
+   "name": "LS_OPLeverage_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_OScore",
+   "name": "LS_OScore_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_OperProf",
+   "name": "LS_OperProf_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_OperProfRD",
+   "name": "LS_OperProfRD_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_OptionVolume1",
+   "name": "LS_OptionVolume1_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_OptionVolume2",
+   "name": "LS_OptionVolume2_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_OrderBacklog",
+   "name": "LS_OrderBacklog_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_OrderBacklogChg",
+   "name": "LS_OrderBacklogChg_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_OrgCap",
+   "name": "LS_OrgCap_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_PS",
+   "name": "LS_PS_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_PatentsRD",
+   "name": "LS_PatentsRD_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_PayoutYield",
+   "name": "LS_PayoutYield_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_PctAcc",
+   "name": "LS_PctAcc_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_PctTotAcc",
+   "name": "LS_PctTotAcc_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_PredictedFE",
+   "name": "LS_PredictedFE_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_Price",
+   "name": "LS_Price_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_PriceDelayRsq",
+   "name": "LS_PriceDelayRsq_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_PriceDelaySlope",
+   "name": "LS_PriceDelaySlope_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_PriceDelayTstat",
+   "name": "LS_PriceDelayTstat_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_ProbInformedTrading",
+   "name": "LS_ProbInformedTrading_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_RD",
+   "name": "LS_RD_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_RDAbility",
+   "name": "LS_RDAbility_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_RDIPO",
+   "name": "LS_RDIPO_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_RDS",
+   "name": "LS_RDS_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_RDcap",
+   "name": "LS_RDcap_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_REV6",
+   "name": "LS_REV6_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_RIO_Disp",
+   "name": "LS_RIO_Disp_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_RIO_MB",
+   "name": "LS_RIO_MB_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_RIO_Turnover",
+   "name": "LS_RIO_Turnover_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_RIO_Volatility",
+   "name": "LS_RIO_Volatility_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_RIVolSpread",
+   "name": "LS_RIVolSpread_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_RealizedVol",
+   "name": "LS_RealizedVol_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_Recomm_ShortInterest",
+   "name": "LS_Recomm_ShortInterest_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_ResidualMomentum",
+   "name": "LS_ResidualMomentum_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_ReturnSkew",
+   "name": "LS_ReturnSkew_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_ReturnSkew3F",
+   "name": "LS_ReturnSkew3F_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_RevenueSurprise",
+   "name": "LS_RevenueSurprise_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_RoE",
+   "name": "LS_RoE_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_SP",
+   "name": "LS_SP_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_STreversal",
+   "name": "LS_STreversal_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_ShareIss1Y",
+   "name": "LS_ShareIss1Y_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_ShareIss5Y",
+   "name": "LS_ShareIss5Y_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_ShareRepurchase",
+   "name": "LS_ShareRepurchase_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_ShareVol",
+   "name": "LS_ShareVol_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_ShortInterest",
+   "name": "LS_ShortInterest_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_Size",
+   "name": "LS_Size_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_SmileSlope",
+   "name": "LS_SmileSlope_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_Spinoff",
+   "name": "LS_Spinoff_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_SurpriseRD",
+   "name": "LS_SurpriseRD_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_Tax",
+   "name": "LS_Tax_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_TotalAccruals",
+   "name": "LS_TotalAccruals_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_TrendFactor",
+   "name": "LS_TrendFactor_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_UpRecomm",
+   "name": "LS_UpRecomm_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_VarCF",
+   "name": "LS_VarCF_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_VolMkt",
+   "name": "LS_VolMkt_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_VolSD",
+   "name": "LS_VolSD_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_VolumeTrend",
+   "name": "LS_VolumeTrend_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_XFIN",
+   "name": "LS_XFIN_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_betaVIX",
+   "name": "LS_betaVIX_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_cfp",
+   "name": "LS_cfp_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_dCPVolSpread",
+   "name": "LS_dCPVolSpread_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_dNoa",
+   "name": "LS_dNoa_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_dVolCall",
+   "name": "LS_dVolCall_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_dVolPut",
+   "name": "LS_dVolPut_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_fgr5yrLag",
+   "name": "LS_fgr5yrLag_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_grcapx",
+   "name": "LS_grcapx_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_grcapx3y",
+   "name": "LS_grcapx3y_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_hire",
+   "name": "LS_hire_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_iomom_cust",
+   "name": "LS_iomom_cust_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_iomom_supp",
+   "name": "LS_iomom_supp_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_realestate",
+   "name": "LS_realestate_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_retConglomerate",
+   "name": "LS_retConglomerate_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_roaq",
+   "name": "LS_roaq_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_sfe",
+   "name": "LS_sfe_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_sinAlgo",
+   "name": "LS_sinAlgo_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_skew1",
+   "name": "LS_skew1_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_std_turn",
+   "name": "LS_std_turn_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_tang",
+   "name": "LS_tang_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_zerotrade12M",
+   "name": "LS_zerotrade12M_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_zerotrade1M",
+   "name": "LS_zerotrade1M_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_zerotrade6M",
+   "name": "LS_zerotrade6M_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_C1",
+   "name": "LS_C1_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_C2",
+   "name": "LS_C2_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls22_C3",
+   "name": "LS_C3_v2.2_step4",
+   "source": "t129u commit f984414 (FROZEN_SPEC_v2.2)"
+  },
+  {
+   "id": "ls23_AM",
+   "name": "LS_AM_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_AOP",
+   "name": "LS_AOP_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_AbnormalAccruals",
+   "name": "LS_AbnormalAccruals_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_Accruals",
+   "name": "LS_Accruals_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_AccrualsBM",
+   "name": "LS_AccrualsBM_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_Activism1",
+   "name": "LS_Activism1_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_Activism2",
+   "name": "LS_Activism2_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_AdExp",
+   "name": "LS_AdExp_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_AgeIPO",
+   "name": "LS_AgeIPO_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_AnalystRevision",
+   "name": "LS_AnalystRevision_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_AnalystValue",
+   "name": "LS_AnalystValue_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_AnnouncementReturn",
+   "name": "LS_AnnouncementReturn_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_AssetGrowth",
+   "name": "LS_AssetGrowth_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_BM",
+   "name": "LS_BM_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_BMdec",
+   "name": "LS_BMdec_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_BPEBM",
+   "name": "LS_BPEBM_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_Beta",
+   "name": "LS_Beta_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_BetaFP",
+   "name": "LS_BetaFP_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_BetaLiquidityPS",
+   "name": "LS_BetaLiquidityPS_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_BetaTailRisk",
+   "name": "LS_BetaTailRisk_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_BidAskSpread",
+   "name": "LS_BidAskSpread_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_BookLeverage",
+   "name": "LS_BookLeverage_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_BrandInvest",
+   "name": "LS_BrandInvest_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_CBOperProf",
+   "name": "LS_CBOperProf_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_CF",
+   "name": "LS_CF_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_CPVolSpread",
+   "name": "LS_CPVolSpread_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_Cash",
+   "name": "LS_Cash_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_CashProd",
+   "name": "LS_CashProd_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_ChAssetTurnover",
+   "name": "LS_ChAssetTurnover_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_ChEQ",
+   "name": "LS_ChEQ_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_ChForecastAccrual",
+   "name": "LS_ChForecastAccrual_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_ChInv",
+   "name": "LS_ChInv_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_ChInvIA",
+   "name": "LS_ChInvIA_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_ChNAnalyst",
+   "name": "LS_ChNAnalyst_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_ChNNCOA",
+   "name": "LS_ChNNCOA_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_ChNWC",
+   "name": "LS_ChNWC_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_ChTax",
+   "name": "LS_ChTax_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_ChangeInRecommendation",
+   "name": "LS_ChangeInRecommendation_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_CitationsRD",
+   "name": "LS_CitationsRD_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_CompEquIss",
+   "name": "LS_CompEquIss_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_CompositeDebtIssuance",
+   "name": "LS_CompositeDebtIssuance_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_ConsRecomm",
+   "name": "LS_ConsRecomm_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_ConvDebt",
+   "name": "LS_ConvDebt_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_CoskewACX",
+   "name": "LS_CoskewACX_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_Coskewness",
+   "name": "LS_Coskewness_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_CredRatDG",
+   "name": "LS_CredRatDG_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_CustomerMomentum",
+   "name": "LS_CustomerMomentum_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_DebtIssuance",
+   "name": "LS_DebtIssuance_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_DelBreadth",
+   "name": "LS_DelBreadth_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_DelCOA",
+   "name": "LS_DelCOA_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_DelCOL",
+   "name": "LS_DelCOL_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_DelDRC",
+   "name": "LS_DelDRC_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_DelEqu",
+   "name": "LS_DelEqu_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_DelFINL",
+   "name": "LS_DelFINL_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_DelLTI",
+   "name": "LS_DelLTI_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_DelNetFin",
+   "name": "LS_DelNetFin_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_DivInit",
+   "name": "LS_DivInit_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_DivOmit",
+   "name": "LS_DivOmit_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_DivSeason",
+   "name": "LS_DivSeason_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_DivYieldST",
+   "name": "LS_DivYieldST_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_DolVol",
+   "name": "LS_DolVol_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_DownRecomm",
+   "name": "LS_DownRecomm_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_EBM",
+   "name": "LS_EBM_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_EP",
+   "name": "LS_EP_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_EarnSupBig",
+   "name": "LS_EarnSupBig_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_EarningsConsistency",
+   "name": "LS_EarningsConsistency_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_EarningsForecastDisparity",
+   "name": "LS_EarningsForecastDisparity_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_EarningsStreak",
+   "name": "LS_EarningsStreak_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_EarningsSurprise",
+   "name": "LS_EarningsSurprise_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_EntMult",
+   "name": "LS_EntMult_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_EquityDuration",
+   "name": "LS_EquityDuration_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_ExchSwitch",
+   "name": "LS_ExchSwitch_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_ExclExp",
+   "name": "LS_ExclExp_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_FEPS",
+   "name": "LS_FEPS_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_FR",
+   "name": "LS_FR_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_FirmAge",
+   "name": "LS_FirmAge_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_FirmAgeMom",
+   "name": "LS_FirmAgeMom_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_ForecastDispersion",
+   "name": "LS_ForecastDispersion_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_Frontier",
+   "name": "LS_Frontier_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_GP",
+   "name": "LS_GP_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_Governance",
+   "name": "LS_Governance_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_GrAdExp",
+   "name": "LS_GrAdExp_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_GrLTNOA",
+   "name": "LS_GrLTNOA_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_GrSaleToGrInv",
+   "name": "LS_GrSaleToGrInv_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_GrSaleToGrOverhead",
+   "name": "LS_GrSaleToGrOverhead_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_Herf",
+   "name": "LS_Herf_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_HerfAsset",
+   "name": "LS_HerfAsset_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_HerfBE",
+   "name": "LS_HerfBE_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_High52",
+   "name": "LS_High52_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_IO_ShortInterest",
+   "name": "LS_IO_ShortInterest_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_IdioVol3F",
+   "name": "LS_IdioVol3F_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_IdioVolAHT",
+   "name": "LS_IdioVolAHT_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_Illiquidity",
+   "name": "LS_Illiquidity_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_IndIPO",
+   "name": "LS_IndIPO_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_IndMom",
+   "name": "LS_IndMom_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_IndRetBig",
+   "name": "LS_IndRetBig_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_IntMom",
+   "name": "LS_IntMom_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_IntanBM",
+   "name": "LS_IntanBM_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_IntanCFP",
+   "name": "LS_IntanCFP_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_IntanEP",
+   "name": "LS_IntanEP_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_IntanSP",
+   "name": "LS_IntanSP_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_InvGrowth",
+   "name": "LS_InvGrowth_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_InvestPPEInv",
+   "name": "LS_InvestPPEInv_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_Investment",
+   "name": "LS_Investment_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_LRreversal",
+   "name": "LS_LRreversal_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_Leverage",
+   "name": "LS_Leverage_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_MRreversal",
+   "name": "LS_MRreversal_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_MS",
+   "name": "LS_MS_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_MaxRet",
+   "name": "LS_MaxRet_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_MeanRankRevGrowth",
+   "name": "LS_MeanRankRevGrowth_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_Mom12m",
+   "name": "LS_Mom12m_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_Mom12mOffSeason",
+   "name": "LS_Mom12mOffSeason_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_Mom6m",
+   "name": "LS_Mom6m_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_Mom6mJunk",
+   "name": "LS_Mom6mJunk_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_MomOffSeason",
+   "name": "LS_MomOffSeason_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_MomOffSeason06YrPlus",
+   "name": "LS_MomOffSeason06YrPlus_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_MomOffSeason11YrPlus",
+   "name": "LS_MomOffSeason11YrPlus_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_MomOffSeason16YrPlus",
+   "name": "LS_MomOffSeason16YrPlus_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_MomRev",
+   "name": "LS_MomRev_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_MomSeason",
+   "name": "LS_MomSeason_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_MomSeason06YrPlus",
+   "name": "LS_MomSeason06YrPlus_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_MomSeason11YrPlus",
+   "name": "LS_MomSeason11YrPlus_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_MomSeason16YrPlus",
+   "name": "LS_MomSeason16YrPlus_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_MomSeasonShort",
+   "name": "LS_MomSeasonShort_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_MomVol",
+   "name": "LS_MomVol_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_NOA",
+   "name": "LS_NOA_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_NetDebtFinance",
+   "name": "LS_NetDebtFinance_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_NetDebtPrice",
+   "name": "LS_NetDebtPrice_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_NetEquityFinance",
+   "name": "LS_NetEquityFinance_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_NetPayoutYield",
+   "name": "LS_NetPayoutYield_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_NumEarnIncrease",
+   "name": "LS_NumEarnIncrease_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_OPLeverage",
+   "name": "LS_OPLeverage_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_OScore",
+   "name": "LS_OScore_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_OperProf",
+   "name": "LS_OperProf_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_OperProfRD",
+   "name": "LS_OperProfRD_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_OptionVolume1",
+   "name": "LS_OptionVolume1_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_OptionVolume2",
+   "name": "LS_OptionVolume2_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_OrderBacklog",
+   "name": "LS_OrderBacklog_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_OrderBacklogChg",
+   "name": "LS_OrderBacklogChg_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_OrgCap",
+   "name": "LS_OrgCap_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_PS",
+   "name": "LS_PS_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_PatentsRD",
+   "name": "LS_PatentsRD_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_PayoutYield",
+   "name": "LS_PayoutYield_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_PctAcc",
+   "name": "LS_PctAcc_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_PctTotAcc",
+   "name": "LS_PctTotAcc_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_PredictedFE",
+   "name": "LS_PredictedFE_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_Price",
+   "name": "LS_Price_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_PriceDelayRsq",
+   "name": "LS_PriceDelayRsq_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_PriceDelaySlope",
+   "name": "LS_PriceDelaySlope_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_PriceDelayTstat",
+   "name": "LS_PriceDelayTstat_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_ProbInformedTrading",
+   "name": "LS_ProbInformedTrading_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_RD",
+   "name": "LS_RD_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_RDAbility",
+   "name": "LS_RDAbility_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_RDIPO",
+   "name": "LS_RDIPO_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_RDS",
+   "name": "LS_RDS_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_RDcap",
+   "name": "LS_RDcap_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_REV6",
+   "name": "LS_REV6_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_RIO_Disp",
+   "name": "LS_RIO_Disp_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_RIO_MB",
+   "name": "LS_RIO_MB_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_RIO_Turnover",
+   "name": "LS_RIO_Turnover_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_RIO_Volatility",
+   "name": "LS_RIO_Volatility_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_RIVolSpread",
+   "name": "LS_RIVolSpread_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_RealizedVol",
+   "name": "LS_RealizedVol_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_Recomm_ShortInterest",
+   "name": "LS_Recomm_ShortInterest_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_ResidualMomentum",
+   "name": "LS_ResidualMomentum_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_ReturnSkew",
+   "name": "LS_ReturnSkew_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_ReturnSkew3F",
+   "name": "LS_ReturnSkew3F_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_RevenueSurprise",
+   "name": "LS_RevenueSurprise_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_RoE",
+   "name": "LS_RoE_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_SP",
+   "name": "LS_SP_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_STreversal",
+   "name": "LS_STreversal_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_ShareIss1Y",
+   "name": "LS_ShareIss1Y_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_ShareIss5Y",
+   "name": "LS_ShareIss5Y_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_ShareRepurchase",
+   "name": "LS_ShareRepurchase_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_ShareVol",
+   "name": "LS_ShareVol_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_ShortInterest",
+   "name": "LS_ShortInterest_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_Size",
+   "name": "LS_Size_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_SmileSlope",
+   "name": "LS_SmileSlope_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_Spinoff",
+   "name": "LS_Spinoff_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_SurpriseRD",
+   "name": "LS_SurpriseRD_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_Tax",
+   "name": "LS_Tax_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_TotalAccruals",
+   "name": "LS_TotalAccruals_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_TrendFactor",
+   "name": "LS_TrendFactor_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_UpRecomm",
+   "name": "LS_UpRecomm_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_VarCF",
+   "name": "LS_VarCF_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_VolMkt",
+   "name": "LS_VolMkt_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_VolSD",
+   "name": "LS_VolSD_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_VolumeTrend",
+   "name": "LS_VolumeTrend_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_XFIN",
+   "name": "LS_XFIN_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_betaVIX",
+   "name": "LS_betaVIX_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_cfp",
+   "name": "LS_cfp_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_dCPVolSpread",
+   "name": "LS_dCPVolSpread_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_dNoa",
+   "name": "LS_dNoa_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_dVolCall",
+   "name": "LS_dVolCall_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_dVolPut",
+   "name": "LS_dVolPut_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_fgr5yrLag",
+   "name": "LS_fgr5yrLag_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_grcapx",
+   "name": "LS_grcapx_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_grcapx3y",
+   "name": "LS_grcapx3y_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_hire",
+   "name": "LS_hire_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_iomom_cust",
+   "name": "LS_iomom_cust_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_iomom_supp",
+   "name": "LS_iomom_supp_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_realestate",
+   "name": "LS_realestate_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_retConglomerate",
+   "name": "LS_retConglomerate_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_roaq",
+   "name": "LS_roaq_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_sfe",
+   "name": "LS_sfe_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_sinAlgo",
+   "name": "LS_sinAlgo_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_skew1",
+   "name": "LS_skew1_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_std_turn",
+   "name": "LS_std_turn_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_tang",
+   "name": "LS_tang_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_zerotrade12M",
+   "name": "LS_zerotrade12M_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_zerotrade1M",
+   "name": "LS_zerotrade1M_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_zerotrade6M",
+   "name": "LS_zerotrade6M_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_C1",
+   "name": "LS_C1_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_C2",
+   "name": "LS_C2_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "ls23_C3",
+   "name": "LS_C3_v2.3_costfix",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_AM",
+   "name": "LongOnly_CAPMalpha_AM_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_AOP",
+   "name": "LongOnly_CAPMalpha_AOP_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_AbnormalAccruals",
+   "name": "LongOnly_CAPMalpha_AbnormalAccruals_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_Accruals",
+   "name": "LongOnly_CAPMalpha_Accruals_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_AccrualsBM",
+   "name": "LongOnly_CAPMalpha_AccrualsBM_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_Activism1",
+   "name": "LongOnly_CAPMalpha_Activism1_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_Activism2",
+   "name": "LongOnly_CAPMalpha_Activism2_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_AdExp",
+   "name": "LongOnly_CAPMalpha_AdExp_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_AgeIPO",
+   "name": "LongOnly_CAPMalpha_AgeIPO_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_AnalystRevision",
+   "name": "LongOnly_CAPMalpha_AnalystRevision_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_AnalystValue",
+   "name": "LongOnly_CAPMalpha_AnalystValue_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_AnnouncementReturn",
+   "name": "LongOnly_CAPMalpha_AnnouncementReturn_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_AssetGrowth",
+   "name": "LongOnly_CAPMalpha_AssetGrowth_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_BM",
+   "name": "LongOnly_CAPMalpha_BM_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_BMdec",
+   "name": "LongOnly_CAPMalpha_BMdec_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_BPEBM",
+   "name": "LongOnly_CAPMalpha_BPEBM_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_Beta",
+   "name": "LongOnly_CAPMalpha_Beta_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_BetaFP",
+   "name": "LongOnly_CAPMalpha_BetaFP_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_BetaLiquidityPS",
+   "name": "LongOnly_CAPMalpha_BetaLiquidityPS_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_BetaTailRisk",
+   "name": "LongOnly_CAPMalpha_BetaTailRisk_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_BidAskSpread",
+   "name": "LongOnly_CAPMalpha_BidAskSpread_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_BookLeverage",
+   "name": "LongOnly_CAPMalpha_BookLeverage_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_BrandInvest",
+   "name": "LongOnly_CAPMalpha_BrandInvest_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_CBOperProf",
+   "name": "LongOnly_CAPMalpha_CBOperProf_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_CF",
+   "name": "LongOnly_CAPMalpha_CF_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_CPVolSpread",
+   "name": "LongOnly_CAPMalpha_CPVolSpread_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_Cash",
+   "name": "LongOnly_CAPMalpha_Cash_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_CashProd",
+   "name": "LongOnly_CAPMalpha_CashProd_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_ChAssetTurnover",
+   "name": "LongOnly_CAPMalpha_ChAssetTurnover_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_ChEQ",
+   "name": "LongOnly_CAPMalpha_ChEQ_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_ChForecastAccrual",
+   "name": "LongOnly_CAPMalpha_ChForecastAccrual_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_ChInv",
+   "name": "LongOnly_CAPMalpha_ChInv_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_ChInvIA",
+   "name": "LongOnly_CAPMalpha_ChInvIA_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_ChNAnalyst",
+   "name": "LongOnly_CAPMalpha_ChNAnalyst_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_ChNNCOA",
+   "name": "LongOnly_CAPMalpha_ChNNCOA_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_ChNWC",
+   "name": "LongOnly_CAPMalpha_ChNWC_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_ChTax",
+   "name": "LongOnly_CAPMalpha_ChTax_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_ChangeInRecommendation",
+   "name": "LongOnly_CAPMalpha_ChangeInRecommendation_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_CitationsRD",
+   "name": "LongOnly_CAPMalpha_CitationsRD_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_CompEquIss",
+   "name": "LongOnly_CAPMalpha_CompEquIss_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_CompositeDebtIssuance",
+   "name": "LongOnly_CAPMalpha_CompositeDebtIssuance_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_ConsRecomm",
+   "name": "LongOnly_CAPMalpha_ConsRecomm_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_ConvDebt",
+   "name": "LongOnly_CAPMalpha_ConvDebt_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_CoskewACX",
+   "name": "LongOnly_CAPMalpha_CoskewACX_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_Coskewness",
+   "name": "LongOnly_CAPMalpha_Coskewness_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_CredRatDG",
+   "name": "LongOnly_CAPMalpha_CredRatDG_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_CustomerMomentum",
+   "name": "LongOnly_CAPMalpha_CustomerMomentum_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_DebtIssuance",
+   "name": "LongOnly_CAPMalpha_DebtIssuance_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_DelBreadth",
+   "name": "LongOnly_CAPMalpha_DelBreadth_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_DelCOA",
+   "name": "LongOnly_CAPMalpha_DelCOA_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_DelCOL",
+   "name": "LongOnly_CAPMalpha_DelCOL_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_DelDRC",
+   "name": "LongOnly_CAPMalpha_DelDRC_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_DelEqu",
+   "name": "LongOnly_CAPMalpha_DelEqu_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_DelFINL",
+   "name": "LongOnly_CAPMalpha_DelFINL_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_DelLTI",
+   "name": "LongOnly_CAPMalpha_DelLTI_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_DelNetFin",
+   "name": "LongOnly_CAPMalpha_DelNetFin_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_DivInit",
+   "name": "LongOnly_CAPMalpha_DivInit_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_DivOmit",
+   "name": "LongOnly_CAPMalpha_DivOmit_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_DivSeason",
+   "name": "LongOnly_CAPMalpha_DivSeason_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_DivYieldST",
+   "name": "LongOnly_CAPMalpha_DivYieldST_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_DolVol",
+   "name": "LongOnly_CAPMalpha_DolVol_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_DownRecomm",
+   "name": "LongOnly_CAPMalpha_DownRecomm_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_EBM",
+   "name": "LongOnly_CAPMalpha_EBM_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_EP",
+   "name": "LongOnly_CAPMalpha_EP_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_EarnSupBig",
+   "name": "LongOnly_CAPMalpha_EarnSupBig_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_EarningsConsistency",
+   "name": "LongOnly_CAPMalpha_EarningsConsistency_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_EarningsForecastDisparity",
+   "name": "LongOnly_CAPMalpha_EarningsForecastDisparity_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_EarningsStreak",
+   "name": "LongOnly_CAPMalpha_EarningsStreak_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_EarningsSurprise",
+   "name": "LongOnly_CAPMalpha_EarningsSurprise_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_EntMult",
+   "name": "LongOnly_CAPMalpha_EntMult_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_EquityDuration",
+   "name": "LongOnly_CAPMalpha_EquityDuration_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_ExchSwitch",
+   "name": "LongOnly_CAPMalpha_ExchSwitch_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_ExclExp",
+   "name": "LongOnly_CAPMalpha_ExclExp_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_FEPS",
+   "name": "LongOnly_CAPMalpha_FEPS_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_FR",
+   "name": "LongOnly_CAPMalpha_FR_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_FirmAge",
+   "name": "LongOnly_CAPMalpha_FirmAge_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_FirmAgeMom",
+   "name": "LongOnly_CAPMalpha_FirmAgeMom_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_ForecastDispersion",
+   "name": "LongOnly_CAPMalpha_ForecastDispersion_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_Frontier",
+   "name": "LongOnly_CAPMalpha_Frontier_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_GP",
+   "name": "LongOnly_CAPMalpha_GP_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_Governance",
+   "name": "LongOnly_CAPMalpha_Governance_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_GrAdExp",
+   "name": "LongOnly_CAPMalpha_GrAdExp_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_GrLTNOA",
+   "name": "LongOnly_CAPMalpha_GrLTNOA_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_GrSaleToGrInv",
+   "name": "LongOnly_CAPMalpha_GrSaleToGrInv_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_GrSaleToGrOverhead",
+   "name": "LongOnly_CAPMalpha_GrSaleToGrOverhead_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_Herf",
+   "name": "LongOnly_CAPMalpha_Herf_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_HerfAsset",
+   "name": "LongOnly_CAPMalpha_HerfAsset_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_HerfBE",
+   "name": "LongOnly_CAPMalpha_HerfBE_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_High52",
+   "name": "LongOnly_CAPMalpha_High52_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_IO_ShortInterest",
+   "name": "LongOnly_CAPMalpha_IO_ShortInterest_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_IdioVol3F",
+   "name": "LongOnly_CAPMalpha_IdioVol3F_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_IdioVolAHT",
+   "name": "LongOnly_CAPMalpha_IdioVolAHT_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_Illiquidity",
+   "name": "LongOnly_CAPMalpha_Illiquidity_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_IndIPO",
+   "name": "LongOnly_CAPMalpha_IndIPO_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_IndMom",
+   "name": "LongOnly_CAPMalpha_IndMom_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_IndRetBig",
+   "name": "LongOnly_CAPMalpha_IndRetBig_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_IntMom",
+   "name": "LongOnly_CAPMalpha_IntMom_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_IntanBM",
+   "name": "LongOnly_CAPMalpha_IntanBM_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_IntanCFP",
+   "name": "LongOnly_CAPMalpha_IntanCFP_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_IntanEP",
+   "name": "LongOnly_CAPMalpha_IntanEP_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_IntanSP",
+   "name": "LongOnly_CAPMalpha_IntanSP_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_InvGrowth",
+   "name": "LongOnly_CAPMalpha_InvGrowth_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_InvestPPEInv",
+   "name": "LongOnly_CAPMalpha_InvestPPEInv_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_Investment",
+   "name": "LongOnly_CAPMalpha_Investment_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_LRreversal",
+   "name": "LongOnly_CAPMalpha_LRreversal_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_Leverage",
+   "name": "LongOnly_CAPMalpha_Leverage_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_MRreversal",
+   "name": "LongOnly_CAPMalpha_MRreversal_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_MS",
+   "name": "LongOnly_CAPMalpha_MS_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_MaxRet",
+   "name": "LongOnly_CAPMalpha_MaxRet_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_MeanRankRevGrowth",
+   "name": "LongOnly_CAPMalpha_MeanRankRevGrowth_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_Mom12m",
+   "name": "LongOnly_CAPMalpha_Mom12m_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_Mom12mOffSeason",
+   "name": "LongOnly_CAPMalpha_Mom12mOffSeason_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_Mom6m",
+   "name": "LongOnly_CAPMalpha_Mom6m_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_Mom6mJunk",
+   "name": "LongOnly_CAPMalpha_Mom6mJunk_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_MomOffSeason",
+   "name": "LongOnly_CAPMalpha_MomOffSeason_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_MomOffSeason06YrPlus",
+   "name": "LongOnly_CAPMalpha_MomOffSeason06YrPlus_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_MomOffSeason11YrPlus",
+   "name": "LongOnly_CAPMalpha_MomOffSeason11YrPlus_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_MomOffSeason16YrPlus",
+   "name": "LongOnly_CAPMalpha_MomOffSeason16YrPlus_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_MomRev",
+   "name": "LongOnly_CAPMalpha_MomRev_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_MomSeason",
+   "name": "LongOnly_CAPMalpha_MomSeason_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_MomSeason06YrPlus",
+   "name": "LongOnly_CAPMalpha_MomSeason06YrPlus_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_MomSeason11YrPlus",
+   "name": "LongOnly_CAPMalpha_MomSeason11YrPlus_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_MomSeason16YrPlus",
+   "name": "LongOnly_CAPMalpha_MomSeason16YrPlus_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_MomSeasonShort",
+   "name": "LongOnly_CAPMalpha_MomSeasonShort_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_MomVol",
+   "name": "LongOnly_CAPMalpha_MomVol_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_NOA",
+   "name": "LongOnly_CAPMalpha_NOA_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_NetDebtFinance",
+   "name": "LongOnly_CAPMalpha_NetDebtFinance_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_NetDebtPrice",
+   "name": "LongOnly_CAPMalpha_NetDebtPrice_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_NetEquityFinance",
+   "name": "LongOnly_CAPMalpha_NetEquityFinance_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_NetPayoutYield",
+   "name": "LongOnly_CAPMalpha_NetPayoutYield_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_NumEarnIncrease",
+   "name": "LongOnly_CAPMalpha_NumEarnIncrease_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_OPLeverage",
+   "name": "LongOnly_CAPMalpha_OPLeverage_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_OScore",
+   "name": "LongOnly_CAPMalpha_OScore_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_OperProf",
+   "name": "LongOnly_CAPMalpha_OperProf_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_OperProfRD",
+   "name": "LongOnly_CAPMalpha_OperProfRD_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_OptionVolume1",
+   "name": "LongOnly_CAPMalpha_OptionVolume1_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_OptionVolume2",
+   "name": "LongOnly_CAPMalpha_OptionVolume2_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_OrderBacklog",
+   "name": "LongOnly_CAPMalpha_OrderBacklog_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_OrderBacklogChg",
+   "name": "LongOnly_CAPMalpha_OrderBacklogChg_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_OrgCap",
+   "name": "LongOnly_CAPMalpha_OrgCap_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_PS",
+   "name": "LongOnly_CAPMalpha_PS_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_PatentsRD",
+   "name": "LongOnly_CAPMalpha_PatentsRD_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_PayoutYield",
+   "name": "LongOnly_CAPMalpha_PayoutYield_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_PctAcc",
+   "name": "LongOnly_CAPMalpha_PctAcc_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_PctTotAcc",
+   "name": "LongOnly_CAPMalpha_PctTotAcc_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_PredictedFE",
+   "name": "LongOnly_CAPMalpha_PredictedFE_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_Price",
+   "name": "LongOnly_CAPMalpha_Price_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_PriceDelayRsq",
+   "name": "LongOnly_CAPMalpha_PriceDelayRsq_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_PriceDelaySlope",
+   "name": "LongOnly_CAPMalpha_PriceDelaySlope_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_PriceDelayTstat",
+   "name": "LongOnly_CAPMalpha_PriceDelayTstat_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_ProbInformedTrading",
+   "name": "LongOnly_CAPMalpha_ProbInformedTrading_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_RD",
+   "name": "LongOnly_CAPMalpha_RD_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_RDAbility",
+   "name": "LongOnly_CAPMalpha_RDAbility_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_RDIPO",
+   "name": "LongOnly_CAPMalpha_RDIPO_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_RDS",
+   "name": "LongOnly_CAPMalpha_RDS_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_RDcap",
+   "name": "LongOnly_CAPMalpha_RDcap_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_REV6",
+   "name": "LongOnly_CAPMalpha_REV6_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_RIO_Disp",
+   "name": "LongOnly_CAPMalpha_RIO_Disp_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_RIO_MB",
+   "name": "LongOnly_CAPMalpha_RIO_MB_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_RIO_Turnover",
+   "name": "LongOnly_CAPMalpha_RIO_Turnover_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_RIO_Volatility",
+   "name": "LongOnly_CAPMalpha_RIO_Volatility_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_RIVolSpread",
+   "name": "LongOnly_CAPMalpha_RIVolSpread_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_RealizedVol",
+   "name": "LongOnly_CAPMalpha_RealizedVol_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_Recomm_ShortInterest",
+   "name": "LongOnly_CAPMalpha_Recomm_ShortInterest_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_ResidualMomentum",
+   "name": "LongOnly_CAPMalpha_ResidualMomentum_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_ReturnSkew",
+   "name": "LongOnly_CAPMalpha_ReturnSkew_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_ReturnSkew3F",
+   "name": "LongOnly_CAPMalpha_ReturnSkew3F_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_RevenueSurprise",
+   "name": "LongOnly_CAPMalpha_RevenueSurprise_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_RoE",
+   "name": "LongOnly_CAPMalpha_RoE_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_SP",
+   "name": "LongOnly_CAPMalpha_SP_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_STreversal",
+   "name": "LongOnly_CAPMalpha_STreversal_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_ShareIss1Y",
+   "name": "LongOnly_CAPMalpha_ShareIss1Y_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_ShareIss5Y",
+   "name": "LongOnly_CAPMalpha_ShareIss5Y_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_ShareRepurchase",
+   "name": "LongOnly_CAPMalpha_ShareRepurchase_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_ShareVol",
+   "name": "LongOnly_CAPMalpha_ShareVol_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_ShortInterest",
+   "name": "LongOnly_CAPMalpha_ShortInterest_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_Size",
+   "name": "LongOnly_CAPMalpha_Size_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_SmileSlope",
+   "name": "LongOnly_CAPMalpha_SmileSlope_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_Spinoff",
+   "name": "LongOnly_CAPMalpha_Spinoff_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_SurpriseRD",
+   "name": "LongOnly_CAPMalpha_SurpriseRD_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_Tax",
+   "name": "LongOnly_CAPMalpha_Tax_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_TotalAccruals",
+   "name": "LongOnly_CAPMalpha_TotalAccruals_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_TrendFactor",
+   "name": "LongOnly_CAPMalpha_TrendFactor_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_UpRecomm",
+   "name": "LongOnly_CAPMalpha_UpRecomm_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_VarCF",
+   "name": "LongOnly_CAPMalpha_VarCF_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_VolMkt",
+   "name": "LongOnly_CAPMalpha_VolMkt_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_VolSD",
+   "name": "LongOnly_CAPMalpha_VolSD_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_VolumeTrend",
+   "name": "LongOnly_CAPMalpha_VolumeTrend_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_XFIN",
+   "name": "LongOnly_CAPMalpha_XFIN_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_betaVIX",
+   "name": "LongOnly_CAPMalpha_betaVIX_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_cfp",
+   "name": "LongOnly_CAPMalpha_cfp_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_dCPVolSpread",
+   "name": "LongOnly_CAPMalpha_dCPVolSpread_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_dNoa",
+   "name": "LongOnly_CAPMalpha_dNoa_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_dVolCall",
+   "name": "LongOnly_CAPMalpha_dVolCall_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_dVolPut",
+   "name": "LongOnly_CAPMalpha_dVolPut_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_fgr5yrLag",
+   "name": "LongOnly_CAPMalpha_fgr5yrLag_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_grcapx",
+   "name": "LongOnly_CAPMalpha_grcapx_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_grcapx3y",
+   "name": "LongOnly_CAPMalpha_grcapx3y_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_hire",
+   "name": "LongOnly_CAPMalpha_hire_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_iomom_cust",
+   "name": "LongOnly_CAPMalpha_iomom_cust_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_iomom_supp",
+   "name": "LongOnly_CAPMalpha_iomom_supp_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_realestate",
+   "name": "LongOnly_CAPMalpha_realestate_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_retConglomerate",
+   "name": "LongOnly_CAPMalpha_retConglomerate_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_roaq",
+   "name": "LongOnly_CAPMalpha_roaq_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_sfe",
+   "name": "LongOnly_CAPMalpha_sfe_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_sinAlgo",
+   "name": "LongOnly_CAPMalpha_sinAlgo_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_skew1",
+   "name": "LongOnly_CAPMalpha_skew1_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_std_turn",
+   "name": "LongOnly_CAPMalpha_std_turn_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_tang",
+   "name": "LongOnly_CAPMalpha_tang_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_zerotrade12M",
+   "name": "LongOnly_CAPMalpha_zerotrade12M_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_zerotrade1M",
+   "name": "LongOnly_CAPMalpha_zerotrade1M_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_zerotrade6M",
+   "name": "LongOnly_CAPMalpha_zerotrade6M_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_C1",
+   "name": "LongOnly_CAPMalpha_C1_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_C2",
+   "name": "LongOnly_CAPMalpha_C2_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "lo23_C3",
+   "name": "LongOnly_CAPMalpha_C3_v2.3",
+   "source": "SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  },
+  {
+   "id": "rule_11",
+   "name": "Faber_SMA10m_Timing",
+   "source": "Faber 2007 JWM 9(4) 69-79; SPEC_v2.3 sha256:<SPEC_v2.3 sha256 at freeze>"
+  }
+ ]
+}
