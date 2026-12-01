@@ -1,0 +1,108 @@
+{
+ "deterministic_tol": 1e-10,
+ "bootstrap_tol": {
+  "ci_low": 0.021,
+  "ci_high": 0.025,
+  "p_one_sided": 0.036,
+  "lower_bound_one_sided": 0.02
+ },
+ "checks": [
+  {
+   "field": "signal",
+   "max_abs_diff": 0.0,
+   "limit": 1e-10,
+   "ok": true
+  },
+  {
+   "field": "x_strategy",
+   "max_abs_diff": 0.0,
+   "limit": 1e-10,
+   "ok": true
+  },
+  {
+   "field": "x_buyhold",
+   "max_abs_diff": 0.0,
+   "limit": 1e-10,
+   "ok": true
+  },
+  {
+   "field": "cost",
+   "max_abs_diff": 0.0,
+   "limit": 1e-10,
+   "ok": true
+  },
+  {
+   "field": "sr_strategy",
+   "max_abs_diff": 1.1102230246251565e-16,
+   "limit": 1e-10,
+   "ok": true
+  },
+  {
+   "field": "sr_buyhold",
+   "max_abs_diff": 0.0,
+   "limit": 1e-10,
+   "ok": true
+  },
+  {
+   "field": "dsr",
+   "max_abs_diff": 4.163336342344337e-17,
+   "limit": 1e-10,
+   "ok": true
+  },
+  {
+   "field": "se",
+   "max_abs_diff": 0.0,
+   "limit": 1e-10,
+   "ok": true
+  },
+  {
+   "field": "t",
+   "max_abs_diff": 2.7755575615628914e-16,
+   "limit": 1e-10,
+   "ok": true
+  },
+  {
+   "field": "b",
+   "max_abs_diff": 0.0,
+   "limit": 0.0,
+   "ok": true
+  },
+  {
+   "field": "n_blocks",
+   "max_abs_diff": 0.0,
+   "limit": 0.0,
+   "ok": true
+  },
+  {
+   "field": "T",
+   "max_abs_diff": 0.0,
+   "limit": 0.0,
+   "ok": true
+  },
+  {
+   "field": "boot.ci_low",
+   "max_abs_diff": 0.005144806794508072,
+   "limit": 0.021,
+   "ok": true
+  },
+  {
+   "field": "boot.ci_high",
+   "max_abs_diff": 7.674930948420311e-05,
+   "limit": 0.025,
+   "ok": true
+  },
+  {
+   "field": "boot.p_one_sided",
+   "max_abs_diff": 0.0034996500349965265,
+   "limit": 0.036,
+   "ok": true
+  },
+  {
+   "field": "boot.lower_bound_one_sided",
+   "max_abs_diff": 0.00950469651737551,
+   "limit": 0.02,
+   "ok": true
+  }
+ ],
+ "ok": true
+}

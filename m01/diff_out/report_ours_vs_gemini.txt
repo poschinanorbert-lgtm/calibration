@@ -1,0 +1,17 @@
+﻿signal                       max|diff| 0            limit 1e-10      OK
+x_strategy                   max|diff| 0            limit 1e-10      OK
+x_buyhold                    max|diff| 0            limit 1e-10      OK
+cost                         max|diff| 0            limit 1e-10      OK
+sr_strategy                  max|diff| 1.11e-16     limit 1e-10      OK
+sr_buyhold                   max|diff| 0            limit 1e-10      OK
+dsr                          max|diff| 4.16e-17     limit 1e-10      OK
+se                           max|diff| 0            limit 1e-10      OK
+t                            max|diff| 2.78e-16     limit 1e-10      OK
+b                            max|diff| 0            limit 0          OK
+n_blocks                     max|diff| 0            limit 0          OK
+T                            max|diff| 0            limit 0          OK
+boot.ci_low                  max|diff| 0.00514      limit 0.021      OK
+boot.ci_high                 max|diff| 7.67e-05     limit 0.025      OK
+boot.p_one_sided             max|diff| 0.0035       limit 0.036      OK
+boot.lower_bound_one_sided   max|diff| 0.0095       limit 0.02       OK
+RESULT MATCH

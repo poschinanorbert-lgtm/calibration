@@ -12,3 +12,4 @@ openpyxl==3.1.5    # D:\Stack\calibration\venv\Lib\site-packages
 et_xmlfile==2.0.0    # D:\Stack\calibration\venv\Lib\site-packages
 pyarrow==26.0.1    # D:\Stack\calibration\venv\Lib\site-packages
 # external runtime (reference only, not imported): R 4.6.2 (CRAN R-4.6.2-win.exe sha256 b0b0053baa1963b6d8a28c9642d50107ef9ce2f41c8b9a90e952846c8918b38a) at C:\\Users\\posch\\R
+fredapi==0.5.2    # D:\Stack\calibration\venv\Lib\site-packages (Apache-2.0 per github.com/mortada/fredapi LICENSE; wheel metadata has no licence field)
