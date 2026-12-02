@@ -802,9 +802,39 @@ class TestIntegrityScan(unittest.TestCase):
 
 
 class TestTrickThresholds(unittest.TestCase):
-    """Draft thresholds (NOT frozen) as pure functions; nothing here reads data."""
-    def test_marked_not_frozen(self):
-        self.assertFalse(TK.FROZEN)
+    """T11 is frozen (t177u); T9 and T12 stay draft. Pure functions; nothing here reads data."""
+    def test_only_t11_is_frozen(self):
+        self.assertFalse(TK.FROZEN)          # blanket flag: not every trick is frozen
+        self.assertTrue(TK.T11_FROZEN)
+        self.assertFalse(TK.T9_FROZEN)
+        self.assertFalse(TK.T12_FROZEN)
+        self.assertEqual(TK.T11_APPROVED_BY, "t177u")
+        self.assertIn("Europe/Bucharest", TK.T11_FROZEN_AT)
+
+    def test_frozen_t11_hash_matches_the_live_definition_and_the_record(self):
+        """A silent change to the T11 numbers or the canonical text must fail this hash check."""
+        payload = TK.t11_frozen_definition()
+        h = hashlib.sha256(payload).hexdigest()
+        self.assertEqual(h, TK.T11_SHA256)
+        self.assertEqual(TK.T11_SHA256, "9005fb1daedd7fba91912fa849425ddb28d1f71bd8ecbec006d6e7017c0ef016")  # second pin
+        with open(os.path.join(BASE, TK.T11_RECORD), encoding="utf-8") as f:
+            rec = json.load(f)
+        self.assertEqual(rec["sha256"], TK.T11_SHA256)
+        self.assertEqual(rec["approved_by"], "t177u")
+        self.assertTrue(rec["owner_approved"])
+        self.assertTrue(rec["one_way"])
+        self.assertEqual(rec["definition_utf8"].encode("utf-8"), payload)
+        self.assertEqual(rec["min_events"], TK.T11["min_events"])
+        self.assertEqual(rec["min_months"], TK.T11["min_months"])
+        self.assertIn("Europe/Bucharest", rec["frozen_at"])
+
+    def test_changing_a_t11_number_would_break_the_hash(self):
+        payload = TK.t11_frozen_definition()
+        self.assertIn(b"min_events=30", payload)
+        self.assertIn(b"min_months=120", payload)
+        self.assertNotEqual(hashlib.sha256(payload.replace(b"min_events=30", b"min_events=29")).hexdigest(), TK.T11_SHA256)
+        self.assertNotEqual(hashlib.sha256(payload.replace(b"min_months=120", b"min_months=119")).hexdigest(), TK.T11_SHA256)
+        self.assertEqual(TK.T11, {"min_events": 30, "min_months": 120})
 
     def test_t9(self):
         self.assertFalse(TK.t9_triggers(None))

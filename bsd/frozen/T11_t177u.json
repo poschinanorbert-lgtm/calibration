@@ -1,0 +1,13 @@
+{
+  "approved_by": "t177u",
+  "definition_utf8": "T11 small_sample\nfires if independent trade/rebalance events < 30, or months < 120 for active strategies\nmin_events=30\nmin_months=120\nkinds=periodic,active\nperiodic: event floor only; the month floor applies only to active\n",
+  "frozen_at": "2026-12-02 16:35 Europe/Bucharest",
+  "id": "T11",
+  "min_events": 30,
+  "min_months": 120,
+  "name": "small_sample",
+  "note": "Fires if fewer than 30 independent trade/rebalance events, or fewer than 120 months for active strategies. Periodic strategies use the event floor only. Other trick thresholds are not frozen. Owner t177u.",
+  "one_way": true,
+  "owner_approved": true,
+  "sha256": "9005fb1daedd7fba91912fa849425ddb28d1f71bd8ecbec006d6e7017c0ef016"
+}

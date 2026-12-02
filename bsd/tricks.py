@@ -1,4 +1,4 @@
-"""Trick-tag helpers T9 / T11 / T12: DRAFT, NOT FROZEN (freezing the numbers is one-way and needs the owner).
+"""Trick-tag helpers T9 / T11 / T12. T11 threshold is FROZEN (owner t177u, one-way). T9 and T12 stay draft.
 Pure functions on counts, calendar dates and mismatch kind; they read no data and open no database. A tag may only become
 'detected' / 'not_detected' after the numbers are frozen by the owner and a test_ref names the pre-registered test.
 
@@ -7,15 +7,39 @@ risky asset vs cash/T-bills, wrong asset class). A Ken French (or other same-cla
 recorded on the card as data_notes with proxy_status: unverified_in_repo. The 0.98 / 0.05 overlap numbers from t172u
 are withdrawn from T9; measuring tracking error is a backlog item once S&P 500 total-return data is ingested.
 
-T11: trigger if fewer than 30 independent trade/rebalance events; for active (signal-driven) strategies also if fewer
-than 120 months. For periodic strategies the 120-month floor adds nothing beyond the event floor.
+T11 (FROZEN t177u): trigger if fewer than 30 independent trade/rebalance events; for active (signal-driven) strategies
+also if fewer than 120 months. For periodic strategies the 120-month floor adds nothing beyond the event floor.
 
 T12: 50/50 chronological split, skipped if the window is under 60 months. With a benchmark: trigger if dSR > 0 in one
 half and < 0 in the other. There is NO descriptive (no-benchmark) T12 rule: a card with no benchmark leaves T12
-not_assessable (owner t174u/t175u). The earlier descriptive proposal was dropped in full."""
+not_assessable (owner t174u/t175u). The earlier descriptive proposal was dropped in full.
+
+FROZEN stays False as a blanket flag: it means "not every trick in this module is frozen"."""
 FROZEN = False
+T9_FROZEN = False
+T11_FROZEN = True
+T12_FROZEN = False
 T11 = {"min_events": 30, "min_months": 120}
 T12 = {"min_months": 60}
+T11_APPROVED_BY = "t177u"
+T11_FROZEN_AT = "2026-12-02 16:35 Europe/Bucharest"
+T11_RECORD = "bsd/frozen/T11_t177u.json"
+T11_SHA256 = "9005fb1daedd7fba91912fa849425ddb28d1f71bd8ecbec006d6e7017c0ef016"
+
+
+def t11_frozen_definition() -> bytes:
+    """Canonical UTF-8 LF bytes of the frozen T11 threshold. The recorded sha256 is of exactly this payload.
+    Built from the live T11 numbers, so changing min_events or min_months changes the hash."""
+    return (
+        "T11 small_sample\n"
+        "fires if independent trade/rebalance events < %d, or months < %d for active strategies\n"
+        "min_events=%d\n"
+        "min_months=%d\n"
+        "kinds=periodic,active\n"
+        "periodic: event floor only; the month floor applies only to active\n"
+        % (T11["min_events"], T11["min_months"], T11["min_events"], T11["min_months"])
+    ).encode("utf-8")
+
 
 # Structural mismatches only. A same-class proxy is listed so callers can be explicit; it does not trigger.
 T9_STRUCTURAL = frozenset({
