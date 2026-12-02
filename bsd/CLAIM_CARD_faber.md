@@ -41,7 +41,7 @@ Unclear points where we had to choose (most readings the source allows are liste
 ## Link to an existing frozen result
 Linked rule: rule_11. Match level: **adapted**. Reuse of its result allowed: **yes**. Approved by the owner: NOT YET.
 Why: Same rule text (q1, q2), same monthly close-versus-10-month-average cash switch, same signal and holding timing as Faber's note 1 (q3). The result may be quoted ONLY for the single-asset US-market sub-claim, labelled 'adapted', with the caveats listed. It says nothing about the five-asset system.
-Differences from Faber's claim:
+Differences from the claim as made:
 - Asset: ours is the US market total return (Ken French Mkt-RF + RF); Faber's single-asset demonstration is the S&P 500 total return (Global Financial Data).
 - Universe: Faber's main system times five asset classes; rule_11 covers one US equity series only.
 - Cash: 1-month risk-free (ours) vs 90-day T-bills (Faber, q6).
@@ -50,7 +50,13 @@ Differences from Faber's claim:
 - Costs: ours charge 10 bps one-way (x1, x2, x4); Faber excludes costs.
 - SMA convention: current month included in the average and equality means cash; the source is silent on both.
 
-Decision record: Grok Bot (draft proposal; owner has not approved), 2026-12-02.
+Convention check against the linked rule (each one is backed by a test that runs the rule's own code on made-up numbers):
+- A2: SAME | rule: index.rolling(10, min_periods=10).mean() includes the current close (m01/tier1.py:30) | m01/tier1.py:30
+- A3: SAME | rule: raw = (index > sma): equality gives 0 = cash (m01/tier1.py:31) | m01/tier1.py:31
+- A4: SAME | rule: index = (1 + Mkt-RF + RF).cumprod() (m01/tier1.py:23-24) | m01/tier1.py:23-24
+- A6: SAME | rule: position = raw.shift(1), earns month t+1 return (m01/tier1.py:32 and :50) | m01/tier1.py:32,50
+
+Decision record: Grok Bot draft, following Claude's recommendation (relayed t165u/t167u); owner has not approved; not one-way, 2026-12-02. Origin: claude_recommendation. One-way step: no.
 
 ## Inherited result (read from m01/v23_out/REPORT_t142u.md line 109, not recomputed)
 Window 2008-01..2020-12 (156 months). Label in our report: underpowered (step 5; ci_low < 0). Sample label: exploratory_posthoc.

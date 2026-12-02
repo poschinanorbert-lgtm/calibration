@@ -1,5 +1,5 @@
 """Claim form (pydantic v2, MIT). Thin glue: the library does the type/enum/length checks; the cross-field rules
-below are the project's own governance rules (PLAN_DELTA_v2 s3-4, owner t161u/t165u).
+below are the project's own governance rules (PLAN_DELTA_v2 s3-4; these rules are Claude's recommendations relayed t161u-t167u, not owner decisions).
 This version can NOT express a frozen claim: status 'frozen' is rejected (freeze is one-way and needs the owner's go)."""
 from __future__ import annotations
 import re
@@ -13,7 +13,7 @@ ClaimType = Literal["rule_performance", "allocation", "forecast", "track_record"
 TestabilityClass = Literal["fully_testable", "partly_testable", "untestable"]
 DataFidelity = Literal["exact", "close_substitute", "substitute", "none"]
 VerdictCeiling = Literal["full", "substitute_data_cap", "descriptive_only", "none"]
-MatchLevel = Literal["exact", "adapted", "partial", "none"]
+MatchLevel = Literal["exact", "adapted", "partial", "mapping_not_equivalent", "none"]
 Status = Literal["draft", "draft_linked"]       # 'frozen' deliberately absent
 TrickStatus = Literal["not_assessable", "detected", "not_detected"]
 # neutral wording; mapping from m01.verdict labels (verdict.py:27-66) is in LABEL_MAP
@@ -161,11 +161,25 @@ class Provenance(M):
     note: Optional[str] = None
 
 
+class Convention(M):
+    """One convention of the claim compared with the same convention in the linked rule (checked against code, ideally by a test)."""
+    id: str                              # id of an ambiguity of this claim, e.g. A2
+    claim_reading: str
+    rule_reading: str
+    evidence: str                        # file:line of the rule's code or spec
+    equivalent: bool
+    executable_test: Optional[str] = None
+
+
 class RuleLink(M):
-    """Decision record: may this claim reuse the result of an existing frozen rule? (owner t165u)"""
+    """Decision record: may this claim reuse the result of an existing frozen rule?
+    Origin: Claude's recommendation, relayed by the parent agent (t165u/t167u). It is NOT an owner decision and NOT one-way."""
+    origin: Literal["claude_recommendation", "owner_decision"] = "claude_recommendation"
+    one_way: bool = False
     linked_rule_id: Optional[str] = None
     match_level: MatchLevel
     differences: list[str] = Field(default_factory=list)
+    conventions_checked: list[Convention] = Field(default_factory=list)
     reuse_verdict_allowed: bool
     reason: str = Field(min_length=10)
     decided_by: str
@@ -180,8 +194,14 @@ class RuleLink(M):
             raise ValueError("a link needs linked_rule_id")
         if self.match_level != "exact" and not self.differences:
             raise ValueError("match_level %s must list its differences" % self.match_level)
-        if self.match_level in ("partial", "none") and self.reuse_verdict_allowed:
+        if self.match_level in ("partial", "none", "mapping_not_equivalent") and self.reuse_verdict_allowed:
             raise ValueError("a %s match may NOT inherit a verdict" % self.match_level)
+        if self.reuse_verdict_allowed and not self.conventions_checked:
+            raise ValueError("reusing a verdict needs conventions_checked (each convention compared with the rule)")
+        if any(not c.equivalent for c in self.conventions_checked) and self.match_level != "mapping_not_equivalent":
+            raise ValueError("a convention is not equivalent: match_level must be mapping_not_equivalent (no re-run, no verdict)")
+        if self.match_level == "mapping_not_equivalent" and all(c.equivalent for c in self.conventions_checked):
+            raise ValueError("mapping_not_equivalent needs at least one non-equivalent convention")
         return self
 
 
@@ -212,6 +232,57 @@ class InheritedResult(M):
             raise ValueError("window reaches the sealed years (>= %s)" % SEALED_FROM)
         if not SHA.match(self.source_sha256) or not SHA.match(self.spec_sha256):
             raise ValueError("bad sha256")
+        return self
+
+
+class ClaimPart(M):
+    """The claim split into parts, each marked testable or untestable BEFORE any data is looked at."""
+    id: str
+    text: str
+    quote_ids: list[str] = Field(min_length=1)
+    testability: Literal["testable", "untestable"]
+    why: str
+    needs: Optional[str] = None          # for an untestable part: what would have to exist for it to become testable
+
+    @model_validator(mode="after")
+    def _needs(self):
+        if self.testability == "untestable" and not self.needs:
+            raise ValueError("part %s is untestable: say what would make it testable (needs)" % self.id)
+        return self
+
+
+class FixedDesign(M):
+    """Everything a later data run would use, written down before any data run. The drafter looked at no returns."""
+    fixed_before_any_data_run: bool
+    returns_viewed_by_drafter: bool
+    equity_proxy: str
+    bill_proxy: str
+    weights: str
+    rebalance_rule: str
+    rebalance_sensitivities: list[str] = Field(default_factory=list)
+    cost_rule: str
+    window_start: str
+    window_end: str
+    window_rule: str                     # how the window was chosen, without data
+    months: int = Field(ge=1)
+    descriptive_only_window: Optional[str] = None
+    planned_trials: int = Field(ge=0)
+    trial_breakdown: str
+    data_run_gate: str
+
+    @model_validator(mode="after")
+    def _chk(self):
+        if not self.fixed_before_any_data_run or self.returns_viewed_by_drafter:
+            raise ValueError("design must be fixed before any data run, with no returns viewed")
+        if not (YM.match(self.window_start) and YM.match(self.window_end)):
+            raise ValueError("window must be YYYY-MM")
+        if self.window_end >= SEALED_FROM:
+            raise ValueError("window reaches the sealed years (>= %s)" % SEALED_FROM)
+        if self.window_start > self.window_end:
+            raise ValueError("window start after end")
+        y0, m0 = map(int, self.window_start.split("-")); y1, m1 = map(int, self.window_end.split("-"))
+        if (y1 - y0) * 12 + (m1 - m0) + 1 != self.months:
+            raise ValueError("months does not match the window")
         return self
 
 
@@ -253,6 +324,8 @@ class Claim(M):
     rule_link: Optional[RuleLink] = None
     inherited_result: Optional[InheritedResult] = None
     not_tested: list[str] = Field(default_factory=list)
+    parts: list[ClaimPart] = Field(default_factory=list)
+    design: Optional[FixedDesign] = None
 
     @model_validator(mode="after")
     def _cross(self):
@@ -265,6 +338,14 @@ class Claim(M):
         for q in self.quotes:
             if q.source_id not in sids:
                 raise ValueError("quote %s: unknown source %s" % (q.id, q.source_id))
+        for pt in self.parts:
+            for qid in pt.quote_ids:
+                if qid not in qids:
+                    raise ValueError("part %s: unknown quote %s" % (pt.id, qid))
+        if self.parts and self.testability_class == "partly_testable":
+            kinds = {pt.testability for pt in self.parts}
+            if kinds != {"testable", "untestable"}:
+                raise ValueError("partly_testable needs at least one testable and one untestable part")
         if not any(q.role == "rule" for q in self.quotes):
             raise ValueError("at least one quote with role 'rule' is required")
         if [t.id for t in self.tricks] != list(TRICKS):
@@ -280,6 +361,10 @@ class Claim(M):
                 raise ValueError("inherited_result must be present iff rule_link.reuse_verdict_allowed")
             if has and self.inherited_result.rule_id != self.rule_link.linked_rule_id:
                 raise ValueError("inherited_result.rule_id must equal rule_link.linked_rule_id")
+            aids = {a.id for a in self.ambiguities}
+            for cv in self.rule_link.conventions_checked:
+                if cv.id not in aids:
+                    raise ValueError("convention %s is not an ambiguity id of this claim" % cv.id)
         elif self.inherited_result is not None:
             raise ValueError("inherited_result without a rule_link decision")
         if self.verdict_ceiling == "full" and self.data_fidelity in ("substitute", "none"):

@@ -1,13 +1,23 @@
 """Tests for the claim form and quote checker (stdlib unittest). Run from the repo root: python -m unittest -v bsd.test_bsd
 Synthetic sources live in temp dirs. A few tests read the real Faber files (all committed in bsd/) and the existing report."""
-import copy, hashlib, os, tempfile, unittest
+import copy, datetime, hashlib, os, sqlite3, tempfile, unittest
 import yaml
 from pydantic import ValidationError
-from bsd import quotes as Q, schema as S, card as CARD, check as CHECK
+from bsd import quotes as Q, schema as S, card as CARD, check as CHECK, dbguard, dbfingerprint as FP
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FABER = os.path.join(BASE, "bsd", "claims", "faber_10m_sma_timing.yaml")
 CARD_FILE = os.path.join(BASE, "bsd", "CLAIM_CARD_faber.md")
+BUFFETT = os.path.join(BASE, "bsd", "claims", "buffett_90_10.yaml")
+BUFFETT_CARD = os.path.join(BASE, "bsd", "CLAIM_CARD_buffett.md")
+
+
+def setUpModule():
+    dbguard.install()          # from here on, opening spine.db / calib.db / predictions.db without mode=ro raises
+
+
+def tearDownModule():
+    dbguard.uninstall()
 
 
 def raw():
@@ -251,6 +261,317 @@ class TestRealFaber(unittest.TestCase):
         c = S.load_claim(FABER)
         self.assertLess(c.data_map.data_end, S.SEALED_FROM)
         self.assertLess(c.inherited_result.window_end, S.SEALED_FROM)
+
+
+class TestDbGuard(unittest.TestCase):
+    """Tests must FAIL LOUDLY if anything opens spine.db / calib.db / predictions.db for (possible) writing."""
+    def test_guard_is_active_in_this_module(self):
+        self.assertIs(sqlite3.connect, dbguard._guarded)
+
+    def test_plain_open_of_protected_paths_raises_and_creates_nothing(self):
+        with tempfile.TemporaryDirectory() as d:
+            for name in ("spine.db", "calib.db", "predictions.db"):
+                p = os.path.join(d, name)
+                dbguard.protect(p)
+                self.addCleanup(dbguard.unprotect, p)
+                with self.assertRaises(dbguard.DBWriteAttempt):
+                    sqlite3.connect(p)
+                self.assertFalse(os.path.exists(p))
+
+    def test_a_temp_copy_named_spine_db_elsewhere_is_not_blocked(self):
+        with tempfile.TemporaryDirectory() as d:
+            sqlite3.connect(os.path.join(d, "spine.db")).close()
+
+    def test_relative_name_resolves_against_the_working_directory(self):
+        old = os.getcwd()
+        self.addCleanup(os.chdir, old)
+        os.chdir(BASE)
+        with self.assertRaises(dbguard.DBWriteAttempt):
+            sqlite3.connect("spine.db")
+        with tempfile.TemporaryDirectory() as d:
+            os.chdir(d)
+            sqlite3.connect("spine.db").close()
+            os.chdir(old)
+
+    def test_the_real_repo_databases_are_refused(self):
+        for name in ("spine.db", "calib.db"):
+            with self.assertRaises(dbguard.DBWriteAttempt):
+                sqlite3.connect(os.path.join(BASE, name))
+
+    def test_it_is_an_assertion_error_so_test_runners_flag_it(self):
+        self.assertTrue(issubclass(dbguard.DBWriteAttempt, AssertionError))
+
+    def test_uri_forms(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = os.path.join(d, "spine.db")
+            c = dbguard._orig(p); c.execute("create table t(x)"); c.commit(); c.close()
+            dbguard.protect(p); self.addCleanup(dbguard.unprotect, p)
+            uri = "file:" + p.replace("\\", "/")
+            for bad in (uri, uri + "?mode=rw", uri + "?mode=rwc", uri + "?cache=shared"):
+                with self.assertRaises(dbguard.DBWriteAttempt):
+                    sqlite3.connect(bad, uri=True)
+            uri = "file:///" + p.replace("\\", "/")          # Windows form file:///D:/...
+            with self.assertRaises(dbguard.DBWriteAttempt):
+                sqlite3.connect(uri, uri=True)
+            for ok in (uri + "?mode=ro", uri + "?immutable=1"):
+                sqlite3.connect(ok, uri=True).close()
+            # uri given as the 7th positional argument
+            with self.assertRaises(dbguard.DBWriteAttempt):
+                sqlite3.connect(uri, 5.0, 0, "DEFERRED", True, None, True)
+
+    def test_read_only_open_cannot_write(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = os.path.join(d, "calib.db")
+            c = dbguard._orig(p); c.execute("create table t(x)"); c.commit(); c.close()
+            dbguard.protect(p); self.addCleanup(dbguard.unprotect, p)
+            ro = sqlite3.connect("file:" + p.replace("\\", "/") + "?mode=ro", uri=True)
+            with self.assertRaises(sqlite3.OperationalError):
+                ro.execute("insert into t values (1)")
+            ro.close()
+
+    def test_other_names_and_memory_are_not_blocked(self):
+        sqlite3.connect(":memory:").close()
+        with tempfile.TemporaryDirectory() as d:
+            sqlite3.connect(os.path.join(d, "scratch.db")).close()
+
+
+class TestFingerprint(unittest.TestCase):
+    def mk(self, d, rows):
+        p = os.path.join(d, "x.db")
+        c = dbguard._orig(p); c.execute("create table trial_log(a, b)")
+        c.executemany("insert into trial_log values (?,?)", rows); c.commit(); c.close()
+        return p
+
+    def test_same_content_same_hash_order_independent_and_change_detected(self):
+        with tempfile.TemporaryDirectory() as d1, tempfile.TemporaryDirectory() as d2, tempfile.TemporaryDirectory() as d3:
+            a = FP.fingerprint(self.mk(d1, [(1, "x"), (2, "y")]), "trial_log")
+            b = FP.fingerprint(self.mk(d2, [(2, "y"), (1, "x")]), "trial_log")
+            c = FP.fingerprint(self.mk(d3, [(1, "x"), (2, "z")]), "trial_log")
+            self.assertEqual(a, b)
+            self.assertEqual(a[0], 2)
+            self.assertNotEqual(a[1], c[1])
+
+    def test_fingerprint_does_not_modify_the_file(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = self.mk(d, [(1, "x")])
+            def digest():
+                with open(p, "rb") as f:
+                    return hashlib.sha256(f.read()).hexdigest()
+            h = digest()
+            FP.fingerprint(p, "trial_log")
+            self.assertEqual(h, digest())
+
+
+class TestRule11Conventions(unittest.TestCase):
+    """The Faber claim's reading of A2/A3/A4/A6 against the code of frozen rule_11 (m01/tier1.py), run on MADE-UP numbers.
+    No market data, no database, no trial. If any of these fails, the Faber link must become mapping_not_equivalent."""
+    @classmethod
+    def setUpClass(cls):
+        try:
+            import numpy as np, pandas as pd
+            from m01 import tier1
+        except Exception as e:           # system python has no pyarrow: run with the venv python
+            raise unittest.SkipTest("m01.tier1 not importable here (%s); run with venv\\Scripts\\python.exe" % e)
+        cls.np, cls.pd, cls.T = np, pd, tier1
+
+    def series(self, v):
+        return self.pd.Series([float(x) for x in v], index=self.pd.period_range("2000-01", periods=len(v), freq="M"))
+
+    def test_a2_current_month_is_in_the_average(self):
+        # oldest close is huge: the average that includes the current month (last 10) is 1.05 -> signal ON;
+        # the average of the 10 PREVIOUS closes is 1.9 -> signal would be OFF.
+        v = [10] + [1] * 9 + [1.5, 1.5]
+        pos = self.T.pos_sma(self.series(v), 10)
+        self.assertEqual(pos.iloc[11], 1.0)      # position for month 11 comes from the close of month 10
+        ex = self.series(v).shift(1).rolling(10, min_periods=10).mean()
+        self.assertFalse(bool(self.series(v).iloc[10] > ex.iloc[10]))   # the other reading would say OFF
+
+    def test_a3_equality_means_cash(self):
+        pos = self.T.pos_sma(self.series([2.0] * 15), 10).dropna()
+        self.assertGreater(len(pos), 0)
+        self.assertTrue((pos == 0.0).all())
+
+    def test_a4_index_is_total_return_compounded(self):
+        m = self.series([0.01, -0.02]); r = self.series([0.001, 0.002])
+        idx = self.T.total_index(m, r)
+        self.assertAlmostEqual(idx.iloc[0], 1.011, places=12)
+        self.assertAlmostEqual(idx.iloc[1], 1.011 * (1 - 0.02 + 0.002), places=12)
+
+    def test_a6_signal_at_close_t_earns_month_t_plus_1(self):
+        np = self.np
+        idx = self.series(np.cumprod(1 + np.random.default_rng(0).normal(0.004, 0.04, 40)))
+        pos = self.T.pos_sma(idx, 10)
+        self.assertTrue(pos.iloc[:10].isna().all())          # needs 10 closes, then one more month to trade
+        self.assertFalse(pos.iloc[10:].isna().any())
+        for t in range(9, 39):
+            ref = float(idx.iloc[t] > idx.iloc[t - 9:t + 1].mean())
+            self.assertEqual(pos.iloc[t + 1], ref)
+        idx2 = idx.copy(); idx2.iloc[-1] *= 5                # last close changes: its own position must not change
+        self.assertEqual(self.T.pos_sma(idx2, 10).iloc[-1], pos.iloc[-1])
+        m = self.series([0.02] * 3); rf = self.series([0.001] * 3)
+        r, _ = self.T.strategy(self.series([1, 0, 1]), m, rf, 0.0)
+        self.assertAlmostEqual(r.iloc[0], 0.021); self.assertAlmostEqual(r.iloc[1], 0.001)
+
+    def test_the_faber_yaml_lists_exactly_these_conventions_as_equivalent(self):
+        c = S.load_claim(FABER)
+        self.assertEqual([x.id for x in c.rule_link.conventions_checked], ["A2", "A3", "A4", "A6"])
+        self.assertTrue(all(x.equivalent for x in c.rule_link.conventions_checked))
+        for x in c.rule_link.conventions_checked:
+            cls, meth = x.executable_test.split(".")[-2:]
+            self.assertTrue(hasattr(globals()[cls], meth), x.executable_test)
+
+
+class TestMappingNotEquivalent(unittest.TestCase):
+    def bad(self, mutate, msg):
+        d = raw(); mutate(d)
+        with self.assertRaises(ValidationError) as cm:
+            S.Claim.model_validate(d)
+        self.assertIn(msg, str(cm.exception))
+
+    def test_non_equivalent_convention_forces_mapping_not_equivalent(self):
+        self.bad(lambda d: d["rule_link"]["conventions_checked"][0].update(equivalent=False), "mapping_not_equivalent")
+
+    def test_mapping_not_equivalent_cannot_inherit(self):
+        def m(d):
+            d["rule_link"]["conventions_checked"][0]["equivalent"] = False
+            d["rule_link"]["match_level"] = "mapping_not_equivalent"
+        self.bad(m, "may NOT inherit")
+
+    def test_mapping_not_equivalent_needs_a_real_difference(self):
+        def m(d):
+            d["rule_link"]["match_level"] = "mapping_not_equivalent"; d["rule_link"]["reuse_verdict_allowed"] = False; d.pop("inherited_result")
+        self.bad(m, "at least one non-equivalent")
+
+    def test_reuse_needs_conventions_checked(self):
+        self.bad(lambda d: d["rule_link"].update(conventions_checked=[]), "conventions_checked")
+
+    def test_convention_must_name_a_claim_ambiguity(self):
+        self.bad(lambda d: d["rule_link"]["conventions_checked"][0].update(id="A99"), "not an ambiguity id")
+
+    def test_valid_mapping_not_equivalent_claim_is_untested_on_the_card(self):
+        d = raw()
+        d["rule_link"]["conventions_checked"][0]["equivalent"] = False
+        d["rule_link"].update(match_level="mapping_not_equivalent", reuse_verdict_allowed=False)
+        d["rule_link"]["differences"].append("A2: the claim and rule_11 read the current month differently (made-up test case)")
+        d.pop("inherited_result")
+        c = S.Claim.model_validate(d)
+        t = CARD.render(c, BASE)
+        self.assertIn("**UNTESTED.**", t)
+        self.assertIn("DIFFERENT", t)
+        self.assertNotIn("Inherited result", t)
+
+
+class TestAttribution(unittest.TestCase):
+    def test_links_are_claude_recommendations_and_not_one_way(self):
+        for path in (FABER, BUFFETT):
+            rl = S.load_claim(path).rule_link
+            self.assertEqual(rl.origin, "claude_recommendation", path)
+            self.assertFalse(rl.one_way, path)
+            self.assertFalse(rl.owner_approved, path)
+            self.assertIn("Claude", rl.decided_by)
+
+
+class TestBuffettSchemaRules(unittest.TestCase):
+    def bad(self, mutate, msg):
+        with open(BUFFETT, encoding="utf-8") as f:
+            d = yaml.safe_load(f)
+        mutate(d)
+        with self.assertRaises(ValidationError) as cm:
+            S.Claim.model_validate(d)
+        self.assertIn(msg, str(cm.exception))
+
+    def test_design_must_not_have_seen_returns(self):
+        self.bad(lambda d: d["design"].update(returns_viewed_by_drafter=True), "no returns viewed")
+
+    def test_design_window_cannot_reach_sealed_years(self):
+        self.bad(lambda d: d["design"].update(window_end="2021-01", months=83), "sealed")
+
+    def test_design_months_must_match_window(self):
+        self.bad(lambda d: d["design"].update(months=81), "months")
+
+    def test_untestable_part_must_say_what_would_make_it_testable(self):
+        self.bad(lambda d: d["parts"][1].pop("needs"), "needs")
+
+    def test_partly_testable_needs_both_kinds(self):
+        def m(d):
+            for p in d["parts"]:
+                p["testability"] = "testable"
+        self.bad(m, "at least one testable and one untestable")
+
+    def test_part_quote_ids_must_exist(self):
+        self.bad(lambda d: d["parts"][0].update(quote_ids=["zz"]), "unknown quote")
+
+
+class TestRealBuffett(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.c = S.load_claim(BUFFETT)
+
+    def test_full_check_passes(self):
+        self.assertEqual(CHECK.run(BUFFETT, BASE), [])
+
+    def test_all_seven_quotes_verbatim(self):
+        res = Q.verify_quotes(self.c, BASE)
+        self.assertEqual(len(res), 7)
+        self.assertTrue(all(r.ok for r in res))
+
+    def test_is_a_draft_with_nothing_inherited(self):
+        self.assertEqual(self.c.status, "draft")
+        self.assertIsNone(self.c.inherited_result)
+        self.assertEqual(self.c.rule_link.match_level, "none")
+        self.assertFalse(self.c.rule_link.reuse_verdict_allowed)
+
+    def test_card_is_in_sync_and_says_untested_and_no_returns_viewed(self):
+        with open(BUFFETT_CARD, encoding="utf-8", newline="") as f:
+            on_disk = f.read().replace("\r\n", "\n")
+        t = CARD.render(self.c, BASE)
+        self.assertEqual(on_disk.rstrip("\n"), t.rstrip("\n"))
+        self.assertIn("**UNTESTED.**", t); self.assertIn("NO returns", t); self.assertIn("NOT FROZEN", t)
+
+    def test_testable_and_untestable_split(self):
+        kinds = {p.id: p.testability for p in self.c.parts}
+        self.assertEqual(kinds, {"P1": "testable", "P2": "untestable", "P3": "untestable"})
+        self.assertIn("high-fee managers", next(p for p in self.c.parts if p.id == "P2").text)
+
+    def test_no_benchmark_is_defined_and_ceiling_is_descriptive(self):
+        self.assertTrue(self.c.benchmark.name.startswith("NONE DEFINED"))
+        self.assertEqual(self.c.verdict_ceiling, "descriptive_only")
+
+    def test_window_start_follows_the_letter_date_only(self):
+        # first full month after the date printed in quote b7
+        q = next(x for x in self.c.quotes if x.id == "b7").text
+        dt = datetime.datetime.strptime(q, "%B %d, %Y")
+        y, m = (dt.year + 1, 1) if dt.month == 12 else (dt.year, dt.month + 1)
+        self.assertEqual(self.c.design.window_start, "%04d-%02d" % (y, m))
+        self.assertEqual(self.c.design.window_end, "2020-12")
+        self.assertEqual(self.c.design.months, 82)
+
+    def test_design_is_fixed_and_counts_trials(self):
+        d = self.c.design
+        self.assertTrue(d.fixed_before_any_data_run); self.assertFalse(d.returns_viewed_by_drafter)
+        self.assertEqual(d.planned_trials, 1 + len(d.rebalance_sensitivities))
+        self.assertIn("December", d.rebalance_rule)
+        self.assertIn("RF", d.bill_proxy)
+        self.assertIn("owner", d.data_run_gate)
+
+    def test_cost_model_matches_the_project_constants(self):
+        self.assertEqual(self.c.cost_model.multiples, [1, 2, 4])
+        try:
+            from m01.config import COST_ONE_WAY
+        except Exception as e:
+            self.skipTest("m01.config not importable: %s" % e)
+        self.assertAlmostEqual(self.c.cost_model.one_way_bps, COST_ONE_WAY * 1e4)
+        with open(os.path.join(BASE, "m01", "v23_out", "REPORT_t142u.md"), encoding="utf-8") as f:
+            line = f.read().split("\n")[118]
+        self.assertIn("0.03%", line)
+
+    def test_letter_really_is_silent_on_rebalancing(self):
+        with open(os.path.join(BASE, self.c.sources[0].text_path), encoding="utf-8") as f:
+            self.assertNotIn("rebalanc", f.read().lower())
+
+    def test_no_window_reaches_sealed_years(self):
+        self.assertLess(self.c.data_map.data_end, S.SEALED_FROM)
+        self.assertLess(self.c.design.window_end, S.SEALED_FROM)
 
 
 if __name__ == "__main__":

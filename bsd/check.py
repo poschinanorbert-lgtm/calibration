@@ -16,7 +16,10 @@ def run(path, base=BASE):
         if not r.ok:
             problems.append("quote %s: %s" % (r.quote_id, r.reason))
     msg = Q.verify_inherited(c, base)
-    print("  inherited result: %s" % (msg or "OK (tokens on the stated line, source hash matches)"))
+    if c.inherited_result is None:
+        print("  inherited result: none (claim is UNTESTED, nothing inherited)")
+    else:
+        print("  inherited result: %s" % (msg or "OK (tokens on the stated line, source hash matches)"))
     if msg:
         problems.append(msg)
     for m in Q.verify_provenance(c, base):

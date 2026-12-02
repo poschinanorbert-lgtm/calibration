@@ -150,7 +150,7 @@ provenance:
     - {name: spec_v2_3, path: SPEC_v2.3.md, sha256: 928d5aed3f7bcdb9eec94d7a13ecaf2481b9f4169cea0eadbb8b28cf2d7c26cd, role: frozen_spec}
     - {name: tier1_code, path: m01/tier1.py, sha256: e9f33d60c1bd3482d937531d74fad6e46dbb389d711eb56d3bfd2f348ec19619, role: frozen_code}
     - {name: trial_log_record, path: m01/trial_log_v23_frozen.json, sha256: 17904c1cc506cd6bae817307317c76014f61dfc38380b9ca8c8844eea6983408, role: trial_register}
-  drafted_by: Grok Bot (executor, t165u)
+  drafted_by: "Grok Bot (executor); link logic is Claude's recommendation relayed t165u/t167u"
   drafted_utc: "2026-12-02"
   repo_head: 40f740d4cc299c76f0a1616ea698a55d97019050
   note: "No DB read or write, no market data read, no trial added."
@@ -165,9 +165,36 @@ rule_link:
     - "Metric: the frozen test is a one-sided studentized bootstrap Sharpe-difference vs buy-and-hold; Faber's yardstick is compounded return, volatility and drawdown, reported without a test."
     - "Costs: ours charge 10 bps one-way (x1, x2, x4); Faber excludes costs."
     - "SMA convention: current month included in the average and equality means cash; the source is silent on both."
+  origin: claude_recommendation
+  one_way: false
+  conventions_checked:
+    - id: A2
+      claim_reading: "10-month average includes the current month-end close"
+      rule_reading: "index.rolling(10, min_periods=10).mean() includes the current close (m01/tier1.py:30)"
+      evidence: "m01/tier1.py:30"
+      equivalent: true
+      executable_test: bsd.test_bsd.TestRule11Conventions.test_a2_current_month_is_in_the_average
+    - id: A3
+      claim_reading: "close equal to the average means cash"
+      rule_reading: "raw = (index > sma): equality gives 0 = cash (m01/tier1.py:31)"
+      evidence: "m01/tier1.py:31"
+      equivalent: true
+      executable_test: bsd.test_bsd.TestRule11Conventions.test_a3_equality_means_cash
+    - id: A4
+      claim_reading: "total-return index"
+      rule_reading: "index = (1 + Mkt-RF + RF).cumprod() (m01/tier1.py:23-24)"
+      evidence: "m01/tier1.py:23-24"
+      equivalent: true
+      executable_test: bsd.test_bsd.TestRule11Conventions.test_a4_index_is_total_return_compounded
+    - id: A6
+      claim_reading: "signal and trade at the same month-end close, position earns the next month"
+      rule_reading: "position = raw.shift(1), earns month t+1 return (m01/tier1.py:32 and :50)"
+      evidence: "m01/tier1.py:32,50"
+      equivalent: true
+      executable_test: bsd.test_bsd.TestRule11Conventions.test_a6_signal_at_close_t_earns_month_t_plus_1
   reuse_verdict_allowed: true
   reason: "Same rule text (q1, q2), same monthly close-versus-10-month-average cash switch, same signal and holding timing as Faber's note 1 (q3). The result may be quoted ONLY for the single-asset US-market sub-claim, labelled 'adapted', with the caveats listed. It says nothing about the five-asset system."
-  decided_by: "Grok Bot (draft proposal; owner has not approved)"
+  decided_by: "Grok Bot draft, following Claude's recommendation (relayed t165u/t167u); owner has not approved; not one-way"
   date: "2026-12-02"
   owner_approved: false
 inherited_result:

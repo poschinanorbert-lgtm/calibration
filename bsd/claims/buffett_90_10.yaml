@@ -1,0 +1,202 @@
+# DRAFT, NOT FROZEN. Status draft = a claim form only. Nothing here runs a test, adds a trial or writes a DB.
+# Freeze = one-way = needs the owner's explicit go. The drafter looked at NO returns of any kind while writing this file.
+# Items on this form that came from the parent agent (Claude's recommendations, t165u/t167u): no inherited verdict,
+# split testable/untestable, fix proxy/rebalance/cost/window before any data run. None of them is one-way.
+schema_version: bsd-claim-0.1
+claim_id: buffett_2013_ninety_ten_trust_advice
+status: draft
+who:
+  name: Warren E. Buffett
+  role: "Chairman of the Board of Berkshire Hathaway (signs the letter as such)"
+  affiliation: Berkshire Hathaway Inc.
+when:
+  published: "Berkshire Hathaway 2013 annual letter to shareholders, dated February 28, 2014"
+  version_used: "2013ltr.pdf from berkshirehathaway.com (23 pages in the text extraction)"
+sources:
+  - id: S1
+    title: "Berkshire Hathaway Inc. 2013 Annual Report letter to shareholders"
+    url: "https://www.berkshirehathaway.com/letters/2013ltr.pdf"
+    pdf_path: bsd/sources/buffett_berkshire_2013_letter.pdf
+    pdf_sha256: ad24565997a09a1f7ef752da875161a24e025329510f3489afd912ff1e2673f5
+    text_path: bsd/sources/buffett_berkshire_2013_letter.txt
+    text_sha256: 74ec2ad217fdb39b8be41fc8ff17e7098b51ee1295c08217bfca46b32c1e6a26
+    extractor: "pdfminer.six 20260107 via bsd/extract_pdf_text.py (pages joined with form feed)"
+    retrieved_utc: "2026-12-02"
+    note: "Downloaded on the box and again on loop: identical sha256. This is the author's own site, not a third-party copy."
+quotes:
+  - {id: b1, source_id: S1, pdf_page: 19, role: rule, text: "Put 10% of the cash in short-term government bonds and 90% in a very low-cost S&P 500 index fund."}
+  - {id: b2, source_id: S1, pdf_page: 19, role: claimed_result, text: "I believe the trust's long-term results from this policy will be superior to those attained by most investors - whether pension funds, institutions or individuals - who employ high-fee managers."}
+  - {id: b3, source_id: S1, pdf_page: 19, role: universe, text: "(I suggest Vanguard's.)"}
+  - {id: b4, source_id: S1, pdf_page: 19, role: cost, text: "So ignore the chatter, keep your costs minimal, and invest in stocks as you would in a farm."}
+  - {id: b5, source_id: S1, pdf_page: 19, role: context, text: "One bequest provides that cash will be delivered to a trustee for my wife's benefit."}
+  - {id: b6, source_id: S1, pdf_page: 19, role: context, text: "My advice to the trustee could not be more simple"}
+  - {id: b7, source_id: S1, pdf_page: 23, role: context, text: "February 28, 2014"}
+claim_type: allocation
+testability_class: partly_testable
+data_fidelity: substitute
+verdict_ceiling: descriptive_only
+ceiling_note: "A data run could only DESCRIBE what the fixed 90/10 policy would have done on US-market substitute data. It could not support or refute 'superior to most investors who employ high-fee managers', because no benchmark for those managers is defined or held. The headline claim stays 'untestable' until the owner defines one."
+parts:
+  - id: P1
+    text: "A 90% S&P 500 index fund / 10% short-term government bonds policy, and its cost drag (the 'very low-cost' and 'keep your costs minimal' wording)"
+    quote_ids: [b1, b4]
+    testability: testable
+    why: "Fully mechanical once the proxies, the rebalancing rule and the costs are fixed (see the test design). Result = numbers describing the policy (return, volatility, worst drawdown, cost drag). It describes the policy; it does not test anything Buffett claimed to be better than."
+  - id: P2
+    text: "The trust's long-term results will be superior to those attained by most investors who employ high-fee managers"
+    quote_ids: [b2]
+    testability: untestable
+    why: "No defined benchmark. 'most', 'high-fee' and 'long-term' have no definition in the letter. We hold no return data for a population of high-fee managers. Comparing with a benchmark we pick ourselves (for example a 100% index fund or a 60/40 mix) would test a different claim and would be the wrong_benchmark trick (T9)."
+    needs: "An owner-defined benchmark: (1) a named population of high-fee managers or funds with a stated fee threshold, (2) a survivorship-free return source for it, (3) a stated meaning of 'most' (for example: policy beats the median of the group) and (4) a stated horizon for 'long-term'."
+  - id: P3
+    text: "The statement is a belief about the future results of one specific trust ('I believe ... will be')"
+    quote_ids: [b2, b5]
+    testability: untestable
+    why: "It is a forecast about the future. The trust's real results are not observable now and a backtest of the policy does not measure them."
+    needs: "Forward observation of the trust, or of a pre-registered paper portfolio, over a horizon fixed in advance. Nothing like that exists today."
+primary_reading:
+  plain: "Hold 90% of the money in a US stock index fund and 10% in short-term government bonds (T-bills), rebalance back to 90/10 once a year, pay low costs, and compare nothing: the letter names no benchmark. Buffett's own yardstick is a belief that the result beats most investors who pay high fees."
+  asset: "two sleeves: US stock market total return (90%) and short-term government bills (10%)"
+  frequency: "monthly returns, annual rebalancing"
+  signal: "none (static allocation, no timing)"
+  position_rule: "90% equity sleeve, 10% bond sleeve at each rebalancing date"
+  cash_rule: "the 10% bond sleeve earns the bill rate; there is no separate cash"
+  execution: "rebalance at the December month-end close, trade at that close"
+  claimant_metric: "'superior' long-term results versus most investors who employ high-fee managers (b2). No number, no benchmark, no horizon is given."
+  window: "claimant: none given. Ours: fixed in the test design below."
+ambiguities:
+  - id: B1
+    question: "What exactly is the '90% in a very low-cost S&P 500 index fund'?"
+    readings:
+      - {id: r1, text: "The S&P 500 total return index, with a small annual fund fee taken off"}
+      - {id: r2, text: "The specific Vanguard fund Buffett suggests, with its real fees and tracking"}
+      - {id: r3, text: "The S&P 500 total return index with no fee"}
+    chosen: r1
+    rationale: "We hold broad US-market total return (not the S&P 500 itself) and the project's already pre-registered index-fund fee of 0.03% per year (REPORT_t142u.md:119). We do not hold the actual fund's price history or fee schedule [UNVERIFIED]. So r2 cannot be tested here."
+    stated_in_source: "no"
+  - id: B2
+    question: "What are 'short-term government bonds'?"
+    readings:
+      - {id: r1, text: "Treasury bills: the 1-month risk-free rate in our data"}
+      - {id: r2, text: "A 1-3 year Treasury note fund"}
+      - {id: r3, text: "A money-market fund holding government paper"}
+    chosen: r1
+    rationale: "T-bills are the shortest end of 'short-term government bonds' and the only such series in our data. A note fund (r2) would have more interest-rate risk. This is a proxy; the letter does not say which."
+    stated_in_source: "no"
+  - id: B3
+    question: "How is the 90/10 mix kept over time?"
+    readings:
+      - {id: r1, text: "Rebalanced back to 90/10 once a year at the December month-end"}
+      - {id: r2, text: "Rebalanced back to 90/10 every month"}
+      - {id: r3, text: "Set once at the start and never rebalanced"}
+    chosen: r1
+    rationale: "The letter is silent (the word 'rebalance' does not appear in it). Annual is the common middle choice. Monthly and never are run as declared sensitivities, not as alternatives picked after seeing results."
+    stated_in_source: "no"
+  - id: B4
+    question: "Is anything added to or taken out of the trust?"
+    readings:
+      - {id: r1, text: "One lump sum at the start, income reinvested, no withdrawals"}
+      - {id: r2, text: "Regular withdrawals for the wife's benefit"}
+      - {id: r3, text: "Regular additions"}
+    chosen: r1
+    rationale: "The letter says the cash is for the wife's benefit but gives no withdrawal pattern. A lump sum with no flows is the simplest reading and the only one that needs no invented numbers."
+    stated_in_source: "unknown"
+  - id: B5
+    question: "How long is 'long-term'?"
+    readings:
+      - {id: r1, text: "At least 10 years"}
+      - {id: r2, text: "A full market cycle, peak to peak"}
+      - {id: r3, text: "Not defined: no horizon is tested"}
+    chosen: r3
+    rationale: "The letter gives no horizon. Our primary window (about 6.8 years) is shorter than reading r1, so no result from it can be called 'long-term'."
+    stated_in_source: "no"
+  - id: B6
+    question: "What does 'most investors ... who employ high-fee managers' mean as a measurable comparison?"
+    readings:
+      - {id: r1, text: "The policy beats the median of a defined group of high-fee managers"}
+      - {id: r2, text: "The policy beats more than half of the money, weighted by assets"}
+      - {id: r3, text: "The policy beats the average high-fee manager"}
+    chosen: r1
+    rationale: "r1 is the least bad reading of 'most', but the group is not defined and we hold no data on it. So the comparison cannot be run. Part P2 stays untestable until the owner defines the group."
+    stated_in_source: "no"
+benchmark:
+  name: "NONE DEFINED (the owner must define one)"
+  description: "The letter names no benchmark. 'Most investors who employ high-fee managers' is not a series we hold. Until the owner defines the group, fee threshold, data source, meaning of 'most' and horizon, the superiority claim has no benchmark and is untestable. We do not substitute one of our own."
+cost_model:
+  claimant: "'very low-cost' index fund and 'keep your costs minimal' (b1, b4). No number is given."
+  ours: "Fee 0.03% per year on the equity sleeve (the project's pre-registered index-fund fee), charged as fee/12 per month. Bond sleeve fee 0. Trading cost 10 bps one-way (COST_ONE_WAY) times the fraction of the portfolio traded, at the first purchase and at each rebalancing. Multiples 1x, 2x, 4x; NET at 1x is primary. Taxes ignored (the letter says nothing on them)."
+  one_way_bps: 10
+  multiples: [1, 2, 4]
+data_map:
+  claimant_universe: "A trust that would hold a low-cost S&P 500 index fund (Vanguard suggested) and short-term US government bonds."
+  our_data: "Ken French monthly Mkt-RF + RF (US market total return) and RF (1-month T-bill rate), through 2020-12 only. No fund-manager data."
+  fit: substitute
+  fit_note: "Market total return is close to but not the S&P 500; T-bills are the shortest part of short-term government bonds; the real fund's fees and tracking are not in our data [UNVERIFIED]. There is no data at all for the high-fee managers in P2."
+  data_end: "2020-12"
+  not_covered:
+    - "The actual Vanguard fund"
+    - "Any population of high-fee managers"
+    - "2021-01 onward (sealed)"
+tricks:
+  - {id: T1, name: cherry_picked_window, status: not_assessable, note: "Window rule fixed before any data run (see the test design)."}
+  - {id: T2, name: survivorship, status: not_assessable, note: "Matters for P2: a manager group built from surviving funds."}
+  - {id: T3, name: look_ahead, status: not_assessable}
+  - {id: T4, name: hidden_costs, status: not_assessable}
+  - {id: T5, name: overfit_parameters, status: not_assessable}
+  - {id: T6, name: vague_wording, status: not_assessable, note: "'most', 'high-fee', 'long-term', 'superior' have no definition (B5, B6)."}
+  - {id: T7, name: trivially_true, status: not_assessable}
+  - {id: T8, name: missing_denominator, status: not_assessable}
+  - {id: T9, name: wrong_benchmark, status: not_assessable, note: "No benchmark is defined; choosing one ourselves would be this trick."}
+  - {id: T10, name: leverage_as_skill, status: not_assessable}
+  - {id: T11, name: small_sample, status: not_assessable, note: "Primary window is 82 months."}
+  - {id: T12, name: regime_dependence, status: not_assessable}
+  - {id: T13, name: unverifiable_proof, status: not_assessable}
+provenance:
+  artifacts:
+    - {name: letter_pdf, path: bsd/sources/buffett_berkshire_2013_letter.pdf, sha256: ad24565997a09a1f7ef752da875161a24e025329510f3489afd912ff1e2673f5, role: source}
+    - {name: letter_text, path: bsd/sources/buffett_berkshire_2013_letter.txt, sha256: 74ec2ad217fdb39b8be41fc8ff17e7098b51ee1295c08217bfca46b32c1e6a26, role: source_text}
+    - {name: report_t142u, path: m01/v23_out/REPORT_t142u.md, sha256: cd557e2576e242afc53a6edbeeed15a923fbb86fd95367aeb0d4da0d855a376a, role: "pre-registered index fee 0.03%/yr, line 119"}
+  drafted_by: "Grok Bot (executor)"
+  drafted_utc: "2026-12-02"
+  repo_head: a4b7f4d3faa687a3158d6f38fa828a838f9a63ca
+  note: "No returns were viewed and no data file was opened while drafting this form."
+rule_link:
+  origin: claude_recommendation
+  one_way: false
+  linked_rule_id: null
+  match_level: none
+  differences:
+    - "No frozen rule tests a fixed 90/10 allocation. The Tier-1 rules are T1 Faber SMA10m (rule_11), T2 BLL SMA200d (rule_02) and T3 TSMOM 12m (rule_03); all are timing rules. rule_11/02/03 are not equivalent to a static allocation."
+    - "The project's index-fund baseline (buy-and-hold with fee 0.03%) is a comparator in the Tier-1 report, not a rule for this claim."
+  conventions_checked: []
+  reuse_verdict_allowed: false
+  reason: "No existing frozen result applies, so nothing is inherited. Verdict for the claim as a whole: untestable (P2, P3); P1 is descriptive only."
+  decided_by: "Grok Bot draft, following Claude's recommendation (relayed t167u); owner has not approved; not one-way"
+  date: "2026-12-02"
+  owner_approved: false
+design:
+  fixed_before_any_data_run: true
+  returns_viewed_by_drafter: false
+  equity_proxy: "Ken French Mkt-RF + RF monthly (US market total return) less 0.03%/yr fee, taken as fee/12 per month"
+  bill_proxy: "Ken French RF monthly (1-month T-bill rate) with no fee"
+  weights: "90% equity sleeve / 10% bond sleeve; one lump sum at the start; no withdrawals or additions"
+  rebalance_rule: "Primary: back to 90/10 at each December month-end close, trading at that close. Between rebalancing dates the weights drift with returns."
+  rebalance_sensitivities:
+    - "Monthly rebalancing back to 90/10 (declared sensitivity S1)"
+    - "No rebalancing after the first purchase (declared sensitivity S2)"
+  cost_rule: "0.03%/yr fee on the equity sleeve + 10 bps one-way x fraction traded, at the first purchase and at each rebalancing; multiples 1x, 2x, 4x; NET at 1x is the primary figure; taxes ignored."
+  window_start: "2014-03"
+  window_end: "2020-12"
+  window_rule: "Start = the first full calendar month after the letter's date (February 28, 2014, quote b7), so the whole window lies after the advice was published. End = the last month of unsealed data (2020-12; validation starts 2021-01). Both dates follow from the letter date and the data boundary alone, written before any data was opened."
+  months: 82
+  descriptive_only_window: "All Ken French monthly history in the registered data up to 2020-12 (the public library starts 1926-07 [UNVERIFIED: not checked in the repo copy]) for the same fixed policy. It is hindsight (the policy was designed knowing it), carries no verdict, and is reported as description only."
+  planned_trials: 3
+  trial_breakdown: "1 primary (annual rebalance, NET 1x, 2014-03..2020-12) + 2 sensitivities (S1 monthly, S2 never). The descriptive-only window adds no verdict and counts no trial, but is still logged as a run."
+  data_run_gate: "A data run is a new purpose in the one-run unlock ledger: it needs a flag made by the owner and a new analysis commit. This draft creates no flag. Freezing this form is one-way and also needs the owner's explicit go."
+not_tested:
+  - "P2: superiority over high-fee managers (no benchmark; untestable)"
+  - "P3: the trust's future results (a forecast)"
+  - "The actual Vanguard fund, its real fees and tracking"
+  - "Any horizon described as 'long-term'"
+  - "Taxes, withdrawals, additions"
+  - "Anything from 2021-01 onward (sealed)"

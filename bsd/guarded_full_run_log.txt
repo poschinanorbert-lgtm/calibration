@@ -1,0 +1,709 @@
+﻿
+==== test_spine.py ====
+test_ff_parser (__main__.TestFF.test_ff_parser) ... FAIL
+test_ko_refetch_logged (__main__.TestHygiene.test_ko_refetch_logged) ... FAIL
+test_tamper_guard_on_temp_copy (__main__.TestHygiene.test_tamper_guard_on_temp_copy)
+The real FROZEN_SPEC.yaml is never modified: a temp copy is altered and must be refused. ... ok
+test_raw_snapshot_immutable (__main__.TestInfra.test_raw_snapshot_immutable) ... D:\Stack\calibration\test_spine.py:139: ResourceWarning: unclosed file <_io.BufferedReader name='D:\\Stack\\calibration\\tmpsy1gaalj\\2000-01-01\\x.txt'>
+  self.assertEqual(open(os.path.join(d, "2000-01-01", "x.txt"), "rb").read(), b"first")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_source_docs_hash_match (__main__.TestInfra.test_source_docs_hash_match) ... FAIL
+test_trial_log_seed (__main__.TestInfra.test_trial_log_seed) ... FAIL
+test_wal (__main__.TestInfra.test_wal) ... FAIL
+test_crsp_constants_from_raw_csv (__main__.TestKAT.test_crsp_constants_from_raw_csv)
+Literals typed from the raw\spine\2026-11-30 CSVs (Close_{t-1}, Close_t, Div_t); expected ratios computed by hand. ... FAIL
+test_dividends_are_split_adjusted (__main__.TestKAT.test_dividends_are_split_adjusted)
+KO 2012-08-13 2:1 split: the last pre-split dividend (ex 2012-06-13, $0.51 paid per old share) must appear ... FAIL
+test_exclusion_applied (__main__.TestKAT.test_exclusion_applied) ... ok
+test_guard_hard_fails_when_dividend_exceeds_prev_close (__main__.TestKAT.test_guard_hard_fails_when_dividend_exceeds_prev_close) ... ok
+test_guard_weekend_shift_and_collision_hard_fail (__main__.TestKAT.test_guard_weekend_shift_and_collision_hard_fail) ... ok
+test_kat_aapl_2020_split (__main__.TestKAT.test_kat_aapl_2020_split) ... FAIL
+test_kat_dividend_plus_split (__main__.TestKAT.test_kat_dividend_plus_split)
+After known_feed_exclusions: zero date shifts, zero same-day collisions (strict, hard-fail inside helper), ... FAIL
+test_ko_2013_2025_drift (__main__.TestKAT.test_ko_2013_2025_drift) ... FAIL
+test_near_miss_amount_not_excluded (__main__.TestKAT.test_near_miss_amount_not_excluded) ... ok
+test_spec_exclusions_exact (__main__.TestKAT.test_spec_exclusions_exact) ... ok
+test_stale_exclusion_fails (__main__.TestKAT.test_stale_exclusion_fails) ... ok
+test_committed_partitions_embargo (__main__.TestPartitions.test_committed_partitions_embargo) ... ok
+test_negative_bad_rows_are_caught (__main__.TestPartitions.test_negative_bad_rows_are_caught) ... ok
+System.Management.Automation.RemoteException
+======================================================================
+FAIL: test_ff_parser (__main__.TestFF.test_ff_parser)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Stack\calibration\test_spine.py", line 155, in test_ff_parser
+    c = con()
+  File "D:\Stack\calibration\test_spine.py", line 19, in con
+    _CON = S.connect()
+  File "D:\Stack\calibration\spine_db.py", line 75, in connect
+    con = sqlite3.connect(path)
+  File "D:\Stack\calibration\bsd\dbguard.py", line 59, in _guarded
+    _check(database, uri)
+    ~~~~~~^^^^^^^^^^^^^^^
+  File "D:\Stack\calibration\bsd\dbguard.py", line 54, in _check
+    raise DBWriteAttempt("refused: %r opened without mode=ro (protected database; tests must not write it)" % target)
+bsd.dbguard.DBWriteAttempt: refused: 'D:\\Stack\\calibration\\spine.db' opened without mode=ro (protected database; tests must not write it)
+System.Management.Automation.RemoteException
+======================================================================
+FAIL: test_ko_refetch_logged (__main__.TestHygiene.test_ko_refetch_logged)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Stack\calibration\test_spine.py", line 105, in test_ko_refetch_logged
+    rows = con().execute("SELECT file, status, rows_changed, max_abs_diff, changed_dates FROM revision_log WHERE ticker='KO' "
+           ~~~^^
+  File "D:\Stack\calibration\test_spine.py", line 19, in con
+    _CON = S.connect()
+  File "D:\Stack\calibration\spine_db.py", line 75, in connect
+    con = sqlite3.connect(path)
+  File "D:\Stack\calibration\bsd\dbguard.py", line 59, in _guarded
+    _check(database, uri)
+    ~~~~~~^^^^^^^^^^^^^^^
+  File "D:\Stack\calibration\bsd\dbguard.py", line 54, in _check
+    raise DBWriteAttempt("refused: %r opened without mode=ro (protected database; tests must not write it)" % target)
+bsd.dbguard.DBWriteAttempt: refused: 'D:\\Stack\\calibration\\spine.db' opened without mode=ro (protected database; tests must not write it)
+System.Management.Automation.RemoteException
+======================================================================
+FAIL: test_source_docs_hash_match (__main__.TestInfra.test_source_docs_hash_match)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Stack\calibration\test_spine.py", line 148, in test_source_docs_hash_match
+    for path, h in con().execute("SELECT path, sha256 FROM source_doc"):
+                   ~~~^^
+  File "D:\Stack\calibration\test_spine.py", line 19, in con
+    _CON = S.connect()
+  File "D:\Stack\calibration\spine_db.py", line 75, in connect
+    con = sqlite3.connect(path)
+  File "D:\Stack\calibration\bsd\dbguard.py", line 59, in _guarded
+    _check(database, uri)
+    ~~~~~~^^^^^^^^^^^^^^^
+  File "D:\Stack\calibration\bsd\dbguard.py", line 54, in _check
+    raise DBWriteAttempt("refused: %r opened without mode=ro (protected database; tests must not write it)" % target)
+bsd.dbguard.DBWriteAttempt: refused: 'D:\\Stack\\calibration\\spine.db' opened without mode=ro (protected database; tests must not write it)
+System.Management.Automation.RemoteException
+======================================================================
+FAIL: test_trial_log_seed (__main__.TestInfra.test_trial_log_seed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Stack\calibration\test_spine.py", line 122, in test_trial_log_seed
+    rows = con().execute("SELECT id, name, source FROM trial_log ORDER BY id").fetchall()
+           ~~~^^
+  File "D:\Stack\calibration\test_spine.py", line 19, in con
+    _CON = S.connect()
+  File "D:\Stack\calibration\spine_db.py", line 75, in connect
+    con = sqlite3.connect(path)
+  File "D:\Stack\calibration\bsd\dbguard.py", line 59, in _guarded
+    _check(database, uri)
+    ~~~~~~^^^^^^^^^^^^^^^
+  File "D:\Stack\calibration\bsd\dbguard.py", line 54, in _check
+    raise DBWriteAttempt("refused: %r opened without mode=ro (protected database; tests must not write it)" % target)
+bsd.dbguard.DBWriteAttempt: refused: 'D:\\Stack\\calibration\\spine.db' opened without mode=ro (protected database; tests must not write it)
+System.Management.Automation.RemoteException
+======================================================================
+FAIL: test_wal (__main__.TestInfra.test_wal)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Stack\calibration\test_spine.py", line 117, in test_wal
+    con()
+    ~~~^^
+  File "D:\Stack\calibration\test_spine.py", line 19, in con
+    _CON = S.connect()
+  File "D:\Stack\calibration\spine_db.py", line 75, in connect
+    con = sqlite3.connect(path)
+  File "D:\Stack\calibration\bsd\dbguard.py", line 59, in _guarded
+    _check(database, uri)
+    ~~~~~~^^^^^^^^^^^^^^^
+  File "D:\Stack\calibration\bsd\dbguard.py", line 54, in _check
+    raise DBWriteAttempt("refused: %r opened without mode=ro (protected database; tests must not write it)" % target)
+bsd.dbguard.DBWriteAttempt: refused: 'D:\\Stack\\calibration\\spine.db' opened without mode=ro (protected database; tests must not write it)
+System.Management.Automation.RemoteException
+======================================================================
+FAIL: test_crsp_constants_from_raw_csv (__main__.TestKAT.test_crsp_constants_from_raw_csv)
+Literals typed from the raw\spine\2026-11-30 CSVs (Close_{t-1}, Close_t, Div_t); expected ratios computed by hand.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Stack\calibration\test_spine.py", line 278, in test_crsp_constants_from_raw_csv
+    ratio, px = S.crsp_tr_series(con(), t, "2000-01-01", "2025-12-31")
+                                 ~~~^^
+  File "D:\Stack\calibration\test_spine.py", line 19, in con
+    _CON = S.connect()
+  File "D:\Stack\calibration\spine_db.py", line 75, in connect
+    con = sqlite3.connect(path)
+  File "D:\Stack\calibration\bsd\dbguard.py", line 59, in _guarded
+    _check(database, uri)
+    ~~~~~~^^^^^^^^^^^^^^^
+  File "D:\Stack\calibration\bsd\dbguard.py", line 54, in _check
+    raise DBWriteAttempt("refused: %r opened without mode=ro (protected database; tests must not write it)" % target)
+bsd.dbguard.DBWriteAttempt: refused: 'D:\\Stack\\calibration\\spine.db' opened without mode=ro (protected database; tests must not write it)
+System.Management.Automation.RemoteException
+======================================================================
+FAIL: test_dividends_are_split_adjusted (__main__.TestKAT.test_dividends_are_split_adjusted)
+KO 2012-08-13 2:1 split: the last pre-split dividend (ex 2012-06-13, $0.51 paid per old share) must appear
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Stack\calibration\test_spine.py", line 302, in test_dividends_are_split_adjusted
+    px, dv, sp = prices(t)
+                 ~~~~~~^^^
+  File "D:\Stack\calibration\test_spine.py", line 24, in prices
+    c = con()
+  File "D:\Stack\calibration\test_spine.py", line 19, in con
+    _CON = S.connect()
+  File "D:\Stack\calibration\spine_db.py", line 75, in connect
+    con = sqlite3.connect(path)
+  File "D:\Stack\calibration\bsd\dbguard.py", line 59, in _guarded
+    _check(database, uri)
+    ~~~~~~^^^^^^^^^^^^^^^
+  File "D:\Stack\calibration\bsd\dbguard.py", line 54, in _check
+    raise DBWriteAttempt("refused: %r opened without mode=ro (protected database; tests must not write it)" % target)
+bsd.dbguard.DBWriteAttempt: refused: 'D:\\Stack\\calibration\\spine.db' opened without mode=ro (protected database; tests must not write it)
+System.Management.Automation.RemoteException
+======================================================================
+FAIL: test_kat_aapl_2020_split (__main__.TestKAT.test_kat_aapl_2020_split)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Stack\calibration\test_spine.py", line 180, in test_kat_aapl_2020_split
+    px, dv, sp = prices("AAPL")
+                 ~~~~~~^^^^^^^^
+  File "D:\Stack\calibration\test_spine.py", line 24, in prices
+    c = con()
+  File "D:\Stack\calibration\test_spine.py", line 19, in con
+    _CON = S.connect()
+  File "D:\Stack\calibration\spine_db.py", line 75, in connect
+    con = sqlite3.connect(path)
+  File "D:\Stack\calibration\bsd\dbguard.py", line 59, in _guarded
+    _check(database, uri)
+    ~~~~~~^^^^^^^^^^^^^^^
+  File "D:\Stack\calibration\bsd\dbguard.py", line 54, in _check
+    raise DBWriteAttempt("refused: %r opened without mode=ro (protected database; tests must not write it)" % target)
+bsd.dbguard.DBWriteAttempt: refused: 'D:\\Stack\\calibration\\spine.db' opened without mode=ro (protected database; tests must not write it)
+System.Management.Automation.RemoteException
+======================================================================
+FAIL: test_kat_dividend_plus_split (__main__.TestKAT.test_kat_dividend_plus_split)
+After known_feed_exclusions: zero date shifts, zero same-day collisions (strict, hard-fail inside helper),
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Stack\calibration\test_spine.py", line 201, in test_kat_dividend_plus_split
+    ev, shifts, specials, excluded = S.log_dividend_checks(con(), t)
+                                                           ~~~^^
+  File "D:\Stack\calibration\test_spine.py", line 19, in con
+    _CON = S.connect()
+  File "D:\Stack\calibration\spine_db.py", line 75, in connect
+    con = sqlite3.connect(path)
+  File "D:\Stack\calibration\bsd\dbguard.py", line 59, in _guarded
+    _check(database, uri)
+    ~~~~~~^^^^^^^^^^^^^^^
+  File "D:\Stack\calibration\bsd\dbguard.py", line 54, in _check
+    raise DBWriteAttempt("refused: %r opened without mode=ro (protected database; tests must not write it)" % target)
+bsd.dbguard.DBWriteAttempt: refused: 'D:\\Stack\\calibration\\spine.db' opened without mode=ro (protected database; tests must not write it)
+System.Management.Automation.RemoteException
+======================================================================
+FAIL: test_ko_2013_2025_drift (__main__.TestKAT.test_ko_2013_2025_drift)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Stack\calibration\test_spine.py", line 285, in test_ko_2013_2025_drift
+    tr, px = S.crsp_tr_series(con(), "KO", "2013-01-01", "2025-12-31")
+                              ~~~^^
+  File "D:\Stack\calibration\test_spine.py", line 19, in con
+    _CON = S.connect()
+  File "D:\Stack\calibration\spine_db.py", line 75, in connect
+    con = sqlite3.connect(path)
+  File "D:\Stack\calibration\bsd\dbguard.py", line 59, in _guarded
+    _check(database, uri)
+    ~~~~~~^^^^^^^^^^^^^^^
+  File "D:\Stack\calibration\bsd\dbguard.py", line 54, in _check
+    raise DBWriteAttempt("refused: %r opened without mode=ro (protected database; tests must not write it)" % target)
+bsd.dbguard.DBWriteAttempt: refused: 'D:\\Stack\\calibration\\spine.db' opened without mode=ro (protected database; tests must not write it)
+System.Management.Automation.RemoteException
+----------------------------------------------------------------------
+Ran 20 tests in 1.506s
+System.Management.Automation.RemoteException
+FAILED (failures=10)
+exit=1
+==== test_draft_v15.py ====
+test_draft_refuses_wrong_base (__main__.TestExclusionAudit.test_draft_refuses_wrong_base) ... ok
+test_exclusion_applied_logged_with_spec_hash (__main__.TestExclusionAudit.test_exclusion_applied_logged_with_spec_hash) ... FAIL
+test_inactive_without_draft (__main__.TestExclusionAudit.test_inactive_without_draft) ... ok
+test_close_change_threshold (__main__.TestRevisionRule.test_close_change_threshold) ... ok
+test_dividend_added_or_changed_on_frozen_date (__main__.TestRevisionRule.test_dividend_added_or_changed_on_frozen_date) ... ok
+test_identical_is_match (__main__.TestRevisionRule.test_identical_is_match) ... ok
+test_incomplete_day_and_adjclose_drift_ignored (__main__.TestRevisionRule.test_incomplete_day_and_adjclose_drift_ignored) ... ok
+test_new_split_after_frozen_max_is_one_expected_event (__main__.TestRevisionRule.test_new_split_after_frozen_max_is_one_expected_event) ... ok
+test_real_ko_refetch_under_draft_rule (__main__.TestRevisionRule.test_real_ko_refetch_under_draft_rule) ... FAIL
+test_split_on_frozen_date_is_revision (__main__.TestRevisionRule.test_split_on_frozen_date_is_revision) ... ok
+System.Management.Automation.RemoteException
+======================================================================
+FAIL: test_exclusion_applied_logged_with_spec_hash (__main__.TestExclusionAudit.test_exclusion_applied_logged_with_spec_hash)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Stack\calibration\test_draft_v15.py", line 78, in test_exclusion_applied_logged_with_spec_hash
+    con = S.connect()
+  File "D:\Stack\calibration\spine_db.py", line 75, in connect
+    con = sqlite3.connect(path)
+  File "D:\Stack\calibration\bsd\dbguard.py", line 59, in _guarded
+    _check(database, uri)
+    ~~~~~~^^^^^^^^^^^^^^^
+  File "D:\Stack\calibration\bsd\dbguard.py", line 54, in _check
+    raise DBWriteAttempt("refused: %r opened without mode=ro (protected database; tests must not write it)" % target)
+bsd.dbguard.DBWriteAttempt: refused: 'D:\\Stack\\calibration\\spine.db' opened without mode=ro (protected database; tests must not write it)
+System.Management.Automation.RemoteException
+======================================================================
+FAIL: test_real_ko_refetch_under_draft_rule (__main__.TestRevisionRule.test_real_ko_refetch_under_draft_rule)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Stack\calibration\test_draft_v15.py", line 57, in test_real_ko_refetch_under_draft_rule
+    con = S.connect()
+  File "D:\Stack\calibration\spine_db.py", line 75, in connect
+    con = sqlite3.connect(path)
+  File "D:\Stack\calibration\bsd\dbguard.py", line 59, in _guarded
+    _check(database, uri)
+    ~~~~~~^^^^^^^^^^^^^^^
+  File "D:\Stack\calibration\bsd\dbguard.py", line 54, in _check
+    raise DBWriteAttempt("refused: %r opened without mode=ro (protected database; tests must not write it)" % target)
+bsd.dbguard.DBWriteAttempt: refused: 'D:\\Stack\\calibration\\spine.db' opened without mode=ro (protected database; tests must not write it)
+System.Management.Automation.RemoteException
+----------------------------------------------------------------------
+Ran 10 tests in 0.082s
+System.Management.Automation.RemoteException
+FAILED (failures=2)
+exit=1
+==== test_slice1a.py ====
+test_cover_parser_known_answer_full_documents (__main__.TestCoverParser.test_cover_parser_known_answer_full_documents)
+Real 10-Ks (cached full primary documents in raw\cover_full_kat, fetched from EDGAR by kat_cover_probe.py): ... ok
+test_patterns_and_stoplist (__main__.TestCoverParser.test_patterns_and_stoplist) ... ok
+test_asc842_transition (__main__.TestDebt.test_asc842_transition) ... ok
+test_capital_lease_tag_cutoff (__main__.TestDebt.test_capital_lease_tag_cutoff) ... ok
+test_delta_lev_allowed (__main__.TestDebt.test_delta_lev_allowed) ... ok
+test_imputed_zero (__main__.TestDebt.test_imputed_zero) ... ok
+test_missing_inputs_null (__main__.TestDebt.test_missing_inputs_null) ... ok
+test_noncurrent_only (__main__.TestDebt.test_noncurrent_only) ... ok
+test_noncurrent_too_big (__main__.TestDebt.test_noncurrent_too_big) ... ok
+test_parts_when_current_reported (__main__.TestDebt.test_parts_when_current_reported) ... ok
+test_short_debt_blocks_imputation (__main__.TestDebt.test_short_debt_blocks_imputation) ... ok
+test_total_first_no_sum (__main__.TestDebt.test_total_first_no_sum) ... ok
+test_total_liabilities_from_lse_minus_se (__main__.TestDebt.test_total_liabilities_from_lse_minus_se) ... ok
+test_transitions (__main__.TestDebt.test_transitions) ... ok
+test_ambiguous_does_not_fall_through (__main__.TestGrossProfit.test_ambiguous_does_not_fall_through) ... ok
+test_cogs_order (__main__.TestGrossProfit.test_cogs_order) ... ok
+test_computed_same_accession_and_period (__main__.TestGrossProfit.test_computed_same_accession_and_period) ... ok
+test_direct_first (__main__.TestGrossProfit.test_direct_first) ... ok
+test_gp_bounds (__main__.TestGrossProfit.test_gp_bounds) ... ok
+test_negative_cogs_flag_null_no_flip (__main__.TestGrossProfit.test_negative_cogs_flag_null_no_flip) ... ok
+test_negative_revenue_nulls_direct_too (__main__.TestGrossProfit.test_negative_revenue_nulls_direct_too) ... ok
+test_never_costs_and_expenses (__main__.TestGrossProfit.test_never_costs_and_expenses) ... ok
+test_other_accession_not_used (__main__.TestGrossProfit.test_other_accession_not_used) ... ok
+test_period_mismatch_null (__main__.TestGrossProfit.test_period_mismatch_null) ... ok
+test_quarter_duration_ignored (__main__.TestGrossProfit.test_quarter_duration_ignored) ... ok
+test_kat_10k (__main__.TestKnownAnswer10K.test_kat_10k) ... ok
+test_float_ratio (__main__.TestTickers.test_float_ratio) ... ok
+test_identity (__main__.TestTickers.test_identity) ... ok
+test_overlap_unverified (__main__.TestTickers.test_overlap_unverified) ... ok
+System.Management.Automation.RemoteException
+----------------------------------------------------------------------
+Ran 29 tests in 0.534s
+System.Management.Automation.RemoteException
+OK
+exit=0
+==== test_slice1b.py ====
+test_asc842_adjusted (__main__.TestEquityLeaseFragile.test_asc842_adjusted) ... ok
+test_book_equity (__main__.TestEquityLeaseFragile.test_book_equity) ... ok
+test_fragile (__main__.TestEquityLeaseFragile.test_fragile) ... ok
+test_gate_reasons (__main__.TestGates.test_gate_reasons) ... ok
+test_median_dollar_volume_window (__main__.TestGates.test_median_dollar_volume_window) ... ok
+test_mkt_cap_split_after_filing (__main__.TestGates.test_mkt_cap_split_after_filing) ... ok
+test_cohort_tr_dividend_and_open_entry (__main__.TestMachinery.test_cohort_tr_dividend_and_open_entry) ... ok
+test_leg_costs (__main__.TestMachinery.test_leg_costs) ... ok
+test_leg_medians (__main__.TestMachinery.test_leg_medians) ... ok
+test_mid_hold_exit_rf (__main__.TestMachinery.test_mid_hold_exit_rf) ... ok
+test_nw_matches_statsmodels (__main__.TestMachinery.test_nw_matches_statsmodels) ... ok
+test_stress_ignores_full_holds (__main__.TestMachinery.test_stress_ignores_full_holds) ... ok
+test_thin_cohort (__main__.TestMachinery.test_thin_cohort) ... ok
+test_order (__main__.TestPlaceboGuard.test_order) ... ok
+test_classify (__main__.TestSymbolRule.test_classify) ... ok
+test_formation_dates (__main__.TestUniverse.test_formation_dates) ... ok
+test_point_in_time_universe (__main__.TestUniverse.test_point_in_time_universe) ... C:\Python314\Lib\re\_parser.py:207: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x00000279740966B0>
+  hi = hi + j * av[1]
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+System.Management.Automation.RemoteException
+----------------------------------------------------------------------
+Ran 17 tests in 1.763s
+System.Management.Automation.RemoteException
+OK
+exit=0
+==== test_ct.py ====
+test_alpha_t_recovers_intercept (__main__.TestCalendarTime.test_alpha_t_recovers_intercept) ... ok
+test_calendar_time_average_of_active_cohorts (__main__.TestCalendarTime.test_calendar_time_average_of_active_cohorts) ... ok
+test_cohort_month_returns_costs (__main__.TestCalendarTime.test_cohort_month_returns_costs) ... ok
+test_ew_buy_and_hold (__main__.TestCalendarTime.test_ew_buy_and_hold) ... ok
+test_hac_t_matches_manual_nw (__main__.TestCalendarTime.test_hac_t_matches_manual_nw) ... ok
+test_p_empirical (__main__.TestCalendarTime.test_p_empirical) ... ok
+test_stock_path_mid_hold_exit (__main__.TestCalendarTime.test_stock_path_mid_hold_exit) ... ok
+test_label (__main__.TestVerdict.test_label) ... ok
+test_mde (__main__.TestVerdict.test_mde) ... ok
+test_no_price_attrition (__main__.TestVerdict.test_no_price_attrition) ... ok
+test_verdicts (__main__.TestVerdict.test_verdicts) ... ok
+System.Management.Automation.RemoteException
+----------------------------------------------------------------------
+Ran 11 tests in 2.274s
+System.Management.Automation.RemoteException
+OK
+exit=0
+==== test_v18.py ====
+test_two_10k_pairs (__main__.TestFscoreKAT.test_two_10k_pairs) ... ok
+test_align_factors (__main__.TestOneSided.test_align_factors) ... ok
+test_labels (__main__.TestOneSided.test_labels) ... ok
+test_p_empirical_right (__main__.TestOneSided.test_p_empirical_right) ... ok
+test_right_tail_and_gate (__main__.TestOneSided.test_right_tail_and_gate) ... ok
+test_verdict_v18 (__main__.TestOneSided.test_verdict_v18) ... ok
+test_all_good (__main__.TestSignals.test_all_good) ... ok
+test_asc842_arm_changes_denominator (__main__.TestSignals.test_asc842_arm_changes_denominator) ... ok
+test_imputed_zero_arms (__main__.TestSignals.test_imputed_zero_arms) ... ok
+test_issuance_split_adjusted (__main__.TestSignals.test_issuance_split_adjusted) ... ok
+test_missing_and_mismatch (__main__.TestSignals.test_missing_and_mismatch) ... ok
+System.Management.Automation.RemoteException
+----------------------------------------------------------------------
+Ran 11 tests in 0.246s
+System.Management.Automation.RemoteException
+OK
+exit=0
+==== test_governance.py ====
+test_tampered_data_fails (__main__.TestTSA.test_tampered_data_fails) ... ok
+test_tsr_verification_ok (__main__.TestTSA.test_tsr_verification_ok) ... ok
+System.Management.Automation.RemoteException
+----------------------------------------------------------------------
+Ran 2 tests in 0.746s
+System.Management.Automation.RemoteException
+OK
+exit=0
+==== m01.test_m01 ====
+test_asof_rule_through_engine (m01.test_m01.TestAsOf.test_asof_rule_through_engine) ... ok
+test_engine_prefix_property (m01.test_m01.TestAsOf.test_engine_prefix_property) ... ok
+test_future_data_cannot_change_signal (m01.test_m01.TestAsOf.test_future_data_cannot_change_signal) ... ok
+test_known_answer_fails_on_same_day (m01.test_m01.TestAsOf.test_known_answer_fails_on_same_day) ... ok
+test_known_answer_lag (m01.test_m01.TestAsOf.test_known_answer_lag) ... ok
+test_view_excludes_future (m01.test_m01.TestAsOf.test_view_excludes_future) ... ok
+test_view_read_only (m01.test_m01.TestAsOf.test_view_read_only) ... ok
+test_block_rule (m01.test_m01.TestBootstrap.test_block_rule) ... ok
+test_determinism_and_B_floor (m01.test_m01.TestBootstrap.test_determinism_and_B_floor) ... ok
+test_gradient_matches_finite_difference (m01.test_m01.TestBootstrap.test_gradient_matches_finite_difference) ... ok
+test_known_large_effect (m01.test_m01.TestBootstrap.test_known_large_effect) ... ok
+test_mde (m01.test_m01.TestBootstrap.test_mde) ... ok
+test_psi_blocks_known (m01.test_m01.TestBootstrap.test_psi_blocks_known) ... ok
+test_sharpe_known (m01.test_m01.TestBootstrap.test_sharpe_known) ... ok
+test_size_and_coverage_iid (m01.test_m01.TestBootstrap.test_size_and_coverage_iid)
+100 synthetic replications, T=240, B=10,000. Size: H0 (equal true SR) rejection rate at 5% one-sided <= 0.11. ... ok
+D:\Stack\calibration\m01\impl_ours.py:10: ResourceWarning: unclosed file <_io.TextIOWrapper name='D:\\Stack\\calibration\\m01\\synth\\diff_base.csv' mode='r' encoding='utf-8'>
+  rows = list(csv.DictReader(open(p, newline="")))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\Stack\calibration\m01\ref_purepy.py:9: ResourceWarning: unclosed file <_io.TextIOWrapper name='D:\\Stack\\calibration\\m01\\synth\\diff_base.csv' mode='r' encoding='utf-8'>
+  rows = list(csv.DictReader(open(p, newline="")))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+test_harness_catches_1e9_drift (m01.test_m01.TestDifferential.test_harness_catches_1e9_drift) ... D:\Stack\calibration\m01\diff_harness.py:16: ResourceWarning: unclosed file <_io.TextIOWrapper name='D:\\Stack\\calibration\\m01\\diff_tolerances.json' mode='r' encoding='utf-8'>
+  tol = json.load(open(tol_file))["bootstrap_abs_tolerance"]
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_harness_catches_bootstrap_outlier (m01.test_m01.TestDifferential.test_harness_catches_bootstrap_outlier) ... D:\Stack\calibration\m01\test_m01.py:282: ResourceWarning: unclosed file <_io.TextIOWrapper name='D:\\Stack\\calibration\\m01\\diff_tolerances.json' mode='r' encoding='utf-8'>
+  tol = json.load(open(os.path.join(HERE, "diff_tolerances.json")))["bootstrap_abs_tolerance"]
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_harness_catches_lag_bug (m01.test_m01.TestDifferential.test_harness_catches_lag_bug) ... ok
+test_ours_vs_reference_match (m01.test_m01.TestDifferential.test_ours_vs_reference_match) ... ok
+test_header_returns_dates_only (m01.test_m01.TestPreFreezeGuard.test_header_returns_dates_only) ... ok
+test_pinned_files_hash (m01.test_m01.TestPreFreezeGuard.test_pinned_files_hash) ... ok
+test_repo_flag_absent (m01.test_m01.TestPreFreezeGuard.test_repo_flag_absent) ... FAIL
+test_unfreeze_path_works_on_synthetic (m01.test_m01.TestPreFreezeGuard.test_unfreeze_path_works_on_synthetic) ... ok
+test_values_refused_before_unfreeze (m01.test_m01.TestPreFreezeGuard.test_values_refused_before_unfreeze) ... ok
+test_action_mapping (m01.test_m01.TestVerdict.test_action_mapping) ... ok
+test_breadth_industry (m01.test_m01.TestVerdict.test_breadth_industry) ... ok
+test_breadth_single_stock (m01.test_m01.TestVerdict.test_breadth_single_stock) ... ok
+test_breadth_timing_not_applicable (m01.test_m01.TestVerdict.test_breadth_timing_not_applicable) ... ok
+test_errors (m01.test_m01.TestVerdict.test_errors) ... ok
+test_factor_explained (m01.test_m01.TestVerdict.test_factor_explained) ... ok
+test_fail (m01.test_m01.TestVerdict.test_fail) ... ok
+test_pass_and_underpowered_flag (m01.test_m01.TestVerdict.test_pass_and_underpowered_flag) ... ok
+test_total_and_ordered (m01.test_m01.TestVerdict.test_total_and_ordered) ... ok
+test_underpowered (m01.test_m01.TestVerdict.test_underpowered) ... ok
+test_untestable_beats_fail (m01.test_m01.TestVerdict.test_untestable_beats_fail) ... ok
+test_untestable_months (m01.test_m01.TestVerdict.test_untestable_months) ... ok
+System.Management.Automation.RemoteException
+======================================================================
+FAIL: test_repo_flag_absent (m01.test_m01.TestPreFreezeGuard.test_repo_flag_absent)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Stack\calibration\m01\test_m01.py", line 245, in test_repo_flag_absent
+    self.assertFalse(KL.unfrozen())
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+AssertionError: True is not false
+System.Management.Automation.RemoteException
+----------------------------------------------------------------------
+Ran 36 tests in 38.175s
+System.Management.Automation.RemoteException
+FAILED (failures=1)
+
+[size/coverage] rejections 9/100, coverage 91/100
+exit=1
+==== m01.test_lw_sharpe ====
+test_boot_stats_rejects_incomplete_blocks (m01.test_lw_sharpe.TestPortVsWolfR.test_boot_stats_rejects_incomplete_blocks) ... D:\Stack\calibration\m01\test_lw_sharpe.py:14: ResourceWarning: unclosed file <_io.TextIOWrapper name='D:\\Stack\\calibration\\m01\\wolf_ref_out\\cases.csv' mode='r' encoding='utf-8'>
+  self.cases = list(csv.DictReader(open(os.path.join(D, "cases.csv"))))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\Stack\calibration\m01\test_lw_sharpe.py:15: ResourceWarning: unclosed file <_io.TextIOWrapper name='D:\\Stack\\calibration\\m01\\wolf_ref_out\\r_det.csv' mode='r' encoding='utf-8'>
+  self.rdet = {r["id"]: r for r in csv.DictReader(open(os.path.join(D, "r_det.csv")))}
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\Stack\calibration\m01\test_lw_sharpe.py:17: ResourceWarning: unclosed file <_io.TextIOWrapper name='D:\\Stack\\calibration\\m01\\wolf_ref_out\\r_boot.csv' mode='r' encoding='utf-8'>
+  for r in csv.DictReader(open(os.path.join(D, "r_boot.csv"))):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_cbb_sequence_shape_and_wrap (m01.test_lw_sharpe.TestPortVsWolfR.test_cbb_sequence_shape_and_wrap) ... ok
+test_deterministic_and_bootstrap_match_R (m01.test_lw_sharpe.TestPortVsWolfR.test_deterministic_and_bootstrap_match_R) ... ok
+System.Management.Automation.RemoteException
+----------------------------------------------------------------------
+Ran 3 tests in 0.103s
+System.Management.Automation.RemoteException
+OK
+exit=0
+==== m01.test_t114u ====
+test_fail_iff_ci_high_below_sesoi_tie_falls_to_underpowered (m01.test_t114u.TestOwnerApprovedT114u.test_fail_iff_ci_high_below_sesoi_tie_falls_to_underpowered) ... ok
+test_missing_factor_check_on_pass_candidate_is_hard_error (m01.test_t114u.TestOwnerApprovedT114u.test_missing_factor_check_on_pass_candidate_is_hard_error) ... ok
+test_pass_requires_strict_q (m01.test_t114u.TestOwnerApprovedT114u.test_pass_requires_strict_q) ... ok
+test_single_stock_default_check_is_factor_plus_umd (m01.test_t114u.TestOwnerApprovedT114u.test_single_stock_default_check_is_factor_plus_umd) ... ok
+System.Management.Automation.RemoteException
+----------------------------------------------------------------------
+Ran 4 tests in 0.000s
+System.Management.Automation.RemoteException
+OK
+exit=0
+==== m01.test_partition_guard ====
+test_1_train_cut_2020_12 (m01.test_partition_guard.TestGuard.test_1_train_cut_2020_12) ... ok
+test_2_sealed_partitions (m01.test_partition_guard.TestGuard.test_2_sealed_partitions) ... ok
+test_2b_bad_flag_content (m01.test_partition_guard.TestGuard.test_2b_bad_flag_content) ... ok
+test_3_alfred_vintage_cut (m01.test_partition_guard.TestGuard.test_3_alfred_vintage_cut) ... ok
+test_4_no_direct_raw_reads (m01.test_partition_guard.TestGuard.test_4_no_direct_raw_reads)
+Only partition_guard.py (and the t116u/t127u header-only pinning scripts) may open parquet files of the repo. ... ok
+test_5_firm_level_yyyymm_cut (m01.test_partition_guard.TestGuard.test_5_firm_level_yyyymm_cut) ... ok
+test_sha_mismatch (m01.test_partition_guard.TestGuard.test_sha_mismatch) ... ok
+System.Management.Automation.RemoteException
+----------------------------------------------------------------------
+Ran 7 tests in 0.158s
+System.Management.Automation.RemoteException
+OK
+exit=0
+==== m01.test_k1_cost ====
+test_bad_q (m01.test_k1_cost.TestK1.test_bad_q) ... ok
+test_constant_membership_zero_cost_after_entry (m01.test_k1_cost.TestK1.test_constant_membership_zero_cost_after_entry) ... ok
+test_full_swap (m01.test_k1_cost.TestK1.test_full_swap) ... ok
+test_infinite_signals_sort_to_extremes (m01.test_k1_cost.TestK1.test_infinite_signals_sort_to_extremes) ... ok
+test_long_only_leg_and_exit_charged (m01.test_k1_cost.TestK1.test_long_only_leg_and_exit_charged) ... ok
+test_membership_quintile (m01.test_k1_cost.TestK1.test_membership_quintile) ... ok
+test_missing_spread_imputed_by_month_median (m01.test_k1_cost.TestK1.test_missing_spread_imputed_by_month_median) ... ok
+test_month_without_spreads_is_nan (m01.test_k1_cost.TestK1.test_month_without_spreads_is_nan) ... ok
+test_net_1x_2x_and_short_cost (m01.test_k1_cost.TestK1.test_net_1x_2x_and_short_cost) ... ok
+test_partial_replacement_equal_weights (m01.test_k1_cost.TestK1.test_partial_replacement_equal_weights) ... ok
+System.Management.Automation.RemoteException
+----------------------------------------------------------------------
+Ran 10 tests in 0.091s
+System.Management.Automation.RemoteException
+OK
+exit=0
+==== m01.test_placebo_v2 ====
+test_panel_zero_fill_and_untestable (m01.test_placebo_v2.TestPlaceboMachinery.test_panel_zero_fill_and_untestable) ... ok
+test_stepm_finds_planted_signal_not_nulls (m01.test_placebo_v2.TestPlaceboMachinery.test_stepm_finds_planted_signal_not_nulls) ... ok
+test_windows (m01.test_placebo_v2.TestPlaceboMachinery.test_windows) ... ok
+test_wolf_legs_runs (m01.test_placebo_v2.TestPlaceboMachinery.test_wolf_legs_runs) ... ok
+System.Management.Automation.RemoteException
+----------------------------------------------------------------------
+Ran 4 tests in 0.185s
+System.Management.Automation.RemoteException
+OK
+exit=0
+==== m01.test_placebo_v21 ====
+test_holm_hand_example (m01.test_placebo_v21.TestHolm.test_holm_hand_example) ... ok
+test_wolf_holm_planted_leg_difference (m01.test_placebo_v21.TestHolm.test_wolf_holm_planted_leg_difference) ... ok
+System.Management.Automation.RemoteException
+----------------------------------------------------------------------
+Ran 2 tests in 0.434s
+System.Management.Automation.RemoteException
+OK
+exit=0
+==== m01.test_placebo_v22 ====
+test_boot_p_direction (m01.test_placebo_v22.TestV22.test_boot_p_direction) ... ok
+test_build_series_costs_and_imputation (m01.test_placebo_v22.TestV22.test_build_series_costs_and_imputation) ... ok
+test_ls_decimal_units (m01.test_placebo_v22.TestV22.test_ls_decimal_units) ... ok
+test_nw_lag_rule (m01.test_placebo_v22.TestV22.test_nw_lag_rule) ... ok
+test_nw_test_matches_statsmodels_and_direction (m01.test_placebo_v22.TestV22.test_nw_test_matches_statsmodels_and_direction) ... ok
+System.Management.Automation.RemoteException
+----------------------------------------------------------------------
+Ran 5 tests in 0.195s
+System.Management.Automation.RemoteException
+OK
+exit=0
+==== m01.test_step4 ====
+test_sign_swaps_legs (m01.test_step4.TestK1ByLeg.test_sign_swaps_legs) ... ok
+test_total_equals_k1_series (m01.test_step4.TestK1ByLeg.test_total_equals_k1_series) ... ok
+test_build_long_net (m01.test_step4.TestStep4Pieces.test_build_long_net) ... ok
+test_combos_eligibility_and_weights (m01.test_step4.TestStep4Pieces.test_combos_eligibility_and_weights) ... ok
+test_combos_no_lookahead (m01.test_step4.TestStep4Pieces.test_combos_no_lookahead) ... ok
+test_holm_matches_statsmodels (m01.test_step4.TestStep4Pieces.test_holm_matches_statsmodels) ... ok
+test_kf_loader_refuses_without_flag (m01.test_step4.TestStep4Pieces.test_kf_loader_refuses_without_flag) ... ok
+test_long_legs_highest_port_decimal (m01.test_step4.TestStep4Pieces.test_long_legs_highest_port_decimal) ... ok
+test_long_only_blocked_without_unfreeze (m01.test_step4.TestStep4Pieces.test_long_only_blocked_without_unfreeze) ... ok
+test_long_only_excess_and_baseline (m01.test_step4.TestStep4Pieces.test_long_only_excess_and_baseline) ... ok
+System.Management.Automation.RemoteException
+----------------------------------------------------------------------
+Ran 10 tests in 0.328s
+System.Management.Automation.RemoteException
+OK
+exit=0
+==== m01.test_v23 ====
+test_bom_flag_parses (m01.test_v23.TestFlagBom.test_bom_flag_parses) ... ok
+test_sha_file_convention (m01.test_v23.TestFlagBom.test_sha_file_convention) ... ok
+test_slice_one_and_load (m01.test_v23.TestKfSlice.test_slice_one_and_load) ... ok
+test_stream_stops_at_cut_and_refuses_without_flag (m01.test_v23.TestKfSlice.test_stream_stops_at_cut_and_refuses_without_flag) ... ok
+test_capm_matches_statsmodels_and_recovers (m01.test_v23.TestLongOnly.test_capm_matches_statsmodels_and_recovers) ... ok
+test_evaluate_no_cost_and_hedged (m01.test_v23.TestLongOnly.test_evaluate_no_cost_and_hedged) ... ok
+test_mdd_and_mde (m01.test_v23.TestLongOnly.test_mdd_and_mde) ... ok
+test_break_even (m01.test_v23.TestLsV23.test_break_even) ... ok
+test_cost_flags (m01.test_v23.TestLsV23.test_cost_flags) ... ok
+test_draft_not_runnable (m01.test_v23.TestLsV23.test_draft_not_runnable) ... ok
+test_holm_counts_no_cost_data (m01.test_v23.TestLsV23.test_holm_counts_no_cost_data) ... ok
+test_no_imputation_and_multiples (m01.test_v23.TestLsV23.test_no_imputation_and_multiples) ... ok
+test_annual_schedule_holds_assignment (m01.test_v23.TestOsapAssignment.test_annual_schedule_holds_assignment) ... ok
+test_continuous_lowest_first_and_median_ties (m01.test_v23.TestOsapAssignment.test_continuous_lowest_first_and_median_ties) ... ok
+test_degenerate_month_and_inf (m01.test_v23.TestOsapAssignment.test_degenerate_month_and_inf) ... ok
+test_discrete_extreme_categories (m01.test_v23.TestOsapAssignment.test_discrete_extreme_categories) ... ok
+test_monthly_matches_v22_k1 (m01.test_v23.TestOsapAssignment.test_monthly_matches_v22_k1) ... ok
+test_rebal_months (m01.test_v23.TestOsapAssignment.test_rebal_months) ... ok
+test_turnover_full_swap (m01.test_v23.TestOsapAssignment.test_turnover_full_swap) ... ok
+test_evaluate_runs_and_baseline_fee (m01.test_v23.TestTier1.test_evaluate_runs_and_baseline_fee) ... ok
+test_sma_no_lookahead_and_current_close (m01.test_v23.TestTier1.test_sma_no_lookahead_and_current_close) ... ok
+test_to_monthly_compounds (m01.test_v23.TestTier1.test_to_monthly_compounds) ... ok
+test_tsmom_and_strategy_costs (m01.test_v23.TestTier1.test_tsmom_and_strategy_costs) ... ok
+test_rows_cover_all_families (m01.test_v23.TestTrialLogPending.test_rows_cover_all_families) ... ok
+test_fail_analysis_changed (m01.test_v23.TestUnlockVerify.test_fail_analysis_changed) ... ok
+test_fail_flag_not_predating (m01.test_v23.TestUnlockVerify.test_fail_flag_not_predating) ... ok
+test_fail_missing_key (m01.test_v23.TestUnlockVerify.test_fail_missing_key) ... ok
+test_fail_trial_log_missing (m01.test_v23.TestUnlockVerify.test_fail_trial_log_missing) ... ok
+test_fail_uncommitted_flag_edit (m01.test_v23.TestUnlockVerify.test_fail_uncommitted_flag_edit) ... ok
+test_fail_wrong_hash_and_missing_trial (m01.test_v23.TestUnlockVerify.test_fail_wrong_hash_and_missing_trial) ... ok
+test_pass_then_one_run (m01.test_v23.TestUnlockVerify.test_pass_then_one_run) ... ok
+System.Management.Automation.RemoteException
+----------------------------------------------------------------------
+Ran 31 tests in 9.410s
+System.Management.Automation.RemoteException
+OK
+exit=0
+==== bsd.test_bsd ====
+test_links_are_claude_recommendations_and_not_one_way (bsd.test_bsd.TestAttribution.test_links_are_claude_recommendations_and_not_one_way) ... ok
+test_design_months_must_match_window (bsd.test_bsd.TestBuffettSchemaRules.test_design_months_must_match_window) ... ok
+test_design_must_not_have_seen_returns (bsd.test_bsd.TestBuffettSchemaRules.test_design_must_not_have_seen_returns) ... ok
+test_design_window_cannot_reach_sealed_years (bsd.test_bsd.TestBuffettSchemaRules.test_design_window_cannot_reach_sealed_years) ... ok
+test_part_quote_ids_must_exist (bsd.test_bsd.TestBuffettSchemaRules.test_part_quote_ids_must_exist) ... ok
+test_partly_testable_needs_both_kinds (bsd.test_bsd.TestBuffettSchemaRules.test_partly_testable_needs_both_kinds) ... ok
+test_untestable_part_must_say_what_would_make_it_testable (bsd.test_bsd.TestBuffettSchemaRules.test_untestable_part_must_say_what_would_make_it_testable) ... ok
+test_a_temp_copy_named_spine_db_elsewhere_is_not_blocked (bsd.test_bsd.TestDbGuard.test_a_temp_copy_named_spine_db_elsewhere_is_not_blocked) ... ok
+test_guard_is_active_in_this_module (bsd.test_bsd.TestDbGuard.test_guard_is_active_in_this_module) ... ok
+test_it_is_an_assertion_error_so_test_runners_flag_it (bsd.test_bsd.TestDbGuard.test_it_is_an_assertion_error_so_test_runners_flag_it) ... ok
+test_other_names_and_memory_are_not_blocked (bsd.test_bsd.TestDbGuard.test_other_names_and_memory_are_not_blocked) ... ok
+test_plain_open_of_protected_paths_raises_and_creates_nothing (bsd.test_bsd.TestDbGuard.test_plain_open_of_protected_paths_raises_and_creates_nothing) ... ok
+test_read_only_open_cannot_write (bsd.test_bsd.TestDbGuard.test_read_only_open_cannot_write) ... ok
+test_relative_name_resolves_against_the_working_directory (bsd.test_bsd.TestDbGuard.test_relative_name_resolves_against_the_working_directory) ... ok
+test_the_real_repo_databases_are_refused (bsd.test_bsd.TestDbGuard.test_the_real_repo_databases_are_refused) ... ok
+test_uri_forms (bsd.test_bsd.TestDbGuard.test_uri_forms) ... ok
+test_fingerprint_does_not_modify_the_file (bsd.test_bsd.TestFingerprint.test_fingerprint_does_not_modify_the_file) ... ok
+test_same_content_same_hash_order_independent_and_change_detected (bsd.test_bsd.TestFingerprint.test_same_content_same_hash_order_independent_and_change_detected) ... ok
+test_file_changed_fails (bsd.test_bsd.TestInheritedCheck.test_file_changed_fails) ... ok
+test_line_out_of_range (bsd.test_bsd.TestInheritedCheck.test_line_out_of_range) ... ok
+test_ok_with_unicode_minus_normalized (bsd.test_bsd.TestInheritedCheck.test_ok_with_unicode_minus_normalized) ... ok
+test_wrong_line_fails (bsd.test_bsd.TestInheritedCheck.test_wrong_line_fails) ... ok
+test_wrong_number_fails (bsd.test_bsd.TestInheritedCheck.test_wrong_number_fails) ... ok
+test_convention_must_name_a_claim_ambiguity (bsd.test_bsd.TestMappingNotEquivalent.test_convention_must_name_a_claim_ambiguity) ... ok
+test_mapping_not_equivalent_cannot_inherit (bsd.test_bsd.TestMappingNotEquivalent.test_mapping_not_equivalent_cannot_inherit) ... ok
+test_mapping_not_equivalent_needs_a_real_difference (bsd.test_bsd.TestMappingNotEquivalent.test_mapping_not_equivalent_needs_a_real_difference) ... ok
+test_non_equivalent_convention_forces_mapping_not_equivalent (bsd.test_bsd.TestMappingNotEquivalent.test_non_equivalent_convention_forces_mapping_not_equivalent) ... ok
+test_reuse_needs_conventions_checked (bsd.test_bsd.TestMappingNotEquivalent.test_reuse_needs_conventions_checked) ... ok
+test_valid_mapping_not_equivalent_claim_is_untested_on_the_card (bsd.test_bsd.TestMappingNotEquivalent.test_valid_mapping_not_equivalent_claim_is_untested_on_the_card) ... ok
+test_case_is_kept (bsd.test_bsd.TestNormalize.test_case_is_kept) ... ok
+test_curly_quotes_and_dashes (bsd.test_bsd.TestNormalize.test_curly_quotes_and_dashes) ... ok
+test_ligature_nfkc_and_soft_hyphen (bsd.test_bsd.TestNormalize.test_ligature_nfkc_and_soft_hyphen) ... ok
+test_whitespace_and_breaks (bsd.test_bsd.TestNormalize.test_whitespace_and_breaks) ... ok
+test_case_change_fails_and_is_named (bsd.test_bsd.TestQuoteChecker.test_case_change_fails_and_is_named) ... ok
+test_exact_after_whitespace_normalization (bsd.test_bsd.TestQuoteChecker.test_exact_after_whitespace_normalization) ... ok
+test_missing_text_file_fails (bsd.test_bsd.TestQuoteChecker.test_missing_text_file_fails) ... ok
+test_one_word_changed_fails (bsd.test_bsd.TestQuoteChecker.test_one_word_changed_fails) ... ok
+test_page_optional (bsd.test_bsd.TestQuoteChecker.test_page_optional) ... ok
+test_pdf_hash_checked_when_listed (bsd.test_bsd.TestQuoteChecker.test_pdf_hash_checked_when_listed) ... ok
+test_text_hash_mismatch_fails_every_quote (bsd.test_bsd.TestQuoteChecker.test_text_hash_mismatch_fails_every_quote) ... ok
+test_wrong_page_fails (bsd.test_bsd.TestQuoteChecker.test_wrong_page_fails) ... ok
+test_all_seven_quotes_verbatim (bsd.test_bsd.TestRealBuffett.test_all_seven_quotes_verbatim) ... ok
+test_card_is_in_sync_and_says_untested_and_no_returns_viewed (bsd.test_bsd.TestRealBuffett.test_card_is_in_sync_and_says_untested_and_no_returns_viewed) ... ok
+test_cost_model_matches_the_project_constants (bsd.test_bsd.TestRealBuffett.test_cost_model_matches_the_project_constants) ... ok
+test_design_is_fixed_and_counts_trials (bsd.test_bsd.TestRealBuffett.test_design_is_fixed_and_counts_trials) ... ok
+test_full_check_passes (bsd.test_bsd.TestRealBuffett.test_full_check_passes) ... ok
+test_is_a_draft_with_nothing_inherited (bsd.test_bsd.TestRealBuffett.test_is_a_draft_with_nothing_inherited) ... ok
+test_letter_really_is_silent_on_rebalancing (bsd.test_bsd.TestRealBuffett.test_letter_really_is_silent_on_rebalancing) ... ok
+test_no_benchmark_is_defined_and_ceiling_is_descriptive (bsd.test_bsd.TestRealBuffett.test_no_benchmark_is_defined_and_ceiling_is_descriptive) ... ok
+test_no_window_reaches_sealed_years (bsd.test_bsd.TestRealBuffett.test_no_window_reaches_sealed_years) ... ok
+test_testable_and_untestable_split (bsd.test_bsd.TestRealBuffett.test_testable_and_untestable_split) ... ok
+test_window_start_follows_the_letter_date_only (bsd.test_bsd.TestRealBuffett.test_window_start_follows_the_letter_date_only) ... ok
+test_all_quotes_verbatim_on_stated_pages (bsd.test_bsd.TestRealFaber.test_all_quotes_verbatim_on_stated_pages) ... ok
+test_card_says_not_frozen_and_zero_trials (bsd.test_bsd.TestRealFaber.test_card_says_not_frozen_and_zero_trials) ... ok
+test_claim_card_is_in_sync_with_the_yaml (bsd.test_bsd.TestRealFaber.test_claim_card_is_in_sync_with_the_yaml) ... ok
+test_full_check_passes (bsd.test_bsd.TestRealFaber.test_full_check_passes) ... ok
+test_inherited_result_matches_the_existing_report (bsd.test_bsd.TestRealFaber.test_inherited_result_matches_the_existing_report) ... ok
+test_no_window_reaches_sealed_years (bsd.test_bsd.TestRealFaber.test_no_window_reaches_sealed_years) ... ok
+test_one_altered_word_in_a_real_quote_is_caught (bsd.test_bsd.TestRealFaber.test_one_altered_word_in_a_real_quote_is_caught) ... ok
+test_provenance_hashes_match (bsd.test_bsd.TestRealFaber.test_provenance_hashes_match) ... ok
+test_a2_current_month_is_in_the_average (bsd.test_bsd.TestRule11Conventions.test_a2_current_month_is_in_the_average) ... ok
+test_a3_equality_means_cash (bsd.test_bsd.TestRule11Conventions.test_a3_equality_means_cash) ... ok
+test_a4_index_is_total_return_compounded (bsd.test_bsd.TestRule11Conventions.test_a4_index_is_total_return_compounded) ... ok
+test_a6_signal_at_close_t_earns_month_t_plus_1 (bsd.test_bsd.TestRule11Conventions.test_a6_signal_at_close_t_earns_month_t_plus_1) ... ok
+test_the_faber_yaml_lists_exactly_these_conventions_as_equivalent (bsd.test_bsd.TestRule11Conventions.test_the_faber_yaml_lists_exactly_these_conventions_as_equivalent) ... ok
+test_adapted_link_needs_differences (bsd.test_bsd.TestSchemaRules.test_adapted_link_needs_differences) ... ok
+test_ambiguity_limits (bsd.test_bsd.TestSchemaRules.test_ambiguity_limits) ... ok
+test_bad_hash_rejected (bsd.test_bsd.TestSchemaRules.test_bad_hash_rejected) ... ok
+test_frozen_status_is_rejected (bsd.test_bsd.TestSchemaRules.test_frozen_status_is_rejected) ... ok
+test_full_ceiling_not_allowed_on_substitute_data (bsd.test_bsd.TestSchemaRules.test_full_ceiling_not_allowed_on_substitute_data) ... ok
+test_inherited_rule_id_must_match_link (bsd.test_bsd.TestSchemaRules.test_inherited_rule_id_must_match_link) ... ok
+test_new_trials_must_be_zero (bsd.test_bsd.TestSchemaRules.test_new_trials_must_be_zero) ... ok
+test_none_match_cannot_inherit_or_link (bsd.test_bsd.TestSchemaRules.test_none_match_cannot_inherit_or_link) ... ok
+test_partial_match_cannot_inherit (bsd.test_bsd.TestSchemaRules.test_partial_match_cannot_inherit) ... ok
+test_quote_rules (bsd.test_bsd.TestSchemaRules.test_quote_rules) ... ok
+test_real_claim_loads (bsd.test_bsd.TestSchemaRules.test_real_claim_loads) ... ok
+test_reuse_needs_inherited_result_and_vice_versa (bsd.test_bsd.TestSchemaRules.test_reuse_needs_inherited_result_and_vice_versa) ... ok
+test_sealed_years_rejected (bsd.test_bsd.TestSchemaRules.test_sealed_years_rejected) ... ok
+test_status_draft_linked_needs_link (bsd.test_bsd.TestSchemaRules.test_status_draft_linked_needs_link) ... ok
+test_trick_decision_needs_pre_registered_test (bsd.test_bsd.TestSchemaRules.test_trick_decision_needs_pre_registered_test) ... ok
+test_tricks_must_be_t1_to_t13 (bsd.test_bsd.TestSchemaRules.test_tricks_must_be_t1_to_t13) ... ok
+test_unknown_field_rejected (bsd.test_bsd.TestSchemaRules.test_unknown_field_rejected) ... ok
+System.Management.Automation.RemoteException
+----------------------------------------------------------------------
+Ran 82 tests in 4.326s
+System.Management.Automation.RemoteException
+OK
+  quote b1   OK   [19] verbatim
+  quote b2   OK   [19] verbatim
+  quote b3   OK   [19] verbatim
+  quote b4   OK   [19] verbatim
+  quote b5   OK   [19] verbatim
+  quote b6   OK   [19] verbatim
+  quote b7   OK   [23] verbatim
+  inherited result: none (claim is UNTESTED, nothing inherited)
+claim buffett_2013_ninety_ten_trust_advice status=draft: ALL CHECKS PASSED
+  quote q1   OK   [21] verbatim
+  quote q2   OK   [21] verbatim
+  quote q3   OK   [22] verbatim
+  quote q4   OK   [22] verbatim
+  quote q5   OK   [22] verbatim
+  quote q6   OK   [22] verbatim
+  quote q7   OK   [22] verbatim
+  quote q8   OK   [22] verbatim
+  quote q9   OK   [23] verbatim
+  quote q10  OK   [18] verbatim
+  quote q11  OK   [22] verbatim
+  quote q12  OK   [15] verbatim
+  quote q13  OK   [15] verbatim
+  quote q14  OK   [15] verbatim
+  quote q15  OK   [15] verbatim
+  quote q16  OK   [15] verbatim
+  inherited result: OK (tokens on the stated line, source hash matches)
+claim faber_2007_10m_sma_timing status=draft_linked: ALL CHECKS PASSED
+exit=0
