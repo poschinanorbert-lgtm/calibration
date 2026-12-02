@@ -19,6 +19,7 @@ Source: https://www.berkshirehathaway.com/letters/2013ltr.pdf. Stored copy sha25
 Hold 90% of the money in a US stock index fund and 10% in short-term government bonds (T-bills), rebalance back to 90/10 once a year, pay low costs, and compare nothing: the letter names no benchmark. Buffett's own yardstick is a belief that the result beats most investors who pay high fees.
 
 Asset: two sleeves: CRSP all-US-stock value-weight total return (90%; a proxy, NOT the S&P 500) and one-month T-bills (10%). Costs: Fee 0.03% per year on the equity sleeve (a PROJECT ASSUMPTION pre-registered at REPORT_t142u.md:119, not from the letter; fee rows 0.00% and 0.10% as sensitivities), charged as fee/12 per month. Bond sleeve fee 0. Trading cost 10 bps one-way (COST_ONE_WAY) times the fraction of the portfolio traded, at the first purchase and at each rebalancing. Multiples 1x, 2x, 4x; NET at 1x is primary. Taxes ignored (the letter says nothing on them).
+Benchmark: NONE DEFINED (the owner must define one). Source: none (fixed order: claimant_quote, tester_default_asset_bh, tester_default_rf, none; no ad-hoc picks). The letter names no benchmark. 'Most investors who employ high-fee managers' is not a series we hold. Until the owner defines the group, fee threshold, data source, meaning of 'most' and horizon, the superiority claim has no benchmark and is untestable. We do not substitute one of our own. Source is none: this card is a descriptive pipeline demo (owner t174u/t175u); the tester default of T-bills is not used.
 
 Unclear points where we had to choose (most readings the source allows are listed in the YAML):
 - B1 What exactly is the '90% in a very low-cost S&P 500 index fund'? We chose: The S&P 500 total return index, with a small annual fund fee taken off. Does the source settle it? no.
@@ -73,14 +74,15 @@ Holm family: none (size M = n/a). Not in any hypothesis Holm family: holm_family
 Gate before any data run: A data run is a new purpose in the one-run unlock ledger: it needs a flag made by the owner and a new analysis commit. This draft creates no flag. Freezing this form is one-way and also needs the owner's explicit go.
 
 ## Candidate trick tags (NOT tags: thresholds are not frozen, nothing is assessed)
-- T9 wrong_benchmark: trigger quote(s) b1, b2. Threshold frozen: NO. Draft rule [PROPOSAL, not frozen]: Trigger whenever a proxy series substitutes for the claimed benchmark/instrument, unless verified overlap data shows correlation >= 0.98 AND |dSR| <= 0.05 (tools: bsd/tricks.py T9). Would the draft fire now? YES (b1 names an S&P 500 index fund; our equity sleeve is the CRSP all-US-stock series (Ken French Mkt-RF + RF) and we hold no overlap series with the S&P 500 total return. Every Ken French substitution triggers T9 today. b2 (high-fee managers) names no benchmark at all, which is why P2 stays untestable.) Missing before a freeze: Owner's approval to freeze the 0.98 / 0.05 numbers; A verified overlap series (S&P 500 total return vs CRSP total return) if the trigger is ever to be cleared; not held. Note: [PROPOSAL] Freeze as drafted. P2's benchmark is a separate, still undefined question.
+- T9 wrong_benchmark: trigger quote(s) b1, b2. Threshold frozen: NO. Draft rule [PROPOSAL, not frozen]: Trigger only on a structural mismatch: leveraged vs unleveraged, total-return vs price-only, risky asset vs cash/T-bills, or wrong asset class (tools: bsd/tricks.py T9). A same-class proxy (Ken French all-US stocks vs an S&P 500 fund) is not a T9 trigger. Would the draft fire now? no (The equity sleeve is a same-class total-return proxy (Ken French Mkt-RF + RF vs the S&P 500 fund in b1). t9_triggers('same_class_proxy') is false. No structural mismatch is on this form. P2 names no benchmark (b2), so no wrong-benchmark test is run.) Missing before a freeze: Owner's approval to freeze the structural-mismatch list. Note: Keep T9 reserved for structural mismatches. Tracking difference of the Ken French proxy is a data note (proxy_status: unverified_in_repo), to be measured once S&P 500 total-return data is ingested.
 - T11 small_sample: trigger quote(s) b2. Threshold frozen: NO. Draft rule [PROPOSAL, not frozen]: Trigger if fewer than 30 independent trade/rebalance events; for active strategies also if fewer than 120 months. Periodic strategies with fewer than 30 rebalances trigger on the event count (tools: bsd/tricks.py T11). Would the draft fire now? YES (Calendar count for 2014-03..2020-12: 7 December month-ends, 6 traded (the 2020-12 close is not traded), plus 1 first purchase: far below 30. The window is also 82 months, below 120.) Missing before a freeze: Owner's approval to freeze 30 events / 120 months. Note: [PROPOSAL] Freeze as drafted. Note: the '< 120 months for periodic strategies with < 30 rebalances' clause adds nothing beyond '< 30 events'.
-- T12 regime_dependence: trigger quote(s) b2. Threshold frozen: NO. Draft rule [PROPOSAL, not frozen]: 50/50 chronological split of the window, skipped if the window is under 60 months. With a benchmark: trigger if dSR > 0 in one half and < 0 in the other. For descriptive cards without a benchmark (this one): [PROPOSAL, NOT APPROVED] trigger if the sign of the excess return over T-bills flips between the halves, or the larger max drawdown is more than 2x the smaller. Would the draft fire now? cannot be decided without returns Missing before a freeze: Owner's decision on the descriptive divergence rule (sign flip of excess return vs T-bills, or max-drawdown ratio > 2x); Owner's approval to freeze the 50/50 split and the 60-month floor; Returns: the rule needs data from the run, so nothing can be decided now. Note: [PROPOSAL] Halves for this window: 2014-03..2017-07 and 2017-08..2020-12 (41 months each; the window is 82 >= 60 so the split applies).
 
 ## Data fit
 Claimant data: A trust that would hold a low-cost S&P 500 index fund (Vanguard suggested) and short-term US government bonds.
 Our data: Ken French monthly Mkt-RF + RF (CRSP value-weight return of all US stocks, dividends included; NOT the S&P 500) and RF (1-month T-bill rate), through 2020-12 only. No fund-manager data.
 Fit: **substitute**. Market total return is close to but not the S&P 500; T-bills are the shortest part of short-term government bonds; the real fund's fees and tracking are not in our data [UNVERIFIED]. There is no data at all for the high-fee managers in P2.
+Proxy status: **unverified_in_repo**.
+- Ken French all-US-stock market series used instead of the S&P 500 fund named in the quote; tracking difference not measured in this repo.
 Highest verdict this data can support: descriptive_only (Pipeline demonstration, not a debunking test. A data run could only DESCRIBE what the fixed 90/10 policy would have done on US-market substitute data. It could not support or refute 'superior to most investors who employ high-fee managers', because no benchmark for those managers is defined or held. The headline claim stays 'untestable' until the owner defines one.)
 
 ## Not tested
@@ -92,8 +94,20 @@ Highest verdict this data can support: descriptive_only (Pipeline demonstration,
 - Anything from 2021-01 onward (sealed)
 
 ## Tricks checklist (T1-T13)
-All 13 are `not_assessable`: a tag only changes when a pre-registered test crosses its threshold. Nothing has been run for any tag.
-T1 cherry_picked_window, T2 survivorship, T3 look_ahead, T4 hidden_costs, T5 overfit_parameters, T6 vague_wording, T7 trivially_true, T8 missing_denominator, T9 wrong_benchmark, T10 leverage_as_skill, T11 small_sample, T12 regime_dependence, T13 unverifiable_proof
+Every applicable trick is listed. Silence never reads as clearance. A tag only becomes DETECTED or NOT DETECTED after a frozen threshold and a pre-registered test.
+- T1 cherry_picked_window: NOT CHECKED: no pre-registered test and no frozen threshold; the window rule is fixed in the design, but the tag has not been assessed
+- T2 survivorship: NOT CHECKED: no pre-registered test; would matter for a P2 manager group, which is not defined
+- T3 look_ahead: NOT CHECKED: no pre-registered test and no frozen threshold
+- T4 hidden_costs: NOT CHECKED: no pre-registered test and no frozen threshold
+- T5 overfit_parameters: NOT CHECKED: no pre-registered test and no frozen threshold (static allocation; no signal parameters)
+- T6 vague_wording: NOT CHECKED: no pre-registered test and no frozen threshold; 'most', 'high-fee', 'long-term', 'superior' have no definition (B5, B6)
+- T7 trivially_true: NOT CHECKED: no pre-registered test and no frozen threshold
+- T8 missing_denominator: NOT CHECKED: no pre-registered test and no frozen threshold
+- T9 wrong_benchmark: NOT CHECKED: no structural mismatch is on this form; the Ken French series is a same-class proxy recorded in data_notes (proxy_status: unverified_in_repo), not a T9 trigger; P2 has no benchmark, so a wrong-benchmark test is not run
+- T10 leverage_as_skill: NOT CHECKED: no pre-registered test and no frozen threshold
+- T11 small_sample: NOT CHECKED: threshold not frozen (draft would fire: 6 traded December rebalances and 82 months, both below the draft floors)
+- T12 regime_dependence: NOT CHECKED: no benchmark (descriptive card; the dSR sign-flip rule needs a benchmark). No descriptive substitute is used (owner t174u/t175u).
+- T13 unverifiable_proof: NOT CHECKED: no pre-registered test and no frozen threshold
 
 ## If the owner freezes this claim
 Locked (one-way): the exact quotes above, the reading chosen for each unclear point (B1-B6), the benchmark, the cost model, the data scope (through 2020-12), the link decision and the list of caveats. Any later change counts as a change to a frozen rule and needs the owner's go.

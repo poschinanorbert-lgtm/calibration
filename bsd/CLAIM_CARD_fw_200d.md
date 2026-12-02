@@ -5,15 +5,15 @@
 Financial Wisdom (YouTube channel (video 'Best Trading Indicator To Build A Strategy Upon (100 Year Back Test!)')). YouTube upload date 2023-01-06 (yt-dlp upload_date 20230106; duration 626 s). Version we hold: English auto-generated captions, 266 caption lines, fetched 2026-12-02 with youtube-transcript-api 1.2.5 (MIT); the 9 quotes re-checked against the audio with Whisper the same day.
 
 ## What was said (exact words, checked against the stored text)
-- [f1] "the rule is simple buy the S P 500 Index when price crosses above the 200-day moving average and sell the position when price crosses back down below the 200-day moving average" (rule, at 1:10) - verified verbatim
-- [f2] "the red line represents the average price of the S P 500 Index from the previous 200 days" (rule, at 1:55) - verified verbatim
-- [f3] "represent periods where we would have been in cash positions only" (rule, at 2:30) - verified verbatim
-- [f4] "the results however are undeniable the equity curve from 1960 shows a rather linear increase throughout the decades" (claimed_result, at 1:33) - verified verbatim
-- [f5] "this Equity curve runs from 1960 through to 2020 turning a 100 000 investment into over 5 million but perhaps more importantly with controlled drawdown" (claimed_result, at 0:07) - verified verbatim
-- [f6] "the approach in today's video is based on the largest 500 companies in the US" (universe, at 0:52) - verified verbatim
-- [f7] "the research study was completed by Meb Faber in 2013" (context, at 0:28) - verified verbatim
-- [f8] "the frequency of Trades would have led to some small losses" (cost, at 2:13) - verified verbatim
-- [f9] "when in a cash position it is assumed that we achieved an interest rate aligned to a 90-day treasury bill" (context, at 4:39) - verified verbatim
+- [f1] "the rule is simple buy the S P 500 Index when price crosses above the 200-day moving average and sell the position when price crosses back down below the 200-day moving average" (rule, at 1:10-1:26) - verified verbatim
+- [f2] "the red line represents the average price of the S P 500 Index from the previous 200 days" (rule, at 1:55-2:04) - verified verbatim
+- [f3] "represent periods where we would have been in cash positions only" (rule, at 2:30-2:36) - verified verbatim
+- [f4] "the results however are undeniable the equity curve from 1960 shows a rather linear increase throughout the decades" (claimed_result, at 1:33-1:43) - verified verbatim
+- [f5] "this Equity curve runs from 1960 through to 2020 turning a 100 000 investment into over 5 million but perhaps more importantly with controlled drawdown" (claimed_result, at 0:07-0:22) - verified verbatim
+- [f6] "the approach in today's video is based on the largest 500 companies in the US" (universe, at 0:52-0:59) - verified verbatim
+- [f7] "the research study was completed by Meb Faber in 2013" (context, at 0:28-0:36) - verified verbatim
+- [f8] "the frequency of Trades would have led to some small losses" (cost, at 2:13-2:20) - verified verbatim
+- [f9] "when in a cash position it is assumed that we achieved an interest rate aligned to a 90-day treasury bill" (context, at 4:39-4:50) - verified verbatim
 
 Source: https://www.youtube.com/watch?v=aenu7yUxTr8. Stored text sha256 e1742dabaeac5ed89107a26c040bf3396eda6caa50ff08bfee1c525e625219df; timing file sha256 0a40aee3dcfc9c7bbf4a6217cd559721f9ee6d7b676636651154073b95c5a488.
 
@@ -27,6 +27,7 @@ Audio check models: faster-whisper 1.2.1 + ctranslate2 4.9.1, Systran/faster-whi
 Hold the S&P 500 while its price is above its 200-day simple moving average; sell and hold cash when it falls below. The video says this avoided most big crashes since 1960 (equity curve 1960-2020).
 
 Asset: S&P 500 Index (price index, as said in f1/f2). Costs: None: nothing is run. A future test would use the project's COST_ONE_WAY 10 bps x 1/2/4.
+Benchmark: buy-and-hold of the same index (our reading). Source: tester_default_asset_bh (fixed order: claimant_quote, tester_default_asset_bh, tester_default_rf, none; no ad-hoc picks). The video compares the 200-day rule with the index's own equity curve and crashes (f4); it names no other benchmark for this rule. No quote names a benchmark, so the fixed fallback for a single-asset timing rule is used (tester_default_asset_bh).
 
 Unclear points where we had to choose (most readings the source allows are listed in the YAML):
 - F1 Is there a band around the average (e.g. BLL's 1%)? We chose: No band: any cross counts (0%). Does the source settle it? no.
@@ -63,6 +64,8 @@ Decision record: Grok Bot, applying the gate the owner approved (pt169u, Gemini'
 Claimant data: S&P 500 Index, daily, 1960-2020
 Our data: rule_02 uses Ken French DAILY Mkt-RF + RF (CRSP all-US-stock value-weight total return), pinned, 1993-01..2020-12 (SPEC_v2.3.md:65)
 Fit: **substitute**. Different index (CRSP all US stocks vs S&P 500), total return vs price index, shorter window (1993 vs 1960). Nothing after the video's date is unsealed.
+Proxy status: **unverified_in_repo**.
+- Ken French all-US-stock market series used instead of the S&P 500 index named in the video; tracking difference not measured in this repo.
 Highest verdict this data can support: substitute_data_cap (Not tested and nothing inherited: the rule_02 link failed the equivalence gate. Even a future test could only say 'holds / does not hold on the CRSP-market substitute', never 'the video's S&P 500 result verified'. All data after the video (2023-01 onward) is in the sealed years.)
 
 ## Not tested
@@ -72,8 +75,20 @@ Highest verdict this data can support: substitute_data_cap (Not tested and nothi
 - Anything after the video (2023-01 onward is sealed)
 
 ## Tricks checklist (T1-T13)
-All 13 are `not_assessable`: a tag only changes when a pre-registered test crosses its threshold. Nothing has been run for any tag.
-T1 cherry_picked_window, T2 survivorship, T3 look_ahead, T4 hidden_costs, T5 overfit_parameters, T6 vague_wording, T7 trivially_true, T8 missing_denominator, T9 wrong_benchmark, T10 leverage_as_skill, T11 small_sample, T12 regime_dependence, T13 unverifiable_proof
+Every applicable trick is listed. Silence never reads as clearance. A tag only becomes DETECTED or NOT DETECTED after a frozen threshold and a pre-registered test.
+- T1 cherry_picked_window: NOT CHECKED: no pre-registered test and no frozen threshold
+- T2 survivorship: NOT CHECKED: no pre-registered test and no frozen threshold
+- T3 look_ahead: NOT CHECKED: no pre-registered test and no frozen threshold
+- T4 hidden_costs: NOT CHECKED: No costs stated for the 200-day rule. No pre-registered test and no frozen threshold.
+- T5 overfit_parameters: NOT CHECKED: no pre-registered test and no frozen threshold
+- T6 vague_wording: NOT CHECKED: no pre-registered test and no frozen threshold
+- T7 trivially_true: NOT CHECKED: no pre-registered test and no frozen threshold
+- T8 missing_denominator: NOT CHECKED: no pre-registered test and no frozen threshold
+- T9 wrong_benchmark: NOT CHECKED: a structural mismatch (total return vs price-only, F6) is reserved for T9 but has no frozen threshold or pre-registered test, so it is not assessed; the Ken French vs S&P 500 breadth difference is a data note (proxy_status: unverified_in_repo), not a T9 trigger
+- T10 leverage_as_skill: NOT CHECKED: no pre-registered test and no frozen threshold
+- T11 small_sample: NOT CHECKED: no pre-registered test and no frozen threshold
+- T12 regime_dependence: NOT CHECKED: threshold not frozen; the with-benchmark dSR sign-flip rule has not been run
+- T13 unverifiable_proof: NOT CHECKED: The equity curve is shown, not published as data. No pre-registered test and no frozen threshold.
 
 ## If the owner freezes this claim
 Locked (one-way): the exact quotes above, the reading chosen for each unclear point (F1-F6), the benchmark, the cost model, the data scope (through 2020-12), the link decision and the list of caveats. Any later change counts as a change to a frozen rule and needs the owner's go.

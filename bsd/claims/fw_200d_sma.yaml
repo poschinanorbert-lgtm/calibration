@@ -38,15 +38,15 @@ sources:
         - "First pass: medium.en left out the sentence of f2 and small.en the sentence of f4 in the 3-second clip; both were found word for word when the clip was widened to 8 seconds (not a disagreement)."
         - "Not checked: the audio outside the 9 clips, and what the speaker meant by 'previous 200 days' (f2): the words are confirmed, the meaning stays ambiguous (F5)."
 quotes:
-  - {id: f1, source_id: S1, timestamp: "1:10", role: rule, text: "the rule is simple buy the S P 500 Index when price crosses above the 200-day moving average and sell the position when price crosses back down below the 200-day moving average"}
-  - {id: f2, source_id: S1, timestamp: "1:55", role: rule, text: "the red line represents the average price of the S P 500 Index from the previous 200 days"}
-  - {id: f3, source_id: S1, timestamp: "2:30", role: rule, text: "represent periods where we would have been in cash positions only"}
-  - {id: f4, source_id: S1, timestamp: "1:33", role: claimed_result, text: "the results however are undeniable the equity curve from 1960 shows a rather linear increase throughout the decades"}
-  - {id: f5, source_id: S1, timestamp: "0:07", role: claimed_result, text: "this Equity curve runs from 1960 through to 2020 turning a 100 000 investment into over 5 million but perhaps more importantly with controlled drawdown"}
-  - {id: f6, source_id: S1, timestamp: "0:52", role: universe, text: "the approach in today's video is based on the largest 500 companies in the US"}
-  - {id: f7, source_id: S1, timestamp: "0:28", role: context, text: "the research study was completed by Meb Faber in 2013"}
-  - {id: f8, source_id: S1, timestamp: "2:13", role: cost, text: "the frequency of Trades would have led to some small losses"}
-  - {id: f9, source_id: S1, timestamp: "4:39", role: context, text: "when in a cash position it is assumed that we achieved an interest rate aligned to a 90-day treasury bill"}
+  - {id: f1, source_id: S1, timestamp: "1:10", timestamp_end: "1:26", role: rule, text: "the rule is simple buy the S P 500 Index when price crosses above the 200-day moving average and sell the position when price crosses back down below the 200-day moving average"}
+  - {id: f2, source_id: S1, timestamp: "1:55", timestamp_end: "2:04", role: rule, text: "the red line represents the average price of the S P 500 Index from the previous 200 days"}
+  - {id: f3, source_id: S1, timestamp: "2:30", timestamp_end: "2:36", role: rule, text: "represent periods where we would have been in cash positions only"}
+  - {id: f4, source_id: S1, timestamp: "1:33", timestamp_end: "1:43", role: claimed_result, text: "the results however are undeniable the equity curve from 1960 shows a rather linear increase throughout the decades"}
+  - {id: f5, source_id: S1, timestamp: "0:07", timestamp_end: "0:22", role: claimed_result, text: "this Equity curve runs from 1960 through to 2020 turning a 100 000 investment into over 5 million but perhaps more importantly with controlled drawdown"}
+  - {id: f6, source_id: S1, timestamp: "0:52", timestamp_end: "0:59", role: universe, text: "the approach in today's video is based on the largest 500 companies in the US"}
+  - {id: f7, source_id: S1, timestamp: "0:28", timestamp_end: "0:36", role: context, text: "the research study was completed by Meb Faber in 2013"}
+  - {id: f8, source_id: S1, timestamp: "2:13", timestamp_end: "2:20", role: cost, text: "the frequency of Trades would have led to some small losses"}
+  - {id: f9, source_id: S1, timestamp: "4:39", timestamp_end: "4:50", role: context, text: "when in a cash position it is assumed that we achieved an interest rate aligned to a 90-day treasury bill"}
 claim_type: rule_performance
 testability_class: partly_testable
 data_fidelity: substitute
@@ -116,7 +116,8 @@ ambiguities:
     stated_in_source: "yes"
 benchmark:
   name: "buy-and-hold of the same index (our reading)"
-  description: "The video compares the 200-day rule with the index's own equity curve and crashes (f4); it names no other benchmark for this rule."
+  description: "The video compares the 200-day rule with the index's own equity curve and crashes (f4); it names no other benchmark for this rule. No quote names a benchmark, so the fixed fallback for a single-asset timing rule is used (tester_default_asset_bh)."
+  source: tester_default_asset_bh
 cost_model:
   claimant: "No costs stated for the 200-day rule; f8 says frequent trades led to 'some small losses'."
   ours: "None: nothing is run. A future test would use the project's COST_ONE_WAY 10 bps x 1/2/4."
@@ -126,24 +127,27 @@ data_map:
   fit: substitute
   fit_note: "Different index (CRSP all US stocks vs S&P 500), total return vs price index, shorter window (1993 vs 1960). Nothing after the video's date is unsealed."
   data_end: "2020-12"
+  proxy_status: unverified_in_repo
+  data_notes:
+    - "Ken French all-US-stock market series used instead of the S&P 500 index named in the video; tracking difference not measured in this repo."
   not_covered:
     - "S&P 500 price index"
     - "1960-1992"
     - "2023-01 onward, after the video (sealed)"
 tricks:
-  - {id: T1, name: cherry_picked_window, status: not_assessable}
-  - {id: T2, name: survivorship, status: not_assessable}
-  - {id: T3, name: look_ahead, status: not_assessable}
-  - {id: T4, name: hidden_costs, status: not_assessable, note: "No costs stated for the 200-day rule."}
-  - {id: T5, name: overfit_parameters, status: not_assessable}
-  - {id: T6, name: vague_wording, status: not_assessable}
-  - {id: T7, name: trivially_true, status: not_assessable}
-  - {id: T8, name: missing_denominator, status: not_assessable}
-  - {id: T9, name: wrong_benchmark, status: not_assessable}
-  - {id: T10, name: leverage_as_skill, status: not_assessable}
-  - {id: T11, name: small_sample, status: not_assessable}
-  - {id: T12, name: regime_dependence, status: not_assessable}
-  - {id: T13, name: unverifiable_proof, status: not_assessable, note: "The equity curve is shown, not published as data."}
+  - {id: T1, name: cherry_picked_window, status: not_assessable, not_checked_reason: "no pre-registered test and no frozen threshold"}
+  - {id: T2, name: survivorship, status: not_assessable, not_checked_reason: "no pre-registered test and no frozen threshold"}
+  - {id: T3, name: look_ahead, status: not_assessable, not_checked_reason: "no pre-registered test and no frozen threshold"}
+  - {id: T4, name: hidden_costs, status: not_assessable, not_checked_reason: "No costs stated for the 200-day rule. No pre-registered test and no frozen threshold."}
+  - {id: T5, name: overfit_parameters, status: not_assessable, not_checked_reason: "no pre-registered test and no frozen threshold"}
+  - {id: T6, name: vague_wording, status: not_assessable, not_checked_reason: "no pre-registered test and no frozen threshold"}
+  - {id: T7, name: trivially_true, status: not_assessable, not_checked_reason: "no pre-registered test and no frozen threshold"}
+  - {id: T8, name: missing_denominator, status: not_assessable, not_checked_reason: "no pre-registered test and no frozen threshold"}
+  - {id: T9, name: wrong_benchmark, status: not_assessable, not_checked_reason: "a structural mismatch (total return vs price-only, F6) is reserved for T9 but has no frozen threshold or pre-registered test, so it is not assessed; the Ken French vs S&P 500 breadth difference is a data note (proxy_status: unverified_in_repo), not a T9 trigger"}
+  - {id: T10, name: leverage_as_skill, status: not_assessable, not_checked_reason: "no pre-registered test and no frozen threshold"}
+  - {id: T11, name: small_sample, status: not_assessable, not_checked_reason: "no pre-registered test and no frozen threshold"}
+  - {id: T12, name: regime_dependence, status: not_assessable, not_checked_reason: "threshold not frozen; the with-benchmark dSR sign-flip rule has not been run"}
+  - {id: T13, name: unverifiable_proof, status: not_assessable, not_checked_reason: "The equity curve is shown, not published as data. No pre-registered test and no frozen threshold."}
 provenance:
   artifacts:
     - {name: captions_text, path: bsd/sources/fw_aenu7yUxTr8_captions.txt, sha256: e1742dabaeac5ed89107a26c040bf3396eda6caa50ff08bfee1c525e625219df, role: source_text}

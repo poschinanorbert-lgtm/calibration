@@ -1,17 +1,36 @@
-"""Trick-tag thresholds T9 / T11 / T12: DRAFT, NOT FROZEN (owner t172u asked for them in the Buffett draft; freezing them is one-way).
-Pure functions on counts and calendar dates; they read no data and open no database. A tag may only become 'detected' / 'not_detected'
-after these numbers are frozen by the owner and a test_ref names the pre-registered test (schema rule).
-Origin of the numbers: Claude/Gemini recommendations relayed t172u (pt172u); not owner-frozen. FROZEN = False on purpose.
-NOTE T9: with these rules EVERY Ken French substitution triggers T9 today, because we hold no verified overlap series
-(correlation, |dSR|) between a Ken French series and the claimed benchmark; so T9 fires for the Faber, Buffett and FW cards alike
-until such an overlap check exists.
-NOTE T11: the second clause as worded ('< 120 months for buy-and-hold/periodic strategies with < 30 rebalances') is already covered by
-'< 30 events', so for periodic strategies the 120-month floor never adds a trigger. [PROPOSAL] kept literally; for ACTIVE strategies
-(signal-driven trading) both floors apply (Gemini's wording: >= 30 transitions AND >= 120 months)."""
+"""Trick-tag helpers T9 / T11 / T12: DRAFT, NOT FROZEN (freezing the numbers is one-way and needs the owner).
+Pure functions on counts, calendar dates and mismatch kind; they read no data and open no database. A tag may only become
+'detected' / 'not_detected' after the numbers are frozen by the owner and a test_ref names the pre-registered test.
+
+T9 (owner t174u/t175u): reserved for STRUCTURAL mismatches only (leveraged vs unleveraged, total-return vs price-only,
+risky asset vs cash/T-bills, wrong asset class). A Ken French (or other same-class) proxy is NOT a T9 trigger; it is
+recorded on the card as data_notes with proxy_status: unverified_in_repo. The 0.98 / 0.05 overlap numbers from t172u
+are withdrawn from T9; measuring tracking error is a backlog item once S&P 500 total-return data is ingested.
+
+T11: trigger if fewer than 30 independent trade/rebalance events; for active (signal-driven) strategies also if fewer
+than 120 months. For periodic strategies the 120-month floor adds nothing beyond the event floor.
+
+T12: 50/50 chronological split, skipped if the window is under 60 months. With a benchmark: trigger if dSR > 0 in one
+half and < 0 in the other. There is NO descriptive (no-benchmark) T12 rule: a card with no benchmark leaves T12
+not_assessable (owner t174u/t175u). The earlier descriptive proposal was dropped in full."""
 FROZEN = False
-T9 = {"corr_min": 0.98, "abs_dsr_max": 0.05}
 T11 = {"min_events": 30, "min_months": 120}
 T12 = {"min_months": 60}
+
+# Structural mismatches only. A same-class proxy is listed so callers can be explicit; it does not trigger.
+T9_STRUCTURAL = frozenset({
+    "leveraged_vs_unleveraged",
+    "total_return_vs_price_only",
+    "risky_vs_cash_or_tbills",
+    "wrong_asset_class",
+})
+T9_NOT_A_TRIGGER = frozenset({None, "same_class_proxy"})
+
+# Exact wording required on Buffett's card (owner t174u/t175u).
+PROXY_NOTE_KF_VS_SP500_FUND = (
+    "Ken French all-US-stock market series used instead of the S&P 500 fund named in the quote; "
+    "tracking difference not measured in this repo."
+)
 
 
 def months_between(start: str, end: str) -> int:
@@ -32,12 +51,14 @@ def december_rebalances_executed(start: str, end: str) -> int:
     return n - 1 if end.endswith("-12") else n
 
 
-def t9_triggers(proxy_substituted: bool, overlap_corr=None, overlap_abs_dsr=None) -> bool:
-    if not proxy_substituted:
+def t9_triggers(mismatch_kind=None) -> bool:
+    """True only for a structural mismatch. same_class_proxy (e.g. Ken French all-US stocks vs an S&P 500 fund) is False."""
+    if mismatch_kind in T9_NOT_A_TRIGGER:
         return False
-    if overlap_corr is None or overlap_abs_dsr is None:        # no verified overlap data -> triggers
-        return True
-    return not (overlap_corr >= T9["corr_min"] and overlap_abs_dsr <= T9["abs_dsr_max"])
+    if mismatch_kind not in T9_STRUCTURAL:
+        raise ValueError("unknown T9 mismatch_kind %r; expected one of %s or same_class_proxy" % (
+            mismatch_kind, ", ".join(sorted(T9_STRUCTURAL))))
+    return True
 
 
 def t11_triggers(events: int, months: int, kind: str) -> bool:
@@ -65,14 +86,5 @@ def t12_halves(start: str, end: str):
 
 
 def t12_triggers_with_benchmark(dsr_first: float, dsr_second: float) -> bool:
-    """Strategies with a benchmark: dSR > 0 in one half and < 0 in the other."""
+    """Strategies with a benchmark: dSR > 0 in one half and < 0 in the other. Not used when the card has no benchmark."""
     return (dsr_first > 0 and dsr_second < 0) or (dsr_first < 0 and dsr_second > 0)
-
-
-def t12_descriptive_proposal(excess_first: float, excess_second: float, mdd_first: float, mdd_second: float) -> bool:
-    """[PROPOSAL, NOT APPROVED] for descriptive cards with no benchmark: trigger if the sign of the excess return over T-bills flips
-    between the halves, or the larger max drawdown (as a positive number) is more than 2x the smaller one."""
-    flip = (excess_first > 0 and excess_second < 0) or (excess_first < 0 and excess_second > 0)
-    a, b = abs(mdd_first), abs(mdd_second)
-    ratio = (max(a, b) / min(a, b)) if min(a, b) > 0 else (float("inf") if max(a, b) > 0 else 1.0)
-    return flip or ratio > 2.0

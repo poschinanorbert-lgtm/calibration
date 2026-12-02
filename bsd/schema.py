@@ -17,6 +17,13 @@ VerdictCeiling = Literal["full", "substitute_data_cap", "descriptive_only", "non
 MatchLevel = Literal["exact", "adapted", "partial", "mapping_not_equivalent", "none"]
 Status = Literal["draft", "draft_linked"]       # 'frozen' deliberately absent
 TrickStatus = Literal["not_assessable", "detected", "not_detected"]
+# Fixed order, no ad-hoc picks (owner t174u/t175u). claimant_quote first; then buy-and-hold of the traded asset
+# for single-asset timing; then T-bills for multi-asset/absolute claims; none = descriptive, no comparison.
+BenchmarkSource = Literal["claimant_quote", "tester_default_asset_bh", "tester_default_rf", "none"]
+BENCHMARK_SOURCE_ORDER = ("claimant_quote", "tester_default_asset_bh", "tester_default_rf", "none")
+AssetRisk = Literal["risky_or_equity_heavy", "cash_or_bills", "mixed_or_other"]
+ProxyStatus = Literal["unverified_in_repo", "measured", "exact", "not_applicable"]
+RF_CAVEAT = "beating T-bills does not show it beats holding the asset"
 # neutral wording; mapping from m01.verdict labels (verdict.py:27-66) is in LABEL_MAP
 NeutralLabel = Literal["supported_candidate", "supported_underpowered", "insufficient_data_underpowered",
                        "not_supported", "explained_by_factor", "untestable", "not_tested"]
@@ -105,14 +112,18 @@ class Quote(M):
     text: str = Field(min_length=12)
     pdf_page: Optional[int] = Field(default=None, ge=1)     # 1-based page of the stored text (pages split by form feed)
     timestamp: Optional[str] = None      # captions: start of the caption line where the quote begins (m:ss), checked
+    timestamp_end: Optional[str] = None  # captions: end of the last caption line of the quote (m:ss), checked
     role: Literal["rule", "universe", "execution", "data", "cost", "claimed_result", "context"]
 
     @model_validator(mode="after")
     def _no_splice(self):
         if "..." in self.text or "\u2026" in self.text:
             raise ValueError("quote %s contains an ellipsis: a quote must be one contiguous span" % self.id)
-        if self.timestamp is not None and not TS.match(self.timestamp):
-            raise ValueError("quote %s: timestamp must be m:ss or h:mm:ss" % self.id)
+        for label, val in (("timestamp", self.timestamp), ("timestamp_end", self.timestamp_end)):
+            if val is not None and not TS.match(val):
+                raise ValueError("quote %s: %s must be m:ss or h:mm:ss" % (self.id, label))
+        if self.timestamp_end is not None and self.timestamp is None:
+            raise ValueError("quote %s: timestamp_end needs timestamp" % self.id)
         return self
 
 
@@ -151,6 +162,19 @@ class PrimaryReading(M):
 class Benchmark(M):
     name: str
     description: str
+    source: BenchmarkSource              # how this benchmark was chosen; testers may not pick ad hoc
+    source_quote_ids: list[str] = Field(default_factory=list)   # required when source is claimant_quote
+    asset_risk: Optional[AssetRisk] = None                      # required when source is tester_default_rf
+
+    @model_validator(mode="after")
+    def _src(self):
+        if self.source == "claimant_quote" and not self.source_quote_ids:
+            raise ValueError("benchmark_source claimant_quote needs source_quote_ids naming the quote that states the benchmark")
+        if self.source == "none" and self.source_quote_ids:
+            raise ValueError("benchmark_source none cannot cite a benchmark quote")
+        if self.source == "tester_default_rf" and self.asset_risk is None:
+            raise ValueError("benchmark_source tester_default_rf needs asset_risk so the T-bill caveat can be applied")
+        return self
 
 
 class CostModel(M):
@@ -161,16 +185,25 @@ class CostModel(M):
 
 
 class Trick(M):
+    """Every trick on the applicability list (T1..T13) must have a status. The card prints each one as DETECTED (with
+    numbers), NOT DETECTED (tested, threshold not crossed), or NOT CHECKED: <reason>. Silence is not allowed."""
     id: str
     name: str
-    status: TrickStatus = "not_assessable"
+    status: TrickStatus                  # required: no default, so a missing status fails the schema
     test_ref: Optional[str] = None       # a pre-registered test is required before 'detected' / 'not_detected'
     note: Optional[str] = None
+    not_checked_reason: Optional[str] = None   # required when status is not_assessable; printed after NOT CHECKED:
+    numbers: Optional[str] = None              # required when status is detected; printed after DETECTED
 
     @model_validator(mode="after")
     def _ref(self):
         if self.status != "not_assessable" and not self.test_ref:
             raise ValueError("trick %s: status %s needs test_ref (a pre-registered test)" % (self.id, self.status))
+        if self.status == "not_assessable":
+            if not (self.not_checked_reason and self.not_checked_reason.strip()):
+                raise ValueError("trick %s: not_assessable needs not_checked_reason (the card must print NOT CHECKED: <reason>)" % self.id)
+        if self.status == "detected" and not (self.numbers and self.numbers.strip()):
+            raise ValueError("trick %s: detected needs numbers" % self.id)
         return self
 
 
@@ -410,11 +443,15 @@ class DataMap(M):
     fit_note: str
     data_end: str
     not_covered: list[str] = Field(default_factory=list)
+    proxy_status: Optional[ProxyStatus] = None
+    data_notes: list[str] = Field(default_factory=list)
 
     @model_validator(mode="after")
     def _end(self):
         if not YM.match(self.data_end) or self.data_end >= SEALED_FROM:
             raise ValueError("data_end must be YYYY-MM and before %s" % SEALED_FROM)
+        if self.proxy_status == "unverified_in_repo" and not self.data_notes:
+            raise ValueError("proxy_status unverified_in_repo needs data_notes stating what is unmeasured")
         return self
 
 
@@ -479,6 +516,11 @@ class Claim(M):
         for t in self.tricks:
             if t.name != TRICKS[t.id]:
                 raise ValueError("trick %s must be named %s" % (t.id, TRICKS[t.id]))
+            if t.status is None:
+                raise ValueError("trick %s: every applicable trick needs a status" % t.id)
+        for qid in self.benchmark.source_quote_ids:
+            if qid not in qids:
+                raise ValueError("benchmark source_quote_ids: unknown quote %s" % qid)
         if self.status == "draft_linked" and self.rule_link is None:
             raise ValueError("status draft_linked needs a rule_link decision record")
         if self.rule_link is not None:

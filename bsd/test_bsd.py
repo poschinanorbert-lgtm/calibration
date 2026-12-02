@@ -99,8 +99,8 @@ class TestSchemaRules(unittest.TestCase):
     def test_trick_decision_needs_pre_registered_test(self):
         self.bad(lambda d: d["tricks"][0].update(status="detected"), "test_ref")
         # a named test alone is no longer enough (pt169u): the threshold must also be frozen before data
-        self.bad(lambda d: d["tricks"][0].update(status="detected", test_ref="T1_test_v1"), "threshold frozen before data")
-        d = raw(); d["tricks"][0].update(status="detected", test_ref="T1_test_v1")
+        self.bad(lambda d: d["tricks"][0].update(status="detected", test_ref="T1_test_v1", numbers="n=156 (synthetic)"), "threshold frozen before data")
+        d = raw(); d["tricks"][0].update(status="detected", test_ref="T1_test_v1", numbers="n=156 (synthetic)")
         d["candidate_tags"] = [{"trick_id": "T1", "trigger_quote_ids": ["q11"], "threshold_frozen": True,
                                 "threshold": "made-up test threshold", "proposal": "test only"}]
         S.Claim.model_validate(d)                                   # allowed: trigger quote + frozen threshold + test
@@ -140,6 +140,8 @@ def make_world(tmp, text, quote_text="the cat sat on the mat", page=1, role="rul
     d["sources"] = [dict(id="S1", title="t", url="u", text_path="src/s.txt", text_sha256=sha(text.encode("utf-8")),
                          extractor="test", retrieved_utc="2026-12-02")]
     d["quotes"] = [dict(id="q1", source_id="S1", text=quote_text, pdf_page=page, role=role)]
+    d["benchmark"]["source"] = "none"
+    d["benchmark"]["source_quote_ids"] = []
     return d
 
 
@@ -541,6 +543,8 @@ class TestRealBuffett(unittest.TestCase):
 
     def test_no_benchmark_is_defined_and_ceiling_is_descriptive(self):
         self.assertTrue(self.c.benchmark.name.startswith("NONE DEFINED"))
+        self.assertEqual(self.c.benchmark.source, "none")
+        self.assertEqual(self.c.benchmark.source, "none")
         self.assertEqual(self.c.verdict_ceiling, "descriptive_only")
 
     def test_window_start_follows_the_letter_date_only(self):
@@ -570,7 +574,7 @@ class TestRealBuffett(unittest.TestCase):
 
     def test_candidate_tags_are_not_frozen_and_list_what_is_missing(self):
         tags = {ct.trick_id: ct for ct in self.c.candidate_tags}
-        self.assertEqual(sorted(tags), ["T11", "T12", "T9"])
+        self.assertEqual(sorted(tags), ["T11", "T9"])
         for ct in tags.values():
             self.assertFalse(ct.threshold_frozen); self.assertTrue(ct.missing); self.assertTrue(ct.draft_threshold)
         self.assertEqual([t.status for t in self.c.tricks], ["not_assessable"] * 13)
@@ -633,7 +637,7 @@ class TestDesignAndTagRules(unittest.TestCase):
 
     def test_no_tag_without_a_frozen_threshold(self):
         def m(d):
-            d["tricks"][10].update(status="detected", test_ref="T11_nmin_test")
+            d["tricks"][10].update(status="detected", test_ref="T11_nmin_test", numbers="6 rebalances")
         self.bad(m, "threshold frozen before data")
 
     def test_candidate_tag_must_list_missing_thresholds(self):
@@ -803,12 +807,12 @@ class TestTrickThresholds(unittest.TestCase):
         self.assertFalse(TK.FROZEN)
 
     def test_t9(self):
-        self.assertFalse(TK.t9_triggers(False))
-        self.assertTrue(TK.t9_triggers(True))                                  # proxy, no overlap data: every Ken French substitution
-        self.assertTrue(TK.t9_triggers(True, overlap_corr=0.99))                # incomplete evidence still triggers
-        self.assertFalse(TK.t9_triggers(True, 0.98, 0.05))                      # boundary values clear it
-        self.assertTrue(TK.t9_triggers(True, 0.979, 0.01))
-        self.assertTrue(TK.t9_triggers(True, 0.99, 0.0501))
+        self.assertFalse(TK.t9_triggers(None))
+        self.assertFalse(TK.t9_triggers("same_class_proxy"))                    # Ken French vs S&P 500 is not a T9 trigger
+        for kind in sorted(TK.T9_STRUCTURAL):
+            self.assertTrue(TK.t9_triggers(kind), kind)
+        with self.assertRaises(ValueError):
+            TK.t9_triggers("unmeasured_tracking_error")
 
     def test_t11(self):
         self.assertTrue(TK.t11_triggers(6, 82, "periodic"))
@@ -833,11 +837,8 @@ class TestTrickThresholds(unittest.TestCase):
         self.assertFalse(TK.t12_triggers_with_benchmark(0.1, 0.2))
         self.assertFalse(TK.t12_triggers_with_benchmark(0.0, -0.1))
 
-    def test_t12_descriptive_proposal(self):
-        self.assertTrue(TK.t12_descriptive_proposal(0.05, -0.01, -0.1, -0.1))   # sign flip
-        self.assertTrue(TK.t12_descriptive_proposal(0.05, 0.04, -0.30, -0.10))  # drawdown ratio 3x
-        self.assertFalse(TK.t12_descriptive_proposal(0.05, 0.04, -0.20, -0.10)) # exactly 2x is not more than 2x
-        self.assertFalse(TK.t12_descriptive_proposal(0.05, 0.04, -0.12, -0.10))
+    def test_t12_descriptive_proposal_was_dropped(self):
+        self.assertFalse(hasattr(TK, "t12_descriptive_proposal"))
 
     def test_december_count_matches_an_independent_calendar_walk(self):
         def walk(start, end):
@@ -872,17 +873,18 @@ class TestBuffettThresholdsAndPlan(unittest.TestCase):
     def test_draft_verdicts_come_from_the_functions_not_from_typed_text(self):
         d = self.c.design
         tags = {t.trick_id: t for t in self.c.candidate_tags}
-        self.assertEqual(tags["T9"].would_trigger_now, TK.t9_triggers(True))
+        self.assertEqual(tags["T9"].would_trigger_now, TK.t9_triggers("same_class_proxy"))
+        self.assertFalse(tags["T9"].would_trigger_now)
         self.assertEqual(tags["T11"].would_trigger_now, TK.t11_triggers(d.rebalance_events_executed, d.months, "periodic"))
         self.assertTrue(tags["T11"].would_trigger_now)
-        self.assertIsNone(tags["T12"].would_trigger_now)                      # needs returns
-        self.assertFalse(tags["T12"].evaluable_from_form)
+        self.assertNotIn("T12", tags)                                          # descriptive T12 proposal dropped
+        t12 = next(x for x in self.c.tricks if x.id == "T12")
+        self.assertEqual(t12.status, "not_assessable")
+        self.assertIn("no benchmark", t12.not_checked_reason)
         self.assertGreaterEqual(d.months, TK.T12["min_months"])
         self.assertIsNotNone(TK.t12_halves(d.window_start, d.window_end))
-        self.assertIn("2014-03..2017-07", tags["T12"].proposal)
         for t in tags.values():
             self.assertFalse(t.threshold_frozen)
-        self.assertIn("NOT APPROVED", tags["T12"].draft_threshold)
 
     def test_t9_trigger_quote_names_the_sp500_instrument(self):
         t9 = next(t for t in self.c.candidate_tags if t.trick_id == "T9")
@@ -979,6 +981,95 @@ class TestWhisperAudioCheck(unittest.TestCase):
         t = CARD.render(self.c, BASE)
         self.assertIn("ASR AUDIO CHECKED", t); self.assertIn("medium.en", t); self.assertIn("Farber", t)
         self.assertNotIn("[UNVERIFIED against the audio]", t)
+        self.assertIn("a29b04bd15381511a9af671baec01072039215e3", t)
+        self.assertIn("d1d751a5f8271d482d14ca55d9e2deeebbae577f", t)
+        for q in self.c.quotes:
+            self.assertIsNotNone(q.timestamp_end)
+            self.assertIn("at %s-%s" % (q.timestamp, q.timestamp_end), t)
+
+
+
+
+class TestRendererAndHierarchy(unittest.TestCase):
+    """Every applicable trick prints as DETECTED / NOT DETECTED / NOT CHECKED: <reason>. Benchmark source is a fixed enum."""
+    BADGE = re.compile(r"^- T\d+ \S+: (DETECTED \(.+\)|NOT DETECTED \(tested, threshold not crossed\)|NOT CHECKED: .+)$")
+
+    def test_every_claim_prints_all_thirteen_tricks_and_none_is_omitted(self):
+        for path, card in ((FABER, CARD_FILE), (BUFFETT, BUFFETT_CARD), (FW, FW_CARD)):
+            c = S.load_claim(path)
+            text = CARD.render(c, BASE)
+            lines = [ln for ln in text.splitlines() if ln.startswith("- T") and " T" in ln[:6] or ln.startswith("- T")]
+            # checklist lines only: those matching the badge pattern
+            badges = [ln for ln in text.splitlines() if self.BADGE.match(ln)]
+            self.assertEqual(len(badges), 13, path)
+            self.assertEqual([ln.split()[1] if False else ln[2:ln.index(":")].split()[0] for ln in badges], list(S.TRICKS))
+            self.assertEqual(badges, CARD.render_tricks(c))
+
+    def test_schema_fails_if_a_trick_lacks_a_status_or_a_not_checked_reason(self):
+        d = raw()
+        d["tricks"][0].pop("status")
+        with self.assertRaises(ValidationError) as cm:
+            S.Claim.model_validate(d)
+        self.assertIn("status", str(cm.exception).lower())
+        d = raw()
+        d["tricks"][2].pop("not_checked_reason", None)
+        # T3 on Faber now has a reason; removing it must fail
+        if "not_checked_reason" in d["tricks"][2]:
+            d["tricks"][2]["not_checked_reason"] = ""
+        else:
+            d["tricks"][2]["status"] = "not_assessable"
+            d["tricks"][2].pop("not_checked_reason", None)
+        with self.assertRaises(ValidationError) as cm:
+            S.Claim.model_validate(d)
+        self.assertIn("not_checked_reason", str(cm.exception))
+
+    def test_detected_without_numbers_fails(self):
+        d = raw()
+        d["tricks"][0].update(status="detected", test_ref="T1_test_v1")
+        d["candidate_tags"] = [{"trick_id": "T1", "trigger_quote_ids": ["q11"], "threshold_frozen": True,
+                                "threshold": "made-up", "proposal": "test"}]
+        with self.assertRaises(ValidationError) as cm:
+            S.Claim.model_validate(d)
+        self.assertIn("numbers", str(cm.exception))
+
+    def test_claimant_quote_needs_a_real_quote_id(self):
+        d = raw()
+        d["benchmark"]["source_quote_ids"] = ["q99"]
+        with self.assertRaises(ValidationError) as cm:
+            S.Claim.model_validate(d)
+        self.assertIn("unknown quote", str(cm.exception))
+        d = raw(); d["benchmark"]["source"] = "claimant_quote"; d["benchmark"]["source_quote_ids"] = []
+        with self.assertRaises(ValidationError) as cm:
+            S.Claim.model_validate(d)
+        self.assertIn("source_quote_ids", str(cm.exception))
+
+    def test_tester_default_rf_on_a_risky_claim_prints_the_caveat(self):
+        d = raw()
+        d["benchmark"].update(source="tester_default_rf", source_quote_ids=[], asset_risk="risky_or_equity_heavy",
+                              name="3-month T-bills", description="fallback")
+        c = S.Claim.model_validate(d)
+        text = CARD.render(c, BASE)
+        self.assertIn("Caveat: %s." % S.RF_CAVEAT, text)
+        self.assertEqual(S.RF_CAVEAT, "beating T-bills does not show it beats holding the asset")
+        # Buffett does not use this fallback, so its card must not print the caveat
+        self.assertNotIn("Caveat: %s." % S.RF_CAVEAT, CARD.render(S.load_claim(BUFFETT), BASE))
+
+    def test_buffett_proxy_note_is_the_exact_required_wording(self):
+        c = S.load_claim(BUFFETT)
+        self.assertEqual(c.data_map.proxy_status, "unverified_in_repo")
+        self.assertEqual(c.data_map.data_notes, [TK.PROXY_NOTE_KF_VS_SP500_FUND])
+        text = CARD.render(c, BASE)
+        self.assertIn(TK.PROXY_NOTE_KF_VS_SP500_FUND, text)
+        self.assertIn("Proxy status: **unverified_in_repo**.", text)
+        self.assertEqual(c.benchmark.source, "none")
+
+    def test_unverified_proxy_without_notes_fails(self):
+        d = raw()
+        d["data_map"]["proxy_status"] = "unverified_in_repo"
+        d["data_map"]["data_notes"] = []
+        with self.assertRaises(ValidationError) as cm:
+            S.Claim.model_validate(d)
+        self.assertIn("data_notes", str(cm.exception))
 
 
 class TestRunTestsBat(unittest.TestCase):

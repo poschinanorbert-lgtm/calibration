@@ -115,6 +115,8 @@ ambiguities:
 benchmark:
   name: buy-and-hold of the same asset
   description: "Faber compares timing with buying and holding the same index (p22). Ours: US market total return buy-and-hold, same months."
+  source: claimant_quote
+  source_quote_ids: [q8, q11]
 cost_model:
   claimant: "Taxes, commissions and slippage are excluded (q7)."
   ours: "10 bps one-way x multiple x |position change| (m01/tier1.py:4,20, m01/config.py COST_ONE_WAY); NET 1x primary; 2x, 4x and gross also reported."
@@ -126,21 +128,24 @@ data_map:
   fit: substitute
   fit_note: "A broad US market series is a substitute for the S&P 500 total return (close, not identical). The four other asset classes are not in our data. Faber's index series come from Global Financial Data (p15, p22), which we do not hold."
   data_end: "2020-12"
+  proxy_status: unverified_in_repo
+  data_notes:
+    - "Ken French all-US-stock market series used instead of the S&P 500 total return named in the paper; tracking difference not measured in this repo."
   not_covered: ["MSCI EAFE", "10-year US government bonds", "Goldman Sachs Commodity Index", "NAREIT", "pre-2008 months (in Faber's own sample)", "2021-01 onward (sealed)"]
 tricks:
-  - {id: T1, name: cherry_picked_window, status: not_assessable}
-  - {id: T2, name: survivorship, status: not_assessable}
-  - {id: T3, name: look_ahead, status: not_assessable}
-  - {id: T4, name: hidden_costs, status: not_assessable, note: "Claimant excludes costs (q7); our test charges them. No pre-registered test yet for this tag."}
-  - {id: T5, name: overfit_parameters, status: not_assessable}
-  - {id: T6, name: vague_wording, status: not_assessable}
-  - {id: T7, name: trivially_true, status: not_assessable}
-  - {id: T8, name: missing_denominator, status: not_assessable}
-  - {id: T9, name: wrong_benchmark, status: not_assessable}
-  - {id: T10, name: leverage_as_skill, status: not_assessable}
-  - {id: T11, name: small_sample, status: not_assessable, note: "Inherited test has 156 months and MDE 0.6608 > SESOI 0.10; recorded as a caveat, not a tag decision."}
-  - {id: T12, name: regime_dependence, status: not_assessable}
-  - {id: T13, name: unverifiable_proof, status: not_assessable}
+  - {id: T1, name: cherry_picked_window, status: not_assessable, not_checked_reason: "no pre-registered test and no frozen threshold"}
+  - {id: T2, name: survivorship, status: not_assessable, not_checked_reason: "no pre-registered test and no frozen threshold"}
+  - {id: T3, name: look_ahead, status: not_assessable, not_checked_reason: "no pre-registered test and no frozen threshold"}
+  - {id: T4, name: hidden_costs, status: not_assessable, not_checked_reason: "Claimant excludes costs (q7); our test charges them. No pre-registered test yet for this tag."}
+  - {id: T5, name: overfit_parameters, status: not_assessable, not_checked_reason: "no pre-registered test and no frozen threshold"}
+  - {id: T6, name: vague_wording, status: not_assessable, not_checked_reason: "no pre-registered test and no frozen threshold"}
+  - {id: T7, name: trivially_true, status: not_assessable, not_checked_reason: "no pre-registered test and no frozen threshold"}
+  - {id: T8, name: missing_denominator, status: not_assessable, not_checked_reason: "no pre-registered test and no frozen threshold"}
+  - {id: T9, name: wrong_benchmark, status: not_assessable, not_checked_reason: "no structural mismatch has been assessed; the Ken French series is a same-class total-return proxy recorded in data_notes (proxy_status: unverified_in_repo), not a T9 trigger"}
+  - {id: T10, name: leverage_as_skill, status: not_assessable, not_checked_reason: "no pre-registered test and no frozen threshold"}
+  - {id: T11, name: small_sample, status: not_assessable, not_checked_reason: "Inherited test has 156 months and MDE 0.6608 > SESOI 0.10; recorded as a caveat, not a tag decision. No frozen threshold."}
+  - {id: T12, name: regime_dependence, status: not_assessable, not_checked_reason: "threshold not frozen; the with-benchmark dSR sign-flip rule has not been run"}
+  - {id: T13, name: unverifiable_proof, status: not_assessable, not_checked_reason: "no pre-registered test and no frozen threshold"}
 provenance:
   artifacts:
     - {name: faber_pdf, path: bsd/sources/faber_ssrn962461_update2013.pdf, sha256: f2dabb6d31b18901cb64a0f57cea86f32f514570dcb5840fbeaa4877f24bdd3f, role: source}

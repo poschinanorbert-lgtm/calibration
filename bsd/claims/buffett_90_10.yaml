@@ -121,7 +121,8 @@ ambiguities:
     stated_in_source: "no"
 benchmark:
   name: "NONE DEFINED (the owner must define one)"
-  description: "The letter names no benchmark. 'Most investors who employ high-fee managers' is not a series we hold. Until the owner defines the group, fee threshold, data source, meaning of 'most' and horizon, the superiority claim has no benchmark and is untestable. We do not substitute one of our own."
+  description: "The letter names no benchmark. 'Most investors who employ high-fee managers' is not a series we hold. Until the owner defines the group, fee threshold, data source, meaning of 'most' and horizon, the superiority claim has no benchmark and is untestable. We do not substitute one of our own. Source is none: this card is a descriptive pipeline demo (owner t174u/t175u); the tester default of T-bills is not used."
+  source: none
 cost_model:
   claimant: "'very low-cost' index fund and 'keep your costs minimal' (b1, b4). No number is given."
   ours: "Fee 0.03% per year on the equity sleeve (a PROJECT ASSUMPTION pre-registered at REPORT_t142u.md:119, not from the letter; fee rows 0.00% and 0.10% as sensitivities), charged as fee/12 per month. Bond sleeve fee 0. Trading cost 10 bps one-way (COST_ONE_WAY) times the fraction of the portfolio traded, at the first purchase and at each rebalancing. Multiples 1x, 2x, 4x; NET at 1x is primary. Taxes ignored (the letter says nothing on them)."
@@ -133,24 +134,27 @@ data_map:
   fit: substitute
   fit_note: "Market total return is close to but not the S&P 500; T-bills are the shortest part of short-term government bonds; the real fund's fees and tracking are not in our data [UNVERIFIED]. There is no data at all for the high-fee managers in P2."
   data_end: "2020-12"
+  proxy_status: unverified_in_repo
+  data_notes:
+    - "Ken French all-US-stock market series used instead of the S&P 500 fund named in the quote; tracking difference not measured in this repo."
   not_covered:
     - "The actual Vanguard fund"
     - "Any population of high-fee managers"
     - "2021-01 onward (sealed)"
 tricks:
-  - {id: T1, name: cherry_picked_window, status: not_assessable, note: "Window rule fixed before any data run (see the test design)."}
-  - {id: T2, name: survivorship, status: not_assessable, note: "Matters for P2: a manager group built from surviving funds."}
-  - {id: T3, name: look_ahead, status: not_assessable}
-  - {id: T4, name: hidden_costs, status: not_assessable}
-  - {id: T5, name: overfit_parameters, status: not_assessable}
-  - {id: T6, name: vague_wording, status: not_assessable, note: "'most', 'high-fee', 'long-term', 'superior' have no definition (B5, B6)."}
-  - {id: T7, name: trivially_true, status: not_assessable}
-  - {id: T8, name: missing_denominator, status: not_assessable}
-  - {id: T9, name: wrong_benchmark, status: not_assessable, note: "Candidate tag, draft threshold, would fire (see candidate_tags). No benchmark is defined for P2; choosing one ourselves would be this trick."}
-  - {id: T10, name: leverage_as_skill, status: not_assessable}
-  - {id: T11, name: small_sample, status: not_assessable, note: "Candidate tag, draft threshold, would fire (see candidate_tags). Primary window is 82 months, 6 traded rebalances."}
-  - {id: T12, name: regime_dependence, status: not_assessable, note: "Candidate tag, draft split rule (see candidate_tags); the descriptive divergence rule is a proposal."}
-  - {id: T13, name: unverifiable_proof, status: not_assessable}
+  - {id: T1, name: cherry_picked_window, status: not_assessable, not_checked_reason: "no pre-registered test and no frozen threshold; the window rule is fixed in the design, but the tag has not been assessed"}
+  - {id: T2, name: survivorship, status: not_assessable, not_checked_reason: "no pre-registered test; would matter for a P2 manager group, which is not defined"}
+  - {id: T3, name: look_ahead, status: not_assessable, not_checked_reason: "no pre-registered test and no frozen threshold"}
+  - {id: T4, name: hidden_costs, status: not_assessable, not_checked_reason: "no pre-registered test and no frozen threshold"}
+  - {id: T5, name: overfit_parameters, status: not_assessable, not_checked_reason: "no pre-registered test and no frozen threshold (static allocation; no signal parameters)"}
+  - {id: T6, name: vague_wording, status: not_assessable, not_checked_reason: "no pre-registered test and no frozen threshold; 'most', 'high-fee', 'long-term', 'superior' have no definition (B5, B6)"}
+  - {id: T7, name: trivially_true, status: not_assessable, not_checked_reason: "no pre-registered test and no frozen threshold"}
+  - {id: T8, name: missing_denominator, status: not_assessable, not_checked_reason: "no pre-registered test and no frozen threshold"}
+  - {id: T9, name: wrong_benchmark, status: not_assessable, not_checked_reason: "no structural mismatch is on this form; the Ken French series is a same-class proxy recorded in data_notes (proxy_status: unverified_in_repo), not a T9 trigger; P2 has no benchmark, so a wrong-benchmark test is not run"}
+  - {id: T10, name: leverage_as_skill, status: not_assessable, not_checked_reason: "no pre-registered test and no frozen threshold"}
+  - {id: T11, name: small_sample, status: not_assessable, not_checked_reason: "threshold not frozen (draft would fire: 6 traded December rebalances and 82 months, both below the draft floors)"}
+  - {id: T12, name: regime_dependence, status: not_assessable, not_checked_reason: "no benchmark (descriptive card; the dSR sign-flip rule needs a benchmark). No descriptive substitute is used (owner t174u/t175u)."}
+  - {id: T13, name: unverifiable_proof, status: not_assessable, not_checked_reason: "no pre-registered test and no frozen threshold"}
 provenance:
   artifacts:
     - {name: letter_pdf, path: bsd/sources/buffett_berkshire_2013_letter.pdf, sha256: ad24565997a09a1f7ef752da875161a24e025329510f3489afd912ff1e2673f5, role: source}
@@ -220,15 +224,14 @@ candidate_tags:
   - trick_id: T9
     trigger_quote_ids: [b1, b2]
     threshold_frozen: false
-    draft_threshold: "Trigger whenever a proxy series substitutes for the claimed benchmark/instrument, unless verified overlap data shows correlation >= 0.98 AND |dSR| <= 0.05 (tools: bsd/tricks.py T9)."
-    draft_origin: "Claude/Gemini recommendation relayed t172u; not frozen"
+    draft_threshold: "Trigger only on a structural mismatch: leveraged vs unleveraged, total-return vs price-only, risky asset vs cash/T-bills, or wrong asset class (tools: bsd/tricks.py T9). A same-class proxy (Ken French all-US stocks vs an S&P 500 fund) is not a T9 trigger."
+    draft_origin: "Owner t174u/t175u; not frozen"
     evaluable_from_form: true
-    would_trigger_now: true
-    evidence: "b1 names an S&P 500 index fund; our equity sleeve is the CRSP all-US-stock series (Ken French Mkt-RF + RF) and we hold no overlap series with the S&P 500 total return. Every Ken French substitution triggers T9 today. b2 (high-fee managers) names no benchmark at all, which is why P2 stays untestable."
+    would_trigger_now: false
+    evidence: "The equity sleeve is a same-class total-return proxy (Ken French Mkt-RF + RF vs the S&P 500 fund in b1). t9_triggers('same_class_proxy') is false. No structural mismatch is on this form. P2 names no benchmark (b2), so no wrong-benchmark test is run."
     missing:
-      - "Owner's approval to freeze the 0.98 / 0.05 numbers"
-      - "A verified overlap series (S&P 500 total return vs CRSP total return) if the trigger is ever to be cleared; not held"
-    proposal: "[PROPOSAL] Freeze as drafted. P2's benchmark is a separate, still undefined question."
+      - "Owner's approval to freeze the structural-mismatch list"
+    proposal: "Keep T9 reserved for structural mismatches. Tracking difference of the Ken French proxy is a data note (proxy_status: unverified_in_repo), to be measured once S&P 500 total-return data is ingested."
   - trick_id: T11
     trigger_quote_ids: [b2]
     threshold_frozen: false
@@ -240,17 +243,6 @@ candidate_tags:
     missing:
       - "Owner's approval to freeze 30 events / 120 months"
     proposal: "[PROPOSAL] Freeze as drafted. Note: the '< 120 months for periodic strategies with < 30 rebalances' clause adds nothing beyond '< 30 events'."
-  - trick_id: T12
-    trigger_quote_ids: [b2]
-    threshold_frozen: false
-    draft_threshold: "50/50 chronological split of the window, skipped if the window is under 60 months. With a benchmark: trigger if dSR > 0 in one half and < 0 in the other. For descriptive cards without a benchmark (this one): [PROPOSAL, NOT APPROVED] trigger if the sign of the excess return over T-bills flips between the halves, or the larger max drawdown is more than 2x the smaller."
-    draft_origin: "Split and benchmark rule: Claude/Gemini recommendation relayed t172u. Descriptive rule: Grok's proposal for Norbert, not approved."
-    evaluable_from_form: false
-    missing:
-      - "Owner's decision on the descriptive divergence rule (sign flip of excess return vs T-bills, or max-drawdown ratio > 2x)"
-      - "Owner's approval to freeze the 50/50 split and the 60-month floor"
-      - "Returns: the rule needs data from the run, so nothing can be decided now"
-    proposal: "[PROPOSAL] Halves for this window: 2014-03..2017-07 and 2017-08..2020-12 (41 months each; the window is 82 >= 60 so the split applies)."
 not_tested:
   - "P2: superiority over high-fee managers (no benchmark; untestable)"
   - "P3: the trust's future results (a forecast)"

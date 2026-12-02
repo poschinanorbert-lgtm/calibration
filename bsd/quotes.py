@@ -90,6 +90,13 @@ def fmt_ts(sec: float) -> str:
 def caption_timestamp(lines: list, starts: list, quote: str):
     """Timestamp (m:ss) of the caption line in which the normalized quote begins, or None if not found.
     Caption lines are joined with one space (the same as normalize() does to line breaks)."""
+    span = caption_span(lines, starts, [0] * len(starts), quote)
+    return None if span is None else span[0]
+
+
+def caption_span(lines: list, starts: list, durs: list, quote: str):
+    """(start_ts, end_ts) of the quote in the captions: start of the first line that holds it, end of the last line
+    (start + duration, formatted with fmt_ts). None if the quote is not found."""
     offs, parts, pos = [], [], 0
     for ln in lines:
         n = normalize(ln)
@@ -97,11 +104,14 @@ def caption_timestamp(lines: list, starts: list, quote: str):
             offs.append(None); continue
         offs.append(pos); parts.append(n); pos += len(n) + 1
     full = " ".join(parts)
-    k = full.find(normalize(quote))
+    nq = normalize(quote)
+    k = full.find(nq)
     if k < 0:
         return None
-    j = max(i for i, o in enumerate(offs) if o is not None and o <= k)
-    return fmt_ts(starts[j])
+    end_char = k + len(nq) - 1
+    j0 = max(i for i, o in enumerate(offs) if o is not None and o <= k)
+    j1 = max(i for i, o in enumerate(offs) if o is not None and o <= end_char)
+    return fmt_ts(starts[j0]), fmt_ts(starts[j1] + durs[j1])
 
 
 def verify_quotes(claim, base: str) -> list:
@@ -125,16 +135,22 @@ def verify_quotes(claim, base: str) -> list:
             if not getattr(src, "timing_path", None):
                 out.append(QuoteResult(q.id, False, pages, "timestamp given but the source has no timing file")); continue
             with open(os.path.join(base, src.timing_path), encoding="utf-8") as f:
-                starts = [s[0] for s in json.load(f)["snippets"]]
+                snips = json.load(f)["snippets"]
+            starts = [s[0] for s in snips]; durs = [s[1] for s in snips]
             lines = texts[q.source_id].split("\n")
             lines = lines[:-1] if lines and lines[-1] == "" else lines
             if len(lines) != len(starts):
                 out.append(QuoteResult(q.id, False, pages, "caption text and timing file do not line up")); continue
-            ts = caption_timestamp(lines, starts, q.text)
+            span = caption_span(lines, starts, durs, q.text)
+            if span is None:
+                out.append(QuoteResult(q.id, False, pages, "not found in captions")); continue
+            ts, te = span
             if ts != q.timestamp:
-                out.append(QuoteResult(q.id, False, pages, "starts at %s, not at the stated %s" % (ts, q.timestamp)))
-            else:
-                out.append(QuoteResult(q.id, True, pages, "verbatim at %s" % ts))
+                out.append(QuoteResult(q.id, False, pages, "starts at %s, not at the stated %s" % (ts, q.timestamp))); continue
+            if q.timestamp_end is not None and te != q.timestamp_end:
+                out.append(QuoteResult(q.id, False, pages, "ends at %s, not at the stated %s" % (te, q.timestamp_end))); continue
+            shown = "%s-%s" % (ts, te) if q.timestamp_end is not None else ts
+            out.append(QuoteResult(q.id, True, pages, "verbatim at %s" % shown))
         else:
             out.append(QuoteResult(q.id, True, pages, "verbatim"))
     return out

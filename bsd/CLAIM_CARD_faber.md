@@ -28,6 +28,7 @@ Source: https://mebfaber.com/wp-content/uploads/2016/05/SSRN-id962461.pdf. Store
 At each month-end, hold the asset if its total-return index closes above its 10-month simple average; otherwise hold cash. Trade at that month-end close. Compare with buying and holding the same asset. Faber's yardstick: similar return, lower volatility and shallower drawdowns.
 
 Asset: one asset at a time; the paper's demonstration asset is the S&P 500 total return (p22); in our test: US market total return. Costs: 10 bps one-way x multiple x |position change| (m01/tier1.py:4,20, m01/config.py COST_ONE_WAY); NET 1x primary; 2x, 4x and gross also reported.
+Benchmark: buy-and-hold of the same asset. Source: claimant_quote (fixed order: claimant_quote, tester_default_asset_bh, tester_default_rf, none; no ad-hoc picks). Faber compares timing with buying and holding the same index (p22). Ours: US market total return buy-and-hold, same months.
 
 Unclear points where we had to choose (most readings the source allows are listed in the YAML):
 - A1 Which asset does the rule run on? We chose: One asset alone, demonstrated on the S&P 500 total return (p22). Does the source settle it? yes.
@@ -73,6 +74,8 @@ Caveats:
 Claimant data: S&P 500 total return 1901-2012 (single-asset demo); and five asset classes 1973-2012: S&P 500, MSCI EAFE, 10-year US government bonds, Goldman Sachs Commodity Index, NAREIT (q12-q16), from Global Financial Data.
 Our data: Ken French F-F monthly market return and risk-free rate: asset = Mkt-RF + RF, cash = RF, via m01/kf_slice, through 2020-12 only (SPEC_v2.3.md s22; UNFREEZE_M1 scope).
 Fit: **substitute**. A broad US market series is a substitute for the S&P 500 total return (close, not identical). The four other asset classes are not in our data. Faber's index series come from Global Financial Data (p15, p22), which we do not hold.
+Proxy status: **unverified_in_repo**.
+- Ken French all-US-stock market series used instead of the S&P 500 total return named in the paper; tracking difference not measured in this repo.
 Highest verdict this data can support: substitute_data_cap (Single-asset US-equity version only, on US-market substitute data, 2008-01..2020-12. A result may be reported as 'holds / does not hold on the US-market substitute', never as 'Faber's multi-asset claim verified'.)
 
 ## Not tested
@@ -83,8 +86,20 @@ Highest verdict this data can support: substitute_data_cap (Single-asset US-equi
 - Anything from 2021-01 onward (sealed).
 
 ## Tricks checklist (T1-T13)
-All 13 are `not_assessable`: a tag only changes when a pre-registered test crosses its threshold. Nothing has been run for any tag.
-T1 cherry_picked_window, T2 survivorship, T3 look_ahead, T4 hidden_costs, T5 overfit_parameters, T6 vague_wording, T7 trivially_true, T8 missing_denominator, T9 wrong_benchmark, T10 leverage_as_skill, T11 small_sample, T12 regime_dependence, T13 unverifiable_proof
+Every applicable trick is listed. Silence never reads as clearance. A tag only becomes DETECTED or NOT DETECTED after a frozen threshold and a pre-registered test.
+- T1 cherry_picked_window: NOT CHECKED: no pre-registered test and no frozen threshold
+- T2 survivorship: NOT CHECKED: no pre-registered test and no frozen threshold
+- T3 look_ahead: NOT CHECKED: no pre-registered test and no frozen threshold
+- T4 hidden_costs: NOT CHECKED: Claimant excludes costs (q7); our test charges them. No pre-registered test yet for this tag.
+- T5 overfit_parameters: NOT CHECKED: no pre-registered test and no frozen threshold
+- T6 vague_wording: NOT CHECKED: no pre-registered test and no frozen threshold
+- T7 trivially_true: NOT CHECKED: no pre-registered test and no frozen threshold
+- T8 missing_denominator: NOT CHECKED: no pre-registered test and no frozen threshold
+- T9 wrong_benchmark: NOT CHECKED: no structural mismatch has been assessed; the Ken French series is a same-class total-return proxy recorded in data_notes (proxy_status: unverified_in_repo), not a T9 trigger
+- T10 leverage_as_skill: NOT CHECKED: no pre-registered test and no frozen threshold
+- T11 small_sample: NOT CHECKED: Inherited test has 156 months and MDE 0.6608 > SESOI 0.10; recorded as a caveat, not a tag decision. No frozen threshold.
+- T12 regime_dependence: NOT CHECKED: threshold not frozen; the with-benchmark dSR sign-flip rule has not been run
+- T13 unverifiable_proof: NOT CHECKED: no pre-registered test and no frozen threshold
 
 ## If the owner freezes this claim
 Locked (one-way): the exact quotes above, the reading chosen for each unclear point (A1-A7), the benchmark, the cost model, the data scope (through 2020-12), the link decision and the list of caveats. Any later change counts as a change to a frozen rule and needs the owner's go.

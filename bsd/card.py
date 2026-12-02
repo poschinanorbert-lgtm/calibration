@@ -1,10 +1,38 @@
 """Claim card (markdown) generated from the claim YAML, so the card can never drift from the checked form.
 Usage: python -m bsd.card bsd/claims/<claim>.yaml > bsd/CLAIM_CARD_<name>.md   (reads files; writes only to stdout)."""
 import os, sys
-from bsd.schema import load_claim, TRICKS
+from bsd.schema import load_claim, TRICKS, RF_CAVEAT, BENCHMARK_SOURCE_ORDER
 from bsd import quotes as Q
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+
+def trick_line(t) -> str:
+    """One visible checklist line. Raises if the trick has no printable status (schema should already have caught this)."""
+    if t.status == "detected":
+        if not t.numbers:
+            raise ValueError("trick %s: DETECTED needs numbers" % t.id)
+        badge = "DETECTED (%s)" % t.numbers
+    elif t.status == "not_detected":
+        badge = "NOT DETECTED (tested, threshold not crossed)"
+    elif t.status == "not_assessable":
+        if not (t.not_checked_reason and t.not_checked_reason.strip()):
+            raise ValueError("trick %s: NOT CHECKED needs a reason" % t.id)
+        badge = "NOT CHECKED: %s" % t.not_checked_reason
+    else:
+        raise ValueError("trick %s: no printable status" % t.id)
+    return "- %s %s: %s" % (t.id, t.name, badge)
+
+
+def render_tricks(claim) -> list:
+    if [t.id for t in claim.tricks] != list(TRICKS):
+        raise ValueError("renderer: applicability list must be exactly T1..T13 in order; a missing trick cannot be omitted")
+    lines = [trick_line(t) for t in claim.tricks]
+    if len(lines) != len(TRICKS):
+        raise ValueError("renderer omitted a trick")
+    return lines
+
+
 LABEL_TEXT = {"insufficient_data_underpowered": "insufficient data (underpowered)",
               "supported_candidate": "supported (candidate)", "supported_underpowered": "supported, but underpowered",
               "not_supported": "not supported", "explained_by_factor": "explained by a known factor",
@@ -22,7 +50,12 @@ def render(claim, base=BASE) -> str:
     L += ["## What was said (exact words, checked against the stored text)"]
     for q in c.quotes:
         r = res[q.id]
-        where = ("at %s" % q.timestamp) if q.timestamp else ("page %s" % q.pdf_page)
+        if q.timestamp and q.timestamp_end:
+            where = "at %s-%s" % (q.timestamp, q.timestamp_end)
+        elif q.timestamp:
+            where = "at %s" % q.timestamp
+        else:
+            where = "page %s" % q.pdf_page
         L.append('- [%s] "%s" (%s, %s) - %s' % (q.id, q.text, q.role, where, "verified verbatim" if r.ok else "NOT VERIFIED: " + r.reason))
     s = c.sources[0]
     if s.pdf_sha256:
@@ -37,7 +70,13 @@ def render(claim, base=BASE) -> str:
         L += ["- Difference vs the captions: " + x for x in q.remaining_differences]
         L.append("")
     L += ["## Our reading, in plain words", c.primary_reading.plain, "",
-          "Asset: %s. Costs: %s" % (c.primary_reading.asset, c.cost_model.ours), "",
+          "Asset: %s. Costs: %s" % (c.primary_reading.asset, c.cost_model.ours),
+          "Benchmark: %s. Source: %s (fixed order: %s; no ad-hoc picks). %s" % (
+              c.benchmark.name, c.benchmark.source, ", ".join(BENCHMARK_SOURCE_ORDER), c.benchmark.description),
+          ]
+    if c.benchmark.source == "tester_default_rf" and c.benchmark.asset_risk == "risky_or_equity_heavy":
+        L.append("Caveat: %s." % RF_CAVEAT)
+    L += ["",
           "Unclear points where we had to choose (most readings the source allows are listed in the YAML):"]
     for a in c.ambiguities:
         ch = next(r.text for r in a.readings if r.id == a.chosen)
@@ -91,12 +130,17 @@ def render(claim, base=BASE) -> str:
                 ct.draft_threshold or "none yet.", {True: "YES", False: "no", None: "cannot be decided without returns"}[ct.would_trigger_now],
                 (" (" + ct.evidence + ")") if ct.evidence else "", "; ".join(ct.missing) if ct.missing else "nothing", ct.proposal))
     L += ["", "## Data fit", "Claimant data: %s" % c.data_map.claimant_universe, "Our data: %s" % c.data_map.our_data,
-          "Fit: **%s**. %s" % (c.data_map.fit, c.data_map.fit_note), "Highest verdict this data can support: %s (%s)" % (c.verdict_ceiling, c.ceiling_note),
+          "Fit: **%s**. %s" % (c.data_map.fit, c.data_map.fit_note)]
+    if c.data_map.proxy_status:
+        L.append("Proxy status: **%s**." % c.data_map.proxy_status)
+    L += ["- %s" % n for n in c.data_map.data_notes]
+    L += ["Highest verdict this data can support: %s (%s)" % (c.verdict_ceiling, c.ceiling_note),
           "", "## Not tested"]
     L += ["- " + x for x in c.not_tested]
     L += ["", "## Tricks checklist (T1-T13)",
-          "All %d are `not_assessable`: a tag only changes when a pre-registered test crosses its threshold. Nothing has been run for any tag." % sum(1 for t in c.tricks if t.status == "not_assessable"),
-          ", ".join("%s %s" % (t.id, t.name) for t in c.tricks), "",
+          "Every applicable trick is listed. Silence never reads as clearance. A tag only becomes DETECTED or NOT DETECTED after a frozen threshold and a pre-registered test."]
+    L += render_tricks(c)
+    L += ["",
           "## If the owner freezes this claim",
           "Locked (one-way): the exact quotes above, the reading chosen for each unclear point (%s), the benchmark, the cost model, the data scope (through %s), the link decision and the list of caveats. Any later change counts as a change to a frozen rule and needs the owner's go." % ("%s-%s" % (c.ambiguities[0].id, c.ambiguities[-1].id), c.data_map.data_end), ""]
     return "\n".join(L)
