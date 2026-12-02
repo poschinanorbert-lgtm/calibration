@@ -66,6 +66,13 @@ def check_source(src, base: str) -> str:
             return "timing file missing: %s" % src.timing_path
         if sha256_file(jp) != src.timing_sha256:
             return "timing sha256 mismatch for %s" % src.timing_path
+    q = getattr(src, "quality", None)
+    if q is not None and q.check_path:
+        cp = os.path.join(base, q.check_path)
+        if not os.path.isfile(cp):
+            return "audio-check file missing: %s" % q.check_path
+        if sha256_file(cp) != q.check_sha256:
+            return "audio-check sha256 mismatch for %s" % q.check_path
     if src.pdf_path:
         pp = os.path.join(base, src.pdf_path)
         if not os.path.isfile(pp):

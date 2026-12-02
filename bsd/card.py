@@ -29,9 +29,13 @@ def render(claim, base=BASE) -> str:
         L += ["", "Source: %s. Stored copy sha256 %s (text %s)." % (s.url, s.pdf_sha256, s.text_sha256), ""]
     else:
         L += ["", "Source: %s. Stored text sha256 %s; timing file sha256 %s." % (s.url, s.text_sha256, s.timing_sha256), ""]
-    if s.kind == "asr_captions":
-        L += ["**Warning: these words are YouTube's auto-generated captions (speech recognition), not a human transcript. "
-              "They are checked against the stored captions, NOT against the audio [UNVERIFIED against the audio].**", ""]
+    if s.quality is not None:
+        q = s.quality
+        L += ["**Source quality: %s.** %s" % (q.grade.replace("_", " ").upper(), q.detail)]
+        if q.models:
+            L.append("Audio check models: %s. Audio sha256 %s (the audio is not committed). Check file: %s (sha256 %s)." % (", ".join(q.models), q.audio_sha256, q.check_path, q.check_sha256))
+        L += ["- Difference vs the captions: " + x for x in q.remaining_differences]
+        L.append("")
     L += ["## Our reading, in plain words", c.primary_reading.plain, "",
           "Asset: %s. Costs: %s" % (c.primary_reading.asset, c.cost_model.ours), "",
           "Unclear points where we had to choose (most readings the source allows are listed in the YAML):"]
@@ -71,7 +75,10 @@ def render(claim, base=BASE) -> str:
         if d.descriptive_only_window:
             L.append("- Descriptive-only window: %s" % d.descriptive_only_window)
         L += ["", "Trials (n_trials = %d). Rule: %s" % (d.n_trials, d.trial_count_rule)]
-        L += ["- %s (%s): metric %s; benchmark %s; cost tier %s; window %s" % (tr.id, tr.kind, tr.metric, tr.benchmark, tr.cost_tier, tr.window) for tr in d.trials]
+        L += ["- %s (%s): metric %s; benchmark %s; cost tier %s; window %s; Holm family %s, excluded from Holm/DSR: %s" % (
+            tr.id, tr.kind, tr.metric, tr.benchmark, tr.cost_tier, tr.window, tr.holm_family, "yes" if tr.exclude_from_holm else "no") for tr in d.trials]
+        L += ["trial_log: %s. %s" % (d.trial_log_write.replace("_", " "), d.trial_log_note),
+              "December rebalances in the window (calendar count): %d; traded: %d." % (d.rebalance_events_calendar, d.rebalance_events_executed)]
         L += ["", "Sensitivity rows under the primary run (not trials, no headline verdicts):"]
         L += ["- " + x for x in d.sensitivity_rows]
         L += ["", "Holm family: %s (size M = %s). %s" % (d.holm_family_id or "none", d.holm_family_size if d.holm_family_size is not None else "n/a", d.holm_note),
@@ -79,9 +86,10 @@ def render(claim, base=BASE) -> str:
     if c.candidate_tags:
         L += ["", "## Candidate trick tags (NOT tags: thresholds are not frozen, nothing is assessed)"]
         for ct in c.candidate_tags:
-            L.append("- %s %s: trigger quote(s) %s. Threshold frozen: %s. Missing: %s. [PROPOSAL] %s" % (
+            L.append("- %s %s: trigger quote(s) %s. Threshold frozen: %s. Draft rule [PROPOSAL, not frozen]: %s Would the draft fire now? %s%s Missing before a freeze: %s. Note: %s" % (
                 ct.trick_id, TRICKS[ct.trick_id], ", ".join(ct.trigger_quote_ids), "yes" if ct.threshold_frozen else "NO",
-                "; ".join(ct.missing) if ct.missing else "nothing", ct.proposal))
+                ct.draft_threshold or "none yet.", {True: "YES", False: "no", None: "cannot be decided without returns"}[ct.would_trigger_now],
+                (" (" + ct.evidence + ")") if ct.evidence else "", "; ".join(ct.missing) if ct.missing else "nothing", ct.proposal))
     L += ["", "## Data fit", "Claimant data: %s" % c.data_map.claimant_universe, "Our data: %s" % c.data_map.our_data,
           "Fit: **%s**. %s" % (c.data_map.fit, c.data_map.fit_note), "Highest verdict this data can support: %s (%s)" % (c.verdict_ceiling, c.ceiling_note),
           "", "## Not tested"]

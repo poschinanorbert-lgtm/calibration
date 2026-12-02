@@ -2,7 +2,7 @@
 **DRAFT. NOT FROZEN. Status: draft.** Nothing on this card was tested now: 0 new trials, no backtest, no database write.
 
 ## Who said it, and when
-Financial Wisdom (YouTube channel (video 'Best Trading Indicator To Build A Strategy Upon (100 Year Back Test!)')). YouTube upload date 2023-01-06 (yt-dlp upload_date 20230106; duration 626 s). Version we hold: English auto-generated captions, 266 caption lines, fetched 2026-12-02 with youtube-transcript-api 1.2.5 (MIT).
+Financial Wisdom (YouTube channel (video 'Best Trading Indicator To Build A Strategy Upon (100 Year Back Test!)')). YouTube upload date 2023-01-06 (yt-dlp upload_date 20230106; duration 626 s). Version we hold: English auto-generated captions, 266 caption lines, fetched 2026-12-02 with youtube-transcript-api 1.2.5 (MIT); the 9 quotes re-checked against the audio with Whisper the same day.
 
 ## What was said (exact words, checked against the stored text)
 - [f1] "the rule is simple buy the S P 500 Index when price crosses above the 200-day moving average and sell the position when price crosses back down below the 200-day moving average" (rule, at 1:10) - verified verbatim
@@ -17,7 +17,11 @@ Financial Wisdom (YouTube channel (video 'Best Trading Indicator To Build A Stra
 
 Source: https://www.youtube.com/watch?v=aenu7yUxTr8. Stored text sha256 e1742dabaeac5ed89107a26c040bf3396eda6caa50ff08bfee1c525e625219df; timing file sha256 0a40aee3dcfc9c7bbf4a6217cd559721f9ee6d7b676636651154073b95c5a488.
 
-**Warning: these words are YouTube's auto-generated captions (speech recognition), not a human transcript. They are checked against the stored captions, NOT against the audio [UNVERIFIED against the audio].**
+**Source quality: ASR AUDIO CHECKED.** YouTube auto-generated captions, checked against the audio with local Whisper (faster-whisper, CPU int8) on clips around all 9 quotes. 9 of 9 quotes match the audio word for word after normalization (case, hyphens, '&', thousands commas) in both models; the only difference is the spelling of one proper noun in f7. Run on the agent box, not on loop: yt-dlp on loop got HTTP 403 for the audio with every client tried. Audio length 626 s; only clips were transcribed.
+Audio check models: faster-whisper 1.2.1 + ctranslate2 4.9.1, Systran/faster-whisper-medium.en rev a29b04bd15381511a9af671baec01072039215e3 (MIT), faster-whisper 1.2.1 + ctranslate2 4.9.1, Systran/faster-whisper-small.en rev d1d751a5f8271d482d14ca55d9e2deeebbae577f (MIT). Audio sha256 f1c4efa1c2ea30a12ab4baed2bb1027a889fbea49bb400c5932b5e0f779e916a (the audio is not committed). Check file: bsd/sources/fw_whisper_check_20261202.json (sha256 1fbe859db6608764143bf593103af2d708a02f0aa15a9703675f6eab290ff95a).
+- Difference vs the captions: f7 ('Meb Faber'): both Whisper models write 'Farber', the captions write 'Faber'. Same speech-recognition uncertainty on a name; the author's name is Faber [VERIFIED SOURCE: the Faber 2013 paper on file]. Meaning unchanged.
+- Difference vs the captions: First pass: medium.en left out the sentence of f2 and small.en the sentence of f4 in the 3-second clip; both were found word for word when the clip was widened to 8 seconds (not a disagreement).
+- Difference vs the captions: Not checked: the audio outside the 9 clips, and what the speaker meant by 'previous 200 days' (f2): the words are confirmed, the meaning stays ambiguous (F5).
 
 ## Our reading, in plain words
 Hold the S&P 500 while its price is above its 200-day simple moving average; sell and hold cash when it falls below. The video says this avoided most big crashes since 1960 (equity curve 1960-2020).

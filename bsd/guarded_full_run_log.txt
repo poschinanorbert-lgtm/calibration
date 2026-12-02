@@ -601,3 +601,109 @@ OK
 [guarded_run] copies deleted
 
 # Re-run of bsd.test_bsd after fixing TestDbCopyRedirect (it assumed the un-redirected path): plain 108 OK; under guarded_run with a redirected copy dir 108 OK (2026-12-02 14:35 Europe/Bucharest).
+
+
+# t172u guarded run via the NEW run_tests.bat (every suite through 'python -m bsd.guarded_run --db-copy'; venv python), 2026-12-02 15:11-15:18 Europe/Bucharest
+# Summary lines of run_tests_log.txt (filtered by the bat's findstr):
+==== guarded run on DB copies: main suites ==== 
+[guarded_run] DB copies in D:\Stack\_bsd_dbcopy\run_55qdcjxo: calib.db, spine.db
+[guarded_run] ==== test_spine.py ====
+[guarded_run] code under test points at the copies in D:\Stack\_bsd_dbcopy\run_55qdcjxo
+Ran 20 tests in 179.815s
+OK
+[guarded_run] test_spine.py exit=0
+[guarded_run] ==== test_slice1a.py ====
+[guarded_run] code under test points at the copies in D:\Stack\_bsd_dbcopy\run_55qdcjxo
+Ran 29 tests in 3.367s
+OK
+[guarded_run] test_slice1a.py exit=0
+[guarded_run] ==== test_slice1b.py ====
+[guarded_run] code under test points at the copies in D:\Stack\_bsd_dbcopy\run_55qdcjxo
+Ran 17 tests in 5.556s
+OK
+[guarded_run] test_slice1b.py exit=0
+[guarded_run] ==== test_ct.py ====
+[guarded_run] code under test points at the copies in D:\Stack\_bsd_dbcopy\run_55qdcjxo
+Ran 11 tests in 2.275s
+OK
+[guarded_run] test_ct.py exit=0
+[guarded_run] ==== test_v18.py ====
+[guarded_run] code under test points at the copies in D:\Stack\_bsd_dbcopy\run_55qdcjxo
+Ran 11 tests in 0.257s
+OK
+[guarded_run] test_v18.py exit=0
+[guarded_run] ==== test_governance.py ====
+[guarded_run] code under test points at the copies in D:\Stack\_bsd_dbcopy\run_55qdcjxo
+Ran 2 tests in 1.922s
+OK
+[guarded_run] test_governance.py exit=0
+[guarded_run] ==== m01.test_m01 ====
+[guarded_run] code under test points at the copies in D:\Stack\_bsd_dbcopy\run_55qdcjxo
+======================================================================
+Ran 36 tests in 44.320s
+FAILED (failures=1)
+[guarded_run] m01.test_m01 exit=1
+[guarded_run] ==== m01.test_lw_sharpe ====
+[guarded_run] code under test points at the copies in D:\Stack\_bsd_dbcopy\run_55qdcjxo
+Ran 3 tests in 0.120s
+OK
+[guarded_run] m01.test_lw_sharpe exit=0
+[guarded_run] ==== m01.test_t114u ====
+[guarded_run] code under test points at the copies in D:\Stack\_bsd_dbcopy\run_55qdcjxo
+Ran 4 tests in 0.000s
+OK
+[guarded_run] m01.test_t114u exit=0
+[guarded_run] ==== m01.test_partition_guard ====
+[guarded_run] code under test points at the copies in D:\Stack\_bsd_dbcopy\run_55qdcjxo
+Ran 7 tests in 0.689s
+OK
+[guarded_run] m01.test_partition_guard exit=0
+[guarded_run] ==== m01.test_k1_cost ====
+[guarded_run] code under test points at the copies in D:\Stack\_bsd_dbcopy\run_55qdcjxo
+Ran 10 tests in 0.383s
+OK
+[guarded_run] m01.test_k1_cost exit=0
+[guarded_run] ==== m01.test_placebo_v2 ====
+[guarded_run] code under test points at the copies in D:\Stack\_bsd_dbcopy\run_55qdcjxo
+Ran 4 tests in 0.286s
+OK
+[guarded_run] m01.test_placebo_v2 exit=0
+[guarded_run] ==== m01.test_placebo_v21 ====
+[guarded_run] code under test points at the copies in D:\Stack\_bsd_dbcopy\run_55qdcjxo
+Ran 2 tests in 0.471s
+OK
+[guarded_run] m01.test_placebo_v21 exit=0
+[guarded_run] ==== m01.test_placebo_v22 ====
+[guarded_run] code under test points at the copies in D:\Stack\_bsd_dbcopy\run_55qdcjxo
+Ran 5 tests in 0.198s
+OK
+[guarded_run] m01.test_placebo_v22 exit=0
+[guarded_run] ==== m01.test_step4 ====
+[guarded_run] code under test points at the copies in D:\Stack\_bsd_dbcopy\run_55qdcjxo
+Ran 10 tests in 0.538s
+OK
+[guarded_run] m01.test_step4 exit=0
+[guarded_run] ==== m01.test_v23 ====
+[guarded_run] code under test points at the copies in D:\Stack\_bsd_dbcopy\run_55qdcjxo
+Ran 31 tests in 10.128s
+OK
+[guarded_run] m01.test_v23 exit=0
+[guarded_run] ==== bsd.test_bsd ====
+[guarded_run] code under test points at the copies in D:\Stack\_bsd_dbcopy\run_55qdcjxo
+======================================================================
+Ran 134 tests in 5.252s
+FAILED (failures=1)
+[guarded_run] bsd.test_bsd exit=1
+[guarded_run] copies deleted
+==== guarded run on DB copies: test_draft_v15.py (draft active) ==== 
+[guarded_run] DB copies in D:\Stack\_bsd_dbcopy\run_2eekhfhf: calib.db, spine.db
+[guarded_run] ==== test_draft_v15.py ====
+[guarded_run] code under test points at the copies in D:\Stack\_bsd_dbcopy\run_2eekhfhf
+Ran 10 tests in 3.183s
+OK
+[guarded_run] test_draft_v15.py exit=0
+[guarded_run] copies deleted
+SOME SUITE FAILED
+
+# Result: 16 of 17 main targets + test_draft_v15 OK; m01.test_m01 1 failure = test_repo_flag_absent (owner's committed decisions/UNFREEZE_M1.flag, t138u; pre-existing, unchanged). That run's bsd.test_bsd had 1 failure (Buffett card out of sync after a late YAML edit); card regenerated and bsd.test_bsd re-run: 134 OK.
+

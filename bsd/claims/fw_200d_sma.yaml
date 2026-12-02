@@ -1,6 +1,6 @@
 # DRAFT, NOT FROZEN. Status draft = a claim form only. Nothing here runs a test, adds a trial or writes a DB.
-# Source = YouTube auto-generated captions (speech recognition): the words are checked against the stored captions,
-# not against the audio. Equivalence gate vs rule_02 (Gemini's constraint 3, owner GO pt169u): any mismatch ->
+# Source = YouTube auto-generated captions (speech recognition): quotes are checked against the stored captions AND, since t172u,
+# against the audio with local Whisper (see source quality). Equivalence gate vs rule_02 (Gemini's constraint 3, owner GO pt169u): any mismatch ->
 # mapping_not_equivalent, no inherited verdict, zero re-runs.
 schema_version: bsd-claim-0.1
 claim_id: financial_wisdom_2023_200d_sma
@@ -11,7 +11,7 @@ who:
   affiliation: null
 when:
   published: "YouTube upload date 2023-01-06 (yt-dlp upload_date 20230106; duration 626 s)"
-  version_used: "English auto-generated captions, 266 caption lines, fetched 2026-12-02 with youtube-transcript-api 1.2.5 (MIT)"
+  version_used: "English auto-generated captions, 266 caption lines, fetched 2026-12-02 with youtube-transcript-api 1.2.5 (MIT); the 9 quotes re-checked against the audio with Whisper the same day"
 sources:
   - id: S1
     title: "Financial Wisdom - Best Trading Indicator To Build A Strategy Upon (100 Year Back Test!)"
@@ -24,6 +24,19 @@ sources:
     extractor: "youtube-transcript-api 1.2.5 (MIT): the only caption track is 'English (auto-generated)'; one caption line per text line"
     retrieved_utc: "2026-12-02"
     note: "Fetched on the box, moved to loop as gzip+base64; sha256 identical on both machines. No human transcript exists on the video."
+    quality:
+      grade: asr_audio_checked
+      detail: "YouTube auto-generated captions, checked against the audio with local Whisper (faster-whisper, CPU int8) on clips around all 9 quotes. 9 of 9 quotes match the audio word for word after normalization (case, hyphens, '&', thousands commas) in both models; the only difference is the spelling of one proper noun in f7. Run on the agent box, not on loop: yt-dlp on loop got HTTP 403 for the audio with every client tried. Audio length 626 s; only clips were transcribed."
+      check_path: bsd/sources/fw_whisper_check_20261202.json
+      check_sha256: 1fbe859db6608764143bf593103af2d708a02f0aa15a9703675f6eab290ff95a
+      audio_sha256: f1c4efa1c2ea30a12ab4baed2bb1027a889fbea49bb400c5932b5e0f779e916a
+      models:
+        - "faster-whisper 1.2.1 + ctranslate2 4.9.1, Systran/faster-whisper-medium.en rev a29b04bd15381511a9af671baec01072039215e3 (MIT)"
+        - "faster-whisper 1.2.1 + ctranslate2 4.9.1, Systran/faster-whisper-small.en rev d1d751a5f8271d482d14ca55d9e2deeebbae577f (MIT)"
+      remaining_differences:
+        - "f7 ('Meb Faber'): both Whisper models write 'Farber', the captions write 'Faber'. Same speech-recognition uncertainty on a name; the author's name is Faber [VERIFIED SOURCE: the Faber 2013 paper on file]. Meaning unchanged."
+        - "First pass: medium.en left out the sentence of f2 and small.en the sentence of f4 in the 3-second clip; both were found word for word when the clip was widened to 8 seconds (not a disagreement)."
+        - "Not checked: the audio outside the 9 clips, and what the speaker meant by 'previous 200 days' (f2): the words are confirmed, the meaning stays ambiguous (F5)."
 quotes:
   - {id: f1, source_id: S1, timestamp: "1:10", role: rule, text: "the rule is simple buy the S P 500 Index when price crosses above the 200-day moving average and sell the position when price crosses back down below the 200-day moving average"}
   - {id: f2, source_id: S1, timestamp: "1:55", role: rule, text: "the red line represents the average price of the S P 500 Index from the previous 200 days"}

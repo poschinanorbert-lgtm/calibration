@@ -49,3 +49,8 @@ UNVERIFIED by me. [mine] = found by Grok Bot while building this step.
 24. [pt169u] Financial Wisdom 200-day: link to rule_02 failed the gate (F5 'previous 200 days', F6 S&P 500 price vs CRSP total return).
     Status draft, untested. Captions are auto-generated (ASR) only: owner to decide whether ASR text is acceptable as a source
     or whether a human check against the audio is required before any freeze.
+
+25. [t172u] DONE: run_tests.bat now runs all suites through guarded_run --db-copy (owner-approved edit; old file run_tests.bat.bak_t172u; local governance_hashes.txt note, not a frozen-rule change). Still open: RFC3161 stamping of governance_hashes (external network action; owner decides).
+26. [t172u] DONE in the DRAFT only: Buffett TR1 marked holm_family descriptive_only / exclude_from_holm; trial_log_write only_when_run (trial_log still 657). Draft thresholds T9/T11/T12 are in bsd/tricks.py + the YAML. Owner to decide: (a) freeze the numbers 0.98/0.05, 30 events/120 months, 60-month floor; (b) the T12 DESCRIPTIVE rule (sign flip of excess return vs T-bills, or max-drawdown ratio > 2x) is a [PROPOSAL]; (c) T11 clause redundancy (periodic < 120 months adds nothing beyond < 30 events); keep or drop.
+27. [t172u] Financial Wisdom quotes f1-f9 checked against the audio with faster-whisper (medium.en and small.en): 9/9 match, only f7 'Faber' vs 'Farber' (name spelling). Source quality now asr_audio_checked. Ran on the agent box (yt-dlp on loop got HTTP 403 from YouTube for audio). Owner decides whether a human listen is still wanted (the F5 'previous 200 days' meaning stays ambiguous).
+28. [t172u] P2 'better than high-fee managers' stays untestable (no benchmark, no fee-level data defined).

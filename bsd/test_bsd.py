@@ -1,9 +1,9 @@
 """Tests for the claim form and quote checker (stdlib unittest). Run from the repo root: python -m unittest -v bsd.test_bsd
 Synthetic sources live in temp dirs. A few tests read the real Faber files (all committed in bsd/) and the existing report."""
-import copy, datetime, hashlib, os, sqlite3, tempfile, unittest
+import copy, datetime, difflib, hashlib, json, os, re, sqlite3, tempfile, unittest
 import yaml
 from pydantic import ValidationError
-from bsd import quotes as Q, schema as S, card as CARD, check as CHECK, dbguard, dbfingerprint as FP
+from bsd import quotes as Q, schema as S, card as CARD, check as CHECK, dbguard, dbfingerprint as FP, tricks as TK
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FABER = os.path.join(BASE, "bsd", "claims", "faber_10m_sma_timing.yaml")
@@ -572,7 +572,7 @@ class TestRealBuffett(unittest.TestCase):
         tags = {ct.trick_id: ct for ct in self.c.candidate_tags}
         self.assertEqual(sorted(tags), ["T11", "T12", "T9"])
         for ct in tags.values():
-            self.assertFalse(ct.threshold_frozen); self.assertTrue(ct.missing); self.assertEqual(ct.trigger_quote_ids, ["b2"])
+            self.assertFalse(ct.threshold_frozen); self.assertTrue(ct.missing); self.assertTrue(ct.draft_threshold)
         self.assertEqual([t.status for t in self.c.tricks], ["not_assessable"] * 13)
 
     def test_cost_model_matches_the_project_constants(self):
@@ -616,11 +616,18 @@ class TestDesignAndTagRules(unittest.TestCase):
         self.bad(lambda d: d["design"].update(n_trials=3), "n_trials")
 
     def test_hypothesis_test_needs_a_holm_family(self):
-        self.bad(lambda d: d["design"]["trials"][0].update(kind="hypothesis_test"), "holm_family_id")
+        self.bad(lambda d: d["design"]["trials"][0].update(kind="hypothesis_test", holm_family="x", exclude_from_holm=False), "holm_family_id")
+
+    def test_descriptive_trial_must_stay_out_of_holm(self):
+        self.bad(lambda d: d["design"]["trials"][0].update(exclude_from_holm=False), "descriptive_only")
+        self.bad(lambda d: d["design"]["trials"][0].update(holm_family="claims_allocation_v1"), "descriptive_only")
+
+    def test_hypothesis_trial_cannot_be_excluded_from_holm(self):
+        self.bad(lambda d: d["design"]["trials"][0].update(kind="hypothesis_test"), "cannot be excluded")
 
     def test_family_size_must_cover_its_tests(self):
         def m(d):
-            d["design"]["trials"][0]["kind"] = "hypothesis_test"
+            d["design"]["trials"][0].update(kind="hypothesis_test", holm_family="claims_allocation_v1", exclude_from_holm=False)
             d["design"].update(holm_family_id="claims_allocation_v1", holm_family_size=0)
         self.bad(m, "holm_family_size")
 
@@ -788,6 +795,223 @@ class TestIntegrityScan(unittest.TestCase):
         self.assertEqual(V.EXPECTED_TRIALS, 657)
         n, h = FP.fingerprint(os.path.join(BASE, "spine.db"), "trial_log")   # read-only open
         self.assertEqual((n, h), (657, V.TRIAL_LOG_SHA))
+
+
+class TestTrickThresholds(unittest.TestCase):
+    """Draft thresholds (NOT frozen) as pure functions; nothing here reads data."""
+    def test_marked_not_frozen(self):
+        self.assertFalse(TK.FROZEN)
+
+    def test_t9(self):
+        self.assertFalse(TK.t9_triggers(False))
+        self.assertTrue(TK.t9_triggers(True))                                  # proxy, no overlap data: every Ken French substitution
+        self.assertTrue(TK.t9_triggers(True, overlap_corr=0.99))                # incomplete evidence still triggers
+        self.assertFalse(TK.t9_triggers(True, 0.98, 0.05))                      # boundary values clear it
+        self.assertTrue(TK.t9_triggers(True, 0.979, 0.01))
+        self.assertTrue(TK.t9_triggers(True, 0.99, 0.0501))
+
+    def test_t11(self):
+        self.assertTrue(TK.t11_triggers(6, 82, "periodic"))
+        self.assertTrue(TK.t11_triggers(29, 500, "periodic"))
+        self.assertFalse(TK.t11_triggers(30, 82, "periodic"))                   # periodic: the event floor decides
+        self.assertTrue(TK.t11_triggers(2500, 60, "active"))                    # active: months floor also applies
+        self.assertFalse(TK.t11_triggers(2500, 120, "active"))
+        with self.assertRaises(ValueError):
+            TK.t11_triggers(1, 1, "other")
+
+    def test_t12_split_and_floor(self):
+        self.assertIsNone(TK.t12_halves("2014-01", "2018-11"))                  # 59 months: skipped
+        self.assertEqual(TK.t12_halves("2014-01", "2018-12"), (("2014-01", "2016-06"), ("2016-07", "2018-12")))   # 60 months
+        self.assertEqual(TK.t12_halves("2014-03", "2020-12"), (("2014-03", "2017-07"), ("2017-08", "2020-12")))
+        self.assertEqual(TK.t12_halves("2014-01", "2019-12")[0][1], "2016-12")
+        h = TK.t12_halves("2014-02", "2020-12")                                  # 83 months: second half gets the extra month
+        self.assertEqual((TK.months_between(*h[0]), TK.months_between(*h[1])), (41, 42))
+
+    def test_t12_with_benchmark(self):
+        self.assertTrue(TK.t12_triggers_with_benchmark(0.1, -0.1))
+        self.assertTrue(TK.t12_triggers_with_benchmark(-0.1, 0.1))
+        self.assertFalse(TK.t12_triggers_with_benchmark(0.1, 0.2))
+        self.assertFalse(TK.t12_triggers_with_benchmark(0.0, -0.1))
+
+    def test_t12_descriptive_proposal(self):
+        self.assertTrue(TK.t12_descriptive_proposal(0.05, -0.01, -0.1, -0.1))   # sign flip
+        self.assertTrue(TK.t12_descriptive_proposal(0.05, 0.04, -0.30, -0.10))  # drawdown ratio 3x
+        self.assertFalse(TK.t12_descriptive_proposal(0.05, 0.04, -0.20, -0.10)) # exactly 2x is not more than 2x
+        self.assertFalse(TK.t12_descriptive_proposal(0.05, 0.04, -0.12, -0.10))
+
+    def test_december_count_matches_an_independent_calendar_walk(self):
+        def walk(start, end):
+            y, m = map(int, start.split("-")); y1, m1 = map(int, end.split("-")); n = 0
+            while (y, m) <= (y1, m1):
+                n += (m == 12); y, m = (y + 1, 1) if m == 12 else (y, m + 1)
+            return n
+        for a, b in [("2014-03", "2020-12"), ("2014-12", "2014-12"), ("2015-01", "2015-11"), ("1993-01", "2020-12")]:
+            self.assertEqual(TK.december_closes(a, b), walk(a, b))
+        self.assertEqual(TK.december_closes("2014-03", "2020-12"), 7)
+        self.assertEqual(TK.december_rebalances_executed("2014-03", "2020-12"), 6)
+        self.assertEqual(TK.december_rebalances_executed("2014-03", "2020-11"), 6)
+
+
+class TestBuffettThresholdsAndPlan(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.c = S.load_claim(BUFFETT)
+
+    def test_rebalance_counts_from_the_calendar(self):
+        d = self.c.design
+        self.assertEqual((d.rebalance_events_calendar, d.rebalance_events_executed), (7, 6))
+        self.assertIn("NOT traded", d.rebalance_execution)
+
+    def test_trial_row_plan_never_writes_now_and_stays_out_of_holm(self):
+        d = self.c.design
+        self.assertEqual(d.trial_log_write, "only_when_run")
+        self.assertIn("657 -> 658", d.trial_log_note); self.assertIn("descriptive_only", d.trial_log_note)
+        tr = d.trials[0]
+        self.assertEqual((tr.holm_family, tr.exclude_from_holm), ("descriptive_only", True))
+
+    def test_draft_verdicts_come_from_the_functions_not_from_typed_text(self):
+        d = self.c.design
+        tags = {t.trick_id: t for t in self.c.candidate_tags}
+        self.assertEqual(tags["T9"].would_trigger_now, TK.t9_triggers(True))
+        self.assertEqual(tags["T11"].would_trigger_now, TK.t11_triggers(d.rebalance_events_executed, d.months, "periodic"))
+        self.assertTrue(tags["T11"].would_trigger_now)
+        self.assertIsNone(tags["T12"].would_trigger_now)                      # needs returns
+        self.assertFalse(tags["T12"].evaluable_from_form)
+        self.assertGreaterEqual(d.months, TK.T12["min_months"])
+        self.assertIsNotNone(TK.t12_halves(d.window_start, d.window_end))
+        self.assertIn("2014-03..2017-07", tags["T12"].proposal)
+        for t in tags.values():
+            self.assertFalse(t.threshold_frozen)
+        self.assertIn("NOT APPROVED", tags["T12"].draft_threshold)
+
+    def test_t9_trigger_quote_names_the_sp500_instrument(self):
+        t9 = next(t for t in self.c.candidate_tags if t.trick_id == "T9")
+        q = next(x for x in self.c.quotes if x.id == t9.trigger_quote_ids[0])
+        self.assertIn("S&P 500", q.text)
+
+    def test_better_than_high_fee_managers_stays_untestable(self):
+        p2 = next(p for p in self.c.parts if p.id == "P2")
+        self.assertEqual(p2.testability, "untestable")
+        self.assertTrue(self.c.benchmark.name.startswith("NONE DEFINED"))
+
+    def test_schema_rejects_wrong_calendar_counts(self):
+        with open(BUFFETT, encoding="utf-8") as f:
+            d = yaml.safe_load(f)
+        d["design"]["rebalance_events_calendar"] = 6
+        with self.assertRaises(ValidationError):
+            S.Claim.model_validate(d)
+        with open(BUFFETT, encoding="utf-8") as f:
+            d = yaml.safe_load(f)
+        d["design"]["rebalance_events_executed"] = 7
+        with self.assertRaises(ValidationError):
+            S.Claim.model_validate(d)
+
+    def test_would_trigger_needs_evidence(self):
+        with open(BUFFETT, encoding="utf-8") as f:
+            d = yaml.safe_load(f)
+        d["candidate_tags"][0].pop("evidence")
+        with self.assertRaises(ValidationError):
+            S.Claim.model_validate(d)
+
+
+class TestWhisperAudioCheck(unittest.TestCase):
+    """The 9 Financial Wisdom quotes against the AUDIO (Whisper clips). The audio itself is not in the repo."""
+    @classmethod
+    def setUpClass(cls):
+        cls.c = S.load_claim(FW)
+        q = cls.c.sources[0].quality
+        with open(os.path.join(BASE, q.check_path), encoding="utf-8") as f:
+            cls.r = json.load(f)
+
+    @staticmethod
+    def norm(s):
+        s = s.lower().replace("&", " ").replace("-", " ").replace("'", "").replace("\u2019", "")
+        s = re.sub(r"(\d),(\d{3})", r"\1 \2", s)
+        return re.sub(r"[^a-z0-9 ]", " ", s).split()
+
+    def test_quality_record_matches_the_check_file(self):
+        q = self.c.sources[0].quality
+        self.assertEqual(q.grade, "asr_audio_checked")
+        self.assertEqual(q.audio_sha256, self.r["audio_sha256"])
+        self.assertFalse(self.r["audio_committed"])
+        self.assertEqual(len(q.models), len(self.r["models"]))
+        for m, txt in zip(self.r["models"], q.models):
+            self.assertIn(m["hf_revision"], txt); self.assertIn(m["faster_whisper"], txt)
+
+    def test_every_quote_is_in_the_audio_for_both_models_except_the_name_spelling(self):
+        quotes = {x.id: x.text for x in self.c.quotes}
+        for m in self.r["models"]:
+            self.assertEqual(sorted(c["quote_id"] for c in m["clips"]), sorted(quotes))
+            for c in m["clips"]:
+                qw, ww = self.norm(quotes[c["quote_id"]]), self.norm(c["whisper_text"])
+                sm = difflib.SequenceMatcher(a=qw, b=ww, autojunk=False)
+                bad = [(t, qw[i1:i2], ww[j1:j2]) for t, i1, i2, j1, j2 in sm.get_opcodes() if t in ("replace", "delete")]
+                if c["quote_id"] == "f7":
+                    self.assertEqual(bad, [("replace", ["faber"], ["farber"])], m["model"])
+                else:
+                    self.assertEqual(bad, [], (m["model"], c["quote_id"]))
+
+    def test_no_audio_file_is_committed(self):
+        for root, _, files in os.walk(os.path.join(BASE, "bsd")):
+            for fn in files:
+                self.assertNotIn(os.path.splitext(fn)[1].lower(), (".m4a", ".mp3", ".wav", ".webm", ".opus", ".mp4"), fn)
+
+    def test_check_file_hash_is_enforced(self):
+        with open(FW, encoding="utf-8") as f:
+            d = yaml.safe_load(f)
+        d["sources"][0]["quality"]["check_sha256"] = "0" * 64
+        r = Q.verify_quotes(S.Claim.model_validate(d), BASE)
+        self.assertTrue(all((not x.ok) and "audio-check sha256 mismatch" in x.reason for x in r))
+
+    def test_asr_audio_checked_needs_its_evidence_and_asr_needs_a_quality(self):
+        with open(FW, encoding="utf-8") as f:
+            d = yaml.safe_load(f)
+        d["sources"][0]["quality"]["models"] = []
+        with self.assertRaises(ValidationError):
+            S.Claim.model_validate(d)
+        with open(FW, encoding="utf-8") as f:
+            d = yaml.safe_load(f)
+        d["sources"][0].pop("quality")
+        with self.assertRaises(ValidationError):
+            S.Claim.model_validate(d)
+
+    def test_card_shows_the_audio_check(self):
+        t = CARD.render(self.c, BASE)
+        self.assertIn("ASR AUDIO CHECKED", t); self.assertIn("medium.en", t); self.assertIn("Farber", t)
+        self.assertNotIn("[UNVERIFIED against the audio]", t)
+
+
+class TestRunTestsBat(unittest.TestCase):
+    """run_tests.bat (owner-approved edit t172u) must run every suite through the DB-copy guard and nothing else."""
+    @classmethod
+    def setUpClass(cls):
+        with open(os.path.join(BASE, "run_tests.bat"), encoding="ascii") as f:
+            cls.t = f.read()
+        cls.calls = [l for l in cls.t.splitlines() if l.startswith('"%PY%"')]
+
+    def test_all_suites_go_through_guarded_run_on_copies(self):
+        self.assertEqual(len(self.calls), 2)
+        for l in self.calls:
+            self.assertIn("-m bsd.guarded_run --db-copy ", l)
+        self.assertNotRegex(self.t, r"(?m)^python ")                      # no direct, unguarded call
+
+    def test_every_original_suite_and_bsd_are_still_run_exactly_once(self):
+        targets = [w for l in self.calls for w in l.split("--db-copy ", 1)[1].split(" >>")[0].split()]
+        want = ["test_spine.py", "test_draft_v15.py", "test_slice1a.py", "test_slice1b.py", "test_ct.py", "test_v18.py", "test_governance.py",
+                "m01.test_m01", "m01.test_lw_sharpe", "m01.test_t114u", "m01.test_partition_guard", "m01.test_k1_cost", "m01.test_placebo_v2",
+                "m01.test_placebo_v21", "m01.test_placebo_v22", "m01.test_step4", "m01.test_v23", "bsd.test_bsd"]
+        self.assertEqual(sorted(targets), sorted(want))
+
+    def test_draft_spec_env_is_only_set_around_the_draft_suite(self):
+        lines = self.t.splitlines()
+        i = next(k for k, l in enumerate(lines) if l.startswith("set CALIB_DRAFT_SPEC=%~dp0"))
+        self.assertIn("test_draft_v15.py", lines[i + 1]); self.assertEqual(lines[i + 2], "set CALIB_DRAFT_SPEC=")
+        self.assertEqual(sum(1 for l in lines if "CALIB_DRAFT_SPEC" in l and l.startswith("set")), 2)
+
+    def test_fail_exit_code_log_and_documentation_kept(self):
+        self.assertIn("exit /b %FAIL%", self.t); self.assertIn("run_tests_log.txt", self.t)
+        self.assertIn("owner-approved", self.t)
+        self.assertIn("run_tests.bat.bak_t172u", self.t)
 
 
 if __name__ == "__main__":

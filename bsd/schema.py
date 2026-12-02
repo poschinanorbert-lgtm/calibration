@@ -3,6 +3,7 @@ below are the project's own governance rules (PLAN_DELTA_v2 s3-4; these rules ar
 This version can NOT express a frozen claim: status 'frozen' is rejected (freeze is one-way and needs the owner's go)."""
 from __future__ import annotations
 import re
+from bsd import tricks as TK
 from typing import Literal, Optional
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
@@ -47,6 +48,27 @@ class When(M):
     version_used: str                    # exactly which version of the source we hold
 
 
+class SourceQuality(M):
+    """How trustworthy the stored words are. Captions made by speech recognition are only 'asr_*'."""
+    grade: Literal["asr_unchecked", "asr_audio_checked", "human_transcript", "document_verified"]
+    detail: str
+    check_path: Optional[str] = None            # json written by the audio check
+    check_sha256: Optional[str] = None
+    audio_sha256: Optional[str] = None          # the audio itself is NOT committed
+    models: list[str] = Field(default_factory=list)
+    remaining_differences: list[str] = Field(default_factory=list)
+
+    @model_validator(mode="after")
+    def _q(self):
+        if self.grade == "asr_audio_checked":
+            if not (self.check_path and self.check_sha256 and self.audio_sha256 and self.models):
+                raise ValueError("asr_audio_checked needs check_path, check_sha256, audio_sha256 and models")
+        for h in (self.check_sha256, self.audio_sha256):
+            if h is not None and not SHA.match(h):
+                raise ValueError("sha256 must be 64 lowercase hex chars")
+        return self
+
+
 class Source(M):
     id: str = Field(min_length=1)
     title: str
@@ -61,11 +83,14 @@ class Source(M):
     kind: Literal["document", "asr_captions", "manual_captions"] = "document"
     timing_path: Optional[str] = None    # captions: json with [start_s, duration_s, text] per caption line
     timing_sha256: Optional[str] = None
+    quality: Optional[SourceQuality] = None
 
     @model_validator(mode="after")
     def _hashes(self):
         if self.kind != "document" and not (self.timing_path and self.timing_sha256):
             raise ValueError("caption sources need timing_path and timing_sha256")
+        if self.kind == "asr_captions" and (self.quality is None or self.quality.grade in ("human_transcript", "document_verified")):
+            raise ValueError("auto-generated captions need a source quality of asr_unchecked or asr_audio_checked")
         for h in (self.pdf_sha256, self.text_sha256, self.timing_sha256):
             if h is not None and not SHA.match(h):
                 raise ValueError("sha256 must be 64 lowercase hex chars")
@@ -276,6 +301,16 @@ class TrialDef(M):
     cost_tier: str
     window: str
     headline_verdict: bool
+    holm_family: str                     # 'descriptive_only' or the id of a hypothesis Holm family
+    exclude_from_holm: bool
+
+    @model_validator(mode="after")
+    def _holm(self):
+        if self.kind == "descriptive" and not (self.holm_family == "descriptive_only" and self.exclude_from_holm):
+            raise ValueError("a descriptive trial must be holm_family 'descriptive_only' with exclude_from_holm true (never in a Holm/DSR denominator)")
+        if self.kind == "hypothesis_test" and (self.holm_family == "descriptive_only" or self.exclude_from_holm):
+            raise ValueError("a hypothesis test needs a real Holm family and cannot be excluded from it")
+        return self
 
 
 class FixedDesign(M):
@@ -300,6 +335,10 @@ class FixedDesign(M):
     n_trials: int = Field(ge=1)
     sensitivity_rows: list[str] = Field(default_factory=list)
     trial_count_rule: str
+    trial_log_write: Literal["only_when_run"]            # nothing is written to trial_log by a draft
+    trial_log_note: str
+    rebalance_events_calendar: int = Field(ge=0)         # December month-ends inside the window, from the calendar
+    rebalance_events_executed: int = Field(ge=0)         # those that are traded (the last close of the window is not)
     holm_family_id: Optional[str] = None
     holm_family_size: Optional[int] = None
     holm_note: str
@@ -318,6 +357,10 @@ class FixedDesign(M):
         y0, m0 = map(int, self.window_start.split("-")); y1, m1 = map(int, self.window_end.split("-"))
         if (y1 - y0) * 12 + (m1 - m0) + 1 != self.months:
             raise ValueError("months does not match the window")
+        if self.rebalance_events_calendar != TK.december_closes(self.window_start, self.window_end):
+            raise ValueError("rebalance_events_calendar does not match the December month-ends of the window")
+        if self.rebalance_events_executed != TK.december_rebalances_executed(self.window_start, self.window_end):
+            raise ValueError("rebalance_events_executed does not match the calendar rule (the window's last close is not traded)")
         if self.n_trials != len(self.trials):
             raise ValueError("n_trials must equal the number of trials listed")
         if not all(tr.headline_verdict for tr in self.trials):
@@ -332,14 +375,20 @@ class FixedDesign(M):
 
 
 class CandidateTag(M):
-    """A trick tag we EXPECT might apply. It may only become detected/not_detected after a frozen numeric threshold
-    (written before any data) and a pre-registered test exist. Until then it is a candidate and lists what is missing."""
+    """A trick tag we EXPECT might apply. It may only become detected/not_detected after the threshold is FROZEN by the owner
+    (before any data) and a pre-registered test exists. Until then it is a candidate: draft threshold, what is missing, and
+    whether the draft rule would fire (decided from the form and the calendar only, never from returns)."""
     trick_id: str
     trigger_quote_ids: list[str] = Field(min_length=1)
     threshold_frozen: bool = False
     threshold: Optional[str] = None
+    draft_threshold: Optional[str] = None                 # [PROPOSAL] text, NOT frozen
+    draft_origin: Optional[str] = None
+    evaluable_from_form: bool = False                     # can the draft rule be decided without any returns?
+    would_trigger_now: Optional[bool] = None
+    evidence: Optional[str] = None
     missing: list[str] = Field(default_factory=list)
-    proposal: str                         # proposed threshold, [PROPOSAL] only
+    proposal: str                                         # free text, [PROPOSAL] only
 
     @model_validator(mode="after")
     def _c(self):
@@ -349,6 +398,8 @@ class CandidateTag(M):
             raise ValueError("candidate tag %s: a frozen threshold must be written" % self.trick_id)
         if not self.threshold_frozen and not self.missing:
             raise ValueError("candidate tag %s: list the missing thresholds" % self.trick_id)
+        if self.would_trigger_now is not None and not (self.evaluable_from_form and self.evidence):
+            raise ValueError("candidate tag %s: would_trigger_now needs evaluable_from_form and evidence" % self.trick_id)
         return self
 
 
