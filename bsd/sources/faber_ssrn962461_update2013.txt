@@ -1,0 +1,1118 @@
+A Quantitative Approach to Tactical Asset Allocation 
+Mebane T. Faber 
+May 2006, Working Paper 
+Spring 2007, The Journal of Wealth Management 
+February 2009, Update 
+February 2013, Update 
+ABSTRACT 
+In this paper we update our 2006 white paper “A Quantitative Approach to Tactical Asset 
+Allocation” with new data from the 2008-2012 period. How well did the purpose of the 
+original paper - to present a simple quantitative method that improves the risk-adjusted 
+returns across various asset classes – hold up since publication?  Overall, we find that the 
+models have performed well in real-time, achieving equity like returns with bond like 
+volatility and drawdowns. We also examine the effects of departures from the original 
+system including adding more asset classes, introducing various portfolio allocations, and 
+implementing alternative cash management strategies.   
+Mebane T. Faber 
+Cambria Investment Management, LP 
+2321 Rosecrans Ave., Suite 3225 
+El Segundo, CA 
+90245 
+310-683-5500 
+E-mail: mf@cambriainvestments.com 
+www.cambriainvestments.com 
+Copyright Mebane Faber Research 2013 
+ Electronic copy available at: http://ssrn.com/abstract=962461 
+1 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Cambria  Investment  Management  has  been  managing 
+investments for individuals and institutions since 2007. To 
+learn  more  about  all  of  our  investment  offerings,  please 
+contact us for more information:  
+Phone:     
+Email: 
+Website:   
+310-683-5500 
+info@cambriainvestments.com 
+http://www.cambriainvestments.com 
+ Electronic copy available at: http://ssrn.com/abstract=962461 
+2 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+The original version of this paper was published in 2006, with an update in 2009. 
+Updates included in the 2013 paper include: 
+1.  Results are extended to include the years 2009-2012. 
+2.  Additional asset classes are included. 
+3.  Alternative cash management strategies are included. 
+4.  Additional conservative and aggressive approaches are included. 
+5.  Alternative allocations are included. 
+6.  References translated into hyperlinks. 
+3 
+ 
+ 
+ 
+ INVESTING IN RISKY ASSETS  
+Much has happened in the world since the original publication of this white paper in 
+2006.  However, change has always been the constant, and indeed has anything new 
+really been seen in our world of investing?  Bubbles, defaults, government interventions, 
+bear markets, downgrades, quantitative easing, fortunes made and lost – they’ve all 
+happened before. (For a lengthy examination of bubbles, see our paper “Learning to Love 
+Investment Bubbles”.) 
+Since publication of the original paper we have seen a devastating bear market in 2008 – 
+2009.  The normal benefits of diversification disappeared as many non-correlated asset 
+classes experienced large declines simultaneously.  Commodities, REITs, and foreign 
+stock indices all suffered drawdowns over 50%.  (Drawdown is the peak-to-trough 
+decline an investor would experience in an investment, and we calculate it here on a 
+monthly basis.)  The classic barometer of stocks, the S&P 500 Index, declined 36.77% in 
+2008 alone.   
+The fantastic book Triumph of the Optimists: 101 Years of Global Investment Returns 
+(and 2012 update here), illustrates that many global asset classes in the twentieth century 
+produced spectacular gains in wealth for individuals who bought and held those assets for 
+generation-long holding periods, but the assets also went through regular and painful 
+drawdowns like 2008. All of the G-7 countries have experienced at least one period 
+where stocks lost 75% of their value.  The unfortunate mathematics of a 75% decline 
+4 
+ 
+ 
+ 
+ 
+require an investor to realize a 300% gain just to get back to even – the equivalent of 
+compounding at 10% for 15 years!  
+For some long term perspective, below are some long term charts based on the data from 
+Morningstar / Dimson Marsh Staunton.  Below are the best, middle, and worst case 
+scenarios for the main asset classes of sixteen countries from 1900-2011.  All are real 
+return series on a log graph (except the last one). 
+First, here are the best cases for returns on your cash.  This chart goes to show that 
+leaving cash under your mattress is a slow bleed for a portfolio.  Germany is excluded 
+after the first series as it dominates the worst case scenarios (in this case hyperinflation). 
+5 
+ 
+ 
+ 
+Chart 1 – Cash Real Returns, 1900-2011 
+ Best Case:  -2.30% per year 
+Middle:  -4.10% 
+Worst Case:  -100% 
+ Next up is real returns for short term government bills. 
+6 
+ 
+  
+ 
+ 
+ 
+Chart 2 –Short Term Government Bills Real Returns, 1900-2011 
+Best Case:  2.25% per year 
+Middle:  0.71% 
+Worst Case:  -3.63% 
+(Real Worst Case, Germany -100%) 
+Followed by the real returns for longer dated bonds: 
+7 
+ 
+  
+ 
+ 
+ 
+ 
+Chart 3 –Long Term Government Bonds Real Returns, 1900-2011 
+Best Case:  3.04% per year 
+Middle:  1.40% 
+Worst Case:  -1.91% 
+(Real Worst Case, Germany -100%) 
+And finally, the real returns for equities. 
+8 
+ 
+  
+ 
+ 
+ 
+Chart 4 –Stocks Real Returns, 1900-2011 
+Best Case: 7.43% per year 
+Middle:  4.60% 
+Worst Case:  2.00% 
+ (Real Worst Case, China, Russia -100%) 
+And the same chart presented non-log... 
+9 
+ 
+ 
+Individuals invested in U.S. stocks in the late 1920s and early 1930s, German asset 
+classes in the 1910s and 1940s, Russian stocks in 1927, Chinese stocks in 1949, U.S. real 
+estate in the mid-1950s, Japanese stocks in the 1980s, emerging markets and 
+commodities in the late 1990s, and nearly everything in 2008, would reason that holding 
+these assets was a decidedly unwise course of action.  Most individuals do not have a 
+sufficiently long time frame to recover from large drawdowns from risky asset classes. 
+However, also since the recent update of this paper in 2009, we have seen a strong 
+recovery in many of the world markets.  While some markets are still down considerably 
+from their peak values, here in the US stocks and bonds are trading near or at all-time 
+highs including dividends.   
+10 
+ 
+ 
+ 
+ 
+ 
+Most importantly for any investor is that they have a plan and process for investing in any 
+environment, regardless of how improbable or unfathomable that may be.  Are you 
+prepared for all of the possible outcomes, such as declines of 50-100% in your asset class 
+or portfolio?  Are you prepared for currency devaluations, but also massive rallies in 
+stocks or bonds?  Can you fathom a world with interest rates at 0.1% as well as at 10%? 
+THE CURRENT CHALLENGE 
+While investors have benefitted from strong equity markets in 2012 with the S&P 500 up 
+approximately 16%, the new millennium has been challenging for most investors. 
+US stocks have returned a meager 1.65% per year from 2000 – 2012, and factoring in 
+inflation, have returned -0.76% per year.  That is, if the investors had the ability to sit 
+through two gut-wrenching bear markets with declines of over 45%, and according to 
+recent DALBAR studies, many have not.  The average equity investor underperformed 
+the S&P 500 by 7.85% in 2011, and underperformed the index by 4.32% over the past 20 
+years.  (Bond investors are equally as bad.) 
+One of the reasons for the subpar returns is simple – valuations started the 2000s at 
+extreme levels.  The ten-year cyclically adjusted price-to-earnings ratio (CAPE) reached 
+a level of 45 in December 1999, the highest level ever recorded in the US.  (We examine 
+approximately 40 global stock markets and how to use global CAPEs in our paper 
+“Global Value: Building Trading Models with the 10 Year CAPE”.) 
+11 
+ 
+ 
+ 
+ 
+ 
+Figure 1 – Ten-Year Cyclically Adjusted Price-To-Earnings Ratio (CAPE), 1881-
+2011 
+As you can see in the figure below, future returns are highly dependent on starting 
+valuations.  The current reading as of the end of 2012 is 21.55, about 30% above the 
+long-term average of around 16.5.  At the current levels of 20-25, future returns have 
+been an uninspiring 6% nominal, and 3% real since 1881.  Not horrific, but not that 
+exciting either. 
+12 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Figure 2 – Ten-Year CAPE vs. Future Returns, 1881-2011 
+US government bonds on the other hand proved to be a wonderful place to invest during 
+the past twelve years.  The compound return was 7.07% and a nice 4.5% after inflation.  
+The problem with these returns, however, is that they come at the expense of future 
+returns as yields have declined to all time low levels in the US below 2%. 
+Future bond returns are fairly easy to forecast - it is simply the starting yield.  Your ten-
+year nominal return for buying US government bonds will be around 2% currently if held 
+to maturity. 
+So, investors are presented with the following opportunity set (assuming 3% inflation 
+going forward, and rounding to make it simple): 
+13 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+US stocks:  6% nominal, 3% real 
+US Bonds:  2% nominal, -1% real 
+That leaves a 60/40 investor with a 4.4% nominal return, or a 1.4% real return.  Not 
+exactly exciting! 
+So where should investors look for outsized returns while managing their risk?  We 
+examine the effects of expanding a traditional 60/40 allocation into a more global 
+allocation in the coming pages.  We then overlay some simple risk management in hopes 
+of protecting a portfolio against brutal bear markets. 
+14 
+ 
+ 
+ 
+ 
+ 
+STEP 1 – GO GLOBAL 
+Modern portfolio theory holds that there is a tradeoff for investing in assets – you get 
+paid to assume risk.  Figure 3 shows the five asset classes that we will examine in this 
+paper and their returns since 1973 (later in the paper we expand the study to include more 
+asset classes.) 
+Unless otherwise noted all data series are total return series including dividends and 
+income, and from Global Financial Data: 
+US Large Cap, S&P 500 
+Foreign Developed, MSCI EAFE 
+US 10-Year Government Bonds 
+Commodities, Goldman Sachs Commodity Index 
+Real Estate Investment Trusts, NAREIT Index 
+While the indexes traveled different routes from start to finish, most of the asset classes 
+finished with similar returns over the time period.  The exception was bonds, which 
+trailed the other asset classes, an outcome that is to be expected due to their lower 
+volatility and risk.  The fact that bonds were even close in absolute performance to the 
+other equity-like asset classes reflects the greater than twenty year bull market that took 
+yields from double-digit levels to near 2% today. 
+15 
+ 
+ 
+ 
+ 
+ 
+Figure 3 - Asset Class Returns 1973-2012, Log Scale 
+With US assets set to produce uninspiring returns, it makes a lot of sense to look at global 
+assets as well as real assets to protect a portfolio from rising inflation.  Figure 4 shows 
+that, while these are some pretty nice returns for these asset classes historically, they are 
+coupled with some large drawdowns.  With the exception of U.S. government bonds, 
+which declined less than 20%, the other four asset classes had drawdowns around 50% to 
+70%.  If an investor were to include inflation or take the data back further, those 
+drawdowns only get bigger.  Higher resolution daily data and longer look back periods 
+can only increase the drawdown amount. A good rule of thumb is that risky asset classes 
+have Sharpe ratios that cluster around 0.20, while a diversified portfolio is around 0.40.   
+16 
+ 
+ 
+ 
+Figure 4 - Asset Class Maximum Drawdowns 1973-2012 
+To give the reader a visual perspective of drawdowns, Figure 5 shows the drawdowns for 
+stocks for the past 108 years.  Drawdowns of 10%-20% are fairly frequent, with 30%-
+40% drawdowns less so.  The large 1920s bear market dominates the figure with a 
+drawdown over 80%. 
+Figure 5 – S&P 500 Drawdowns, 1900-2012 
+The former manager of the Harvard endowment, Mohamed El-Erian stated in Kiplinger’s 
+in 2009, “Diversification alone is no longer sufficient to temper risk. In the past year, we 
+17 
+ 
+ 
+ 
+ 
+ 
+saw virtually every asset class hammered. You need something more to manage risk 
+well.”  
+This paper examines a very simple quantitative market-timing model that manages risk.  
+This trend-following model is examined on the U.S. stock market since 1900 before 
+testing across four other markets.  The attempt is not to build an optimization model, but 
+rather to build a simple trading model that works in the vast majority of markets.  The 
+results suggest that a market timing solution is a risk-reduction technique that signals 
+when an investor should exit a risky asset class in favor of risk-free investments.  Instead 
+of offering a lengthy review of the momentum and trendfollowing literature here, the 
+material is included in the Appendix.   
+The approach is then examined in an allocation framework since 1973 where the 
+empirical results are equity-like returns with bond-like volatility and drawdown.  Later in 
+this update we also examine other extensions including alternate allocations, cash 
+management strategies, and more asset classes. 
+18 
+ 
+ 
+ 
+ 
+ 
+ 
+STEP 2 – MANAGE YOUR RISK 
+There are a few criteria that are necessary for a model to be simple enough for investors 
+to follow, and mechanical enough to remove emotion and subjective decision-making.   
+They are: 
+1.  Simple, purely mechanical logic. 
+2.  The same model and parameters for every asset class. 
+3.  Price-based only. 
+Moving-average-based trading systems are the simplest and most popular trend-following 
+systems (see for example Taylor and Allen (1992) or Lui and Mole (1998)).  For those 
+unfamiliar with moving averages, they are a way to reduce noise.  The example below 
+shows the S&P 500 with a 10-month simple moving average (SMA). 
+19 
+ 
+ 
+ 
+ 
+ 
+Figure 6 – S&P 500 vs. 10-Month Simple Moving Average, 1990-2012 
+The most often cited long-term measure of trend in the technical analysis community is 
+the 200-day simple moving average.  In his 2008 book Stocks for the Long Run 5/E: The 
+Definitive Guide to Financial Market Returns & Long-Term Investment Strategies, 
+Jeremy Siegel investigates the use of the 200-day SMA in timing the Dow Jones 
+Industrial Average (DJIA) from 1886 to 2006.  His test bought the DJIA when it closed at 
+least 1 percent above the 200-day moving average, and sold the DJIA and invested in 
+Treasury bills when it closed at least 1 percent below the 200-day moving average.   
+He concludes that market timing improves the absolute and risk-adjusted returns over 
+buying and holding the DJIA. Likewise, when all transaction costs are included (taxes, 
+20 
+ 
+ 
+ 
+ 
+bid-ask spreads, commissions), the risk-adjusted returns are still higher when employing 
+market timing, though timing falls short on an absolute return measure.  
+When applied to the NASDAQ Composite Index since 1972, the market timing system 
+thoroughly outperforms buy-and hold, both on an absolute and risk-adjusted basis. Siegel 
+finds that the timing model outperforms buy and hold by over 4% per year from 1972-
+2006 even when accounting for all costs, and with 25% less volatility.  Unfortunately, 
+Siegel does not report drawdown figures, which would have further demonstrated the 
+superiority of the timing model.  (Note: Siegel’s system is twice as active as the system 
+presented in this paper, thus increasing the transaction costs).  Sigel is updating the book 
+with a 2013 edition, and we look forward to see the results including the 2006-2012 
+period. 
+It is possible that Siegel already optimized the moving average by looking back over the 
+period in which it is then tested.  To alleviate fears of data mining, the approach will be 
+examined across various parameters and other markets to test for validity. 
+The system is as follows: 
+BUY RULE 
+Buy when monthly price > 10-month SMA. 
+SELL RULE 
+Sell and move to cash when monthly price < 10-month SMA. 
+21 
+ 
+ 
+ 
+ 
+ 
+1.  All entry and exit prices are on the day of the signal at the close.  The model is only 
+updated once a month on the last day of the month.  Price fluctuations during the rest of 
+the month are ignored. 
+2.  All data series are total return series including dividends, updated monthly. 
+3.  Cash returns are estimated with 90-day Treasury bills, and margin rates (for leveraged 
+models to be discussed later) are estimated with the broker call rate. 
+4.  Taxes, commissions, and slippage are excluded (see the Practical Considerations 
+section later in the paper). 
+S&P 500 FROM 1901 – 2012 
+To demonstrate the logic and characteristics of the timing system, we test the S&P 500 
+back to 1901.  Total return series is provided by Global Financial Data and results pre-
+1971 are constructed by GFD.  Data from 1901-1971 uses the Standard and Poor's 
+Composite Price Index and dividend yields supplied by the Cowles Commission and 
+from S&P. 
+Figure 7 presents the annualized returns for the S&P 500 and the timing method for the 
+past 100+ years.  A cursory glance at the results reveals that the timing solution improved 
+compounded returns while reducing risk, all while being invested in the market 
+22 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+approximately 70% of the time and making less than one round-trip trade per year.  
+(Volatility is measured as the annualized standard deviation of monthly returns.) 
+Figure 7: S&P 500 Total Returns vs. Timing Total Returns (1901-2012) 
+The timing system achieves these superior results while underperforming the index in 
+roughly half of all years since 1901.  One of the reasons for the overall outperformance is 
+the lower volatility of the timing system.  It is an established fact that high volatility 
+diminishes compound returns.  This principle can be illustrated by comparing average 
+returns with compounded returns (the returns an investor would actually realize.)  The 
+average return for the S&P 500 since 1901 was 11.26%, while timing the S&P 500 
+returned 11.22%.  However, the compounded returns for the two are 9.32% and 10.18%, 
+respectively.  Notice that the buy and hold crowd takes a hit of nearly 200 basis points 
+from the effects of volatility, while timing suffers a smaller decline of around 100 basis 
+points.  Ed Easterling has a good discussion of these “volatility gremlins” in John 
+Mauldin’s 2006 book, Just One Thing: Twelve of the World's Best Investors Reveal the 
+One Strategy You Can't Overlook. 
+23 
+ 
+ 
+ 
+Figure 8 shows the superiority of the timing model over the past century, largely avoiding 
+the significant bear markets of the 1930s and 2000s.  Figure 8b shows that timing would 
+not have left the investor completely unscathed from the late 1920s early 1930s bear 
+market, but it would have reduced the drawdown from a catastrophic 83.66% to a more 
+manageable 42.24%.   
+Figure 8: S&P 500 Total Returns vs. Timing Total Returns (1901-2012) 
+24 
+ 
+ 
+ 
+Figure 8b: S&P 500 Drawdowns vs. Timing Drawdowns (1901-2012) 
+Figure 9 is charted on a non-log scale to detail the differences in the two equity curves. 
+Examining the most recent 22 years, a few features of the timing model stand out. First, a 
+trend-following model can underperform buy and hold during a roaring bull market 
+similar to the U.S. equity markets in the 1990s.  On the flip side, the timing model can 
+avoid lengthy and protracted bear markets.  Consequently, the value added by timing is 
+evident only over the course of entire business cycles.   
+For example, the timing model exits a long position in October of 2000, thus avoiding 
+two of the three consecutive years of losses, and its 16.52% drawdown is much shallower 
+than the 44.73% setback suffered by buy-and-hold investors.  The timing model again 
+25 
+ 
+ 
+ 
+ 
+exited the S&P 500 on December 31, 2007 and avoided the entire bear market of 2008-
+2009 and the 50.95% drawdown. 
+Figure 9: S&P 500 Total Returns vs. Timing Total Returns (1990-2012) 
+A glance at Figure 10 presents the ten worst years for the S&P 500 for the past century, 
+and the corresponding returns for the timing system.  It is immediately obvious that the 
+two do not move in lockstep.  In fact, the correlation between negative years for the S&P 
+500 and the timing model is approximately -0.38, while the correlation for positive years 
+26 
+ 
+ 
+ 
+ 
+ 
+is approximately 0.83.  This reflects the ability of the timing model to stay long in up 
+markets while exiting the long position during down markets. 
+Figure 10: S&P 500 Ten Worst Years vs. Timing, 1900-2012 
+Figure 11 gives a good pictorial description of the results of the trend-following system 
+applied to the S&P 500.  The timing system has fewer occurrences of both large gains 
+and large losses, with correspondingly higher occurrences of small gains and losses.  
+Essentially, the system is a model that signals when an investor should be long a riskier 
+asset class with potential upside, and when to be out and sitting in cash.  It is this move to 
+a lower-volatility asset class (T-bills) that drops the overall risk and drawdown of the 
+portfolio.  Most importantly, it avoids the far left tail of big negative losses. 
+27 
+ 
+ 
+ 
+ 
+Figure 11: Yearly Return Distribution, S&P 500 and Timing 1900-2012 
+Appendix B breaks down the returns down by decade for the S&P 500 and the timing 
+model.  While the timing model outperforms in about half of all decades on an absolute 
+basis, it improves risk-adjusted returns in about two-thirds of all decades and improves 
+drawdown in all but two decades.  Another interesting observation is the wide variance in 
+Sharpe ratios per decade for buy and hold, ranging from -0.23 to 1.44.  The past decade 
+has seen compound returns of -0.94% per year for buy and hold while the 1950s saw 
+returns of 19% per year.   
+28 
+ 
+ 
+ 
+ 
+STEP 3 - GLOBAL TACTICAL ASSET ALLOCATION 
+Given the ability of this very simplistic market-timing rule to add value to various asset 
+classes, it is instructive to examine how the returns would look in the context of an 
+investor’s portfolio.   Here we introduce a version of the timing model we refer to as 
+“Global Tactical Asset Allocation” or “GTAA”.   GTAA consists of five global asset 
+classes:  US stocks, foreign stocks, bonds, real estate and commodities.  The returns for a 
+buy and hold allocation are referenced as “Buy & Hold” or “B&H” and are equally 
+weighted across the five asset classes.  The timing model also uses equal weightings and 
+treats each asset class independently – it is either long the asset class or in cash with its 
+20% allocation of the funds.  Figure 12 illustrates the percentage of months in which 
+various numbers of asset classes were held.  It is evident that the system keeps the 
+investor 60%-100% invested the vast majority of the time (approximately ~80% of the 
+time the portfolio is at least 60% invested).  On average, the investor is 70% invested. 
+Figure 12: Percent of the Time Invested, 1973-2012 
+29 
+ 
+ 
+ 
+ 
+ 
+Figures 13 and 13b below present the results for the buying and holding of the five asset 
+classes equal-weighted versus the timing portfolio.  The buy and hold returns are quite 
+respectable on a stand-alone basis and present evidence of the benefits of diversification.   
+Figure 13: Buy & Hold vs. Timing Model, 1973-2012, log scale 
+30 
+ 
+ 
+ 
+ 
+ 
+ 
+Figure 13b: Buy & Hold vs. Timing Model, 1973-2012, non-log scale 
+However, the additional advantages conferred by timing are striking.  Timing results in a 
+reduction of volatility to single-digit levels, as well as a single-digit maximum 
+drawdown.  Drawdown is reduced from 46% to less than 10%, and the investor would 
+have only experienced one down year of less than -1% since inception in 1973.  Figure 
+19 details the yearly returns, and post-2005 is highlighted as the out-of-sample period.   
+31 
+ 
+ 
+ 
+ 
+ 
+ 
+Figure 14: Yearly Returns for Buy & Hold vs. Timing Model, 1973-2012 
+32 
+ 
+ 
+It is possible that Siegel (or others) have optimized the moving average by looking back 
+over the period tested.  As a check against optimization, and to show that using the 10-
+month SMA is not a unique solution, Figure 15 presents the stability of using various 
+moving averages lengths ranging from 3 to 12 months.  Calculation periods will perform 
+differently in the future as cyclical and secular forces drive the return series, but all of the 
+parameters below seem to work similarly for a long-term trend-following application.   
+Figure 15: Parameter Stability of Various Moving Average Lengths, Timing Model 
+1973-2012 
+While it is instructive to examine the model in various asset classes, the true test of a 
+model is how it performs out of sample in real time.  Since the paper was originally 
+published in 2006 with results up to 2005, returns after 2005 should be seen as out of 
+sample.  Figure 16 illustrates the returns for B&H and timing portfolios.   
+33 
+ 
+ 
+ 
+Figure 16: Summary Annualized Returns for B&H vs. Timing Model, 2006-2012 
+The model performed exactly as one would expect it to from historical data.  Namely, 
+even though it only outperformed in three out of seven years, it beat buy and hold by over 
+two percentage points per year, with much less volatility and most importantly to many 
+investors, lower drawdowns. 
+34 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+PRACTICAL CONSIDERATIONS AND TAXES 
+There are a few practical considerations an investor must analyze before implementing 
+these models for real-world applicability – namely, management fees, taxes, 
+commissions, and slippage. 
+Management fees should be identical for both the buy and hold and timing models, and 
+will vary depending on the instrument used for investing.  0.10% to 0.70% is a fair 
+estimate range for these fees using ETFs and no-load mutual funds (obviously the lower 
+the better).  Many all-ETF portfolios can be formed for approximately 0.1% to 0.3%. 
+Commissions should be a minimal factor due to the low turnover of the models.  On 
+average, the investor would be making three to four round-trip trades per year for the 
+portfolio and less than one round-trip trade per asset class per year.  Likewise, slippage 
+should be nearly negligible, as there are numerous mutual funds (end-of-day pricing 
+means zero slippage) as well as liquid ETFs an investor can choose from. 
+Taxes, on the other hand, are a very real consideration.  Many institutional investors such 
+as endowments and pension funds enjoy tax-exempt status.  The obvious solution for 
+individuals is to trade the system in a tax-deferred account such as an IRA or 401(k).  
+Due to the various capital gains rates for different investors (as well as varying tax rates 
+across time, as well as the impact of dividends) it is difficult to estimate the hit an 
+investor would suffer from trading this system in a taxable account.  Most investors 
+rebalance their holdings periodically and introduce some turnover into the portfolio even 
+35 
+ 
+ 
+ 
+ 
+ 
+for a buy and hold allocation – and it is reasonable to assume a normal turnover of 
+approximately 20%.  The system has a turnover of almost 70%.   
+Gannon and Blum (2006) presented after-tax returns for individuals invested in the S&P 
+500 since 1961 in the highest tax bracket.  After-tax returns to investors with 20% 
+turnover would have fallen to 6.72% from a pre-tax return of 10.62%.  They estimate that 
+an increase in turnover from 20%-70% would have resulted in an additional haircut of 
+less than 50 basis points to 6.27%.   
+There is some good news for those who have to trade this model in a taxable account.  
+The system results in a high number of short-term capital losses, and a large percentage 
+of long-term capital gains.  Figure 17 depicts the distribution for all the trades for the five 
+asset classes since 1973.  This should help reduce an investor’s tax burden. 
+36 
+ 
+ 
+ 
+ 
+Figure 17: Length of Trades for Timing Model, 1973-2012 
+37 
+ 
+ 
+ 
+ 
+WHY IT WORKS - VOLATILITY CLUSTERING 
+One of the benefits of a quantitative system is that it protects the investor from innate 
+behavioral biases.  A discussion of some of the more insidious biases can be found in the 
+Appendix.  Of course, this information is not only valuable for figuring out our own 
+biases - other people’s mistakes leave the door open for us to soak up some of that 
+elusive alpha.  As far as excess returns are concerned, for someone to gain, someone else 
+has to lose.  People consistently make the same mistakes that are hard-wired into their 
+brains, and they do so over and over again. 
+Humans use a different part of their brain when they are losing money than when they are 
+making money.  We put together a 17-page white paper to address the topic called 
+“Where the Black Swans Hide and the Ten Best Days Myth”. 
+Figure 18 shows the annualized returns and volatility for the five markets we studied in 
+this paper.  On average, the returns are 60% lower and the volatility 30% higher when the 
+market is below its 10-month simple moving average.  Commodities are the one 
+exception where volatility is not higher when below the moving average, which makes 
+intuitive sense.  Commodities are often driven by supply shocks that can result in price 
+spikes. 
+38 
+ 
+ 
+ 
+ 
+2008 is a prime example with volatility levels in stock markets around the globe 
+exploding to record levels.  However, this volatility has occurred after the markets 
+already began declining.   
+39 
+ 
+Figure 18: Volatility Clustering Across Various Asset Classes 
+40 
+ 
+ 
+EXTENSIONS 
+Since the publication of the original white paper we have written two books, over ten 
+white papers, and over one thousand articles on the blog Mebane Faber Research.  While 
+the intent of this paper was to demonstrate a simple tactical system, there are significant 
+departures an investor can take to tailor the portfolio to their particular situation.  We will 
+examine these below: 
+1.  Adding more asset classes 
+2.  Alternative cash management strategies. 
+3.  Alternate weighting strategies. 
+41 
+ 
+ 
+ 
+ 
+ 
+ 
+EXTENSION 1 – MORE ASSET CLASSES 
+Other than simplicity, there is no reason to only focus on five asset classes.  (Technically, 
+we believe there are only four real asset classes:  stocks, bonds, commodities, and 
+currencies. Everything else (like REITs) is a combination of the prior four.)   
+At the same time, expanding a portfolio with allocations less than 5% of the total does 
+not do enough to move the needle on the entire portfolio’s risk and reward characteristics. 
+(This ignores derivatives and holdings with highly asymmetric payoffs).   
+We also have the challenge that many asset classes and indexes simply have not existed 
+for a very long time.  For example, we do not include TIPs, junk or high yield bonds, 
+emerging bonds, foreign REITs, fundamental indexes, managed futures, currencies, or 
+other asset classes we might otherwise consider.  However, thirteen asset class subgroups 
+will likely cover the majority of the world that we would like to allocate to. 
+Below we expand the original portfolio from: 
+42 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+…to include the following: 
+We then take a look at the historical returns compared to the simple strategy of five asset 
+classes.  As you can see, it improves returns about 150 basis points, likely enough to 
+warrant increasing the assets in the portfolio.  
+43 
+ 
+ 
+ 
+ 
+Figure 18: Buy and Hold and GTAA Portfolios, 1973-2012
+44 
+ 
+45 
+ 
+ 
+EXTENSION 2 – ALTERNATIVE CASH MANAGEMENT STRATEGIES 
+On average the tactical portfolio is invested in 30% cash.  This is a drag on the portfolio, 
+and many investors employ other means to increase the yield on the cash portion of the 
+portfolio using any number of funds or concepts.  Below we look at a simple method of 
+taking on more duration risk by investing the portfolio in 10-year government bonds 
+instead of Treasury Bills.   
+Figure 19: Buy and Hold and GTAA Portfolios, 1973-2012 
+An investor would have realized an additional 1.37% per annum in returns for marginally 
+more volatility and drawdown – but how much of this is simply due to the major bull 
+market in bonds?  We decided to examine a period of sharply rising interest rates from 
+1973-1981, and found that the benefit of taking on additional duration risk actually 
+helped! 
+46 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Figure 19: Buy and Hold and GTAA Portfolios, 1973-1981 
+EXTENSION 3 – WEIGHTING STRATEGIES  
+No two investors are alike.  Some investors value wealth preservation with low volatility 
+above all else, while others can handle a 50% loss in an attempt at generating higher 
+gains. 
+Below we look at a few different allocations that we will call GTAA Conservative, 
+Moderate, and Aggressive. 
+47 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+GTAA Conservative    
+This allocation broadly follows the allocation of GTAA Moderate, but with more in 
+bonds (40% vs. 20%).  Cash is invested in 10 Year US Government Bonds. 
+48 
+ 
+ 
+ 
+GTAA Moderate   
+This allocation is the same as mentioned in the prior Extension. 
+49 
+ 
+ 
+ 
+ 
+GTAA Aggressive   
+This portfolio begins with the asset classes listed in the GTAA Moderate allocation.  It 
+then selects the top six out of the thirteen assets as ranked by an average of 1, 3, 6, and 
+12-month total returns (momentum).  This method was detailed in our white paper 
+“Relative Strength Strategies for Investing”.  The assets are only included if they are 
+above their long-term moving average, otherwise that portion of the portfolio is moved to 
+cash.  We also include the effects of only investing in the top three out of thirteen assets. 
+Another extension we covered is to apply leverage to generate excess returns. An investor 
+would simply invest twice as much in each asset class, and the maximum portfolio 
+exposure would be 200% if all of the asset classes were on buy signals simultaneously.   
+Note:  Implementing the leveraged model at many retail brokerages is not ideal due to 
+prohibitive borrowing costs.  Leveraged ETFs likewise are not ideal due to large tracking 
+error relative to the benchmark index.  An investor must be careful when pursuing 
+leveraged returns.  
+50 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Figure 20: Buy & Hold vs. Various GTAA Allocations, 1973-2012 
+51 
+ 
+52 
+ 
+ 
+CONCLUSIONS 
+The purpose in this paper was to create a simple-to-follow method for managing risk in a 
+single asset class and, by extension, a portfolio of assets.  A non-discretionary, trend-
+following model acts as a risk-reduction technique with no adverse impact on return.  
+Utilizing a monthly system since 1973, an investor would have been able to increase risk-
+adjusted returns by diversifying portfolio assets and employing a market-timing solution.  
+In addition, the investor would have also been able to sidestep many of the protracted 
+bear markets in various asset classes.  Avoiding these massive losses would have resulted 
+in equity-like returns with bond-like volatility and drawdown.  Investors looking to tailor 
+their portfolio may consider using alternate cash strategies, more assets in the portfolio, 
+and alternative weighting schemes to find a portfolio that is right for them. 
+53 
+ 
+ 
+ 
+FAQs 
+Below is a compilation of frequently asked questions we receive on a regular basis about 
+the broad global tactical strategies presented in our book and white papers.  While we 
+cannot speak specifically to how we manage money, we can speak broadly to the 
+strategies in this paper. 
+We try to be as open and honest about the benefits as well as the drawbacks of every 
+strategy and approach we research. 
+Of utmost importance is finding an asset management program and process that is right 
+for you. 
+Where did you get your historical data?  Can you send it to me? 
+We used Global Financial Data and our agreement does not allow us to share the data.  
+However, there are many free sources of data available including this post we did on a 
+list of free data sources. 
+How do you update this model?  What do you mean by “monthly price”? 
+The model, as published, is only updated once a month on the last day of the 
+month.  Market action in the meantime is ignored.  The published model was only meant 
+to be broadly representative of the performance one could expect from such a simple 
+system. 
+54 
+ 
+ 
+Have you examined an all-in version where you invest 100% of the assets in 
+whatever asset classes are on a buy signal? 
+Yes, but this eliminates the benefits of diversification and exposes the portfolio to large 
+risks when only a few asset classes are on a buy signal.  In addition, it introduces 
+unnecessary transaction costs.  Returns are higher but with an unnecessary increase in 
+risk.  Investors seeking higher returns can use leverage or employ some of the rotation 
+techniques mentioned in this paper. 
+Do you rebalance the asset classes monthly? 
+Yes.  Although we show in the book The Ivy Portfolio that it is important to rebalance 
+sometime, the frequency is not that important.  For buy and hold allocations we 
+recommend a yearly rebalance in tax-exempt accounts, and rebalancing based on cash 
+flows in taxable accounts.  Percentage tolerance bands are another option for rebalancing 
+decisions. 
+Have you tried various moving averages? 
+Yes.  There is broad parameter stability from 3 months on out to over 12 months.   
+I like the strategy and want to implement it, should I wait until the next rebalance? 
+We usually invest immediately at the rebalance point.  While this can have a significant 
+effect on short-term results, it should be a wash in the long term.  Investors worried about 
+the short term can stagger their purchases over a number of months or quarters. 
+55 
+ 
+Where can I track the strategy? 
+You can track the strategy on a number of websites including StockCharts.com.  We also 
+have a tracking feature on the blog. 
+What about using daily or weekly data?  Doesn’t only updating monthly expose an 
+investor to dramatic price movements in the interim? 
+We have seen confirming data for various timeframes, some superior, and some 
+inferior.  The question is valid - but also consider the opposite scenario.  What happens to 
+a system that updates daily where a market goes down fast, then reverses and goes 
+straight back up?  The investor would have been whipsawed and lost capital.  We expect 
+the timeframes to have similar performance over the long term. 
+What is the best way for an individual to implement the leveraged model? 
+This is tricky.  If your broker has reasonable margin rates then leverage is 
+justified.  Interactive Brokers is consistently fair here. For investors familiar with the 
+product, futures are a good choice. One can also use an all-in cross-market rotation 
+system detailed in the paper. 
+Why are you taking credit for using the 200-day moving average model? 
+We’re not, and we are very upfront that trendfollowing models have been around for over 
+100 years. 
+56 
+ 
+For the rotation system you’ve written about where you purchase the top performer 
+over the past 1, 3, 6, 12 month periods, are you simply using the mean of the 1, 3, 6, 
+12 month performance to calculate the top performer? 
+Yes. 
+Is the 10-month SMA crossover optimized for all (five) asset classes, or is it possible 
+that different timeframes could work better for different asset classes? 
+Different timeframes will certainly work better (in the past), but what is unknown is the 
+parameter that will work best in the future.  However, there is broad parameter stability 
+across many different moving average lengths. 
+Have you ever tried adding gold to your model (or any other asset class)? 
+Yes, we use over 50 asset classes at Cambria – the paper is meant to be instructive. 
+Why did you choose the 10-month SMA? 
+Just to be representative of the strategy, and it also corresponds closest to the 200 day 
+moving average. We chose monthly since daily data does not go back that far for many of 
+the asset classes. 
+What software did you use to perform the historical backtests? 
+Excel. 
+57 
+ 
+ 
+I am trying to replicate your results with X (Yahoo, Google, etc.) database and my 
+results don’t match.  What gives? 
+The indexes disclosed in the paper and book are obtained from Global Financial 
+Data.  We cannot fact check all of the data sources to see how they calculate their 
+numbers but make certain that the numbers are total return including dividends and 
+income.  For Yahoo Finance one needs to use the adjusted numbers – AND make sure to 
+adjust them every month (or record the new returns for that month), a tedious process. 
+How is your ETF different then the model you presented in the white paper and 
+book? 
+We cannot address questions about our funds here.  Feel free to email us or visit the fund 
+information page here: 
+http://advisorshares.com/fund/gtaa 
+Why the expansion from five to more asset classes?  Have you tested this increased 
+granularity? 
+Yes we have performed extensive research in house that demonstrates that increasing the 
+number of asset classes (and sub asset classes and industries) that are not perfectly 
+correlated improves risk-adjusted performance.  You can find a brief post here on our 
+blog. 
+58 
+ 
+ 
+ 
+What is the long term expected volatility and drawdown targets?  Is 10% maximum 
+drawdown for the GTAA Moderate strategy reasonable? 
+While the historical volatility (7%) and maximum drawdown (-10%) are good targets, by 
+definition a portfolios largest drawdown is always in the future.  We foresee the 
+possibility of a 20% drawdown as a possible scenario. 
+How will trend-following asset allocation perform in sideways markets? 
+In general, a market that oscillates can be a poor market for trendfollowers do to 
+whipsaws.  However, one that examines Japan – a market that has had very poor 
+performance for the past 20 years – would find that a trendfollowing approach would 
+have still added significant value. 
+What do you anticipate the long-term correlation of this strategy to be, with the 
+S&P 500? 
+This is a difficult question to answer since correlations are inherently unstable.  However, 
+since most of the portfolio is in equity-like assets we expect the correlation to be quite 
+positive.  Historically the correlation has been around 0.7 with buy and hold and 0.5 with 
+the S&P 500. 
+59 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+In your opinion, is this strategy diversified enough for an investor to have a large % 
+of his assets in it? 
+The strategy is designed as a core holding and an “all-weather” portfolio designed to 
+perform in any market environment.  The fund’s underlying holdings represent over 
+20,000 securities across the globe. 
+I can see using the strategy as a core holding, however, because it can hypothetically 
+have a significant equity exposure, what is the largest allocation you would give it in 
+a conservative account? 25%? 
+That depends entirely on the investor and their risk and return objectives.  The fund is 
+targeting equity like returns with reduced risk, and depending on the investor that is 
+appropriate for a 0% to 100% allocation. 
+It doesn’t look like it benefits the portfolio much to time the bond portion, thoughts? 
+Trading lower volatility bonds doesn’t have much of a benefit, but timing higher 
+volatility bonds (junk, emerging, corporate) tends to work well. 
+60 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+DATA SOURCES 
+S&P 500 Index – A capitalization-weighted index of 500 stocks that is designed to mirror 
+the performance of the United States economy.  Total return series is provided by Global 
+Financial Data and results pre-1971 are constructed by GFD.  Data from 1900-1971 uses 
+the S&P Composite Price Index and dividend yields supplied by the Cowles Commission 
+and from S&P itself. 
+MSCI EAFE Index (Europe, Australasia, Far East) – A free float-adjusted market 
+capitalization index that is designed to measure the equity market performance of 
+developed markets, excluding the US & Canada. As of June 2007 the MSCI EAFE Index 
+consisted of the following 21 developed market country indices: Australia, Austria, 
+Belgium, Denmark, Finland, France, Germany, Greece, Hong Kong, Ireland, Italy, Japan, 
+the Netherlands, New Zealand, Norway, Portugal, Singapore, Spain, Sweden, 
+Switzerland, and the United Kingdom. Total return series is provided by Morgan Stanley. 
+U.S. Government 10-Year Bonds – Total return series is provided by Global Financial 
+Data. 
+Goldman Sachs Commodity Index (GSCI) – Represents a diversified basket of 
+commodity futures that is unlevered and long only.  Total return series is provided by 
+Goldman Sachs. 
+61 
+ 
+ 
+ 
+ 
+ 
+ 
+National Association of Real Estate Investment Trusts (NAREIT) – An index that reflects 
+the performance of publicly traded REITs.  Total return series is provided by the 
+NAREIT. 
+62 
+ 
+ 
+APPENDIX A - LITERATURE REVIEW MOMENTUM & TREND-
+FOLLOWING 
+The application of a trend-following methodology to financial markets is not a new 
+endeavor, and an entire book by Michael Covel (2009) has been written on the subject. 
+The rules and criteria of a trend-following strategy are incredibly varied and unique. 
+Although we will touch briefly on some of the academic literature here, a more thorough 
+treatment of the subject is presented by Tezel and McManus (2001), as well as by Carr 
+Smarter Investing in Any Economy (2008) and Ostgaard “On the Nature and Origins of 
+Trend-Following” (2008).   
+There have been many attempts to describe the success of trend following and 
+momentum trading systems.  Kahneman and Tversky (1979) provided a behavioral 
+framework entitled prospect theory that describes how humans have an irrational 
+tendency to be less willing to gamble with profits than with losses.  In short, investors 
+tend to sell their winners too early, and hold on to losers too long.   
+Two of the oldest and most discussed trend-following systems are the Dow Theory, 
+developed by Charles Dow, and the Four Percent Model, developed by Ned Davis. The 
+Research Driven Investor by Timothy Hayes (2001) and Winning on Wall Street by 
+Martin Zweig (1986) present good reviews of each system, respectively. 
+63 
+ 
+ 
+ 
+ 
+ 
+ 
+Alfred Cowles and Herbert Jones found evidence of momentum as early as the 1930s 
+(1937). H.M. Gartley (1945) mentions methods of relative strength stock selection in his 
+Financial Analysts Journal article “Relative Velocity Statistics: Their Application in 
+Portfolio Analysis.”  Robert Levy (1968) identified his own system in The Relative 
+Strength Concept of Common Stock Price Forecasting. Other literature penned by 
+investors who suggest using momentum in stock selection include James 
+O’Shaughnessy’s (2011) book, What Works on Wall Street, William O’Neil’s (1988) 
+How to Make Money in Stocks, and Nicolas Darvas’s (1960) How I Made $ 2,000,000 in 
+the Stock Market. 
+The group at Merriman Capital Management (MCM) has completed a number of 
+quantitative backtests utilizing market timing on equities, bonds, and gold. The group 
+uses their own strategies to manage client money.  Tilley and Merriman (1998-2002) 
+describe the characteristics of a market-timing system, as well as the emotional and 
+behavioral difficulties in following such a system.  
+Wilcox and Crittenden (2005), in “Does Trend-Following Work on Stocks?”, take up that 
+question applied to the domestic equities market and conclude that trend-following can 
+work well on stocks even when adjusting for corporate actions, survivorship bias, 
+liquidity, and transaction costs. 
+64 
+ 
+ 
+ 
+ 
+ 
+ 
+An entirely different product area where trend following is heavily utilized is the futures 
+arena. Many global macro hedge funds and commodity-trading advisors (CTAs), such as 
+John Henry and Bill Dunn, have been using trend-following systems on futures for years, 
+amassing billions of dollars under management. While futures trend-following is quite a 
+different strategy than what is detailed in this paper, Mulvey, Simsek, and Kaul (2003) 
+break down the total return of a futures trend-following strategy into its component parts. 
+The return consists of collateral yield (cash sitting in T-bills), trend-following gains, and 
+rebalancing gains in order of return contribution. They assert that collateral yield is the 
+largest chunk of return, a point often overlooked. 
+65 
+ 
+ 
+APPENDIX B – S&P 500 & Timing Returns by Decade 
+66 
+ 
+ 
+ 
+ 
+ 
+ 
+APPENDIX B Continued – S&P 500 & Timing Returns by Decade 
+67 
+ 
+ 
+ 
+APPENDIX C – BEHAVIORAL BIASES 
+Humans display all sorts of behavioral biases that muck up our chances for investment 
+success.  Remember piling into the dot-coms in the late 1990s only to sell them in 2003?  
+You’re not alone; investors love to herd into an asset class at the top and sell at the 
+bottom.  Stock funds accounted for 99% and 123% of mutual fund flows in 1999 and 
+2000.  People were selling off their other holdings to plow money into stocks.  Reported 
+mutual fund returns are almost always higher than individual investor returns due to this 
+poor timing. 
+From 1973 through 2002 NASDAQ stocks gained 9.6% per year, but because most 
+investors pumped in money from 1998 through 2000, the typical dollar invested earned 
+only 4.3% a year (Dichev 2007). Tale after tale of irrationality in financial markets can be 
+found in Charles Mackay’s Extraordinary Popular Delusions and the Madness of 
+Crowds and Charles Kindleberger’s Manias, Panics, and Crashes”.  
+The field known as behavioral finance was founded in the 1970s to study these 
+phenomena as applied to financial markets.  Professors Amos Tversky and Daniel 
+Kahneman did much of the early work.  While there are dozens of documented ways in 
+which people are irrational when it comes to money, here are some of the more insidious 
+biases: 
+68 
+ 
+ 
+ 
+ 
+ 
+Overconfidence - 82% of drivers say they are in the top 30% of drivers, and 80% of 
+students think they will finish in the top half of their class (Tilson 2005). 
+Information overload - More information often decreases the accuracy of predictions, 
+all the while increasing confidence in those predictions.  Paul Andreassen, a psychologist 
+formerly at Harvard University, conducted a series of laboratory experiments in the 
+1980s to see how investors respond to news. He found that because of excessive trading 
+people who pay close attention to news updates actually earn lower returns than people 
+who seldom follow the news. 
+Herding - From 1987 through 2007, the S&P returned over 10% per year.  However, the 
+average investor in a stock mutual fund earned only 4.48%. That means that over these 
+past 20 years, the average equity mutual fund investor would have barely kept up with 
+inflation (DALBAR 2008). 
+Avoiding losses - People feel the pain of loss twice as much as they derive pleasure from 
+an equal gain (Tversky 1979).  Over forty years ago in Common Stocks and Uncommon 
+Profits Philip Fisher wrote, “There is a complicating factor that makes the handling of 
+investment mistakes more difficult. This is the ego in each of us. None of us likes to 
+admit to himself that he has been wrong… More money has probably been lost by 
+investors holding a stock they really did not want until they could “at least come out 
+even” than from any other single reason.” 
+69 
+ 
+ 
+ 
+ 
+Anchoring - During normal decision-making, individuals anchor (or overly rely on) 
+specific information or a specific value and then adjust to that value.  Once the anchor is 
+set, there is a bias toward that value.  Warren Buffet laments:  “When I bought something 
+at X and it went up to X and 1/8th, I sometimes stopped buying, perhaps hoping it would 
+come back down. We’ve missed billions when I’ve gotten anchored. I cost us about $10 
+billion (by not buying enough Wal-Mart). I set out to buy 100 million shares, pre-split, at 
+$23. We bought a little and it moved up a bit and I thought it might come back a bit –who 
+knows? That thumb-sucking, the reluctance to pay a little more, cost us a lot” (2004 
+Berkshire Hathaway annual meeting). 
+70 
+ 

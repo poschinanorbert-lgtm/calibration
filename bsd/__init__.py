@@ -1,0 +1,1 @@
+"""bsd = BS-detector claim forms (draft). Separate from m01. No data access, no backtests, no DB writes."""

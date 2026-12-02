@@ -1,0 +1,199 @@
+# DRAFT, NOT FROZEN. Status draft_linked = the claim form is linked to an existing frozen result (rule_11). Nothing here
+# runs a test, adds a trial or writes a DB. Freeze = one-way = needs the owner's explicit go.
+schema_version: bsd-claim-0.1
+claim_id: faber_2007_10m_sma_timing
+status: draft_linked
+who:
+  name: Mebane T. Faber
+  role: author (practitioner paper; Cambria Investment Management)
+  affiliation: Cambria Investment Management, LP
+when:
+  published: "May 2006 working paper; Spring 2007 The Journal of Wealth Management; February 2009 and February 2013 updates"
+  version_used: "SSRN 962461, 2013 update as hosted on the author's site (70 pages, creator Microsoft Word 2010)"
+sources:
+  - id: S1
+    title: "A Quantitative Approach to Tactical Asset Allocation (2013 update of SSRN 962461)"
+    url: "https://mebfaber.com/wp-content/uploads/2016/05/SSRN-id962461.pdf"
+    pdf_path: bsd/sources/faber_ssrn962461_update2013.pdf
+    pdf_sha256: f2dabb6d31b18901cb64a0f57cea86f32f514570dcb5840fbeaa4877f24bdd3f
+    text_path: bsd/sources/faber_ssrn962461_update2013.txt
+    text_sha256: 392a59619bd3580d1d1cdf22298769b4411dcaf7cfbfad62c430888cc2cac722
+    extractor: "pdfminer.six 20260107 via bsd/extract_pdf_text.py (pages joined with form feed)"
+    retrieved_utc: "2026-12-02"
+    note: "Same file fetched on the box and on loop gave the identical sha256. Not the SSRN-hosted copy (SSRN returns HTTP 403 to scripts). The 2013 update text; the 2006/2007 original is not held."
+quotes:
+  - {id: q1, source_id: S1, pdf_page: 21, role: rule, text: "Buy when monthly price > 10-month SMA."}
+  - {id: q2, source_id: S1, pdf_page: 21, role: rule, text: "Sell and move to cash when monthly price < 10-month SMA."}
+  - {id: q3, source_id: S1, pdf_page: 22, role: execution, text: "All entry and exit prices are on the day of the signal at the close."}
+  - {id: q4, source_id: S1, pdf_page: 22, role: execution, text: "The model is only updated once a month on the last day of the month."}
+  - {id: q5, source_id: S1, pdf_page: 22, role: data, text: "All data series are total return series including dividends, updated monthly."}
+  - {id: q6, source_id: S1, pdf_page: 22, role: cost, text: "Cash returns are estimated with 90-day Treasury bills"}
+  - {id: q7, source_id: S1, pdf_page: 22, role: cost, text: "Taxes, commissions, and slippage are excluded"}
+  - {id: q8, source_id: S1, pdf_page: 22, role: claimed_result, text: "the timing solution improved compounded returns while reducing risk"}
+  - {id: q9, source_id: S1, pdf_page: 23, role: claimed_result, text: "approximately 70% of the time and making less than one round-trip trade per year"}
+  - {id: q10, source_id: S1, pdf_page: 18, role: claimed_result, text: "empirical results are equity-like returns with bond-like volatility and drawdown."}
+  - {id: q11, source_id: S1, pdf_page: 22, role: universe, text: "To demonstrate the logic and characteristics of the timing system, we test the S&P 500 back to 1901."}
+  - {id: q12, source_id: S1, pdf_page: 15, role: universe, text: "US Large Cap, S&P 500"}
+  - {id: q13, source_id: S1, pdf_page: 15, role: universe, text: "Foreign Developed, MSCI EAFE"}
+  - {id: q14, source_id: S1, pdf_page: 15, role: universe, text: "US 10-Year Government Bonds"}
+  - {id: q15, source_id: S1, pdf_page: 15, role: universe, text: "Commodities, Goldman Sachs Commodity Index"}
+  - {id: q16, source_id: S1, pdf_page: 15, role: universe, text: "Real Estate Investment Trusts, NAREIT Index"}
+claim_type: rule_performance
+testability_class: partly_testable
+data_fidelity: substitute
+verdict_ceiling: substitute_data_cap
+ceiling_note: "Single-asset US-equity version only, on US-market substitute data, 2008-01..2020-12. A result may be reported as 'holds / does not hold on the US-market substitute', never as 'Faber's multi-asset claim verified'."
+primary_reading:
+  plain: "At each month-end, hold the asset if its total-return index closes above its 10-month simple average; otherwise hold cash. Trade at that month-end close. Compare with buying and holding the same asset. Faber's yardstick: similar return, lower volatility and shallower drawdowns."
+  asset: "one asset at a time; the paper's demonstration asset is the S&P 500 total return (p22); in our test: US market total return"
+  frequency: monthly (month-end close only)
+  signal: "month-end total-return index > simple average of the last 10 month-end closes (current month included: our reading, the source is silent)"
+  position_rule: "in the asset while the signal is on, otherwise out"
+  cash_rule: "cash return while out (Faber: 90-day T-bills; ours: 1-month risk-free)"
+  execution: "signal and trade at the same month-end close; position held over the next month (q3, q4)"
+  claimant_metric: "similar or better compounded return with lower volatility and lower maximum drawdown than buy-and-hold (q8, q9, q10). Faber reports descriptive numbers, no significance test."
+  window: "claimant: S&P 500 1901-2012 demonstration; ours: 2008-01..2020-12 (after the 2006/2007 paper)"
+ambiguities:
+  - id: A1
+    question: "Which asset does the rule run on?"
+    readings:
+      - {id: r1, text: "One asset alone, demonstrated on the S&P 500 total return (p22)"}
+      - {id: r2, text: "Each of five asset classes timed separately and combined equal-weight (the paper's main system)"}
+      - {id: r3, text: "Any broad US equity total-return index (our substitute)"}
+    chosen: r1
+    rationale: "The rule text (q1,q2) is stated per asset and the paper's own demonstration is the S&P 500. The five-asset system is a larger claim and is listed under not_tested. Owner may choose r2 as primary: the link to rule_11 then drops to 'partial' and no verdict can be inherited."
+    stated_in_source: "yes"
+  - id: A2
+    question: "Does the 10-month average include the current month-end close?"
+    readings:
+      - {id: r1, text: "Yes: average of the last 10 month-end closes including this month's"}
+      - {id: r2, text: "No: average of the 10 closes before this month"}
+    chosen: r1
+    rationale: "Choice made in SPEC_v2.3.md s22 (frozen) and coded in m01/tier1.py:28-32. The source text does not say."
+    stated_in_source: "no"
+  - id: A3
+    question: "What happens when the close equals the average exactly?"
+    readings:
+      - {id: r1, text: "Cash (strictly greater is required to hold)"}
+      - {id: r2, text: "Keep the previous position"}
+    chosen: r1
+    rationale: "q1 and q2 give '>' and '<' only. m01/tier1.py:31 uses '>' so equality means cash."
+    stated_in_source: "no"
+  - id: A4
+    question: "Total-return index or price-only index?"
+    readings:
+      - {id: r1, text: "Total return including dividends (q5)"}
+      - {id: r2, text: "Price index only"}
+    chosen: r1
+    rationale: "q5 says all series are total return. Ours: Mkt-RF + RF compounded (m01/tier1.py:23-24)."
+    stated_in_source: "yes"
+  - id: A5
+    question: "Which cash rate is earned while out of the market?"
+    readings:
+      - {id: r1, text: "90-day Treasury bills (q6)"}
+      - {id: r2, text: "1-month risk-free rate from the Ken French file"}
+    chosen: r2
+    rationale: "Only the 1-month rate is pinned in our data. This is a flagged adaptation (SPEC_v2.3.md s22)."
+    stated_in_source: "yes"
+  - id: A6
+    question: "When is the trade made?"
+    readings:
+      - {id: r1, text: "At the same month-end close that produced the signal (q3)"}
+      - {id: r2, text: "At the next month's open or close (one-period delay)"}
+    chosen: r1
+    rationale: "q3. In our code the position is shifted one period, i.e. decided at close t and earning month t+1: the same thing (m01/tier1.py:27-32)."
+    stated_in_source: "yes"
+  - id: A7
+    question: "What counts as 'it works'?"
+    readings:
+      - {id: r1, text: "Similar return with lower volatility and drawdown (Faber's wording, q8-q10)"}
+      - {id: r2, text: "Higher Sharpe ratio than buy-and-hold, one-sided bootstrap test (our frozen test)"}
+      - {id: r3, text: "Higher compounded return than buy-and-hold"}
+    chosen: r1
+    rationale: "The claimant's own yardstick comes first (owner rule). The inherited verdict below is on r2, NOT on r1: see rule_link.differences."
+    stated_in_source: "yes"
+benchmark:
+  name: buy-and-hold of the same asset
+  description: "Faber compares timing with buying and holding the same index (p22). Ours: US market total return buy-and-hold, same months."
+cost_model:
+  claimant: "Taxes, commissions and slippage are excluded (q7)."
+  ours: "10 bps one-way x multiple x |position change| (m01/tier1.py:4,20, m01/config.py COST_ONE_WAY); NET 1x primary; 2x, 4x and gross also reported."
+  one_way_bps: 10.0
+  multiples: [1.0, 2.0, 4.0]
+data_map:
+  claimant_universe: "S&P 500 total return 1901-2012 (single-asset demo); and five asset classes 1973-2012: S&P 500, MSCI EAFE, 10-year US government bonds, Goldman Sachs Commodity Index, NAREIT (q12-q16), from Global Financial Data."
+  our_data: "Ken French F-F monthly market return and risk-free rate: asset = Mkt-RF + RF, cash = RF, via m01/kf_slice, through 2020-12 only (SPEC_v2.3.md s22; UNFREEZE_M1 scope)."
+  fit: substitute
+  fit_note: "A broad US market series is a substitute for the S&P 500 total return (close, not identical). The four other asset classes are not in our data. Faber's index series come from Global Financial Data (p15, p22), which we do not hold."
+  data_end: "2020-12"
+  not_covered: ["MSCI EAFE", "10-year US government bonds", "Goldman Sachs Commodity Index", "NAREIT", "pre-2008 months (in Faber's own sample)", "2021-01 onward (sealed)"]
+tricks:
+  - {id: T1, name: cherry_picked_window, status: not_assessable}
+  - {id: T2, name: survivorship, status: not_assessable}
+  - {id: T3, name: look_ahead, status: not_assessable}
+  - {id: T4, name: hidden_costs, status: not_assessable, note: "Claimant excludes costs (q7); our test charges them. No pre-registered test yet for this tag."}
+  - {id: T5, name: overfit_parameters, status: not_assessable}
+  - {id: T6, name: vague_wording, status: not_assessable}
+  - {id: T7, name: trivially_true, status: not_assessable}
+  - {id: T8, name: missing_denominator, status: not_assessable}
+  - {id: T9, name: wrong_benchmark, status: not_assessable}
+  - {id: T10, name: leverage_as_skill, status: not_assessable}
+  - {id: T11, name: small_sample, status: not_assessable, note: "Inherited test has 156 months and MDE 0.6608 > SESOI 0.10; recorded as a caveat, not a tag decision."}
+  - {id: T12, name: regime_dependence, status: not_assessable}
+  - {id: T13, name: unverifiable_proof, status: not_assessable}
+provenance:
+  artifacts:
+    - {name: faber_pdf, path: bsd/sources/faber_ssrn962461_update2013.pdf, sha256: f2dabb6d31b18901cb64a0f57cea86f32f514570dcb5840fbeaa4877f24bdd3f, role: source}
+    - {name: faber_text, path: bsd/sources/faber_ssrn962461_update2013.txt, sha256: 392a59619bd3580d1d1cdf22298769b4411dcaf7cfbfad62c430888cc2cac722, role: source}
+    - {name: report_t142u, path: m01/v23_out/REPORT_t142u.md, sha256: cd557e2576e242afc53a6edbeeed15a923fbb86fd95367aeb0d4da0d855a376a, role: inherited_result}
+    - {name: tier1_results_json, path: m01/v23_out/tier1_v23_results.json, sha256: 326942ee08f5071597c0718a07a9da50a43bfabaf077a1f0a5a41a376525973e, role: inherited_result}
+    - {name: spec_v2_3, path: SPEC_v2.3.md, sha256: 928d5aed3f7bcdb9eec94d7a13ecaf2481b9f4169cea0eadbb8b28cf2d7c26cd, role: frozen_spec}
+    - {name: tier1_code, path: m01/tier1.py, sha256: e9f33d60c1bd3482d937531d74fad6e46dbb389d711eb56d3bfd2f348ec19619, role: frozen_code}
+    - {name: trial_log_record, path: m01/trial_log_v23_frozen.json, sha256: 17904c1cc506cd6bae817307317c76014f61dfc38380b9ca8c8844eea6983408, role: trial_register}
+  drafted_by: Grok Bot (executor, t165u)
+  drafted_utc: "2026-12-02"
+  repo_head: 40f740d4cc299c76f0a1616ea698a55d97019050
+  note: "No DB read or write, no market data read, no trial added."
+rule_link:
+  linked_rule_id: rule_11
+  match_level: adapted
+  differences:
+    - "Asset: ours is the US market total return (Ken French Mkt-RF + RF); Faber's single-asset demonstration is the S&P 500 total return (Global Financial Data)."
+    - "Universe: Faber's main system times five asset classes; rule_11 covers one US equity series only."
+    - "Cash: 1-month risk-free (ours) vs 90-day T-bills (Faber, q6)."
+    - "Window: 2008-01..2020-12 post-publication, 156 months (ours) vs 1901-2012 and 1973-2012 samples (Faber)."
+    - "Metric: the frozen test is a one-sided studentized bootstrap Sharpe-difference vs buy-and-hold; Faber's yardstick is compounded return, volatility and drawdown, reported without a test."
+    - "Costs: ours charge 10 bps one-way (x1, x2, x4); Faber excludes costs."
+    - "SMA convention: current month included in the average and equality means cash; the source is silent on both."
+  reuse_verdict_allowed: true
+  reason: "Same rule text (q1, q2), same monthly close-versus-10-month-average cash switch, same signal and holding timing as Faber's note 1 (q3). The result may be quoted ONLY for the single-asset US-market sub-claim, labelled 'adapted', with the caveats listed. It says nothing about the five-asset system."
+  decided_by: "Grok Bot (draft proposal; owner has not approved)"
+  date: "2026-12-02"
+  owner_approved: false
+inherited_result:
+  rule_id: rule_11
+  source_file: m01/v23_out/REPORT_t142u.md
+  source_line: 109
+  source_sha256: cd557e2576e242afc53a6edbeeed15a923fbb86fd95367aeb0d4da0d855a376a
+  required_tokens: ["T1 Faber SMA10m (rule_11)", "2008-01..2020-12", "156", "0.17175", "0.31549", "1.00686", "0.6953", "0.2318", "0.6608", "underpowered"]
+  spec_sha256: 928d5aed3f7bcdb9eec94d7a13ecaf2481b9f4169cea0eadbb8b28cf2d7c26cd
+  label_in_source: "underpowered (step 5; ci_low < 0)"
+  neutral_label: insufficient_data_underpowered
+  sample_label: exploratory_posthoc
+  window_start: "2008-01"
+  window_end: "2020-12"
+  months: 156
+  caveats:
+    - "Sharpe difference vs buy-and-hold, per year: 0.17175, 95% CI [-0.31549, 1.00686], Holm p 0.6953 (family = 3 Tier-1 rules), one-sided p 0.2318, MDE 0.6608 (REPORT_t142u.md:109). The point value is above the 0.10 effect-size floor, but the interval includes zero."
+    - "Label exploratory_posthoc (tier1_v23_results.json): seen after the fact, not a confirmation."
+    - "Verdict is on our Sharpe-difference reading (A7 r2), not on Faber's own yardstick. Descriptive only, no interval: max drawdown -18.14% for the rule vs -47.68% for buy-and-hold, net 1x, 2008-01..2020-12 (tier1_v23_results.json, rules.T1_Faber_SMA10m.net1x)."
+    - "Bootstrap p-value uses B=10000 (REPORT_t142u.md:102). Block-length sensitivity and a t/bootstrap re-check of the normal approximation are open items (bsd/TODO_next.md)."
+    - "Run printed RuntimeWarning 'divide by zero' at m01/sr_boot.py:79 (REPORT_t142u.md:116); not repaired."
+    - "Window 2008-2012 overlaps the sample of Faber's own 2013 update."
+  new_trials: 0
+not_tested:
+  - "Faber's five-asset equal-weight system (the paper's main claim)."
+  - "Faber's own yardstick (compounded return, volatility, drawdown) with intervals."
+  - "S&P 500 total return series itself (not in our data)."
+  - "Other moving-average lengths (Faber Figure 15 shows other lengths)."
+  - "Anything from 2021-01 onward (sealed)."
