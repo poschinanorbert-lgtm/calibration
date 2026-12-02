@@ -1,0 +1,292 @@
+{
+ "audit_table_mentions_repo_wide": [
+  "draft_v15.py:27",
+  "draft_v15.py:32",
+  "draft_v15.py:35",
+  "draft_v15.py:104",
+  "draft_v15.py:105",
+  "migrate_draft15_rows.py:2",
+  "migrate_draft15_rows.py:5",
+  "migrate_draft15_rows.py:7",
+  "migrate_draft15_rows.py:10",
+  "test_draft_v15.py:1",
+  "test_draft_v15.py:71",
+  "test_draft_v15.py:77",
+  "test_draft_v15.py:79",
+  "test_draft_v15.py:80",
+  "test_draft_v15.py:82",
+  "test_draft_v15.py:83",
+  "test_draft_v15.py:84",
+  "test_spine.py:246"
+ ],
+ "compared_with": "bsd/integrity/before_t177u.json",
+ "problems": [],
+ "tables": {
+  "claim": {
+   "db": "calib.db",
+   "multiset_sha256": "f7d166db4a7c8cc3ed0cb20ab0863fc9e7b9795077739ad0e403c45cef121a64",
+   "read_by": [
+    "stats.py:19",
+    "grader.py:48",
+    "grader.py:134",
+    "report.py:62",
+    "report.py:79",
+    "run_prolog.py:17",
+    "sanity_checks.py:9",
+    "sanity_checks.py:14",
+    "sanity_checks.py:30",
+    "sanity_checks.py:31",
+    "sanity_checks.py:46"
+   ],
+   "rows": 4585
+  },
+  "condition": {
+   "db": "calib.db",
+   "multiset_sha256": "3b59d1771849f6dcd456a82aa6000965c986d5d87716fc72f849ab00f90af221",
+   "read_by": [
+    "baselines.py:49",
+    "run_prolog.py:16"
+   ],
+   "rows": 6
+  },
+  "data_snapshot": {
+   "db": "calib.db",
+   "multiset_sha256": "2833cde41a09d3c3202a192088670f1472e2dd416fed33aaf2329023368b5e40",
+   "read_by": [
+    "report.py:83"
+   ],
+   "rows": 15
+  },
+  "debt_transition": {
+   "db": "spine.db",
+   "multiset_sha256": "37727d8cfe429016788cddb41cb51188820a0137824764df5e6188b520101573",
+   "read_by": [
+    "slice1b_report.py:46"
+   ],
+   "rows": 55272
+  },
+  "entity": {
+   "db": "calib.db",
+   "multiset_sha256": "7d06155695b7c4d6f0022fb04937ba89327583ea8da44f179d07cd0332083fa4",
+   "read_by": [
+    "stats.py:20",
+    "grader.py:62",
+    "report.py:33",
+    "run_prolog.py:11"
+   ],
+   "rows": 10
+  },
+  "ff_factors_monthly": {
+   "db": "spine.db",
+   "multiset_sha256": "6ebbdeb3a9c4c75181d2143feeec516bba9c148e0934dfeb6a4e8ce3f3a7d5cb",
+   "read_by": [
+    "placebo.py:25",
+    "placebo_ct.py:33",
+    "placebo_ct.py:79"
+   ],
+   "rows": 759
+  },
+  "gate_panel": {
+   "db": "spine.db",
+   "multiset_sha256": "a6e79f462931348f768386bec6ae7593a999f041044c021cea342686feffb857",
+   "read_by": [
+    "placebo.py:50",
+    "placebo_ct.py:42",
+    "piotroski.py:121",
+    "slice1b_report.py:27",
+    "v17_report.py:12"
+   ],
+   "rows": 752714
+  },
+  "hypothesis": {
+   "db": "calib.db",
+   "multiset_sha256": "989eaefa580971dea5efe319f9b309c09a50f78eca5ac9f2042b7c64cba48a78",
+   "read_by": [
+    "stats.py:92",
+    "stats.py:112",
+    "run_prolog.py:14"
+   ],
+   "rows": 10
+  },
+  "observation": {
+   "db": "calib.db",
+   "multiset_sha256": "447ae5da0a2406bdb0c39b74c07de730814a60b7486fac7c62795fa504ee0835",
+   "read_by": [
+    "grader.py:20",
+    "report.py:72",
+    "baselines.py:18",
+    "baselines.py:23",
+    "core.py:71",
+    "core.py:74"
+   ],
+   "rows": 106540
+  },
+  "placebo_log": {
+   "db": "spine.db",
+   "multiset_sha256": "1a541c1b6f39ee3cb738ea0e902cab5fa68d8ea63b7c9ebf46533ad4bc3769d2",
+   "read_by": [
+    "slice1b_rules.py:136",
+    "slice1b_report.py:49"
+   ],
+   "rows": 4
+  },
+  "placebo_null_ct": {
+   "db": "spine.db",
+   "multiset_sha256": "2cf20af89aa6d61a70c441ac950c1dd5064b88fb3f8eba273d91e29a18d408c8",
+   "read_by": [
+    "placebo_ct.py:192",
+    "piotroski.py:55",
+    "v17_report.py:31"
+   ],
+   "rows": 1600
+  },
+  "px_univ": {
+   "db": "spine.db",
+   "multiset_sha256": "953ff4fe9bee0b93e19a404476dc8e0e44da37f31d20c0166c368c4256a42024",
+   "read_by": [
+    "piotroski.py:53"
+   ],
+   "rows": 18502230
+  },
+  "resolution": {
+   "db": "calib.db",
+   "multiset_sha256": "6f4d2d7fe334bbf08e3996b9853c376cd677fefc501ee4e56cfe2e3fb15ab718",
+   "read_by": [
+    "stats.py:19",
+    "run_prolog.py:17",
+    "sanity_checks.py:10",
+    "sanity_checks.py:14",
+    "sanity_checks.py:30",
+    "sanity_checks.py:31",
+    "sanity_checks.py:46"
+   ],
+   "rows": 4540
+  },
+  "score": {
+   "db": "calib.db",
+   "multiset_sha256": "7cf269c428bcf7d6bb7e7a4a172deb2f4b17ffa7ce951412c5e3da8093837a99",
+   "read_by": [
+    "stats.py:163",
+    "report.py:33",
+    "report.py:62",
+    "run_prolog.py:87",
+    "sanity_checks.py:25",
+    "sanity_checks.py:26"
+   ],
+   "rows": 60
+  },
+  "symbol_status": {
+   "db": "spine.db",
+   "multiset_sha256": "7cc404f7a9a24c1311db1165453d79f115da4b140372a5c4d0561cdb1f06dc0c",
+   "read_by": [
+    "gates.py:22",
+    "slice1b_report.py:22"
+   ],
+   "rows": 8414
+  },
+  "target": {
+   "db": "calib.db",
+   "multiset_sha256": "b5d735ce60c0a6e1135b3df2897ee216814e045e44c8153a715dcbd06f41194e",
+   "read_by": [
+    "stats.py:19",
+    "grader.py:59",
+    "report.py:73",
+    "report.py:74",
+    "core.py:64"
+   ],
+   "rows": 437
+  },
+  "test_log": {
+   "db": "calib.db",
+   "multiset_sha256": "141f0ce7e9fa5f9d7bb997f56b4c85adb170a2a212f019a3df0ce68bf7f82f89",
+   "read_by": [
+    "stats.py:93",
+    "stats.py:155"
+   ],
+   "rows": 250
+  },
+  "trial_log": {
+   "db": "spine.db",
+   "multiset_sha256": "fa57be857c00d31709fbb667703f3996a857c6d4ca4e40c2e126da9b440b7285",
+   "read_by": [
+    "m01/trial_log_v23.py:53",
+    "m01/unlock_verify.py:88",
+    "m01/unlock_verify.py:150"
+   ],
+   "rows": 657
+  },
+  "univ_ticker_list": {
+   "db": "spine.db",
+   "multiset_sha256": "45a186237d30024ca6c9cecffe3c1b76018c798edf0eadccbce7350f4ba3bbde",
+   "read_by": [
+    "gates.py:21"
+   ],
+   "rows": 9258
+  },
+  "xbrl_items": {
+   "db": "spine.db",
+   "multiset_sha256": "562d609bcd0601ab6877eb2ed2c81b9604fcb3cedc3197dbc4e8d35f794fe843",
+   "read_by": [
+    "placebo.py:50",
+    "placebo_ct.py:42"
+   ],
+   "rows": 65755
+  }
+ },
+ "trial_log": {
+  "rows": 657,
+  "sorted_sha256": "c026a8cd7ac61c90bc9129367dc9a701790cb2bf933c6c6326a5e76b31542d3f"
+ },
+ "verdict_scripts": [
+  "stats.py",
+  "grader.py",
+  "report.py",
+  "baselines.py",
+  "run_prolog.py",
+  "sanity_checks.py",
+  "core.py",
+  "placebo.py",
+  "placebo_ct.py",
+  "piotroski.py",
+  "gates.py",
+  "slice1b_rules.py",
+  "slice1b_report.py",
+  "v17_report.py",
+  "v18_report.py",
+  "m01/__init__.py",
+  "m01/asof.py",
+  "m01/calib_t114u.py",
+  "m01/calib_t116u.py",
+  "m01/config.py",
+  "m01/data_pin_t116u.py",
+  "m01/data_pin_t127u.py",
+  "m01/diag_t123u_zero_fill.py",
+  "m01/diff_harness.py",
+  "m01/engine.py",
+  "m01/fred_api.py",
+  "m01/impl_gemini.py",
+  "m01/impl_ours.py",
+  "m01/k1_cost.py",
+  "m01/kf_loader.py",
+  "m01/kf_pin.py",
+  "m01/kf_slice.py",
+  "m01/longonly_v23.py",
+  "m01/ls_v23.py",
+  "m01/lw_sharpe.py",
+  "m01/mc_pilot.py",
+  "m01/partition_guard.py",
+  "m01/placebo_v2.py",
+  "m01/placebo_v21.py",
+  "m01/placebo_v22.py",
+  "m01/ref_purepy.py",
+  "m01/sr_boot.py",
+  "m01/step4.py",
+  "m01/synth.py",
+  "m01/tier1.py",
+  "m01/trial_log_v23.py",
+  "m01/unlock_dryrun.py",
+  "m01/unlock_verify.py",
+  "m01/verdict.py",
+  "m01/wolf_ref_diff.py"
+ ]
+}

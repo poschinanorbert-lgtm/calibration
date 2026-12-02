@@ -710,3 +710,6 @@ SOME SUITE FAILED
 
 # t174u/t175u guarded run via run_tests.bat (every suite through 'python -m bsd.guarded_run --db-copy'; venv python), 2026-12-02 15:47-15:51 Europe/Bucharest
 # bsd.test_bsd 141 OK. 16 of 17 main targets + test_draft_v15 OK. Only failure: m01.test_m01.test_repo_flag_absent (owner's committed decisions/UNFREEZE_M1.flag, t138u; pre-existing, unchanged). No DB write; trial_log stays 657.
+
+# t177u guarded run via run_tests.bat (every suite through 'python -m bsd.guarded_run --db-copy'; venv python), 2026-12-02 17:13-17:20 Europe/Bucharest
+# bsd.test_bsd 148 OK. 16 of 17 main targets + test_draft_v15 OK. Only failure: m01.test_m01.test_repo_flag_absent (owner's committed decisions/UNFREEZE_M1.flag, t138u; pre-existing, unchanged). No DB write; trial_log stays 657. No data run, no trial 658, no new flag.

@@ -1,6 +1,6 @@
 """Claim form (pydantic v2, MIT). Thin glue: the library does the type/enum/length checks; the cross-field rules
 below are the project's own governance rules (PLAN_DELTA_v2 s3-4; these rules are Claude's recommendations relayed t161u-t167u, not owner decisions).
-This version can NOT express a frozen claim: status 'frozen' is rejected (freeze is one-way and needs the owner's go)."""
+A claim may be frozen only with a complete freeze record (owner_approved, approved_by, frozen_at, record_path). Freeze is one-way and needs the owner's explicit go (t177u: T11 threshold, then the Buffett card). File sha256s live in the governance record, not inside the YAML (so the file is not hashing itself)."""
 from __future__ import annotations
 import re
 from bsd import tricks as TK
@@ -15,7 +15,7 @@ TestabilityClass = Literal["fully_testable", "partly_testable", "untestable"]
 DataFidelity = Literal["exact", "close_substitute", "substitute", "none"]
 VerdictCeiling = Literal["full", "substitute_data_cap", "descriptive_only", "none"]
 MatchLevel = Literal["exact", "adapted", "partial", "mapping_not_equivalent", "none"]
-Status = Literal["draft", "draft_linked"]       # 'frozen' deliberately absent
+Status = Literal["draft", "draft_linked", "frozen"]
 TrickStatus = Literal["not_assessable", "detected", "not_detected"]
 # Fixed order, no ad-hoc picks (owner t174u/t175u). claimant_quote first; then buy-and-hold of the traded asset
 # for single-asset timing; then T-bills for multi-asset/absolute claims; none = descriptive, no comparison.
@@ -455,10 +455,31 @@ class DataMap(M):
         return self
 
 
+class FreezeRecord(M):
+    """Owner's one-way freeze of this claim form. File hashes are in record_path, checked by bsd.freeze / bsd.check."""
+    owner_approved: Literal[True]
+    approved_by: str
+    frozen_at: str                       # e.g. 2026-12-02 17:06 Europe/Bucharest
+    record_path: str                     # governance record with yaml_sha256 and card_sha256
+    yaml_path: str
+    card_path: str
+
+    @model_validator(mode="after")
+    def _r(self):
+        if not self.approved_by.strip():
+            raise ValueError("freeze record needs approved_by")
+        if "Europe/Bucharest" not in self.frozen_at:
+            raise ValueError("frozen_at must be a clock time in Europe/Bucharest")
+        if not self.record_path or not self.yaml_path or not self.card_path:
+            raise ValueError("freeze record needs record_path, yaml_path and card_path")
+        return self
+
+
 class Claim(M):
     schema_version: Literal["bsd-claim-0.1"] = SCHEMA_VERSION
     claim_id: str
     status: Status
+    freeze: Optional[FreezeRecord] = None
     who: Who
     when: When
     sources: list[Source] = Field(min_length=1)
@@ -506,9 +527,16 @@ class Claim(M):
             for qid in ct.trigger_quote_ids:
                 if qid not in qids:
                     raise ValueError("candidate tag %s: unknown trigger quote %s" % (ct.trick_id, qid))
+            if ct.threshold_frozen and not getattr(TK, ct.trick_id + "_FROZEN", False):
+                raise ValueError("candidate tag %s: the threshold is not frozen in bsd/tricks.py (owner approved T11 only, t177u)" % ct.trick_id)
         for tr in self.tricks:
             if tr.status != "not_assessable" and tr.id not in frozen_tags:
                 raise ValueError("trick %s: a tag needs a trigger quote and a threshold frozen before data" % tr.id)
+        if self.status == "frozen":
+            if self.freeze is None:
+                raise ValueError("status frozen needs a freeze record (owner_approved, approved_by, frozen_at, record_path)")
+        elif self.freeze is not None:
+            raise ValueError("a freeze record is only allowed when status is frozen")
         if not any(q.role == "rule" for q in self.quotes):
             raise ValueError("at least one quote with role 'rule' is required")
         if [t.id for t in self.tricks] != list(TRICKS):

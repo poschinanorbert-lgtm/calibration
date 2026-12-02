@@ -2,7 +2,7 @@
 provenance hashes. Exit code 0 only if everything passes. Reads files; writes nothing; no DB; no market data."""
 import os, sys
 from bsd.schema import load_claim
-from bsd import quotes as Q
+from bsd import quotes as Q, freeze as FZ
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -24,6 +24,10 @@ def run(path, base=BASE):
         problems.append(msg)
     for m in Q.verify_provenance(c, base):
         print("  provenance: FAIL", m); problems.append(m)
+    for m in FZ.verify_claim_freeze(c, path, base):
+        print("  freeze: FAIL", m); problems.append(m)
+    if c.status == "frozen" and not any(x.startswith("freeze") or "sha256 mismatch" in x or "freeze record" in x for x in problems):
+        print("  freeze: OK (YAML and card sha256 match the governance record)")
     print("claim %s status=%s: %s" % (c.claim_id, c.status, "ALL CHECKS PASSED" if not problems else "%d PROBLEM(S)" % len(problems)))
     return problems
 

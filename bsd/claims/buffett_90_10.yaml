@@ -4,7 +4,14 @@
 # split testable/untestable, fix proxy/rebalance/cost/window before any data run. None of them is one-way.
 schema_version: bsd-claim-0.1
 claim_id: buffett_2013_ninety_ten_trust_advice
-status: draft
+status: frozen
+freeze:
+  owner_approved: true
+  approved_by: t177u
+  frozen_at: "2026-12-02 17:07 Europe/Bucharest"
+  record_path: bsd/frozen/buffett_90_10_t177u.json
+  yaml_path: bsd/claims/buffett_90_10.yaml
+  card_path: bsd/CLAIM_CARD_buffett.md
 who:
   name: Warren E. Buffett
   role: "Chairman of the Board of Berkshire Hathaway (signs the letter as such)"
@@ -152,7 +159,7 @@ tricks:
   - {id: T8, name: missing_denominator, status: not_assessable, not_checked_reason: "no pre-registered test and no frozen threshold"}
   - {id: T9, name: wrong_benchmark, status: not_assessable, not_checked_reason: "no structural mismatch is on this form; the Ken French series is a same-class proxy recorded in data_notes (proxy_status: unverified_in_repo), not a T9 trigger; P2 has no benchmark, so a wrong-benchmark test is not run"}
   - {id: T10, name: leverage_as_skill, status: not_assessable, not_checked_reason: "no pre-registered test and no frozen threshold"}
-  - {id: T11, name: small_sample, status: not_assessable, not_checked_reason: "threshold not frozen (draft would fire: 6 traded December rebalances and 82 months, both below the draft floors)"}
+  - {id: T11, name: small_sample, status: detected, test_ref: "bsd.test_bsd.TestBuffettT11Calendar.test_t11_is_detected_from_the_calendar_count", numbers: "6 traded December rebalances, 82 months (periodic)"}
   - {id: T12, name: regime_dependence, status: not_assessable, not_checked_reason: "no benchmark (descriptive card; the dSR sign-flip rule needs a benchmark). No descriptive substitute is used (owner t174u/t175u)."}
   - {id: T13, name: unverifiable_proof, status: not_assessable, not_checked_reason: "no pre-registered test and no frozen threshold"}
 provenance:
@@ -219,7 +226,7 @@ design:
   holm_family_id: null
   holm_family_size: null
   holm_note: "Not in any hypothesis Holm family: holm_family 'descriptive_only', exclude_from_holm true (owner t172u). The run tests no hypothesis and computes no p-value, so there is nothing to correct, and it must never enter a hypothesis Holm/DSR denominator. If the owner later defines a P2 benchmark, that hypothesis test gets its own family id and M fixed before any data [PROPOSAL: family 'claims_allocation_v1']."
-  data_run_gate: "A data run is a new purpose in the one-run unlock ledger: it needs a flag made by the owner and a new analysis commit. This draft creates no flag. Freezing this form is one-way and also needs the owner's explicit go."
+  data_run_gate: "The form is frozen (t177u). A data run is a new purpose in the one-run unlock ledger: it still needs a flag made by the owner and a new analysis commit. This freeze creates no flag, writes no trial, and runs no market data."
 candidate_tags:
   - trick_id: T9
     trigger_quote_ids: [b1, b2]
@@ -234,15 +241,13 @@ candidate_tags:
     proposal: "Keep T9 reserved for structural mismatches. Tracking difference of the Ken French proxy is a data note (proxy_status: unverified_in_repo), to be measured once S&P 500 total-return data is ingested."
   - trick_id: T11
     trigger_quote_ids: [b2]
-    threshold_frozen: false
-    draft_threshold: "Trigger if fewer than 30 independent trade/rebalance events; for active strategies also if fewer than 120 months. Periodic strategies with fewer than 30 rebalances trigger on the event count (tools: bsd/tricks.py T11)."
-    draft_origin: "Claude/Gemini recommendation relayed t172u; not frozen"
+    threshold_frozen: true
+    threshold: "Trigger if fewer than 30 independent trade/rebalance events; for active strategies also if fewer than 120 months. Periodic strategies trigger on the event count only. Frozen t177u; sha256 9005fb1daedd7fba91912fa849425ddb28d1f71bd8ecbec006d6e7017c0ef016 (bsd/frozen/T11_t177u.json)."
+    draft_origin: "Frozen t177u (was a draft from t172u)"
     evaluable_from_form: true
     would_trigger_now: true
-    evidence: "Calendar count for 2014-03..2020-12: 7 December month-ends, 6 traded (the 2020-12 close is not traded), plus 1 first purchase: far below 30. The window is also 82 months, below 120."
-    missing:
-      - "Owner's approval to freeze 30 events / 120 months"
-    proposal: "[PROPOSAL] Freeze as drafted. Note: the '< 120 months for periodic strategies with < 30 rebalances' clause adds nothing beyond '< 30 events'."
+    evidence: "Calendar count for 2014-03..2020-12: 7 December month-ends, 6 traded (the 2020-12 close is not traded), plus 1 first purchase: far below 30. The window is 82 months. t11_triggers(6, 82, 'periodic') is true. No returns were used."
+    proposal: "Applied as DETECTED from the calendar count (6 traded rebalances, 82 months). No data run."
 not_tested:
   - "P2: superiority over high-fee managers (no benchmark; untestable)"
   - "P3: the trust's future results (a forecast)"

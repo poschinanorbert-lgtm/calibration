@@ -1,5 +1,6 @@
 # Claim card: buffett_2013_ninety_ten_trust_advice
-**DRAFT. NOT FROZEN. Status: draft.** Nothing on this card was tested now: 0 new trials, no backtest, no database write.
+**FROZEN.** Status: frozen. Owner-approved one-way freeze: t177u at 2026-12-02 17:07 Europe/Bucharest. Record: bsd/frozen/buffett_90_10_t177u.json.
+Nothing on this card was tested as a data run: 0 new trials, no backtest, no database write. A data run still needs a separate owner flag (not created by this freeze).
 
 ## Who said it, and when
 Warren E. Buffett (Chairman of the Board of Berkshire Hathaway (signs the letter as such)). Berkshire Hathaway 2013 annual letter to shareholders, dated February 28, 2014. Version we hold: 2013ltr.pdf from berkshirehathaway.com (23 pages in the text extraction).
@@ -71,11 +72,11 @@ Sensitivity rows under the primary run (not trials, no headline verdicts):
 - Descriptive-only long window (all history to 2020-12)
 
 Holm family: none (size M = n/a). Not in any hypothesis Holm family: holm_family 'descriptive_only', exclude_from_holm true (owner t172u). The run tests no hypothesis and computes no p-value, so there is nothing to correct, and it must never enter a hypothesis Holm/DSR denominator. If the owner later defines a P2 benchmark, that hypothesis test gets its own family id and M fixed before any data [PROPOSAL: family 'claims_allocation_v1'].
-Gate before any data run: A data run is a new purpose in the one-run unlock ledger: it needs a flag made by the owner and a new analysis commit. This draft creates no flag. Freezing this form is one-way and also needs the owner's explicit go.
+Gate before any data run: The form is frozen (t177u). A data run is a new purpose in the one-run unlock ledger: it still needs a flag made by the owner and a new analysis commit. This freeze creates no flag, writes no trial, and runs no market data.
 
 ## Candidate trick tags (NOT tags: thresholds are not frozen, nothing is assessed)
 - T9 wrong_benchmark: trigger quote(s) b1, b2. Threshold frozen: NO. Draft rule [PROPOSAL, not frozen]: Trigger only on a structural mismatch: leveraged vs unleveraged, total-return vs price-only, risky asset vs cash/T-bills, or wrong asset class (tools: bsd/tricks.py T9). A same-class proxy (Ken French all-US stocks vs an S&P 500 fund) is not a T9 trigger. Would the draft fire now? no (The equity sleeve is a same-class total-return proxy (Ken French Mkt-RF + RF vs the S&P 500 fund in b1). t9_triggers('same_class_proxy') is false. No structural mismatch is on this form. P2 names no benchmark (b2), so no wrong-benchmark test is run.) Missing before a freeze: Owner's approval to freeze the structural-mismatch list. Note: Keep T9 reserved for structural mismatches. Tracking difference of the Ken French proxy is a data note (proxy_status: unverified_in_repo), to be measured once S&P 500 total-return data is ingested.
-- T11 small_sample: trigger quote(s) b2. Threshold frozen: NO. Draft rule [PROPOSAL, not frozen]: Trigger if fewer than 30 independent trade/rebalance events; for active strategies also if fewer than 120 months. Periodic strategies with fewer than 30 rebalances trigger on the event count (tools: bsd/tricks.py T11). Would the draft fire now? YES (Calendar count for 2014-03..2020-12: 7 December month-ends, 6 traded (the 2020-12 close is not traded), plus 1 first purchase: far below 30. The window is also 82 months, below 120.) Missing before a freeze: Owner's approval to freeze 30 events / 120 months. Note: [PROPOSAL] Freeze as drafted. Note: the '< 120 months for periodic strategies with < 30 rebalances' clause adds nothing beyond '< 30 events'.
+- T11 small_sample: trigger quote(s) b2. Threshold frozen: yes. Frozen rule: Trigger if fewer than 30 independent trade/rebalance events; for active strategies also if fewer than 120 months. Periodic strategies trigger on the event count only. Frozen t177u; sha256 9005fb1daedd7fba91912fa849425ddb28d1f71bd8ecbec006d6e7017c0ef016 (bsd/frozen/T11_t177u.json). Would it fire now? YES (Calendar count for 2014-03..2020-12: 7 December month-ends, 6 traded (the 2020-12 close is not traded), plus 1 first purchase: far below 30. The window is 82 months. t11_triggers(6, 82, 'periodic') is true. No returns were used.) Note: Applied as DETECTED from the calendar count (6 traded rebalances, 82 months). No data run.
 
 ## Data fit
 Claimant data: A trust that would hold a low-cost S&P 500 index fund (Vanguard suggested) and short-term US government bonds.
@@ -105,10 +106,10 @@ Every applicable trick is listed. Silence never reads as clearance. A tag only b
 - T8 missing_denominator: NOT CHECKED: no pre-registered test and no frozen threshold
 - T9 wrong_benchmark: NOT CHECKED: no structural mismatch is on this form; the Ken French series is a same-class proxy recorded in data_notes (proxy_status: unverified_in_repo), not a T9 trigger; P2 has no benchmark, so a wrong-benchmark test is not run
 - T10 leverage_as_skill: NOT CHECKED: no pre-registered test and no frozen threshold
-- T11 small_sample: NOT CHECKED: threshold not frozen (draft would fire: 6 traded December rebalances and 82 months, both below the draft floors)
+- T11 small_sample: DETECTED (6 traded December rebalances, 82 months (periodic))
 - T12 regime_dependence: NOT CHECKED: no benchmark (descriptive card; the dSR sign-flip rule needs a benchmark). No descriptive substitute is used (owner t174u/t175u).
 - T13 unverifiable_proof: NOT CHECKED: no pre-registered test and no frozen threshold
 
-## If the owner freezes this claim
-Locked (one-way): the exact quotes above, the reading chosen for each unclear point (B1-B6), the benchmark, the cost model, the data scope (through 2020-12), the link decision and the list of caveats. Any later change counts as a change to a frozen rule and needs the owner's go.
+## This claim is frozen
+Locked (one-way, t177u at 2026-12-02 17:07 Europe/Bucharest): the exact quotes above, the reading chosen for each unclear point (B1-B6), the benchmark, the cost model, the data scope (through 2020-12), the link decision, the list of caveats, the test design, and the trick statuses as printed. A later edit of the YAML or the card fails the hash check. A data run is a separate step and was not approved.
 

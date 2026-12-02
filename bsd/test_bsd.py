@@ -3,7 +3,7 @@ Synthetic sources live in temp dirs. A few tests read the real Faber files (all 
 import copy, datetime, difflib, hashlib, json, os, re, sqlite3, tempfile, unittest
 import yaml
 from pydantic import ValidationError
-from bsd import quotes as Q, schema as S, card as CARD, check as CHECK, dbguard, dbfingerprint as FP, tricks as TK
+from bsd import quotes as Q, schema as S, card as CARD, check as CHECK, dbguard, dbfingerprint as FP, tricks as TK, freeze as FZ
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FABER = os.path.join(BASE, "bsd", "claims", "faber_10m_sma_timing.yaml")
@@ -60,7 +60,7 @@ class TestSchemaRules(unittest.TestCase):
             self.assertIn(msg, str(cm.exception))
 
     def test_frozen_status_is_rejected(self):
-        self.bad(lambda d: d.update(status="frozen"))
+        self.bad(lambda d: d.update(status="frozen"), "freeze record")
 
     def test_partial_match_cannot_inherit(self):
         self.bad(lambda d: d["rule_link"].update(match_level="partial"), "may NOT inherit")
@@ -100,10 +100,10 @@ class TestSchemaRules(unittest.TestCase):
         self.bad(lambda d: d["tricks"][0].update(status="detected"), "test_ref")
         # a named test alone is no longer enough (pt169u): the threshold must also be frozen before data
         self.bad(lambda d: d["tricks"][0].update(status="detected", test_ref="T1_test_v1", numbers="n=156 (synthetic)"), "threshold frozen before data")
-        d = raw(); d["tricks"][0].update(status="detected", test_ref="T1_test_v1", numbers="n=156 (synthetic)")
-        d["candidate_tags"] = [{"trick_id": "T1", "trigger_quote_ids": ["q11"], "threshold_frozen": True,
-                                "threshold": "made-up test threshold", "proposal": "test only"}]
-        S.Claim.model_validate(d)                                   # allowed: trigger quote + frozen threshold + test
+        d = raw(); d["tricks"][10].update(status="detected", test_ref="T11_test_v1", numbers="6 events (synthetic)")
+        d["candidate_tags"] = [{"trick_id": "T11", "trigger_quote_ids": ["q11"], "threshold_frozen": True,
+                                "threshold": "30 events / 120 months", "proposal": "test only"}]
+        S.Claim.model_validate(d)                                   # allowed: trigger quote + frozen T11 threshold + test
 
     def test_ambiguity_limits(self):
         def m(d): d["ambiguities"][0]["readings"].append({"id": "r4", "text": "x"}); d["ambiguities"][0]["readings"].append({"id": "r5", "text": "y"})
@@ -523,8 +523,11 @@ class TestRealBuffett(unittest.TestCase):
         self.assertEqual(len(res), 7)
         self.assertTrue(all(r.ok for r in res))
 
-    def test_is_a_draft_with_nothing_inherited(self):
-        self.assertEqual(self.c.status, "draft")
+    def test_is_frozen_with_nothing_inherited(self):
+        self.assertEqual(self.c.status, "frozen")
+        self.assertTrue(self.c.freeze.owner_approved)
+        self.assertEqual(self.c.freeze.approved_by, "t177u")
+        self.assertIn("Europe/Bucharest", self.c.freeze.frozen_at)
         self.assertIsNone(self.c.inherited_result)
         self.assertEqual(self.c.rule_link.match_level, "none")
         self.assertFalse(self.c.rule_link.reuse_verdict_allowed)
@@ -534,7 +537,9 @@ class TestRealBuffett(unittest.TestCase):
             on_disk = f.read().replace("\r\n", "\n")
         t = CARD.render(self.c, BASE)
         self.assertEqual(on_disk.rstrip("\n"), t.rstrip("\n"))
-        self.assertIn("**UNTESTED.**", t); self.assertIn("NO returns", t); self.assertIn("NOT FROZEN", t)
+        self.assertIn("**UNTESTED.**", t); self.assertIn("NO returns", t); self.assertIn("**FROZEN.**", t)
+        self.assertNotIn("**DRAFT. NOT FROZEN.", t)
+        self.assertIn("t177u", t)
 
     def test_testable_and_untestable_split(self):
         kinds = {p.id: p.testability for p in self.c.parts}
@@ -572,12 +577,13 @@ class TestRealBuffett(unittest.TestCase):
         self.assertIn("NOT a debunking test", d.purpose_note)
         self.assertIn("owner", d.data_run_gate)
 
-    def test_candidate_tags_are_not_frozen_and_list_what_is_missing(self):
+    def test_candidate_tags_t11_is_frozen_t9_is_not(self):
         tags = {ct.trick_id: ct for ct in self.c.candidate_tags}
         self.assertEqual(sorted(tags), ["T11", "T9"])
-        for ct in tags.values():
-            self.assertFalse(ct.threshold_frozen); self.assertTrue(ct.missing); self.assertTrue(ct.draft_threshold)
-        self.assertEqual([t.status for t in self.c.tricks], ["not_assessable"] * 13)
+        self.assertFalse(tags["T9"].threshold_frozen); self.assertTrue(tags["T9"].missing)
+        self.assertTrue(tags["T11"].threshold_frozen); self.assertTrue(tags["T11"].threshold)
+        self.assertEqual(next(t.status for t in self.c.tricks if t.id == "T11"), "detected")
+        self.assertEqual([t.status for t in self.c.tricks if t.id != "T11"], ["not_assessable"] * 12)
 
     def test_cost_model_matches_the_project_constants(self):
         self.assertEqual(self.c.cost_model.multiples, [1, 2, 4])
@@ -637,6 +643,7 @@ class TestDesignAndTagRules(unittest.TestCase):
 
     def test_no_tag_without_a_frozen_threshold(self):
         def m(d):
+            d["candidate_tags"][1].update(threshold_frozen=False, threshold=None, missing=["x"])
             d["tricks"][10].update(status="detected", test_ref="T11_nmin_test", numbers="6 rebalances")
         self.bad(m, "threshold frozen before data")
 
@@ -913,8 +920,10 @@ class TestBuffettThresholdsAndPlan(unittest.TestCase):
         self.assertIn("no benchmark", t12.not_checked_reason)
         self.assertGreaterEqual(d.months, TK.T12["min_months"])
         self.assertIsNotNone(TK.t12_halves(d.window_start, d.window_end))
-        for t in tags.values():
-            self.assertFalse(t.threshold_frozen)
+        self.assertFalse(tags["T9"].threshold_frozen)
+        self.assertTrue(tags["T11"].threshold_frozen)
+        t11 = next(x for x in self.c.tricks if x.id == "T11")
+        self.assertEqual(t11.status, "detected")
 
     def test_t9_trigger_quote_names_the_sp500_instrument(self):
         t9 = next(t for t in self.c.candidate_tags if t.trick_id == "T9")
@@ -1100,6 +1109,79 @@ class TestRendererAndHierarchy(unittest.TestCase):
         with self.assertRaises(ValidationError) as cm:
             S.Claim.model_validate(d)
         self.assertIn("data_notes", str(cm.exception))
+
+
+
+
+class TestBuffettT11Calendar(unittest.TestCase):
+    """Pre-registered test for Buffett T11. Calendar counts only; no returns, no database, no data run."""
+    def test_t11_is_detected_from_the_calendar_count(self):
+        c = S.load_claim(BUFFETT)
+        d = c.design
+        self.assertEqual((d.rebalance_events_calendar, d.rebalance_events_executed, d.months), (7, 6, 82))
+        self.assertTrue(TK.t11_triggers(d.rebalance_events_executed, d.months, "periodic"))
+        t11 = next(x for x in c.tricks if x.id == "T11")
+        self.assertEqual(t11.status, "detected")
+        self.assertIn("6 traded December rebalances", t11.numbers)
+        self.assertIn("82 months", t11.numbers)
+        self.assertEqual(t11.test_ref, "bsd.test_bsd.TestBuffettT11Calendar.test_t11_is_detected_from_the_calendar_count")
+        self.assertIn("- T11 small_sample: DETECTED (6 traded December rebalances, 82 months (periodic))", CARD.render(c, BASE))
+
+
+class TestBuffettFreeze(unittest.TestCase):
+    """The Buffett YAML and card are frozen (t177u). Later edits must fail the hash check."""
+    YAML_SHA = "b5fecb3a5a0a60b0eb8ca92d307a94a4f024f9e3f664668b45cf94d14c512e6a"
+    CARD_SHA = "6c75cf6b9fa1fd44a3b9ae1f118ea7452e68ae3a927ff9b90b0497428110fb89"
+
+    def test_hashes_match_the_governance_record_and_the_second_pin(self):
+        c = S.load_claim(BUFFETT)
+        self.assertEqual(CHECK.run(BUFFETT, BASE), [])
+        self.assertEqual(FZ.verify_claim_freeze(c, BUFFETT, BASE), [])
+        self.assertEqual(FZ.sha256_file(BUFFETT), self.YAML_SHA)
+        self.assertEqual(FZ.sha256_file(BUFFETT_CARD), self.CARD_SHA)
+        with open(os.path.join(BASE, c.freeze.record_path), encoding="utf-8") as f:
+            rec = json.load(f)
+        self.assertEqual(rec["yaml_sha256"], self.YAML_SHA)
+        self.assertEqual(rec["card_sha256"], self.CARD_SHA)
+        self.assertEqual(rec["approved_by"], "t177u")
+        self.assertTrue(rec["owner_approved"])
+        self.assertEqual(rec["t11_sha256"], TK.T11_SHA256)
+
+    def test_editing_the_frozen_yaml_or_card_fails_the_hash_check(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            for rel in ("bsd/claims/buffett_90_10.yaml", "bsd/CLAIM_CARD_buffett.md", "bsd/frozen/buffett_90_10_t177u.json"):
+                dest = os.path.join(tmp, *rel.split("/"))
+                os.makedirs(os.path.dirname(dest), exist_ok=True)
+                with open(os.path.join(BASE, rel), "rb") as f: data = f.read()
+                if rel.endswith(".yaml"):
+                    data = data + b"\n# later edit\n"
+                open(dest, "wb").write(data)
+            c = S.load_claim(os.path.join(tmp, "bsd", "claims", "buffett_90_10.yaml"))
+            problems = FZ.verify_claim_freeze(c, os.path.join(tmp, "bsd", "claims", "buffett_90_10.yaml"), tmp)
+            self.assertTrue(any("YAML sha256 mismatch" in p for p in problems), problems)
+            # card edit
+            with open(os.path.join(tmp, "bsd", "claims", "buffett_90_10.yaml"), "wb") as f:
+                f.write(open(os.path.join(BASE, "bsd", "claims", "buffett_90_10.yaml"), "rb").read())
+            with open(os.path.join(tmp, "bsd", "CLAIM_CARD_buffett.md"), "ab") as f:
+                f.write(b"\n# later edit\n")
+            c = S.load_claim(os.path.join(tmp, "bsd", "claims", "buffett_90_10.yaml"))
+            problems = FZ.verify_claim_freeze(c, os.path.join(tmp, "bsd", "claims", "buffett_90_10.yaml"), tmp)
+            self.assertTrue(any("card sha256 mismatch" in p for p in problems), problems)
+
+    def test_an_unfrozen_trick_cannot_be_marked_threshold_frozen(self):
+        with open(BUFFETT, encoding="utf-8") as f:
+            d = yaml.safe_load(f)
+        d["candidate_tags"][0].update(threshold_frozen=True, threshold="made-up T9 freeze")
+        with self.assertRaises(ValidationError) as cm:
+            S.Claim.model_validate(d)
+        self.assertIn("not frozen in bsd/tricks.py", str(cm.exception))
+
+    def test_faber_and_fw_are_not_frozen(self):
+        self.assertEqual(S.load_claim(FABER).status, "draft_linked")
+        self.assertIsNone(S.load_claim(FABER).freeze)
+        self.assertEqual(S.load_claim(FW).status, "draft")
+        self.assertIn("NOT FROZEN", CARD.render(S.load_claim(FABER), BASE))
+        self.assertIn("NOT FROZEN", CARD.render(S.load_claim(FW), BASE))
 
 
 class TestRunTestsBat(unittest.TestCase):

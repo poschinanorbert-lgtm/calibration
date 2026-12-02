@@ -43,9 +43,15 @@ def render(claim, base=BASE) -> str:
     c, L = claim, []
     res = {r.quote_id: r for r in Q.verify_quotes(c, base)}
     ir, rl = c.inherited_result, c.rule_link
-    L += ["# Claim card: %s" % c.claim_id,
-          "**DRAFT. NOT FROZEN. Status: %s.** Nothing on this card was tested now: 0 new trials, no backtest, no database write." % c.status, "",
-          "## Who said it, and when",
+    if c.status == "frozen":
+        fr = c.freeze
+        L += ["# Claim card: %s" % c.claim_id,
+              "**FROZEN.** Status: frozen. Owner-approved one-way freeze: %s at %s. Record: %s." % (fr.approved_by, fr.frozen_at, fr.record_path),
+              "Nothing on this card was tested as a data run: 0 new trials, no backtest, no database write. A data run still needs a separate owner flag (not created by this freeze).", ""]
+    else:
+        L += ["# Claim card: %s" % c.claim_id,
+              "**DRAFT. NOT FROZEN. Status: %s.** Nothing on this card was tested now: 0 new trials, no backtest, no database write." % c.status, ""]
+    L += ["## Who said it, and when",
           "%s (%s). %s. Version we hold: %s." % (c.who.name, c.who.role, c.when.published, c.when.version_used), ""]
     L += ["## What was said (exact words, checked against the stored text)"]
     for q in c.quotes:
@@ -125,10 +131,17 @@ def render(claim, base=BASE) -> str:
     if c.candidate_tags:
         L += ["", "## Candidate trick tags (NOT tags: thresholds are not frozen, nothing is assessed)"]
         for ct in c.candidate_tags:
-            L.append("- %s %s: trigger quote(s) %s. Threshold frozen: %s. Draft rule [PROPOSAL, not frozen]: %s Would the draft fire now? %s%s Missing before a freeze: %s. Note: %s" % (
-                ct.trick_id, TRICKS[ct.trick_id], ", ".join(ct.trigger_quote_ids), "yes" if ct.threshold_frozen else "NO",
-                ct.draft_threshold or "none yet.", {True: "YES", False: "no", None: "cannot be decided without returns"}[ct.would_trigger_now],
-                (" (" + ct.evidence + ")") if ct.evidence else "", "; ".join(ct.missing) if ct.missing else "nothing", ct.proposal))
+            fire = {True: "YES", False: "no", None: "cannot be decided without returns"}[ct.would_trigger_now]
+            ev = (" (" + ct.evidence + ")") if ct.evidence else ""
+            if ct.threshold_frozen:
+                L.append("- %s %s: trigger quote(s) %s. Threshold frozen: yes. Frozen rule: %s Would it fire now? %s%s Note: %s" % (
+                    ct.trick_id, TRICKS[ct.trick_id], ", ".join(ct.trigger_quote_ids),
+                    ct.threshold or "missing.", fire, ev, ct.proposal))
+            else:
+                L.append("- %s %s: trigger quote(s) %s. Threshold frozen: NO. Draft rule [PROPOSAL, not frozen]: %s Would the draft fire now? %s%s Missing before a freeze: %s. Note: %s" % (
+                    ct.trick_id, TRICKS[ct.trick_id], ", ".join(ct.trigger_quote_ids),
+                    ct.draft_threshold or "none yet.", fire, ev,
+                    "; ".join(ct.missing) if ct.missing else "nothing", ct.proposal))
     L += ["", "## Data fit", "Claimant data: %s" % c.data_map.claimant_universe, "Our data: %s" % c.data_map.our_data,
           "Fit: **%s**. %s" % (c.data_map.fit, c.data_map.fit_note)]
     if c.data_map.proxy_status:
@@ -140,9 +153,15 @@ def render(claim, base=BASE) -> str:
     L += ["", "## Tricks checklist (T1-T13)",
           "Every applicable trick is listed. Silence never reads as clearance. A tag only becomes DETECTED or NOT DETECTED after a frozen threshold and a pre-registered test."]
     L += render_tricks(c)
-    L += ["",
-          "## If the owner freezes this claim",
-          "Locked (one-way): the exact quotes above, the reading chosen for each unclear point (%s), the benchmark, the cost model, the data scope (through %s), the link decision and the list of caveats. Any later change counts as a change to a frozen rule and needs the owner's go." % ("%s-%s" % (c.ambiguities[0].id, c.ambiguities[-1].id), c.data_map.data_end), ""]
+    if c.status == "frozen":
+        L += ["",
+              "## This claim is frozen",
+              "Locked (one-way, %s at %s): the exact quotes above, the reading chosen for each unclear point (%s), the benchmark, the cost model, the data scope (through %s), the link decision, the list of caveats, the test design, and the trick statuses as printed. A later edit of the YAML or the card fails the hash check. A data run is a separate step and was not approved." % (
+                  c.freeze.approved_by, c.freeze.frozen_at, "%s-%s" % (c.ambiguities[0].id, c.ambiguities[-1].id), c.data_map.data_end), ""]
+    else:
+        L += ["",
+              "## If the owner freezes this claim",
+              "Locked (one-way): the exact quotes above, the reading chosen for each unclear point (%s), the benchmark, the cost model, the data scope (through %s), the link decision and the list of caveats. Any later change counts as a change to a frozen rule and needs the owner's go." % ("%s-%s" % (c.ambiguities[0].id, c.ambiguities[-1].id), c.data_map.data_end), ""]
     return "\n".join(L)
 
 

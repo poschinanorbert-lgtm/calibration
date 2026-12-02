@@ -1,0 +1,13 @@
+{
+  "approved_by": "t177u",
+  "card_path": "bsd/CLAIM_CARD_buffett.md",
+  "card_sha256": "6c75cf6b9fa1fd44a3b9ae1f118ea7452e68ae3a927ff9b90b0497428110fb89",
+  "claim_id": "buffett_2013_ninety_ten_trust_advice",
+  "frozen_at": "2026-12-02 17:07 Europe/Bucharest",
+  "note": "Owner t177u: freeze T11 first, then the Buffett card. T11 DETECTED from the calendar (6 traded December rebalances, 82 months). No data run, no trial 658, no flag.",
+  "one_way": true,
+  "owner_approved": true,
+  "t11_sha256": "9005fb1daedd7fba91912fa849425ddb28d1f71bd8ecbec006d6e7017c0ef016",
+  "yaml_path": "bsd/claims/buffett_90_10.yaml",
+  "yaml_sha256": "b5fecb3a5a0a60b0eb8ca92d307a94a4f024f9e3f664668b45cf94d14c512e6a"
+}
