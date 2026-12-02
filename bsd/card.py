@@ -22,9 +22,16 @@ def render(claim, base=BASE) -> str:
     L += ["## What was said (exact words, checked against the stored text)"]
     for q in c.quotes:
         r = res[q.id]
-        L.append('- [%s] "%s" (%s, page %s) - %s' % (q.id, q.text, q.role, q.pdf_page, "verified verbatim" if r.ok else "NOT VERIFIED: " + r.reason))
+        where = ("at %s" % q.timestamp) if q.timestamp else ("page %s" % q.pdf_page)
+        L.append('- [%s] "%s" (%s, %s) - %s' % (q.id, q.text, q.role, where, "verified verbatim" if r.ok else "NOT VERIFIED: " + r.reason))
     s = c.sources[0]
-    L += ["", "Source: %s. Stored copy sha256 %s (text %s)." % (s.url, s.pdf_sha256, s.text_sha256), ""]
+    if s.pdf_sha256:
+        L += ["", "Source: %s. Stored copy sha256 %s (text %s)." % (s.url, s.pdf_sha256, s.text_sha256), ""]
+    else:
+        L += ["", "Source: %s. Stored text sha256 %s; timing file sha256 %s." % (s.url, s.text_sha256, s.timing_sha256), ""]
+    if s.kind == "asr_captions":
+        L += ["**Warning: these words are YouTube's auto-generated captions (speech recognition), not a human transcript. "
+              "They are checked against the stored captions, NOT against the audio [UNVERIFIED against the audio].**", ""]
     L += ["## Our reading, in plain words", c.primary_reading.plain, "",
           "Asset: %s. Costs: %s" % (c.primary_reading.asset, c.cost_model.ours), "",
           "Unclear points where we had to choose (most readings the source allows are listed in the YAML):"]
@@ -37,7 +44,8 @@ def render(claim, base=BASE) -> str:
     L += ["- " + d for d in rl.differences]
     if rl.conventions_checked:
         L += ["", "Convention check against the linked rule (each one is backed by a test that runs the rule's own code on made-up numbers):"]
-        L += ["- %s: %s | rule: %s | %s" % (cv.id, "SAME" if cv.equivalent else "DIFFERENT", cv.rule_reading, cv.evidence) for cv in rl.conventions_checked]
+        L += ["- %s: %s (%s) | claim: %s | rule: %s | %s" % (cv.id, "SAME" if cv.equivalent else "DIFFERENT", cv.basis.replace("_", " "),
+                                                            cv.claim_reading, cv.rule_reading, cv.evidence) for cv in rl.conventions_checked]
     L += ["", "Decision record: %s, %s. Origin: %s. One-way step: %s." % (rl.decided_by, rl.date, rl.origin, "yes" if rl.one_way else "no")]
     if not ir:
         L += ["", "## Verdict status", "**UNTESTED.** No result is inherited: the link is '%s'." % rl.match_level]
@@ -54,14 +62,26 @@ def render(claim, base=BASE) -> str:
     if c.design:
         d = c.design
         L += ["", "## Test design, fixed before any data run (the drafter looked at NO returns)",
+              "**Purpose: %s**" % d.purpose_note,
               "- Equity sleeve: %s" % d.equity_proxy, "- Bond sleeve: %s" % d.bill_proxy, "- Weights: %s" % d.weights,
-              "- Rebalancing: %s" % d.rebalance_rule]
-        L += ["- Declared sensitivity: " + x for x in d.rebalance_sensitivities]
-        L += ["- Costs: %s" % d.cost_rule,
+              "- Dividends: %s" % d.dividend_treatment,
+              "- Rebalancing: %s" % d.rebalance_rule, "- Rebalance execution: %s" % d.rebalance_execution,
+              "- Costs: %s" % d.cost_rule, "- Fee source: %s" % d.fee_source,
               "- Primary window: %s..%s (%d months). How chosen, without data: %s" % (d.window_start, d.window_end, d.months, d.window_rule)]
         if d.descriptive_only_window:
             L.append("- Descriptive-only window: %s" % d.descriptive_only_window)
-        L += ["- Trials a data run would add: %d (%s)" % (d.planned_trials, d.trial_breakdown), "- Gate before any data run: %s" % d.data_run_gate]
+        L += ["", "Trials (n_trials = %d). Rule: %s" % (d.n_trials, d.trial_count_rule)]
+        L += ["- %s (%s): metric %s; benchmark %s; cost tier %s; window %s" % (tr.id, tr.kind, tr.metric, tr.benchmark, tr.cost_tier, tr.window) for tr in d.trials]
+        L += ["", "Sensitivity rows under the primary run (not trials, no headline verdicts):"]
+        L += ["- " + x for x in d.sensitivity_rows]
+        L += ["", "Holm family: %s (size M = %s). %s" % (d.holm_family_id or "none", d.holm_family_size if d.holm_family_size is not None else "n/a", d.holm_note),
+              "Gate before any data run: %s" % d.data_run_gate]
+    if c.candidate_tags:
+        L += ["", "## Candidate trick tags (NOT tags: thresholds are not frozen, nothing is assessed)"]
+        for ct in c.candidate_tags:
+            L.append("- %s %s: trigger quote(s) %s. Threshold frozen: %s. Missing: %s. [PROPOSAL] %s" % (
+                ct.trick_id, TRICKS[ct.trick_id], ", ".join(ct.trigger_quote_ids), "yes" if ct.threshold_frozen else "NO",
+                "; ".join(ct.missing) if ct.missing else "nothing", ct.proposal))
     L += ["", "## Data fit", "Claimant data: %s" % c.data_map.claimant_universe, "Our data: %s" % c.data_map.our_data,
           "Fit: **%s**. %s" % (c.data_map.fit, c.data_map.fit_note), "Highest verdict this data can support: %s (%s)" % (c.verdict_ceiling, c.ceiling_note),
           "", "## Not tested"]

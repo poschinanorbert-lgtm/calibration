@@ -40,3 +40,12 @@ UNVERIFIED by me. [mine] = found by Grok Bot while building this step.
 19. [Claude] Faber link: A2/A3/A4/A6 checked against m01/tier1.py by executable tests (all SAME, so the link stays 'adapted'). If the rule or a test ever
     differs, the schema forces match_level mapping_not_equivalent, reuse false, card reads UNTESTED, and nothing is re-run.
 20. [mine] Letter text for Buffett: pdfminer extraction as for Faber (same pin question as item 15).
+21. [pt169u] Legacy suite on a temp COPY: python -m bsd.guarded_run --db-copy <targets> (done; 211/212, only test_repo_flag_absent fails).
+    run_tests.bat itself still uses system python and the REAL spine.db. Owner decision: replace its body with the --db-copy call
+    (hashed file: needs an owner-approved edit + governance_hashes update), or keep running the wrapper by hand.
+22. [pt169u] Audit rows 24/23 kept and documented in bsd/AUDIT_ROWS_NOTE_20261202.md. Integrity check: python -m bsd.verify_db_integrity.
+23. [pt169u] Buffett: owner to decide (a) whether the one descriptive run TR1 gets a trial_log row (657 -> 658, outside Holm/DSR),
+    (b) the T9/T11/T12 thresholds (proposals in the YAML) before any freeze, (c) a P2 benchmark or leave P2 untestable.
+24. [pt169u] Financial Wisdom 200-day: link to rule_02 failed the gate (F5 'previous 200 days', F6 S&P 500 price vs CRSP total return).
+    Status draft, untested. Captions are auto-generated (ASR) only: owner to decide whether ASR text is acceptable as a source
+    or whether a human check against the audio is required before any freeze.

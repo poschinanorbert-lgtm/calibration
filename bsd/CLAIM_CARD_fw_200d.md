@@ -1,0 +1,76 @@
+# Claim card: financial_wisdom_2023_200d_sma
+**DRAFT. NOT FROZEN. Status: draft.** Nothing on this card was tested now: 0 new trials, no backtest, no database write.
+
+## Who said it, and when
+Financial Wisdom (YouTube channel (video 'Best Trading Indicator To Build A Strategy Upon (100 Year Back Test!)')). YouTube upload date 2023-01-06 (yt-dlp upload_date 20230106; duration 626 s). Version we hold: English auto-generated captions, 266 caption lines, fetched 2026-12-02 with youtube-transcript-api 1.2.5 (MIT).
+
+## What was said (exact words, checked against the stored text)
+- [f1] "the rule is simple buy the S P 500 Index when price crosses above the 200-day moving average and sell the position when price crosses back down below the 200-day moving average" (rule, at 1:10) - verified verbatim
+- [f2] "the red line represents the average price of the S P 500 Index from the previous 200 days" (rule, at 1:55) - verified verbatim
+- [f3] "represent periods where we would have been in cash positions only" (rule, at 2:30) - verified verbatim
+- [f4] "the results however are undeniable the equity curve from 1960 shows a rather linear increase throughout the decades" (claimed_result, at 1:33) - verified verbatim
+- [f5] "this Equity curve runs from 1960 through to 2020 turning a 100 000 investment into over 5 million but perhaps more importantly with controlled drawdown" (claimed_result, at 0:07) - verified verbatim
+- [f6] "the approach in today's video is based on the largest 500 companies in the US" (universe, at 0:52) - verified verbatim
+- [f7] "the research study was completed by Meb Faber in 2013" (context, at 0:28) - verified verbatim
+- [f8] "the frequency of Trades would have led to some small losses" (cost, at 2:13) - verified verbatim
+- [f9] "when in a cash position it is assumed that we achieved an interest rate aligned to a 90-day treasury bill" (context, at 4:39) - verified verbatim
+
+Source: https://www.youtube.com/watch?v=aenu7yUxTr8. Stored text sha256 e1742dabaeac5ed89107a26c040bf3396eda6caa50ff08bfee1c525e625219df; timing file sha256 0a40aee3dcfc9c7bbf4a6217cd559721f9ee6d7b676636651154073b95c5a488.
+
+**Warning: these words are YouTube's auto-generated captions (speech recognition), not a human transcript. They are checked against the stored captions, NOT against the audio [UNVERIFIED against the audio].**
+
+## Our reading, in plain words
+Hold the S&P 500 while its price is above its 200-day simple moving average; sell and hold cash when it falls below. The video says this avoided most big crashes since 1960 (equity curve 1960-2020).
+
+Asset: S&P 500 Index (price index, as said in f1/f2). Costs: None: nothing is run. A future test would use the project's COST_ONE_WAY 10 bps x 1/2/4.
+
+Unclear points where we had to choose (most readings the source allows are listed in the YAML):
+- F1 Is there a band around the average (e.g. BLL's 1%)? We chose: No band: any cross counts (0%). Does the source settle it? no.
+- F2 How often is the cross checked? We chose: At each daily close. Does the source settle it? no.
+- F3 When is the trade filled after a cross? We chose: At the close of the signal day. Does the source settle it? no.
+- F4 What is held when price is below the average? We chose: Cash (long or flat). Does the source settle it? yes.
+- F5 Which 200 days make up the average? We chose: The 200 closes before today ('previous 200 days'). Does the source settle it? yes.
+- F6 Which series gives the signal and the returns? We chose: S&P 500 price index (signal and returns). Does the source settle it? yes.
+
+## Link to an existing frozen result
+Linked rule: rule_02. Match level: **mapping_not_equivalent**. Reuse of its result allowed: **no**. Approved by the owner: NOT YET.
+Why: Equivalence gate failed on F5 and F6 (and the window). Per the gate: no inherited verdict, zero re-runs. Card reading: UNTESTED.
+Differences from the claim as made:
+- Average window (F5): the video's 'previous 200 days' leaves today's close out; rule_02 includes it (m01/tier1.py:30).
+- Series (F6): the video uses the S&P 500 price index; rule_02 uses the CRSP all-US-stock value-weight TOTAL-return index (m01/tier1.py:23-24, :65; SPEC_v2.3.md:65).
+- Window: the video shows 1960-2020; rule_02 was run on 1993-01..2020-12 (SPEC_v2.3.md:65).
+- Cash: the video's cash rate (90-day T-bill, said for the 10-month section, f9) vs rule_02's 1-month RF (m01/tier1.py:50).
+- Band (F1), check frequency (F2) and fill time (F3) match rule_02 ONLY under our chosen readings; the video does not state them.
+
+Convention check against the linked rule (each one is backed by a test that runs the rule's own code on made-up numbers):
+- F1: SAME (source silent reading chosen) | claim: no band (0%) | rule: raw = (index > sma): strict, band 0 (m01/tier1.py:31; SPEC_v2.3.md:65 'band 0') | m01/tier1.py:31
+- F2: SAME (source silent reading chosen) | claim: checked at each daily close | rule: T2_BLL_SMA200d is 'daily'; pos_sma(daily index, 200) (m01/tier1.py:16, :64-65) | m01/tier1.py:16,64-65
+- F3: SAME (source silent reading chosen) | claim: fill at the close of the signal day | rule: position = raw.shift(1): decided at close t, earns close t -> close t+1; no next-open fill (m01/tier1.py:32, :47-54) | m01/tier1.py:32,47-54
+- F4: SAME (source states) | claim: long or cash | rule: position is 0 or 1, cash earns RF (m01/tier1.py:31, :50) | m01/tier1.py:31,50
+- F5: DIFFERENT (source conflicts) | claim: the 200 closes BEFORE today | rule: rolling(200, min_periods=200).mean() includes today's close (m01/tier1.py:30) | m01/tier1.py:30
+- F6: DIFFERENT (source conflicts) | claim: S&P 500 price index | rule: total_index(day mkt_rf, day rf): CRSP all-US total return (m01/tier1.py:23-24, :65) | m01/tier1.py:23-24,65
+
+Decision record: Grok Bot, applying the gate the owner approved (pt169u, Gemini's constraint 3); the link itself is not owner-approved; not one-way, 2026-12-02. Origin: gemini_recommendation. One-way step: no.
+
+## Verdict status
+**UNTESTED.** No result is inherited: the link is 'mapping_not_equivalent'.
+
+## Data fit
+Claimant data: S&P 500 Index, daily, 1960-2020
+Our data: rule_02 uses Ken French DAILY Mkt-RF + RF (CRSP all-US-stock value-weight total return), pinned, 1993-01..2020-12 (SPEC_v2.3.md:65)
+Fit: **substitute**. Different index (CRSP all US stocks vs S&P 500), total return vs price index, shorter window (1993 vs 1960). Nothing after the video's date is unsealed.
+Highest verdict this data can support: substitute_data_cap (Not tested and nothing inherited: the rule_02 link failed the equivalence gate. Even a future test could only say 'holds / does not hold on the CRSP-market substitute', never 'the video's S&P 500 result verified'. All data after the video (2023-01 onward) is in the sealed years.)
+
+## Not tested
+- Everything: no inherited result (gate failed), no new run
+- The 10-month part of the video (same family as the Faber claim; de-duplicated there)
+- The opening '100,000 -> over 5 million' headline (f5): which rule it belongs to is not said
+- Anything after the video (2023-01 onward is sealed)
+
+## Tricks checklist (T1-T13)
+All 13 are `not_assessable`: a tag only changes when a pre-registered test crosses its threshold. Nothing has been run for any tag.
+T1 cherry_picked_window, T2 survivorship, T3 look_ahead, T4 hidden_costs, T5 overfit_parameters, T6 vague_wording, T7 trivially_true, T8 missing_denominator, T9 wrong_benchmark, T10 leverage_as_skill, T11 small_sample, T12 regime_dependence, T13 unverifiable_proof
+
+## If the owner freezes this claim
+Locked (one-way): the exact quotes above, the reading chosen for each unclear point (F1-F6), the benchmark, the cost model, the data scope (through 2020-12), the link decision and the list of caveats. Any later change counts as a change to a frozen rule and needs the owner's go.
+

@@ -1,0 +1,207 @@
+# DRAFT, NOT FROZEN. Status draft = a claim form only. Nothing here runs a test, adds a trial or writes a DB.
+# Source = YouTube auto-generated captions (speech recognition): the words are checked against the stored captions,
+# not against the audio. Equivalence gate vs rule_02 (Gemini's constraint 3, owner GO pt169u): any mismatch ->
+# mapping_not_equivalent, no inherited verdict, zero re-runs.
+schema_version: bsd-claim-0.1
+claim_id: financial_wisdom_2023_200d_sma
+status: draft
+who:
+  name: Financial Wisdom
+  role: "YouTube channel (video 'Best Trading Indicator To Build A Strategy Upon (100 Year Back Test!)')"
+  affiliation: null
+when:
+  published: "YouTube upload date 2023-01-06 (yt-dlp upload_date 20230106; duration 626 s)"
+  version_used: "English auto-generated captions, 266 caption lines, fetched 2026-12-02 with youtube-transcript-api 1.2.5 (MIT)"
+sources:
+  - id: S1
+    title: "Financial Wisdom - Best Trading Indicator To Build A Strategy Upon (100 Year Back Test!)"
+    url: "https://www.youtube.com/watch?v=aenu7yUxTr8"
+    text_path: bsd/sources/fw_aenu7yUxTr8_captions.txt
+    text_sha256: e1742dabaeac5ed89107a26c040bf3396eda6caa50ff08bfee1c525e625219df
+    timing_path: bsd/sources/fw_aenu7yUxTr8_captions.json
+    timing_sha256: 0a40aee3dcfc9c7bbf4a6217cd559721f9ee6d7b676636651154073b95c5a488
+    kind: asr_captions
+    extractor: "youtube-transcript-api 1.2.5 (MIT): the only caption track is 'English (auto-generated)'; one caption line per text line"
+    retrieved_utc: "2026-12-02"
+    note: "Fetched on the box, moved to loop as gzip+base64; sha256 identical on both machines. No human transcript exists on the video."
+quotes:
+  - {id: f1, source_id: S1, timestamp: "1:10", role: rule, text: "the rule is simple buy the S P 500 Index when price crosses above the 200-day moving average and sell the position when price crosses back down below the 200-day moving average"}
+  - {id: f2, source_id: S1, timestamp: "1:55", role: rule, text: "the red line represents the average price of the S P 500 Index from the previous 200 days"}
+  - {id: f3, source_id: S1, timestamp: "2:30", role: rule, text: "represent periods where we would have been in cash positions only"}
+  - {id: f4, source_id: S1, timestamp: "1:33", role: claimed_result, text: "the results however are undeniable the equity curve from 1960 shows a rather linear increase throughout the decades"}
+  - {id: f5, source_id: S1, timestamp: "0:07", role: claimed_result, text: "this Equity curve runs from 1960 through to 2020 turning a 100 000 investment into over 5 million but perhaps more importantly with controlled drawdown"}
+  - {id: f6, source_id: S1, timestamp: "0:52", role: universe, text: "the approach in today's video is based on the largest 500 companies in the US"}
+  - {id: f7, source_id: S1, timestamp: "0:28", role: context, text: "the research study was completed by Meb Faber in 2013"}
+  - {id: f8, source_id: S1, timestamp: "2:13", role: cost, text: "the frequency of Trades would have led to some small losses"}
+  - {id: f9, source_id: S1, timestamp: "4:39", role: context, text: "when in a cash position it is assumed that we achieved an interest rate aligned to a 90-day treasury bill"}
+claim_type: rule_performance
+testability_class: partly_testable
+data_fidelity: substitute
+verdict_ceiling: substitute_data_cap
+ceiling_note: "Not tested and nothing inherited: the rule_02 link failed the equivalence gate. Even a future test could only say 'holds / does not hold on the CRSP-market substitute', never 'the video's S&P 500 result verified'. All data after the video (2023-01 onward) is in the sealed years."
+primary_reading:
+  plain: "Hold the S&P 500 while its price is above its 200-day simple moving average; sell and hold cash when it falls below. The video says this avoided most big crashes since 1960 (equity curve 1960-2020)."
+  asset: "S&P 500 Index (price index, as said in f1/f2)"
+  frequency: "daily (200-day average); how often the cross is checked is not said"
+  signal: "price crosses above / below the 200-day moving average (f1); the average is of the 'previous 200 days' (f2)"
+  position_rule: "in the index while price is above the average"
+  cash_rule: "cash while below (f3); the cash rate is stated only in the 10-month section: 90-day T-bill (f9)"
+  execution: "not stated (when the trade is filled after a cross is not said)"
+  claimant_metric: "a 'rather linear' equity curve since 1960 that avoided most major crashes (f4); the opening headline 100,000 -> over 5 million 1960-2020 with controlled drawdown (f5) is not tied to one rule in the words"
+  window: "claimant: 1960-2020; post-publication (2023-01 onward): sealed"
+ambiguities:
+  - id: F1
+    question: "Is there a band around the average (e.g. BLL's 1%)?"
+    readings:
+      - {id: r1, text: "No band: any cross counts (0%)"}
+      - {id: r2, text: "A 1% band, as in Brock-Lakonishok-LeBaron's band variants"}
+    chosen: r1
+    rationale: "The video names no band; 'crosses above / below' reads as 0%."
+    stated_in_source: "no"
+  - id: F2
+    question: "How often is the cross checked?"
+    readings:
+      - {id: r1, text: "At each daily close"}
+      - {id: r2, text: "Intraday, whenever price touches the average"}
+      - {id: r3, text: "Weekly or monthly"}
+    chosen: r1
+    rationale: "A 200-day average is a daily-close construct; the video does not say."
+    stated_in_source: "no"
+  - id: F3
+    question: "When is the trade filled after a cross?"
+    readings:
+      - {id: r1, text: "At the close of the signal day"}
+      - {id: r2, text: "At the next day's open"}
+      - {id: r3, text: "At the next day's close"}
+    chosen: r1
+    rationale: "Not said for the 200-day rule. r1 is the most common backtest convention."
+    stated_in_source: "no"
+  - id: F4
+    question: "What is held when price is below the average?"
+    readings:
+      - {id: r1, text: "Cash (long or flat)"}
+      - {id: r2, text: "A short position (long or short)"}
+    chosen: r1
+    rationale: "'sell the position' (f1) and 'cash positions only' (f3)."
+    stated_in_source: "yes"
+  - id: F5
+    question: "Which 200 days make up the average?"
+    readings:
+      - {id: r1, text: "The last 200 closes including today's"}
+      - {id: r2, text: "The 200 closes before today ('previous 200 days')"}
+    chosen: r2
+    rationale: "f2 says 'the previous 200 days'. Read literally, today's close is not in the average. Auto-captions may not be word-exact."
+    stated_in_source: "yes"
+  - id: F6
+    question: "Which series gives the signal and the returns?"
+    readings:
+      - {id: r1, text: "S&P 500 price index (signal and returns)"}
+      - {id: r2, text: "S&P 500 total return index"}
+      - {id: r3, text: "Broad US market total return (CRSP)"}
+    chosen: r1
+    rationale: "f1/f2 say 'the S P 500 Index' and 'the average price'. Dividends are not mentioned."
+    stated_in_source: "yes"
+benchmark:
+  name: "buy-and-hold of the same index (our reading)"
+  description: "The video compares the 200-day rule with the index's own equity curve and crashes (f4); it names no other benchmark for this rule."
+cost_model:
+  claimant: "No costs stated for the 200-day rule; f8 says frequent trades led to 'some small losses'."
+  ours: "None: nothing is run. A future test would use the project's COST_ONE_WAY 10 bps x 1/2/4."
+data_map:
+  claimant_universe: "S&P 500 Index, daily, 1960-2020"
+  our_data: "rule_02 uses Ken French DAILY Mkt-RF + RF (CRSP all-US-stock value-weight total return), pinned, 1993-01..2020-12 (SPEC_v2.3.md:65)"
+  fit: substitute
+  fit_note: "Different index (CRSP all US stocks vs S&P 500), total return vs price index, shorter window (1993 vs 1960). Nothing after the video's date is unsealed."
+  data_end: "2020-12"
+  not_covered:
+    - "S&P 500 price index"
+    - "1960-1992"
+    - "2023-01 onward, after the video (sealed)"
+tricks:
+  - {id: T1, name: cherry_picked_window, status: not_assessable}
+  - {id: T2, name: survivorship, status: not_assessable}
+  - {id: T3, name: look_ahead, status: not_assessable}
+  - {id: T4, name: hidden_costs, status: not_assessable, note: "No costs stated for the 200-day rule."}
+  - {id: T5, name: overfit_parameters, status: not_assessable}
+  - {id: T6, name: vague_wording, status: not_assessable}
+  - {id: T7, name: trivially_true, status: not_assessable}
+  - {id: T8, name: missing_denominator, status: not_assessable}
+  - {id: T9, name: wrong_benchmark, status: not_assessable}
+  - {id: T10, name: leverage_as_skill, status: not_assessable}
+  - {id: T11, name: small_sample, status: not_assessable}
+  - {id: T12, name: regime_dependence, status: not_assessable}
+  - {id: T13, name: unverifiable_proof, status: not_assessable, note: "The equity curve is shown, not published as data."}
+provenance:
+  artifacts:
+    - {name: captions_text, path: bsd/sources/fw_aenu7yUxTr8_captions.txt, sha256: e1742dabaeac5ed89107a26c040bf3396eda6caa50ff08bfee1c525e625219df, role: source_text}
+    - {name: captions_timing, path: bsd/sources/fw_aenu7yUxTr8_captions.json, sha256: 0a40aee3dcfc9c7bbf4a6217cd559721f9ee6d7b676636651154073b95c5a488, role: source_timing}
+    - {name: tier1_code, path: m01/tier1.py, sha256: e9f33d60c1bd3482d937531d74fad6e46dbb389d711eb56d3bfd2f348ec19619, role: "rule_02 code compared (lines 16, 23-24, 27-32, 47-54, 64-65)"}
+    - {name: spec_v23, path: SPEC_v2.3.md, sha256: 928d5aed3f7bcdb9eec94d7a13ecaf2481b9f4169cea0eadbb8b28cf2d7c26cd, role: "rule_02 definition, line 65"}
+  drafted_by: "Grok Bot (executor), step 4 of the owner's GO (pt169u)"
+  drafted_utc: "2026-12-02"
+  repo_head: f4d778e34f4a335126b7b5f21e84895303cde8d9
+  note: "No market data opened, no returns viewed, nothing run."
+rule_link:
+  origin: gemini_recommendation
+  one_way: false
+  linked_rule_id: rule_02
+  match_level: mapping_not_equivalent
+  differences:
+    - "Average window (F5): the video's 'previous 200 days' leaves today's close out; rule_02 includes it (m01/tier1.py:30)."
+    - "Series (F6): the video uses the S&P 500 price index; rule_02 uses the CRSP all-US-stock value-weight TOTAL-return index (m01/tier1.py:23-24, :65; SPEC_v2.3.md:65)."
+    - "Window: the video shows 1960-2020; rule_02 was run on 1993-01..2020-12 (SPEC_v2.3.md:65)."
+    - "Cash: the video's cash rate (90-day T-bill, said for the 10-month section, f9) vs rule_02's 1-month RF (m01/tier1.py:50)."
+    - "Band (F1), check frequency (F2) and fill time (F3) match rule_02 ONLY under our chosen readings; the video does not state them."
+  conventions_checked:
+    - id: F1
+      claim_reading: "no band (0%)"
+      rule_reading: "raw = (index > sma): strict, band 0 (m01/tier1.py:31; SPEC_v2.3.md:65 'band 0')"
+      evidence: "m01/tier1.py:31"
+      equivalent: true
+      basis: source_silent_reading_chosen
+      executable_test: bsd.test_bsd.TestRule02Conventions.test_f1_band_is_zero
+    - id: F2
+      claim_reading: "checked at each daily close"
+      rule_reading: "T2_BLL_SMA200d is 'daily'; pos_sma(daily index, 200) (m01/tier1.py:16, :64-65)"
+      evidence: "m01/tier1.py:16,64-65"
+      equivalent: true
+      basis: source_silent_reading_chosen
+      executable_test: bsd.test_bsd.TestRule02Conventions.test_f2_daily_200_day
+    - id: F3
+      claim_reading: "fill at the close of the signal day"
+      rule_reading: "position = raw.shift(1): decided at close t, earns close t -> close t+1; no next-open fill (m01/tier1.py:32, :47-54)"
+      evidence: "m01/tier1.py:32,47-54"
+      equivalent: true
+      basis: source_silent_reading_chosen
+      executable_test: bsd.test_bsd.TestRule02Conventions.test_f3_fill_at_close_t
+    - id: F4
+      claim_reading: "long or cash"
+      rule_reading: "position is 0 or 1, cash earns RF (m01/tier1.py:31, :50)"
+      evidence: "m01/tier1.py:31,50"
+      equivalent: true
+      basis: source_states
+      executable_test: bsd.test_bsd.TestRule02Conventions.test_f4_long_or_cash_never_short
+    - id: F5
+      claim_reading: "the 200 closes BEFORE today"
+      rule_reading: "rolling(200, min_periods=200).mean() includes today's close (m01/tier1.py:30)"
+      evidence: "m01/tier1.py:30"
+      equivalent: false
+      basis: source_conflicts
+      executable_test: bsd.test_bsd.TestRule02Conventions.test_f5_rule_includes_today_claim_does_not
+    - id: F6
+      claim_reading: "S&P 500 price index"
+      rule_reading: "total_index(day mkt_rf, day rf): CRSP all-US total return (m01/tier1.py:23-24, :65)"
+      evidence: "m01/tier1.py:23-24,65"
+      equivalent: false
+      basis: source_conflicts
+      executable_test: bsd.test_bsd.TestRule02Conventions.test_f6_rule_signal_is_on_total_return_index
+  reuse_verdict_allowed: false
+  reason: "Equivalence gate failed on F5 and F6 (and the window). Per the gate: no inherited verdict, zero re-runs. Card reading: UNTESTED."
+  decided_by: "Grok Bot, applying the gate the owner approved (pt169u, Gemini's constraint 3); the link itself is not owner-approved; not one-way"
+  date: "2026-12-02"
+  owner_approved: false
+not_tested:
+  - "Everything: no inherited result (gate failed), no new run"
+  - "The 10-month part of the video (same family as the Faber claim; de-duplicated there)"
+  - "The opening '100,000 -> over 5 million' headline (f5): which rule it belongs to is not said"
+  - "Anything after the video (2023-01 onward is sealed)"

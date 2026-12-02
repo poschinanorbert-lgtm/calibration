@@ -51,10 +51,10 @@ Differences from the claim as made:
 - SMA convention: current month included in the average and equality means cash; the source is silent on both.
 
 Convention check against the linked rule (each one is backed by a test that runs the rule's own code on made-up numbers):
-- A2: SAME | rule: index.rolling(10, min_periods=10).mean() includes the current close (m01/tier1.py:30) | m01/tier1.py:30
-- A3: SAME | rule: raw = (index > sma): equality gives 0 = cash (m01/tier1.py:31) | m01/tier1.py:31
-- A4: SAME | rule: index = (1 + Mkt-RF + RF).cumprod() (m01/tier1.py:23-24) | m01/tier1.py:23-24
-- A6: SAME | rule: position = raw.shift(1), earns month t+1 return (m01/tier1.py:32 and :50) | m01/tier1.py:32,50
+- A2: SAME (source states) | claim: 10-month average includes the current month-end close | rule: index.rolling(10, min_periods=10).mean() includes the current close (m01/tier1.py:30) | m01/tier1.py:30
+- A3: SAME (source states) | claim: close equal to the average means cash | rule: raw = (index > sma): equality gives 0 = cash (m01/tier1.py:31) | m01/tier1.py:31
+- A4: SAME (source states) | claim: total-return index | rule: index = (1 + Mkt-RF + RF).cumprod() (m01/tier1.py:23-24) | m01/tier1.py:23-24
+- A6: SAME (source states) | claim: signal and trade at the same month-end close, position earns the next month | rule: position = raw.shift(1), earns month t+1 return (m01/tier1.py:32 and :50) | m01/tier1.py:32,50
 
 Decision record: Grok Bot draft, following Claude's recommendation (relayed t165u/t167u); owner has not approved; not one-way, 2026-12-02. Origin: claude_recommendation. One-way step: no.
 

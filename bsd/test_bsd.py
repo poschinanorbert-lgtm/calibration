@@ -10,6 +10,8 @@ FABER = os.path.join(BASE, "bsd", "claims", "faber_10m_sma_timing.yaml")
 CARD_FILE = os.path.join(BASE, "bsd", "CLAIM_CARD_faber.md")
 BUFFETT = os.path.join(BASE, "bsd", "claims", "buffett_90_10.yaml")
 BUFFETT_CARD = os.path.join(BASE, "bsd", "CLAIM_CARD_buffett.md")
+FW = os.path.join(BASE, "bsd", "claims", "fw_200d_sma.yaml")
+FW_CARD = os.path.join(BASE, "bsd", "CLAIM_CARD_fw_200d.md")
 
 
 def setUpModule():
@@ -96,8 +98,12 @@ class TestSchemaRules(unittest.TestCase):
 
     def test_trick_decision_needs_pre_registered_test(self):
         self.bad(lambda d: d["tricks"][0].update(status="detected"), "test_ref")
+        # a named test alone is no longer enough (pt169u): the threshold must also be frozen before data
+        self.bad(lambda d: d["tricks"][0].update(status="detected", test_ref="T1_test_v1"), "threshold frozen before data")
         d = raw(); d["tricks"][0].update(status="detected", test_ref="T1_test_v1")
-        S.Claim.model_validate(d)                                   # allowed once a test is named
+        d["candidate_tags"] = [{"trick_id": "T1", "trigger_quote_ids": ["q11"], "threshold_frozen": True,
+                                "threshold": "made-up test threshold", "proposal": "test only"}]
+        S.Claim.model_validate(d)                                   # allowed: trigger quote + frozen threshold + test
 
     def test_ambiguity_limits(self):
         def m(d): d["ambiguities"][0]["readings"].append({"id": "r4", "text": "x"}); d["ambiguities"][0]["readings"].append({"id": "r5", "text": "y"})
@@ -546,13 +552,28 @@ class TestRealBuffett(unittest.TestCase):
         self.assertEqual(self.c.design.window_end, "2020-12")
         self.assertEqual(self.c.design.months, 82)
 
-    def test_design_is_fixed_and_counts_trials(self):
+    def test_design_is_fixed_and_counts_one_descriptive_trial(self):
         d = self.c.design
         self.assertTrue(d.fixed_before_any_data_run); self.assertFalse(d.returns_viewed_by_drafter)
-        self.assertEqual(d.planned_trials, 1 + len(d.rebalance_sensitivities))
-        self.assertIn("December", d.rebalance_rule)
-        self.assertIn("RF", d.bill_proxy)
+        self.assertEqual(d.n_trials, 1)
+        self.assertEqual([(x.id, x.kind) for x in d.trials], [("TR1", "descriptive")])
+        rows = " ".join(d.sensitivity_rows)
+        for s in ("2x", "4x", "0.00%", "0.10%", "monthly", "never"):
+            self.assertIn(s, rows)
+        self.assertIsNone(d.holm_family_id); self.assertIsNone(d.holm_family_size)
+        self.assertIn("December", d.rebalance_execution); self.assertIn("No January-open fill", d.rebalance_execution)
+        self.assertIn("reinvested", d.dividend_treatment); self.assertIn("No dividend cash sits in T-bills", d.dividend_treatment)
+        self.assertIn("REPORT_t142u.md:119", d.fee_source); self.assertIn("NOT from the letter", d.fee_source)
+        self.assertIn("NOT the S&P 500", d.equity_proxy)
+        self.assertIn("NOT a debunking test", d.purpose_note)
         self.assertIn("owner", d.data_run_gate)
+
+    def test_candidate_tags_are_not_frozen_and_list_what_is_missing(self):
+        tags = {ct.trick_id: ct for ct in self.c.candidate_tags}
+        self.assertEqual(sorted(tags), ["T11", "T12", "T9"])
+        for ct in tags.values():
+            self.assertFalse(ct.threshold_frozen); self.assertTrue(ct.missing); self.assertEqual(ct.trigger_quote_ids, ["b2"])
+        self.assertEqual([t.status for t in self.c.tricks], ["not_assessable"] * 13)
 
     def test_cost_model_matches_the_project_constants(self):
         self.assertEqual(self.c.cost_model.multiples, [1, 2, 4])
@@ -572,6 +593,201 @@ class TestRealBuffett(unittest.TestCase):
     def test_no_window_reaches_sealed_years(self):
         self.assertLess(self.c.data_map.data_end, S.SEALED_FROM)
         self.assertLess(self.c.design.window_end, S.SEALED_FROM)
+
+
+class TestDesignAndTagRules(unittest.TestCase):
+    def load(self):
+        with open(BUFFETT, encoding="utf-8") as f:
+            return yaml.safe_load(f)
+
+    def bad(self, mutate, msg):
+        d = self.load(); mutate(d)
+        with self.assertRaises(ValidationError) as cm:
+            S.Claim.model_validate(d)
+        self.assertIn(msg, str(cm.exception))
+
+    def test_a_row_without_its_own_headline_verdict_is_not_a_trial(self):
+        def m(d):
+            x = dict(d["design"]["trials"][0]); x.update(id="TR2", headline_verdict=False, cost_tier="2x")
+            d["design"]["trials"].append(x); d["design"]["n_trials"] = 2
+        self.bad(m, "sensitivity row, not a trial")
+
+    def test_n_trials_must_match(self):
+        self.bad(lambda d: d["design"].update(n_trials=3), "n_trials")
+
+    def test_hypothesis_test_needs_a_holm_family(self):
+        self.bad(lambda d: d["design"]["trials"][0].update(kind="hypothesis_test"), "holm_family_id")
+
+    def test_family_size_must_cover_its_tests(self):
+        def m(d):
+            d["design"]["trials"][0]["kind"] = "hypothesis_test"
+            d["design"].update(holm_family_id="claims_allocation_v1", holm_family_size=0)
+        self.bad(m, "holm_family_size")
+
+    def test_no_tag_without_a_frozen_threshold(self):
+        def m(d):
+            d["tricks"][10].update(status="detected", test_ref="T11_nmin_test")
+        self.bad(m, "threshold frozen before data")
+
+    def test_candidate_tag_must_list_missing_thresholds(self):
+        self.bad(lambda d: d["candidate_tags"][0].update(missing=[]), "missing thresholds")
+
+    def test_candidate_tag_trigger_quote_must_exist(self):
+        self.bad(lambda d: d["candidate_tags"][0].update(trigger_quote_ids=["zz"]), "unknown trigger quote")
+
+    def test_frozen_threshold_must_be_written(self):
+        self.bad(lambda d: d["candidate_tags"][0].update(threshold_frozen=True), "frozen threshold must be written")
+
+
+class TestRule02Conventions(unittest.TestCase):
+    """Financial Wisdom 200-day claim vs frozen rule_02 (m01/tier1.py), on MADE-UP daily numbers. No data, no DB, no trial."""
+    @classmethod
+    def setUpClass(cls):
+        try:
+            import numpy as np, pandas as pd
+            from m01 import tier1
+        except Exception as e:
+            raise unittest.SkipTest("m01.tier1 not importable here (%s); run with venv\\Scripts\\python.exe" % e)
+        cls.np, cls.pd, cls.T = np, pd, tier1
+
+    def days(self, v):
+        return self.pd.Series([float(x) for x in v], index=self.pd.bdate_range("2001-01-01", periods=len(v)))
+
+    def test_f1_band_is_zero(self):
+        v = [100.0] * 199 + [100.0 * 1.001]            # close 0.1% above... its own average (which includes it)
+        pos = self.T.pos_sma(self.days(v + [100.0]), 200)
+        sma = sum(v) / 200
+        self.assertGreater(v[-1], sma); self.assertLess(v[-1], sma * 1.01)   # inside a 1% band
+        self.assertEqual(pos.iloc[200], 1.0)            # rule_02 is IN: no band
+
+    def test_f2_daily_200_day(self):
+        self.assertEqual(self.T.RULES["T2_BLL_SMA200d"][0], "daily")
+        import inspect
+        src = inspect.getsource(self.T.rule_returns)
+        self.assertIn('pos = pos_sma(idx, 200)', src)
+
+    def test_f3_fill_at_close_t(self):
+        idx = self.days(np_cum(self.np, 260))
+        pos = self.T.pos_sma(idx, 200)
+        for t in range(199, 259):
+            self.assertEqual(pos.iloc[t + 1], float(idx.iloc[t] > idx.iloc[t - 199:t + 1].mean()))
+        m = self.days([0.01, 0.01]); rf = self.days([0.0001, 0.0001])
+        r, _ = self.T.strategy(self.days([1, 0]), m, rf, 0.0)
+        self.assertAlmostEqual(r.iloc[0], 0.0101); self.assertAlmostEqual(r.iloc[1], 0.0001)   # close-to-close, no open price used
+
+    def test_f4_long_or_cash_never_short(self):
+        pos = self.T.pos_sma(self.days(np_cum(self.np, 400)), 200).dropna()
+        self.assertTrue(set(pos.unique()) <= {0.0, 1.0})
+
+    def test_f5_rule_includes_today_claim_does_not(self):
+        v = [1000.0] + [1.0] * 199 + [1.5, 1.5]
+        pos = self.T.pos_sma(self.days(v), 200)
+        self.assertEqual(pos.iloc[201], 1.0)            # rule: today's close is in the average -> IN
+        prev = sum(v[0:200]) / 200                      # claim: 'previous 200 days' -> OUT
+        self.assertFalse(v[200] > prev)
+
+    def test_f6_rule_signal_is_on_total_return_index(self):
+        import inspect
+        self.assertIn('idx = total_index(day["mkt_rf"], day["rf"])', inspect.getsource(self.T.rule_returns))
+        m = self.days([0.0, 0.0]); rf = self.days([0.0, 0.0])
+        self.assertTrue((self.T.total_index(m, rf) == 1.0).all())
+
+
+def np_cum(np, n):
+    return np.cumprod(1 + np.random.default_rng(1).normal(0.0003, 0.01, n)) * 100
+
+
+class TestRealFW(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.c = S.load_claim(FW)
+
+    def test_full_check_passes(self):
+        self.assertEqual(CHECK.run(FW, BASE), [])
+
+    def test_nine_quotes_verbatim_at_their_timestamps(self):
+        res = Q.verify_quotes(self.c, BASE)
+        self.assertEqual(len(res), 9)
+        self.assertTrue(all(r.ok and r.reason.startswith("verbatim at") for r in res), [(r.quote_id, r.reason) for r in res])
+
+    def test_wrong_timestamp_is_caught(self):
+        with open(FW, encoding="utf-8") as f:
+            d = yaml.safe_load(f)
+        d["quotes"][0]["timestamp"] = "1:14"
+        r = Q.verify_quotes(S.Claim.model_validate(d), BASE)[0]
+        self.assertFalse(r.ok); self.assertIn("starts at 1:10", r.reason)
+
+    def test_captions_need_a_timing_file(self):
+        with open(FW, encoding="utf-8") as f:
+            d = yaml.safe_load(f)
+        d["sources"][0].pop("timing_path")
+        with self.assertRaises(ValidationError):
+            S.Claim.model_validate(d)
+
+    def test_gate_failed_so_untested_and_nothing_inherited(self):
+        rl = self.c.rule_link
+        self.assertEqual(rl.linked_rule_id, "rule_02")
+        self.assertEqual(rl.match_level, "mapping_not_equivalent")
+        self.assertFalse(rl.reuse_verdict_allowed); self.assertIsNone(self.c.inherited_result)
+        bad = sorted(x.id for x in rl.conventions_checked if not x.equivalent)
+        self.assertEqual(bad, ["F5", "F6"])
+        for x in rl.conventions_checked:
+            cls, meth = x.executable_test.split(".")[-2:]
+            self.assertTrue(hasattr(globals()[cls], meth), x.executable_test)
+
+    def test_card_is_in_sync_and_warns_about_auto_captions(self):
+        with open(FW_CARD, encoding="utf-8", newline="") as f:
+            on_disk = f.read().replace("\r\n", "\n")
+        t = CARD.render(self.c, BASE)
+        self.assertEqual(on_disk.rstrip("\n"), t.rstrip("\n"))
+        self.assertIn("**UNTESTED.**", t); self.assertIn("auto-generated captions", t); self.assertIn("DIFFERENT", t)
+
+    def test_zero_trials_and_no_sealed_window(self):
+        self.assertIsNone(self.c.design)
+        self.assertLess(self.c.data_map.data_end, S.SEALED_FROM)
+
+
+class TestDbCopyRedirect(unittest.TestCase):
+    def test_redirect_points_spine_db_and_config_at_the_copies_and_can_be_undone(self):
+        from bsd import guarded_run as G
+        import spine_db, config
+        old = (spine_db.DB, spine_db.connect.__defaults__, config.DB)
+        def restore():
+            spine_db.DB, spine_db.connect.__defaults__, config.DB = old
+        self.addCleanup(restore)
+        with tempfile.TemporaryDirectory() as d:
+            sp, ca = os.path.join(d, "spine.db"), os.path.join(d, "calib.db")
+            G.redirect({"spine.db": sp, "calib.db": ca})
+            self.assertEqual(spine_db.DB, sp)
+            self.assertEqual(spine_db.connect.__defaults__[0], sp)
+            self.assertEqual(config.DB, ca)
+        restore()
+        self.assertEqual((spine_db.DB, spine_db.connect.__defaults__, config.DB), old)   # back to what it was before
+
+
+class TestIntegrityScan(unittest.TestCase):
+    def test_no_verdict_or_statistics_script_reads_the_audit_tables(self):
+        from bsd import verify_db_integrity as V
+        rd = V.readers(V.verdict_scripts(), set(V.AUDIT_TABLES) | {"trial_log"})
+        for t in V.AUDIT_TABLES:
+            self.assertNotIn(t, rd)
+        self.assertIn("trial_log", rd)
+
+    def test_reader_scan_and_streamed_hash(self):
+        from bsd import verify_db_integrity as V
+        with tempfile.TemporaryDirectory() as d:
+            f = os.path.join(d, "x.py")
+            with open(f, "w", encoding="utf-8") as fh:
+                fh.write('q = "SELECT a FROM trial_log t JOIN gate_panel g"\nfrom os import path\n')
+            hits = V.readers([f], {"trial_log", "gate_panel", "os"})
+            self.assertEqual(sorted(hits), ["gate_panel", "os", "trial_log"])
+            self.assertEqual(hits["trial_log"], ["%s:1" % f])
+
+    def test_expected_trial_count_is_657(self):
+        from bsd import verify_db_integrity as V
+        self.assertEqual(V.EXPECTED_TRIALS, 657)
+        n, h = FP.fingerprint(os.path.join(BASE, "spine.db"), "trial_log")   # read-only open
+        self.assertEqual((n, h), (657, V.TRIAL_LOG_SHA))
 
 
 if __name__ == "__main__":

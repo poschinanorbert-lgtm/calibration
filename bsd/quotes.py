@@ -9,7 +9,7 @@ NOT forgiven: letter case (matching is case-SENSITIVE), words, numbers, punctuat
 and ellipses (the schema rejects '...' inside a quote: a quote is one contiguous span).
 A quote may carry pdf_page (1-based, pages of the stored text split on form feed). If given, the quote must be found ON
 that page; a quote that spans two pages is found on neither and must be given without pdf_page."""
-import hashlib, os, re, unicodedata
+import hashlib, json, os, re, unicodedata
 from dataclasses import dataclass, field
 
 _DASH = "\u2010\u2011\u2012\u2013\u2014\u2015\u2212"
@@ -60,6 +60,12 @@ def check_source(src, base: str) -> str:
         return "text file missing: %s" % src.text_path
     if sha256_file(tp) != src.text_sha256:
         return "text sha256 mismatch for %s" % src.text_path
+    if getattr(src, "timing_path", None):
+        jp = os.path.join(base, src.timing_path)
+        if not os.path.isfile(jp):
+            return "timing file missing: %s" % src.timing_path
+        if sha256_file(jp) != src.timing_sha256:
+            return "timing sha256 mismatch for %s" % src.timing_path
     if src.pdf_path:
         pp = os.path.join(base, src.pdf_path)
         if not os.path.isfile(pp):
@@ -67,6 +73,28 @@ def check_source(src, base: str) -> str:
         if sha256_file(pp) != src.pdf_sha256:
             return "pdf sha256 mismatch for %s" % src.pdf_path
     return ""
+
+
+def fmt_ts(sec: float) -> str:
+    s = int(sec)
+    return "%d:%02d:%02d" % (s // 3600, s % 3600 // 60, s % 60) if s >= 3600 else "%d:%02d" % (s // 60, s % 60)
+
+
+def caption_timestamp(lines: list, starts: list, quote: str):
+    """Timestamp (m:ss) of the caption line in which the normalized quote begins, or None if not found.
+    Caption lines are joined with one space (the same as normalize() does to line breaks)."""
+    offs, parts, pos = [], [], 0
+    for ln in lines:
+        n = normalize(ln)
+        if not n:
+            offs.append(None); continue
+        offs.append(pos); parts.append(n); pos += len(n) + 1
+    full = " ".join(parts)
+    k = full.find(normalize(quote))
+    if k < 0:
+        return None
+    j = max(i for i, o in enumerate(offs) if o is not None and o <= k)
+    return fmt_ts(starts[j])
 
 
 def verify_quotes(claim, base: str) -> list:
@@ -85,6 +113,21 @@ def verify_quotes(claim, base: str) -> list:
             out.append(QuoteResult(q.id, False, [], "differs only in letter case" if near else "not found verbatim"))
         elif q.pdf_page is not None and q.pdf_page not in pages:
             out.append(QuoteResult(q.id, False, pages, "found on page(s) %s, not on the stated page %s" % (pages, q.pdf_page)))
+        elif q.timestamp is not None:
+            src = next(s for s in claim.sources if s.id == q.source_id)
+            if not getattr(src, "timing_path", None):
+                out.append(QuoteResult(q.id, False, pages, "timestamp given but the source has no timing file")); continue
+            with open(os.path.join(base, src.timing_path), encoding="utf-8") as f:
+                starts = [s[0] for s in json.load(f)["snippets"]]
+            lines = texts[q.source_id].split("\n")
+            lines = lines[:-1] if lines and lines[-1] == "" else lines
+            if len(lines) != len(starts):
+                out.append(QuoteResult(q.id, False, pages, "caption text and timing file do not line up")); continue
+            ts = caption_timestamp(lines, starts, q.text)
+            if ts != q.timestamp:
+                out.append(QuoteResult(q.id, False, pages, "starts at %s, not at the stated %s" % (ts, q.timestamp)))
+            else:
+                out.append(QuoteResult(q.id, True, pages, "verbatim at %s" % ts))
         else:
             out.append(QuoteResult(q.id, True, pages, "verbatim"))
     return out

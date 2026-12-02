@@ -28,6 +28,7 @@ TRICKS = {"T1": "cherry_picked_window", "T2": "survivorship", "T3": "look_ahead"
           "T9": "wrong_benchmark", "T10": "leverage_as_skill", "T11": "small_sample", "T12": "regime_dependence",
           "T13": "unverifiable_proof"}
 SHA = re.compile(r"^[0-9a-f]{64}$")
+TS = re.compile(r"^(\d{1,2}:)?\d{1,2}:\d{2}$")       # m:ss or h:mm:ss (caption timestamps)
 YM = re.compile(r"^\d{4}-\d{2}$")
 
 
@@ -57,10 +58,15 @@ class Source(M):
     extractor: str                       # how text_path was made from the pdf (tool + version)
     retrieved_utc: str
     note: Optional[str] = None
+    kind: Literal["document", "asr_captions", "manual_captions"] = "document"
+    timing_path: Optional[str] = None    # captions: json with [start_s, duration_s, text] per caption line
+    timing_sha256: Optional[str] = None
 
     @model_validator(mode="after")
     def _hashes(self):
-        for h in (self.pdf_sha256, self.text_sha256):
+        if self.kind != "document" and not (self.timing_path and self.timing_sha256):
+            raise ValueError("caption sources need timing_path and timing_sha256")
+        for h in (self.pdf_sha256, self.text_sha256, self.timing_sha256):
             if h is not None and not SHA.match(h):
                 raise ValueError("sha256 must be 64 lowercase hex chars")
         if self.pdf_path and not self.pdf_sha256:
@@ -73,12 +79,15 @@ class Quote(M):
     source_id: str
     text: str = Field(min_length=12)
     pdf_page: Optional[int] = Field(default=None, ge=1)     # 1-based page of the stored text (pages split by form feed)
+    timestamp: Optional[str] = None      # captions: start of the caption line where the quote begins (m:ss), checked
     role: Literal["rule", "universe", "execution", "data", "cost", "claimed_result", "context"]
 
     @model_validator(mode="after")
     def _no_splice(self):
         if "..." in self.text or "\u2026" in self.text:
             raise ValueError("quote %s contains an ellipsis: a quote must be one contiguous span" % self.id)
+        if self.timestamp is not None and not TS.match(self.timestamp):
+            raise ValueError("quote %s: timestamp must be m:ss or h:mm:ss" % self.id)
         return self
 
 
@@ -168,13 +177,20 @@ class Convention(M):
     rule_reading: str
     evidence: str                        # file:line of the rule's code or spec
     equivalent: bool
+    basis: Literal["source_states", "source_silent_reading_chosen", "source_conflicts"] = "source_states"
     executable_test: Optional[str] = None
+
+    @model_validator(mode="after")
+    def _basis(self):
+        if self.basis == "source_conflicts" and self.equivalent:
+            raise ValueError("convention %s: the source conflicts with the rule, so it cannot be equivalent" % self.id)
+        return self
 
 
 class RuleLink(M):
     """Decision record: may this claim reuse the result of an existing frozen rule?
     Origin: Claude's recommendation, relayed by the parent agent (t165u/t167u). It is NOT an owner decision and NOT one-way."""
-    origin: Literal["claude_recommendation", "owner_decision"] = "claude_recommendation"
+    origin: Literal["claude_recommendation", "gemini_recommendation", "owner_decision"] = "claude_recommendation"
     one_way: bool = False
     linked_rule_id: Optional[str] = None
     match_level: MatchLevel
@@ -251,23 +267,42 @@ class ClaimPart(M):
         return self
 
 
+class TrialDef(M):
+    """One counted trial: a run that produces its OWN headline result. Sensitivity rows are not trials."""
+    id: str
+    kind: Literal["descriptive", "hypothesis_test"]
+    metric: str
+    benchmark: str
+    cost_tier: str
+    window: str
+    headline_verdict: bool
+
+
 class FixedDesign(M):
     """Everything a later data run would use, written down before any data run. The drafter looked at no returns."""
     fixed_before_any_data_run: bool
     returns_viewed_by_drafter: bool
+    purpose_note: str
     equity_proxy: str
     bill_proxy: str
     weights: str
+    dividend_treatment: str
     rebalance_rule: str
-    rebalance_sensitivities: list[str] = Field(default_factory=list)
+    rebalance_execution: str
     cost_rule: str
+    fee_source: str
     window_start: str
     window_end: str
     window_rule: str                     # how the window was chosen, without data
     months: int = Field(ge=1)
     descriptive_only_window: Optional[str] = None
-    planned_trials: int = Field(ge=0)
-    trial_breakdown: str
+    trials: list[TrialDef] = Field(min_length=1)
+    n_trials: int = Field(ge=1)
+    sensitivity_rows: list[str] = Field(default_factory=list)
+    trial_count_rule: str
+    holm_family_id: Optional[str] = None
+    holm_family_size: Optional[int] = None
+    holm_note: str
     data_run_gate: str
 
     @model_validator(mode="after")
@@ -283,6 +318,37 @@ class FixedDesign(M):
         y0, m0 = map(int, self.window_start.split("-")); y1, m1 = map(int, self.window_end.split("-"))
         if (y1 - y0) * 12 + (m1 - m0) + 1 != self.months:
             raise ValueError("months does not match the window")
+        if self.n_trials != len(self.trials):
+            raise ValueError("n_trials must equal the number of trials listed")
+        if not all(tr.headline_verdict for tr in self.trials):
+            raise ValueError("a run without its own headline verdict is a sensitivity row, not a trial")
+        tests = [tr for tr in self.trials if tr.kind == "hypothesis_test"]
+        if self.holm_family_id is None:
+            if self.holm_family_size is not None or tests:
+                raise ValueError("hypothesis-test trials need a holm_family_id; no family means no family size")
+        elif self.holm_family_size is None or self.holm_family_size < len(tests):
+            raise ValueError("holm_family_size must be given and cover the family's tests")
+        return self
+
+
+class CandidateTag(M):
+    """A trick tag we EXPECT might apply. It may only become detected/not_detected after a frozen numeric threshold
+    (written before any data) and a pre-registered test exist. Until then it is a candidate and lists what is missing."""
+    trick_id: str
+    trigger_quote_ids: list[str] = Field(min_length=1)
+    threshold_frozen: bool = False
+    threshold: Optional[str] = None
+    missing: list[str] = Field(default_factory=list)
+    proposal: str                         # proposed threshold, [PROPOSAL] only
+
+    @model_validator(mode="after")
+    def _c(self):
+        if self.trick_id not in TRICKS:
+            raise ValueError("candidate tag: unknown trick %s" % self.trick_id)
+        if self.threshold_frozen and not self.threshold:
+            raise ValueError("candidate tag %s: a frozen threshold must be written" % self.trick_id)
+        if not self.threshold_frozen and not self.missing:
+            raise ValueError("candidate tag %s: list the missing thresholds" % self.trick_id)
         return self
 
 
@@ -326,6 +392,7 @@ class Claim(M):
     not_tested: list[str] = Field(default_factory=list)
     parts: list[ClaimPart] = Field(default_factory=list)
     design: Optional[FixedDesign] = None
+    candidate_tags: list[CandidateTag] = Field(default_factory=list)
 
     @model_validator(mode="after")
     def _cross(self):
@@ -346,6 +413,14 @@ class Claim(M):
             kinds = {pt.testability for pt in self.parts}
             if kinds != {"testable", "untestable"}:
                 raise ValueError("partly_testable needs at least one testable and one untestable part")
+        frozen_tags = {ct.trick_id for ct in self.candidate_tags if ct.threshold_frozen}
+        for ct in self.candidate_tags:
+            for qid in ct.trigger_quote_ids:
+                if qid not in qids:
+                    raise ValueError("candidate tag %s: unknown trigger quote %s" % (ct.trick_id, qid))
+        for tr in self.tricks:
+            if tr.status != "not_assessable" and tr.id not in frozen_tags:
+                raise ValueError("trick %s: a tag needs a trigger quote and a threshold frozen before data" % tr.id)
         if not any(q.role == "rule" for q in self.quotes):
             raise ValueError("at least one quote with role 'rule' is required")
         if [t.id for t in self.tricks] != list(TRICKS):
